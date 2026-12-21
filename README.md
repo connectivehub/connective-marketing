@@ -2,7 +2,9 @@
 
 The marketing system for Connective Labs: one pipeline that turns Leon's own words from calls into posts for three identities, with Leon approving every batch before anything goes out.
 
-**Status:** plans, skills and templates only. No code is built, nothing is deployed, no accounts are connected, nothing has been posted.
+**Status:** plans, skills and templates, plus the T01 app scaffold: a Next.js app with the job route pattern, a `CRON_SECRET` check and cron entries in `vercel.json`. Only the `ping` smoke job is built. Nothing is deployed, no accounts are connected, nothing has been posted.
+
+Run the checks with `npm run typecheck`, `npm test` and `npm run build`. Node 22 or newer.
 
 Copied from the claude.ai Doc "Connective Labs Marketing Architecture" on 21 Dec 2026 (Architecture tab rev 10, Build spec tab rev 1) and "Demo week: six accounts from one call" (rev 5). If those Docs change later, this repo is the copy coding agents should work from; update both together.
 
