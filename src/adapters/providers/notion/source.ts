@@ -54,12 +54,11 @@ export class NotionSourceAdapter implements SourceAdapter {
         if (id) found.set(id, block);
       }
       if (field(page, "has_more") !== true) break;
-      const last = str(field(blocks.at(-1), "last_edited_time"));
-      const edited = last === undefined ? undefined : Date.parse(last);
-      if (edited !== undefined && Number.isNaN(edited)) {
-        throw vendorError(PROVIDER, "unknown", "notion returned a page with an unreadable edit time");
+      const edited = Date.parse(str(field(blocks.at(-1), "last_edited_time")) ?? "");
+      if (Number.isNaN(edited)) {
+        throw vendorError(PROVIDER, "unknown", "notion returned a page with no readable edit time");
       }
-      const next = edited === undefined ? from : minuteOf(edited);
+      const next = minuteOf(edited);
       if (next <= from) {
         throw vendorError(PROVIDER, "unknown", "notion has too many notes edited in one minute to page");
       }
