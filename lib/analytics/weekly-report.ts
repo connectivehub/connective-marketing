@@ -61,7 +61,6 @@ export interface WeeklyReportGroup {
 export interface QueueStatus {
   scheduledBufferDays: number;
   minimumDays: number;
-  /** True when the queue holds fewer than 14 days of posts. */
   underFilled: boolean;
 }
 
@@ -84,12 +83,12 @@ export interface WeeklyReport {
  * - Daily snapshots are cumulative, so only the newest capture of each post
  *   per platform is counted.
  * - replies, shares, saves and reach come from the post captures only.
- * - inboundLeads comes from attribution records only. A post's own
- *   inboundLeads is never read, so a post-level and an attribution-level
- *   figure for the same lead cannot both land in a total.
+ * - inboundLeads comes from the matching attribution records when any of them
+ *   gives it, otherwise from the post captures. Social APIs cannot supply it.
  * - profileVisits comes from the post captures when any post in the group
- *   supplies it; otherwise from matching attribution records. The two sources
- *   are never added together.
+ *   supplies it, otherwise from matching attribution records.
+ * - The two sources are never added together, so one lead or visit recorded
+ *   in both cannot be counted twice.
  * - A total is null, never 0, when the source chosen for it cannot supply the
  *   field for every record in the group, the same rule lib/status statsView
  *   uses.
@@ -200,7 +199,9 @@ export function buildWeeklyReport(input: WeeklyReportInput, now: Date): WeeklyRe
     const totals = {} as Record<ReportMetric, number | null>;
     for (const field of REPORT_METRICS) {
       if (field === "inboundLeads") {
-        totals[field] = totalFromAttribution(matched, "inboundLeads");
+        totals[field] = matched.some((record) => record.inboundLeads !== undefined)
+          ? totalFromAttribution(matched, "inboundLeads")
+          : totalFromPosts(posts, "inboundLeads");
       } else if (field === "profileVisits") {
         totals[field] = posts.some((post) => !unavailable(post, "profileVisits"))
           ? totalFromPosts(posts, "profileVisits")
@@ -265,7 +266,7 @@ export function renderWeeklyReport(report: WeeklyReport): string {
       (queue.underFilled ? ` **FLAG: queue under ${queue.minimumDays} days.**` : ""),
   );
   lines.push(
-    "Inbound leads come from attribution records only; profile visits come from posts when present, otherwise attribution. The two sources are never added.",
+    "Inbound leads come from attribution records when present, otherwise from posts; profile visits come from posts when present, otherwise attribution. The two sources are never added.",
   );
   lines.push("");
 

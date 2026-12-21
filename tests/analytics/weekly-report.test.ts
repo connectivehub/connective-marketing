@@ -188,7 +188,7 @@ describe("weekly report (T17: weekly-report job)", () => {
     expect(report.groups[0].ranking.bottom).toEqual({ providerPostId: "a", value: 2 });
   });
 
-  it("takes inbound leads from attribution only and never adds a post's own figure (T17: never count the same figure twice)", () => {
+  it("takes inbound leads from attribution and never adds a post's own figure (T17: never count the same figure twice)", () => {
     const attribution: AttributionRecord[] = [
       {
         persona: "leon",
@@ -210,6 +210,28 @@ describe("weekly report (T17: weekly-report job)", () => {
 
     expect(report.groups[0].totals.inboundLeads).toBe(4);
     expect(report.groups[0].totals.profileVisits).toBe(50);
+  });
+
+  it("keeps the posts' own inbound leads when no attribution record gives any (T17: totals inbound leads)", () => {
+    const attribution: AttributionRecord[] = [
+      {
+        persona: "leon",
+        platform: "linkedin",
+        topic: "pricing",
+        profileVisits: 50,
+        capturedAt: "2026-12-20T00:00:00.000Z",
+        source: "posthog",
+      },
+    ];
+    const report = build({
+      metrics: [
+        post({ providerPostId: "a", inboundLeads: 3, source: "csv_import" }),
+        post({ providerPostId: "b", inboundLeads: 1, source: "manual" }),
+      ],
+      attribution,
+    });
+
+    expect(report.groups[0].totals.inboundLeads).toBe(4);
   });
 
   it("prefers posts for profile visits and never adds attribution on top (T17: never count the same figure twice)", () => {
