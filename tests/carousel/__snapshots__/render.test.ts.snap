@@ -1,0 +1,12 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`carousel render of the sample draft (T09 done when: renders 6 PNGs from a sample draft) > puts each slide's own text on that slide 1`] = `
+[
+  "1/6 Your AI system was cheap to build. That's not the bill to worry about.",
+  "2/6 Anyone can spin up ChatGPT and get something that looks like it works.",
+  "3/6 The trouble starts six months later. Things break when nobody's looking after them.",
+  "4/6 Before you sign, ask one question: who maintains this in month six?",
+  "5/6 If nobody has an answer, the cheap build gets expensive.",
+  "6/6 Save this for your next AI quote. TK Ong",
+]
+`;

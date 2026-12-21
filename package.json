@@ -13,7 +13,8 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "notion:dry-run": "node --experimental-strip-types scripts/notion-setup.ts --dry-run"
+    "notion:dry-run": "node --experimental-strip-types scripts/notion-setup.ts --dry-run",
+    "render:carousel": "tsx scripts/render-carousel.ts"
   },
   "dependencies": {
     "next": "^16.5.3",
@@ -24,6 +25,8 @@
     "@types/node": "^22.20.8",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "playwright": "^1.66.1",
+    "tsx": "^4.23.16",
     "typescript": "^5.9.3",
     "vitest": "^4.1.12"
   }
