@@ -1,4 +1,6 @@
-# Uncle Raymond: character bible
+# CS Goh: character bible
+
+Formerly the working name "Uncle Raymond"; renamed CS Goh (initials plus surname) on 21 Dec 2026. Handle placeholder: csgoh.sg (TODO: availability unchecked). A quick web search on 21 Dec found no prominent public figure or creator called "CS Goh" in Singapore; check handles at setup.
 
 **Page:** Kopi and Cashflow (working name; Instagram handle unchecked). **Accounts:** Instagram, Threads, cross-posted to Facebook and X. **Audience:** SME owners. **Format:** carousels, short Reels, text tips.
 
@@ -11,7 +13,7 @@
 - His voice is designed, never Leon's clone or anyone else's.
 - Helpfulness of the advice matters more than who says it (Leon, 21 Dec).
 
-| Field | Uncle Raymond |
+| Field | CS Goh |
 | --- | --- |
 | Want | Keep the business running and the family fed without being cheated |
 | Obstacle | Every salesman says "AI" now, and he can't tell who is real |

@@ -2,7 +2,7 @@
 
 Dec 21, 2026 · @Leon
 
-One pipeline turns Leon’s own words from calls into posts for several identities. Cheap models do the repeated work, Opus judges once a week, and Leon approves every batch before anything goes out. Uncle Raymond is one instance of the system. Any new identity plugs into the same steps.
+One pipeline turns Leon’s own words from calls into posts for several identities. Cheap models do the repeated work, Opus judges once a week, and Leon approves every batch before anything goes out. CS Goh is one instance of the system. Any new identity plugs into the same steps.
 
 ## Rules that apply to every identity
 
@@ -11,7 +11,7 @@ One pipeline turns Leon’s own words from calls into posts for several identiti
 - Leon approves each batch before it posts. Agents draft; a scheduler posts through official connections.
 - Only Leon’s own words from client calls. No client, fund or person is named or traceable.
 - Replies on X are AI-drafted and sent by Leon himself. No bot-posted replies.
-- Uncle Raymond has his own designed voice, never Leon’s clone or anyone else’s.
+- CS Goh has his own designed voice, never Leon’s clone or anyone else’s.
 
 ## 1. Meta layer
 
@@ -28,9 +28,9 @@ One pipeline turns Leon’s own words from calls into posts for several identiti
 | --- | --- | --- | --- | --- |
 | Leon | LinkedIn, X (Premium) | Written opinion posts, replies he sends himself | Referrers, peers | His own words |
 | Connective Labs | Instagram, Facebook, YouTube Shorts | Talking-head clips, talk footage | Owners | Leon’s voice clone (labelled) |
-| Uncle Raymond (Kopi and Cashflow, working name) | Instagram, Threads, Facebook, X | Carousels, short Reels, text tips | Owners | Cartoon towkay, designed voice; Chinese posts signed surname plus 叔 |
+| CS Goh (Kopi and Cashflow, working name) | Instagram, Threads, Facebook, X | Carousels, short Reels, text tips | Owners | Cartoon towkay, designed voice; Chinese posts signed 吴叔 |
 
-**GroundLevel:** stops running as its own brand and becomes a weekly round-up of the best Leon and Uncle Raymond takes on the existing Substack. The Substack stays because each article carries the backlink to connective-labs.com that helps AI search.
+**GroundLevel:** stops running as its own brand and becomes a weekly round-up of the best Leon and CS Goh takes on the existing Substack. The Substack stays because each article carries the backlink to connective-labs.com that helps AI search.
 
 ## 2. Pipeline
 
@@ -87,7 +87,7 @@ One pipeline turns Leon’s own words from calls into posts for several identiti
 - Contrarian takes from Leon’s calls, for LinkedIn, X and voice clips.
 - Threads takes on Singapore business news within hours, one topic tag. Leon posts the replies himself.
 - Trial Reels, which show a hook to non-followers first, at no cost.
-- Illustrated story carousels need one drawing style, which stock photos can’t give. Uncle Raymond’s cartoon could be that style.
+- Illustrated story carousels need one drawing style, which stock photos can’t give. CS Goh’s cartoon could be that style.
 
 **Platform rules that shape the plan:**
 
@@ -156,7 +156,7 @@ The system is written as nested skills: one router skill sends each job to a sta
   - `skills/produce/`: one sub-skill per identity.
     - `leon/`: character bible, voice guide, LinkedIn and X formats.
     - `connective-labs/`: character bible, clip scripts, voice clone settings.
-    - `uncle-raymond/`: character bible, voice, look, cartoon style, sign-off rules.
+    - `cs-goh/`: character bible, voice, look, cartoon style, sign-off rules.
   - `skills/publish/`: scheduler upload, AI labels, posting times.
   - `skills/learn/`: weekly stats report, peer study refresh.
 
@@ -179,9 +179,9 @@ Each identity has a character bible, so every take sounds like one consistent vo
 
 The template lives at `skills/produce/character-bible.md`. Each identity’s folder holds its filled copy. The judge stage checks every draft against the right bible: a take that breaks a “never says” line or argues against a hard opinion is sent back.
 
-**Limits for Uncle Raymond:** he stays an openly cartoon character. He makes no claim of real credentials, years in business or client work as if true. His opinions come from the composite owner views in Leon’s calls, with no client named.
+**Limits for CS Goh:** he stays an openly cartoon character. He makes no claim of real credentials, years in business or client work as if true. His opinions come from the composite owner views in Leon’s calls, with no client named.
 
-| Field | Uncle Raymond (Kopi and Cashflow) | Leon (LinkedIn, X) | Connective Labs (Instagram, Facebook, clips) |
+| Field | CS Goh (Kopi and Cashflow) | Leon (LinkedIn, X) | Connective Labs (Instagram, Facebook, clips) |
 | --- | --- | --- | --- |
 | Want | Keep the business running and the family fed without being cheated | Get Singapore SMEs to use AI properly, with their own judgement intact | Be the AI team an owner trusts after the build, not just during it |
 | Obstacle | Every salesman says “AI” now, and he can’t tell who is real | Owners are too busy with operations to think about AI, and vendors oversell | Owners have been burned by vendors who disappear after the handover |
@@ -192,7 +192,7 @@ The template lives at `skills/produce/character-bible.md`. Each identity’s fol
 | Signature phrases | “Tell me the price first.” “Uncle ask you ah…” | Plain, short sentences; one strong line per post | “We’ll still pick up the phone.” |
 | Never says | Any claim of his own years in business, clients or qualifications; client names; Silicon Valley terms | Hype words, posts that read as written by AI, client names | Promises of guaranteed results, client names |
 
-Leon’s column is a first draft from his recorded words on calls and his LinkedIn voice guide. His written answers to the questions below replace it. Raymond’s signature phrases are placeholders for Leon to keep or change.
+Leon’s column is a first draft from his recorded words on calls and his LinkedIn voice guide. His written answers to the questions below replace it. CS Goh’s signature phrases are placeholders for Leon to keep or change.
 
 ## 13. Questions for the Leon profile
 
@@ -247,7 +247,7 @@ Leon approves from his phone through a Telegram bot, reusing one of his existing
 
 - Exact handles for Leon’s X and Connective Labs’ Instagram, Facebook and TikTok.
 - Which old clips have clean solo audio of Leon for the voice clone.
-- English only, or Mandarin posts too, beyond Uncle Raymond’s sign-off.
+- English only, or Mandarin posts too, beyond CS Goh’s sign-off.
 - Hours a week Leon can give to approvals.
 - Which existing Telegram bot to reuse for approvals.
 - Where past posts can be exported from for the history archive (LinkedIn and Meta exports, X archive).

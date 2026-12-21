@@ -16,7 +16,7 @@ One approved take becomes a version for every identity and channel it fits, each
 | --- | --- | --- | --- |
 | Leon | [leon/](leon/) | LinkedIn, X (Premium) | Written opinion posts; X replies drafted for him to send |
 | Connective Labs | [connective-labs/](connective-labs/) | Instagram, Facebook, YouTube Shorts | Talking-head clips in Leon's labelled voice clone, talk footage |
-| Uncle Raymond (Kopi and Cashflow, working name) | [uncle-raymond/](uncle-raymond/) | Instagram, Threads, Facebook, X | Carousels, short Reels, text tips |
+| CS Goh (Kopi and Cashflow, working name) | [cs-goh/](cs-goh/) | Instagram, Threads, Facebook, X | Carousels, short Reels, text tips |
 
 Each folder holds `bible.md` (who they are), `language.md` (how they talk), plus voice, look and format files. Read the bible and the language profile before writing anything. New profiles follow [linguistic-profile/SKILL.md](linguistic-profile/SKILL.md).
 
