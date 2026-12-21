@@ -6,7 +6,7 @@ This is the SPEC.md for the marketing repo. An AI agent should be able to build 
 
 - TypeScript, one Next.js app on Vercel: API routes for jobs, a small approvals page, Vercel Cron for schedules.
 - Notion for the Take Bank, drafts, approvals and stats. Google Drive for media. GitHub for code and skill files.
-- All model calls go through one wrapper, `lib/llm.ts`, with two settings: a cheap model by default, and Opus only for the weekly judge and video scripts.
+- All model calls go through one wrapper, `lib/llm.ts`, with two settings: a cheap model by default, and Opus only for the weekly judge and video scripts. `LLM_PROVIDER=routed` does that split: Groq for cheap calls, Anthropic for judge calls.
 - Every job is a plain function in `jobs/` that a route and a test can both call.
 
 ## Repo layout

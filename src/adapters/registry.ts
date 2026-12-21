@@ -15,6 +15,9 @@ import { TelegramApprovalAdapter } from "./providers/telegram/approval";
 import { FakeAssetStoreAdapter } from "./providers/fake/asset-store";
 import { FakeImageAdapter } from "./providers/fake/image";
 import { FakeLlmAdapter } from "./providers/fake/llm";
+import { AnthropicLlmAdapter } from "./providers/anthropic/llm";
+import { GroqLlmAdapter } from "./providers/groq/llm";
+import { RoutedLlmAdapter } from "./providers/routed/llm";
 import { FakePublisherAdapter } from "./providers/fake/publisher";
 import { FakeResearchAdapter } from "./providers/fake/research";
 import { FakeSourceAdapter } from "./providers/fake/source";
@@ -60,7 +63,7 @@ const ANALYTICS_ENV = "ANALYTICS_PROVIDERS";
 const ACCEPTED = {
   SOURCE_PROVIDER: ["granola", "notion_notes"],
   RESEARCH_PROVIDER: ["perplexity_search", "rss", "exa", "apify"],
-  LLM_PROVIDER: ["anthropic", "groq", "openrouter"],
+  LLM_PROVIDER: ["routed", "anthropic", "groq", "openrouter"],
   IMAGE_PROVIDER: ["html_chromium", "unsplash", "fal"],
   VOICE_PROVIDER: ["elevenlabs", "fish", "cartesia"],
   STT_PROVIDER: ["elevenlabs", "fish"],
@@ -98,6 +101,17 @@ function pick<T>(provider: string, fake: () => T, stub: (provider: string) => T)
   return provider === FAKE ? fake() : stub(provider);
 }
 
+function llmFrom(provider: string, env: Env): LlmAdapter {
+  const anthropic = () =>
+    new AnthropicLlmAdapter({ apiKey: env.ANTHROPIC_API_KEY, model: env.OPUS_MODEL_NAME });
+  const groq = () =>
+    new GroqLlmAdapter({ apiKey: env.CHEAP_MODEL_API_KEY, model: env.CHEAP_MODEL_NAME });
+  if (provider === "routed") return new RoutedLlmAdapter({ cheap: groq(), judge: anthropic() });
+  if (provider === "anthropic") return anthropic();
+  if (provider === "groq") return groq();
+  return unsupportedLlm(provider);
+}
+
 export function getAdapters(env: Env = process.env): Adapters {
   return {
     source: pick<SourceAdapter>(
@@ -110,7 +124,11 @@ export function getAdapters(env: Env = process.env): Adapters {
       () => new FakeResearchAdapter(),
       unsupportedResearch,
     ),
-    llm: pick<LlmAdapter>(providerFor(env, "LLM_PROVIDER"), () => new FakeLlmAdapter(), unsupportedLlm),
+    llm: pick<LlmAdapter>(
+      providerFor(env, "LLM_PROVIDER"),
+      () => new FakeLlmAdapter(),
+      (provider) => llmFrom(provider, env),
+    ),
     image: pick<ImageAdapter>(
       providerFor(env, "IMAGE_PROVIDER"),
       () => new FakeImageAdapter(),

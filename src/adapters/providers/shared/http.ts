@@ -28,9 +28,12 @@ export interface VendorRequest {
   /** Read at call time when unset, so a test can stub the global. */
   fetch?: Fetch;
   timeoutMs?: number;
+  /** An error status whose body the caller reads itself instead of getting an exception. */
+  allowStatus?: number;
 }
 
 export interface VendorReply {
+  status: number;
   contentType: string;
   body: Uint8Array;
 }
@@ -49,14 +52,15 @@ export async function callVendor(request: VendorRequest): Promise<VendorReply> {
   } catch {
     throw vendorError(provider, "transient", `${provider} request did not complete`);
   }
-  if (!response.ok) {
+  if (!response.ok && response.status !== request.allowStatus) {
     throw vendorError(
       provider,
       codeForStatus(response.status),
       `${provider} request failed with HTTP ${response.status}`,
     );
   }
-  return { contentType: response.headers.get("content-type") ?? "", body };
+  const contentType = response.headers.get("content-type") ?? "";
+  return { status: response.status, contentType, body };
 }
 
 export function readJson(provider: string, reply: VendorReply): unknown {
