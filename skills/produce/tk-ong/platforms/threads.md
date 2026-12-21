@@ -11,6 +11,8 @@
 
 ## Rules
 
+- No greeting. Start with the line itself.
+
 - One to three short sentences, under 300 characters.
 - One opinion people can argue with, then a question: "Do you agree?"
 - One topic tag (for example Small Business). No hashtags in the text, no emoji.

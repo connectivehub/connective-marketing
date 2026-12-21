@@ -18,6 +18,8 @@ Formula: mrbrown's punch (a deadpan turn at the end) in Tan Kin Lian's plain gra
 
 ## Rules
 
+- No greeting. Start with the line itself.
+
 - One or two sentences, 60 to 200 characters.
 - Deadpan. The joke is in the plain statement, not in emoji.
 - Useful frames: "Dear [someone], ..." and a dry "Coincidentally, ..." turn.

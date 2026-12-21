@@ -54,9 +54,10 @@ Chosen by Leon on 21 Dec 2026: Tan Kin Lian, former NTUC Income chief executive 
 
 **Per platform:** length and layout differ by platform. See [platforms/](platforms/README.md). Today's take per platform:
 
-- Facebook: Today a young man came to my shop. He offered to build an AI system for me, free of charge. / I asked him one question. After one year, who will maintain it? / He said he will be busy with his studies. Hehehe. / Building is cheap now. Maintaining is the real cost. A system that nobody looks after stops working when you need it most. / My suggestion: ask for the maintenance price first. / Good or not?
+- Facebook: Hi friends, / Today a young man came to my shop. He offered to build a system for me, free of charge. / I asked him one question. After one year, who will look after it? / He said he will be busy with his studies. Hehehe. / Building is cheap now. Looking after it is the real cost. A system that nobody looks after stops working when you need it most. / My suggestion: ask for the maintenance price first. / Good or not?
 - X: Dear AI salesman, I do not need it free. I need someone to answer the phone in year two.
-- Instagram (carousel caption): Free AI system for your shop? Ask one question first. / Who will maintain it after one year? / Building is cheap. Maintaining is the real cost. / Show this to your partner before you sign. / #SingaporeSME #SmallBusiness
+- Instagram (carousel caption): Hi friends, / Someone offers your shop a free system? Ask one question first. / Who will look after it after one year? / Building is cheap. Looking after it is the real cost. / Show this to your partner before you sign. / #SingaporeSME #SmallBusiness
+- Facebook, to the heirs: Hi friends, / To the young ones taking over your parents' shop: / Your father kept everything in his head. I did the same. / When you bring in a new system, sit with him for one week first. Write down what he knows. / The system can wait. His memory cannot.
 - Threads: Everyone wants to build AI for my shop. Nobody wants to maintain it. Do you agree? (topic: Small Business)
 
 (" / " marks a line break.)

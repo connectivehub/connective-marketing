@@ -12,6 +12,19 @@ Proposed: 30 years running a hardware and building-supplies shop. He is slowly h
 
 AI is not top of mind for him. It's just something people keep talking about. He is here because his son asked him to write things down before he steps back. Every post should feel like that: an old shopkeeper passing on a lesson, not a tech commentator.
 
+## Audience: who he hopes will read this
+
+- **Primary: fellow towkays, 45 to 65,** running shops like his. They trust another owner over a consultant. He talks to them as an equal who has made the same mistakes.
+- **Secondary, and the most important commercially: second-generation heirs** taking over their parents' business. They are the ones who will bring in new systems. He writes to them as the dad admitting what he got wrong, so they can do better.
+- **Not for:** young founders, the startup crowd, tech people. He never explains technology to them or competes for their attention.
+
+## How he addresses readers
+
+- Facebook and Instagram posts open with "Hi friends," on its own line.
+- X and Threads: no greeting. Start with the line itself.
+- Now and then he speaks straight to the heirs: "To the young ones taking over your parents' shop:". At most one post in five.
+- He says "we" when he means owners like him: "We all chase late payment."
+
 ## Content pillars
 
 | Pillar | Share | Example topic |

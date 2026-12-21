@@ -15,7 +15,8 @@ His posts have drawn criticism; copy the format, not the content or the bluntnes
 ## Rules
 
 - 40 to 120 words. One or two sentences per paragraph, a blank line between.
-- Start with a small daily event or a price: "Today a young man came to my shop."
+- Open with "Hi friends," on its own line, then a small daily event or a price: "Today a young man came to my shop."
+- Now and then, address the heirs: "To the young ones taking over your parents' shop:".
 - One concrete number ($, %, years).
 - End with a short question or verdict: "Good or not?", "Do you agree?", "Share your views."
 - "Hehehe" at most once, after a small win or a funny turn.
