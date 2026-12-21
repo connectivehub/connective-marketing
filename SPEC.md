@@ -62,17 +62,19 @@ TakeBankEntry {
   kill_reason?, replaces? (TakeBankEntry id), identities: leon | connective_labs | tk_ong []
 }
 Draft {
-  id, take_id, identity, platform: linkedin | x | instagram | threads | facebook | youtube_shorts,
+  id, take_id, identity, platform: linkedin | x | instagram | threads | facebook | youtube_shorts | substack | substack_notes,
   format: text | carousel | clip | reel, body, slides? [{heading, text, photo_query}], script?,
   ai_label_required: bool, status: draft | approved | rejected | scheduled | posted | failed,
   approved_by?, approved_at?, scheduled_for?, scheduler_post_id?, error?
 }
 Asset {
   id, draft_id, kind: slide_png | voice_mp3 | avatar_mp4 | stock_photo,
-  drive_file_id, source: render | elevenlabs | heygen | unsplash | pexels, credit?, ai_generated: bool
+  drive_file_id, source: { provider, kind } (provider e.g. elevenlabs, heygen, unsplash, pexels, render), credit?, ai_generated: bool
 }
 StatsRecord {
-  id, draft_id, platform, captured_at, impressions, reach, likes, comments, shares, saves, dm_shares?, followers
+  id, draft_id, platform, captured_at, impressions, reach, likes, comments, shares, saves, dm_shares?, followers,
+  persona, topic?, replies?, profile_visits?, clicks?, inbound_leads?, source: aggregator | platform_api | csv_import | manual | attribution,
+  missing: string[] (fields the platform or source cannot supply; left unset, never 0)
 }
 HistoryPost {
   id, identity, platform, posted_at, url, text, summary, topic, take_id?, metrics?,
