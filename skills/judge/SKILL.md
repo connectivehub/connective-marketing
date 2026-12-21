@@ -12,8 +12,9 @@ Decides which takes are worth Leon's time. Job: `judge-week` (Sunday 20:00 SGT).
 2. **Profile check:** fails anything that clashes with `profile/leon.md` (values, no-go topics, voice). While the profile is empty, use Leon's draft column in the bible and flag it.
 3. **Repeat check:** compare against the history archive and used takes. Same point as a past post → fail with a link to that post, unless Leon marks it a planned re-run with a new angle.
 4. **Positioning check:** once positioning.md is filled, fail takes that pull against it.
-5. **Topic mix check (TK Ong):** flag any week where more than 1 in 5 of his posts mentions AI, or where a post names AI in its first line. He should talk about the thing without talking about the thing.
-6. **Bible check:** a draft that breaks a "never says" line or argues against a hard opinion of its identity is sent back.
+5. **Follow check:** would a towkay follow him for this? Each take must be useful, relatable or divisive (the identity's "Why follow" section). If none, fail it.
+6. **Topic mix check (TK Ong):** the weekly mix is about 5 useful or relatable, 1 divisive, at most 1 on tools or AI. Flag any week where more than 1 in 5 of his posts mentions AI, or where a post names AI in its first line. He should talk about the thing without talking about the thing.
+7. **Bible check:** a draft that breaks a "never says" line or argues against a hard opinion of its identity is sent back.
 
 ## Divisive takes
 

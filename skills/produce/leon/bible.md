@@ -4,6 +4,10 @@
 
 > This column is a first draft from his recorded words on calls and his LinkedIn voice guide. His own answers in [profile.md](profile.md) replace it.
 
+## Why follow him (slot)
+
+To fill: the one reason a referrer or peer follows Leon from zero (useful, funny or divisive), the bio promise, and the weekly mix. Draft guess until Leon answers: useful and opinionated takes on how Singapore SMEs really use AI, from someone in the room with owners every week.
+
 | Field | Leon |
 | --- | --- |
 | Want | Get Singapore SMEs to use AI properly, with their own judgement intact |

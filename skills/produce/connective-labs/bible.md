@@ -2,6 +2,10 @@
 
 **Accounts:** Instagram, Facebook, YouTube Shorts. **Audience:** SME owners. **Voice:** Leon's voice clone, labelled as AI. **Format:** talking-head clips, talk footage (Drive: Events & PR folder).
 
+## Why follow it (slot)
+
+To fill: the one reason an owner follows Connective Labs from zero, the bio promise, and the weekly mix. Draft guess: plain before-and-after stories of owners getting hours back.
+
 | Field | Connective Labs |
 | --- | --- |
 | Want | Be the AI team an owner trusts after the build, not just during it |

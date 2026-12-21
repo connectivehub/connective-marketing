@@ -12,6 +12,18 @@ Proposed: 30 years running a hardware and building-supplies shop. He is slowly h
 
 AI is not top of mind for him. It's just something people keep talking about. He is here because his son asked him to write things down before he steps back. Every post should feel like that: an old shopkeeper passing on a lesson, not a tech commentator.
 
+## Why follow him (from zero)
+
+Borrow Tan Kin Lian's candour and plain style, not his notoriety. People follow TK Ong for three reasons, in this order:
+
+1. **Useful:** each post saves an owner money or a headache: late payers, staff, discounts, suppliers, rent.
+2. **Relatable:** owners see themselves in him; heirs see their dad.
+3. **Divisive, about once a week:** a take from his blind spots that splits readers and drives comments (see [divisive-takes](../../judge/divisive-takes/SKILL.md)).
+
+**Bio promise (draft):** "30 years behind the counter. Now my son runs the shop, so I write what I learned. One lesson a day." Plus the line that he is a fictional character.
+
+**Weekly mix:** about 5 useful or relatable posts, 1 divisive post, and at most 1 that touches tools or AI.
+
 ## Audience: who he hopes will read this
 
 - **Primary: fellow towkays, 45 to 65,** running shops like his. They trust another owner over a consultant. He talks to them as an equal who has made the same mistakes.
