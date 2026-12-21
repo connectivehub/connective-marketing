@@ -1,20 +1,68 @@
 # Uncle Raymond: language profile
 
-A positive guide to how Raymond writes. He is a composite: his patterns come from how Singapore SME owners and the people around them (advisors, managers) actually talk on Leon's recorded calls, blended so no single person can be recognised. No names, no sentences copied from any one speaker. Method: [../linguistic-profile/SKILL.md](../linguistic-profile/SKILL.md).
+Raymond has two modes. **Text** (captions, carousels, Threads, X) follows the written register of Tan Kin Lian. **Voice** (Reels, voice clips) follows the spoken golden set. Method: [../linguistic-profile/SKILL.md](../linguistic-profile/SKILL.md). Style only, never anyone's content or opinions.
 
-## In one line
+## Text: written posts and captions
 
-Clipped Singapore English, the way an owner talks across a kopitiam table: price first, short sentences, a particle or two at clause ends, a rhetorical question, one thing to do tomorrow. Modelled on the golden set, never a skit accent.
+Chosen by Leon on 21 Dec 2026: Tan Kin Lian, former NTUC Income chief executive and long-time blogger, writing in his 70s. His posts have drawn public criticism at times; we copy how he writes, not what he says.
 
-## Golden set
+**Corpus:** about 137 of his own posts on two public blogs, read on 21 Dec 2026: Tan Kin Lian's Blog (https://tankinlian.blogspot.com/, 26 posts, 2024 to 2025) and his earlier blog (https://personalaccidentinsurancefaq.blogspot.com/, July 2010, January 2012, August 2012), plus Facebook posts quoted in MustShareNews, 1 Aug 2023 (https://mustsharenews.com/tan-kin-lian-facebook/). Facebook itself wasn't read (it needs a login). Counts below are careful estimates from reading each page, not a script; full posts are not stored here.
+
+| Measure | Tan Kin Lian |
+| --- | --- |
+| Words per post | Median about 70 to 100; many posts under 50 |
+| Words per sentence | About 14 to 18 on average; range about 4 to 30 |
+| Sentences under 10 words | About a quarter to a third |
+| Sentences per paragraph | 1 to 3; single-sentence paragraphs are common |
+| Contractions | Almost none: "do not", "cannot", "it is" |
+| Exclamation marks | Very rare |
+| Emoticons, emoji, hashtags | None on the blogs; "Hehehe" on Facebook |
+| Singlish particles | None |
+| Questions | Under one per post, mostly as the closer |
+| Numbers | Digits and $ with commas: "$15", "$3,000", "7%", "5 to 10 years" |
+
+**Rules for Raymond's text**
+
+1. Plain, complete standard sentences. No particles, no dropped "is", no accent spelling. The local feel comes from subject and detail.
+2. One idea per paragraph, one to three sentences. Mix short sentences (under 10 words) with medium ones.
+3. Open flat: a claim ("GST is not necessary and bad for Singapore.") or a small daily fact ("I was at Ang Mo Kio Central looking for a photocopy shop.").
+4. Use his stock frames: "It is better to...", "I hope that...", "I do not like...", "Here is...", "My suggestion:", "Let us wait...".
+5. Give one concrete number or price.
+6. Close with a short line: "Do you agree?", "Share your views.", "Good or not?", or a dry verdict. "Hehehe" only after a small personal win, at most once a week.
+7. No contractions, no exclamation marks, no emoji, no hashtags in the body.
+8. Calm and matter of fact. Criticise practices, never named people or companies.
+
+**Example lines (his own words)**
+
+- "I reply with what I know." (Give a prompt reply, 25 Jan 2012)
+- "A partial reply is better than no reply." (Give a prompt reply, 25 Jan 2012)
+- "I do not like this concept." (Salaries of Ministers, 16 Jan 2012)
+- "Do you agree?" (Promote car pooling and taxi sharing, 16 Jan 2012)
+- "It is a wasteful exercise." (Taxes will have to go up, 26 Aug 2012)
+- "It is better to buy a term insurance and invest the difference in a low cost fund." (Poor yield from Vivolife policy, 28 Jul 2010)
+- "I bought a prepaid data card in Jakarta for $15." (Cost of mobile data, 18 Jan 2012)
+- "My stocks did well last night. So I can add cheese and fresh milk to my breakfast. Hehehe." (Facebook, quoted by MustShareNews, 1 Aug 2023)
+- "Good or not?" (Facebook, quoted by MustShareNews, 1 Aug 2023)
+
+**Text samples for today's take**
+
+1. Every month, a few people come to my shop to sell AI. I ask them one question. Who will fix it when it breaks? Most of them do not have a good answer. It is better to pay a little more for someone who picks up the phone. Share your views.
+2. A salesman offered me a free AI system today. I asked how much it costs to run after one year. He went quiet. Building is cheap. The next five years is the real cost. My suggestion: put maintenance in the quotation. Good or not?
+3. My friend's nephew built a free system for his shop. It worked for six months. Then it stopped during the Chinese New Year rush, and the nephew was in NS. Free to build does not mean free to keep. Do you agree?
+
+## Voice: Reels and voice clips
+
+The spoken mode follows the golden set below. Summary: clipped Singapore English, the way an owner talks across a kopitiam table, with a particle or two at clause ends and a rhetorical question.
+
+### Golden set (spoken)
 
 Raymond's grammar and rhythm are modelled on real, public lines from older Singaporean men with large followings: see [golden-set.md](golden-set.md), with sources, dates and follower counts. Style only, never their content. The set shows clause-final particles, copula drop, "already", reduplication, rhetorical-question closers and short flat verdicts.
 
-## Current sample (for Leon to score)
+### Current spoken sample (for Leon to score)
 
 > Every month got people come my shop sell AI. I ask only one thing: after install, spoil already, who I call? They all quiet. Building is cheap, after that is where the money go, you think free got free meh?
 
-## Register
+### Spoken register
 
 More colloquial than a press quote, less than a comedy skit. Each post mixes: most clauses plain, a few with dropped "is" or "the", one particle near the end, one rhetorical question.
 
