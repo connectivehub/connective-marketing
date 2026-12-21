@@ -7,7 +7,7 @@ import { GroqLlmAdapter } from "../../src/adapters/providers/groq/llm";
 import { RoutedLlmAdapter } from "../../src/adapters/providers/routed/llm";
 import { getAdapters } from "../../src/adapters/registry";
 import { runLlmContract } from "./llm.contract";
-import { adapterErrorFrom, expectFailure } from "./support";
+import { adapterErrorFrom, expectFailure, stallingFetch } from "./support";
 
 const ANTHROPIC_KEY = "anthropic-test-key";
 const GROQ_KEY = "groq-test-key";
@@ -272,8 +272,55 @@ describe("replies that cannot be used", () => {
     ["groq", () => groq(() => Response.json({ object: "chat.completion", choices: [] })).adapter],
     ["anthropic", () => anthropic(() => new Response("<html>")).adapter],
     ["groq", () => groq(() => groqReply("   ")).adapter],
+    ["anthropic", () => anthropic(() => Response.json({ content: "Keep it." })).adapter],
+    ["anthropic", () => anthropic(() => Response.json(null)).adapter],
+    ["anthropic", () => anthropic(() => Response.json([])).adapter],
+    ["anthropic", () => anthropic(() => new Response("")).adapter],
+    ["anthropic", () => anthropic(() => claude("")).adapter],
+    ["groq", () => groq(() => Response.json({ choices: "none" })).adapter],
+    ["groq", () => groq(() => Response.json({ choices: [{ message: { content: null } }] })).adapter],
+    ["groq", () => groq(() => Response.json(null)).adapter],
+    ["groq", () => groq(() => new Response("")).adapter],
   ])("reports a malformed %s reply as unknown", async (provider, make) => {
     await expectFailure(() => make().complete({ tier: "cheap", prompt: "x" }), "unknown", provider);
+  });
+
+  it.each([
+    ["anthropic", () => new AnthropicLlmAdapter({ apiKey: ANTHROPIC_KEY, model: OPUS, fetch: stallingFetch(), timeoutMs: 5 })],
+    ["groq", () => new GroqLlmAdapter({ apiKey: GROQ_KEY, model: CHEAP, fetch: stallingFetch(), timeoutMs: 5 })],
+  ])("turns an overlong %s response into a retryable transient error", async (provider, make) => {
+    const error = await expectFailure(
+      () => make().complete({ tier: "cheap", prompt: "x" }),
+      "transient",
+      provider,
+    );
+    expect(error.retryable).toBe(true);
+  });
+
+  it.each([
+    ["a malformed reply from its tier", () => anthropic(() => Response.json({ type: "message" })).adapter],
+    ["an empty reply from its tier", () => anthropic(() => claude("")).adapter],
+  ])("reports %s as the tier's own unknown error through the routed adapter", async (_name, makeTier) => {
+    const adapter = new RoutedLlmAdapter({ cheap: groq().adapter, judge: makeTier() });
+    await expectFailure(() => adapter.complete({ tier: "judge", prompt: "x" }), "unknown", "anthropic");
+  });
+
+  it("reports a tier's timeout as that vendor's transient error, having no timeout of its own", async () => {
+    const adapter = new RoutedLlmAdapter({
+      cheap: groq().adapter,
+      judge: new AnthropicLlmAdapter({
+        apiKey: ANTHROPIC_KEY,
+        model: OPUS,
+        fetch: stallingFetch(),
+        timeoutMs: 5,
+      }),
+    });
+    const error = await expectFailure(
+      () => adapter.complete({ tier: "judge", prompt: "x" }),
+      "transient",
+      "anthropic",
+    );
+    expect(error.retryable).toBe(true);
   });
 });
 

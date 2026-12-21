@@ -3,7 +3,7 @@ import { GranolaSourceAdapter } from "../../src/adapters/providers/granola/sourc
 import type { Fetch } from "../../src/adapters/providers/shared/http";
 import { getAdapters } from "../../src/adapters/registry";
 import type { SourceDoc } from "../../src/adapters/source";
-import { adapterErrorFrom, expectFailure, useNoNetwork } from "./support";
+import { adapterErrorFrom, expectFailure, stallingFetch, useNoNetwork } from "./support";
 import { runSourceContract } from "./source.contract";
 
 // Intent: docs/handoff/WAVE-2-BRIEF.md, W2-C. Reply shapes follow Granola's public API
@@ -182,6 +182,54 @@ describe("Granola source adapter (Wave 2 brief, W2-C)", () => {
 
   it("returns nothing when there are no notes", async () => {
     await expect(adapterOver(vendor([])).listSince(SINCE)).resolves.toEqual([]);
+  });
+
+  it("ends a list request that outlives its timeout as a retryable transient error (T01b: a vendor that stops responding is transient)", async () => {
+    const adapter = new GranolaSourceAdapter({ apiKey: KEY, fetch: stallingFetch(), timeoutMs: 5 });
+    const error = await expectFailure(() => adapter.listSince(SINCE), "transient", "granola");
+    expect(error.retryable).toBe(true);
+  });
+
+  it.each([
+    ["an empty body", ""],
+    ["a null body", "null"],
+    ["a bare string", '"a note"'],
+    ["an array", "[]"],
+    ["an object without a transcript", "{}"],
+  ])(
+    "reports a note reply that is %s as unknown (T01b: a malformed vendor reply yields AdapterError, never a raw error)",
+    async (_name, reply) => {
+      const adapter = adapterOver(async () => new Response(reply));
+      await expectFailure(() => adapter.get("not_1d3tmYTlCICgjy"), "unknown", "granola");
+    },
+  );
+
+  it("reports a transcript page that carries no transcript list as unknown (T01b: a malformed vendor reply yields AdapterError)", async () => {
+    const fetch = vi.fn<Fetch>(async (input) => {
+      const url = String(input);
+      if (url.endsWith("?include=transcript")) return new Response("{}", { status: 413 });
+      if (url.includes("/transcript?")) return Response.json({ transcript: null });
+      return Response.json({ id: "not_longlonglonglo", created_at: "2026-03-03T02:00:00Z" });
+    });
+    await expectFailure(() => adapterOver(fetch).get("not_longlonglonglo"), "unknown", "granola");
+  });
+
+  it("keeps a call whose paged transcript comes back empty (T01b: an empty vendor reply)", async () => {
+    const fetch = vi.fn<Fetch>(async (input) => {
+      const url = String(input);
+      if (url.endsWith("?include=transcript")) return new Response("{}", { status: 413 });
+      if (url.includes("/transcript?")) {
+        return Response.json({ transcript: [], hasMore: false, cursor: null });
+      }
+      return Response.json({ id: "not_silentsilentsi", created_at: "2026-03-03T02:00:00Z" });
+    });
+
+    await expect(adapterOver(fetch).get("not_silentsilentsi")).resolves.toEqual({
+      id: "not_silentsilentsi",
+      startedAt: "2026-03-03T02:00:00.000Z",
+      transcript: "",
+      offRecord: false,
+    });
   });
 
   it.each([
