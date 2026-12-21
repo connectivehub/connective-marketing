@@ -1,5 +1,7 @@
 # Leon: voice and formats
 
+Full language profile: [language.md](language.md).
+
 From the "Skill: Leon's LinkedIn" voice guide and his own direction (21 Dec).
 
 - His raw takes first. AI only shapes them; it never adds opinions he didn't say.

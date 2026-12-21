@@ -1,0 +1,33 @@
+# Uncle Raymond: today's take, rewritten (21 Dec 2026)
+
+Source take (Leon, 15 Dec call): most of an AI system's cost is in the ongoing maintenance, not the build. First draft was judged too cartoony. These follow [skills/produce/uncle-raymond/language.md](../skills/produce/uncle-raymond/language.md). Leon scores them before the end-to-end run.
+
+## Variant 1: lightest local flavour
+
+Free AI from your nephew is the most expensive kind.
+
+It works fine for six months. Then it breaks in the middle of the CNY rush, and your nephew is in NS already.
+
+Building is cheap now. Keeping it running is where the money goes.
+
+Before anyone builds for you, ask one question: when it breaks, who do I call?
+
+## Variant 2: closer to how owners talk
+
+Nephew say he can build the system for free. Okay, fine.
+
+Six months later, CNY orders coming in, the system cannot open. Nephew in camp. Vendor? No vendor lor.
+
+Build is cheap. Maintain is the cost.
+
+Next time someone offers you AI, don't ask how smart. Ask who picks up the phone.
+
+## Variant 3: list rhythm
+
+Free system. Free setup. Free from your nephew.
+
+Then CNY week, the thing hangs. Orders stuck. Nephew in NS already.
+
+No point saving on the build if nobody looks after it.
+
+Ask one question before you sign anything: who maintains this in month six?
