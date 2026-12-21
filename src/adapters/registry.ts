@@ -11,6 +11,7 @@ import type { VideoAdapter } from "./video";
 import type { VoiceAdapter } from "./voice";
 import { FakeAnalyticsAdapter } from "./providers/fake/analytics";
 import { FakeApprovalAdapter } from "./providers/fake/approval";
+import { TelegramApprovalAdapter } from "./providers/telegram/approval";
 import { FakeAssetStoreAdapter } from "./providers/fake/asset-store";
 import { FakeImageAdapter } from "./providers/fake/image";
 import { FakeLlmAdapter } from "./providers/fake/llm";
@@ -146,7 +147,15 @@ export function getAdapters(env: Env = process.env): Adapters {
     approval: pick<ApprovalAdapter>(
       providerFor(env, "APPROVAL_PROVIDER"),
       () => new FakeApprovalAdapter(),
-      unsupportedApproval,
+      (provider) =>
+        provider === "telegram"
+          ? new TelegramApprovalAdapter({
+              botToken: env.TELEGRAM_BOT_TOKEN,
+              webhookSecret: env.TELEGRAM_WEBHOOK_SECRET,
+              leonChatId: env.TELEGRAM_LEON_CHAT_ID,
+              allowedUserIds: env.TELEGRAM_ALLOWED_USER_IDS,
+            })
+          : unsupportedApproval(provider),
     ),
     analytics: analyticsProviders(env).map((name) =>
       pick<AnalyticsAdapter>(name, () => new FakeAnalyticsAdapter(), unsupportedAnalytics),

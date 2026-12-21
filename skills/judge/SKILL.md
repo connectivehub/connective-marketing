@@ -37,7 +37,7 @@ Rank passing takes by heat and show Leon the spiciest first. If fewer pass than 
 
 ## Where Leon decides
 
-In Telegram (Keep, Kill, Edit buttons) or the Notion approvals view. Both write the same fields. Only messages from Leon's own chat ID count.
+In Telegram (Keep, Kill, Edit buttons) or the Notion approvals view. Both write the same fields. In Telegram only allowed accounts count (Leon's own chat ID when no list is set), and only Leon approves a draft.
 
 ## After Leon decides
 

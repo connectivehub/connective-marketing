@@ -236,12 +236,12 @@ The dashboard exposes a read-only API so other AI agents (Grok, Capy, Cursor, Cl
 
 ## 19. Telegram approvals
 
-Leon approves from his phone through a Telegram bot, reusing one of his existing bots ("Celestia" or another; name to confirm). Notion stays the record; the bot is only the surface.
+Leon approves from his phone through a dedicated Telegram bot, Nova. Notion stays the record; the bot is only the surface.
 
 - **Weekly takes:** one message per take with Keep, Kill and Edit buttons. Kill asks for a one-line reason.
 - **News mini-interview:** the item plus 3 to 4 take options as buttons. He taps one, edits it, or replies with his own text or a voice note, which is transcribed and saved in his words.
 - **Batch approval:** a summary of the week's drafts with Approve all and per-draft Reject.
-- **Only Leon's chat counts:** the bot acts only on messages from his own Telegram account, set by ID. Anyone else is ignored.
+- **Only listed accounts count:** the bot acts only on messages from Telegram accounts set by ID, his own when no list is set. Anyone else is ignored. Only Leon approves drafts.
 
 ## Open questions
 
@@ -249,5 +249,4 @@ Leon approves from his phone through a Telegram bot, reusing one of his existing
 - Which old clips have clean solo audio of Leon for the voice clone.
 - English only, or Mandarin posts too, beyond TK Ong’s sign-off.
 - Hours a week Leon can give to approvals.
-- Which existing Telegram bot to reuse for approvals.
 - Where past posts can be exported from for the history archive (LinkedIn and Meta exports, X archive).
