@@ -12,6 +12,7 @@ export class FakeVideoAdapter extends FakeBase implements VideoAdapter {
 
   async submit(req: VideoRequest): Promise<VideoJob> {
     this.enter("submit", req);
+    requireSource(req);
     const jobId = `fake-video-${this.jobs.size + 1}`;
     const job: VideoJob = {
       provider: FAKE_PROVIDER,
@@ -34,5 +35,18 @@ export class FakeVideoAdapter extends FakeBase implements VideoAdapter {
       tracked.job.media = { url: `memory://video/${jobId}.mp4`, mime: "video/mp4", kind: "video" };
     }
     return { ...tracked.job };
+  }
+}
+
+// A job with nothing to render is a caller error, not an empty video.
+function requireSource(req: VideoRequest): void {
+  if (req.kind === "avatar" && req.avatarId === undefined && req.audio === undefined) {
+    throw invalidInput("avatar video needs an avatarId or audio");
+  }
+  if (req.kind === "programmatic" && (req.slides?.length ?? 0) === 0 && req.script === undefined) {
+    throw invalidInput("programmatic video needs slides or a script");
+  }
+  if (req.kind === "generative" && (req.prompt ?? "").trim() === "") {
+    throw invalidInput("generative video needs a prompt");
   }
 }
