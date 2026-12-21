@@ -18,6 +18,44 @@ function importedHistory(): HistoryPost[] {
   return [...store.all()];
 }
 
+// Invented archive: one original, a re-run of it, and a re-run of that re-run.
+function rerunChain(): HistoryPost[] {
+  const shared = {
+    identity: "connective_labs",
+    platform: "x",
+    topic: "runway",
+    source: "import",
+  } as const;
+  return [
+    {
+      ...shared,
+      id: "past-original",
+      posted_at: "2026-05-01T00:00:00.000Z",
+      url: "https://example.test/posts/runway-original",
+      text: "Everyone quotes runway in months. Nobody quotes it in decisions. A founder with 9 months left and one clear no beats a founder with 18 months and five maybes.",
+      summary: "Runway is measured in decisions.",
+    },
+    {
+      ...shared,
+      id: "past-rerun-later",
+      posted_at: "2026-06-10T00:00:00.000Z",
+      url: "https://example.test/posts/runway-rerun",
+      text: "Everyone quotes runway in months. Nobody quotes it in decisions. A founder with 9 months left and one clear no still beats a founder with 18 months and five maybes.",
+      summary: "Runway is measured in decisions, again.",
+      rerun_of: "past-original",
+    },
+    {
+      ...shared,
+      id: "past-rerun-latest",
+      posted_at: "2026-07-20T00:00:00.000Z",
+      url: "https://example.test/posts/runway-rerun-again",
+      text: "Everyone quotes runway in months. Nobody quotes it in decisions. A founder with 9 months left and one clear no beats a founder sitting on 18 months and five maybes.",
+      summary: "Runway is measured in decisions, once more.",
+      rerun_of: "past-rerun-later",
+    },
+  ];
+}
+
 describe("SPEC.md acceptance test: a draft that repeats a past post is flagged with that post's link", () => {
   it("history-import: the draft fails and carries the past post's id and link", () => {
     const draft = {
@@ -70,6 +108,56 @@ describe("T19 repeat check: a take fails with a link to the past post", () => {
     expect(verdict.pass === false && verdict.post_id).toBe("history-post-001");
   });
 
+  it("T19: the same words filed under an unrelated topic are still a repeat", () => {
+    const take = {
+      text: "Pricing is a message, not a spreadsheet. If the number needs a footnote, the offer is doing too much of the work.",
+      topic: "maintenance",
+    };
+
+    const verdict = checkForRepeat(take, importedHistory());
+
+    expect(verdict.pass).toBe(false);
+    expect(verdict.pass === false && verdict.post_id).toBe("history-post-003");
+    expect(verdict.pass === false && verdict.post_url).toBe(PRICING_POST_URL);
+  });
+
+  it("T19: a one-line take that repeats a long post's summary is a repeat", () => {
+    const take = {
+      text: "Hiring rounds fail before the first interview.",
+      topic: "hiring",
+    };
+
+    const verdict = checkForRepeat(take, importedHistory());
+
+    expect(verdict.pass).toBe(false);
+    expect(verdict.pass === false && verdict.post_id).toBe("history-post-001");
+  });
+
+  it("T19: a post written in Chinese characters is matched on its wording", () => {
+    const history: HistoryPost[] = [
+      {
+        id: "past-chinese",
+        identity: "leon",
+        platform: "substack",
+        posted_at: "2026-07-01T00:00:00.000Z",
+        url: "https://example.test/posts/chinese",
+        text: "招聘流程在第一次面试之前就失败了。你写的职位描述属于一个并不存在的人。",
+        summary: "招聘在面试之前就失败了。",
+        topic: "招聘",
+        source: "import",
+      },
+    ];
+    const take = {
+      text: "招聘流程在第一次面试之前就已经失败了。你写的职位描述属于一个不存在的人。",
+      topic: "招聘",
+    };
+
+    const verdict = checkForRepeat(take, history);
+
+    expect(verdict.pass).toBe(false);
+    expect(verdict.pass === false && verdict.post_id).toBe("past-chinese");
+  });
+
   it("T19: an unrelated post on an unrelated topic passes", () => {
     const take = {
       text: "The carousel template renders six slides at 1080 by 1350 and every slide gets a credit line.",
@@ -95,6 +183,26 @@ describe("T19 deliberate re-runs: rerun_of names the post being repeated", () =>
     };
 
     expect(checkForRepeat(take, importedHistory())).toEqual({ pass: true });
+  });
+
+  it("T19: marking the original covers the re-runs already in the archive", () => {
+    const take = {
+      text: "Everyone quotes runway in months. Nobody quotes it in decisions. A founder with 9 months left and one clear no beats a founder with 18 months and five maybes.",
+      topic: "runway",
+      rerun_of: "past-original",
+    };
+
+    expect(checkForRepeat(take, rerunChain())).toEqual({ pass: true });
+  });
+
+  it("T19: marking a later re-run also covers the original", () => {
+    const take = {
+      text: "Everyone quotes runway in months. Nobody quotes it in decisions. A founder with 9 months left and one clear no beats a founder with 18 months and five maybes.",
+      topic: "runway",
+      rerun_of: "past-rerun-later",
+    };
+
+    expect(checkForRepeat(take, rerunChain())).toEqual({ pass: true });
   });
 
   it("T19: marking a re-run of a different post does not excuse the repeat", () => {

@@ -1,5 +1,13 @@
 // Local, deterministic text handling shared by the history importer and the
-// repeat check. No model, no embeddings service, no network.
+// repeat check. Words come from the guardrails tokeniser, so every script it
+// accepts counts here too. No model, no embeddings service, no network.
+
+import { tokenize } from "../guardrails/text.ts";
+
+const LINK = /https?:\/\/\S+/g;
+const CJK = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u;
+const SCRIPT_RUN =
+  /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]+|[^\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]+/gu;
 
 /**
  * De-duplication key for a post: scheme, host, path without a trailing slash and
@@ -12,21 +20,24 @@ export function normaliseUrl(rawUrl: string): string {
   return `${url.protocol}//${url.host}${path}${url.search}`;
 }
 
-/** Lowercase, accent-free words only: punctuation, hashtags and shortlinks go. */
-export function normaliseText(text: string): string {
-  return text
-    .replace(/https?:\/\/\S+/g, " ")
-    .normalize("NFKD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, " ")
-    .trim();
+/**
+ * A run of CJK characters carries no spaces, so one run is one token: split it
+ * into characters, or two rewordings of the same sentence would never overlap.
+ * Latin and other runs stay whole words.
+ */
+function splitScripts(token: string): string[] {
+  if (!CJK.test(token)) return [token];
+  const runs = token.match(SCRIPT_RUN) ?? [token];
+  return runs.flatMap((run) => (CJK.test(run) ? [...run] : [run]));
+}
+
+/** Links are dropped first: a shortlink or a tracking tail says nothing about wording. */
+function words(text: string): string[] {
+  return tokenize(text.replace(LINK, " ")).flatMap(splitScripts);
 }
 
 export function textTokens(text: string): Set<string> {
-  const normalised = normaliseText(text);
-  if (normalised === "") return new Set();
-  return new Set(normalised.split(" "));
+  return new Set(words(text));
 }
 
 /** Jaccard similarity of two token sets, 0 to 1. Same text is 1, unrelated text near 0. */
