@@ -52,7 +52,7 @@ const SLOT_CALLS: { envVar: string; call: (adapters: Adapters) => Promise<unknow
 const UNBUILT: { envVar: string; provider: string; call: (adapters: Adapters) => Promise<unknown> }[] = [
   { envVar: "SOURCE_PROVIDER", provider: "granola", call: (a) => a.source.listSince("2026-01-01T00:00:00.000Z") },
   { envVar: "RESEARCH_PROVIDER", provider: "rss", call: (a) => a.research.search({ query: "anything" }) },
-  { envVar: "LLM_PROVIDER", provider: "groq", call: (a) => a.llm.complete({ tier: "cheap", prompt: "hi" }) },
+  { envVar: "LLM_PROVIDER", provider: "openrouter", call: (a) => a.llm.complete({ tier: "cheap", prompt: "hi" }) },
   {
     envVar: "IMAGE_PROVIDER",
     provider: "unsplash",
