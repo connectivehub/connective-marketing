@@ -108,10 +108,10 @@ describe("T14 approvals page: a clear message for each empty or failed state", (
 
   it("confirms which draft was decided", () => {
     expect(actionSucceededMessage("approve", { identity: "tk_ong", platform: "instagram" })).toBe(
-      "Approved the instagram draft for TK Ong.",
+      "Approved the Instagram draft for TK Ong.",
     );
     expect(actionSucceededMessage("reject", { identity: "connective_labs", platform: "x" })).toBe(
-      "Rejected the x draft for Connective Labs.",
+      "Rejected the X draft for Connective Labs.",
     );
   });
 

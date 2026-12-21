@@ -2,7 +2,7 @@
 
 import type { ApprovalDraftView } from "../../lib/approvals/view";
 import { buttonLook, buttonStyle, hintStyle, secondaryButtonStyle } from "./styles";
-import { identityName, type ApprovalAction } from "./view";
+import { identityName, platformName, type ApprovalAction } from "./view";
 
 export interface DraftListProps {
   drafts: ApprovalDraftView[];
@@ -31,7 +31,7 @@ export function DraftList({ drafts, approver, busyId, onDecide }: DraftListProps
             }}
           >
             <p style={{ margin: "0 0 8px", fontSize: 14, color: "#555" }}>
-              {identityName(draft.identity)} on {draft.platform}, {draft.format}
+              {identityName(draft.identity)} on {platformName(draft.platform)}, {draft.format}
             </p>
             <p style={{ margin: "0 0 12px", whiteSpace: "pre-wrap" }}>{draft.body}</p>
             {draft.slides?.map((slide, slideIndex) => (

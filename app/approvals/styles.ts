@@ -1,7 +1,13 @@
 // Shared look for the approvals page. Inline styles keep it to one file and
 // survive any future CSS reset.
 
-export const textStyle = { fontSize: 16, lineHeight: 1.5, color: "#1a1a1a" } as const;
+export const textStyle = {
+  // Inputs and buttons do not inherit a font, so every style spreads this one.
+  fontFamily: "system-ui, sans-serif",
+  fontSize: 16,
+  lineHeight: 1.5,
+  color: "#1a1a1a",
+} as const;
 
 export const inputStyle = {
   ...textStyle,

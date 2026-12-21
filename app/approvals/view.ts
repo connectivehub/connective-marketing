@@ -1,5 +1,5 @@
 import type { ApprovalDraftView } from "../../lib/approvals/view";
-import type { Identity } from "../../lib/schemas/types.ts";
+import type { Identity, Platform } from "../../lib/schemas/types.ts";
 
 export type ApprovalAction = "approve" | "reject";
 
@@ -24,6 +24,21 @@ export function identityName(identity: Identity): string {
     case "tk_ong":
       return "TK Ong";
   }
+}
+
+const PLATFORM_NAMES: Record<Platform, string> = {
+  linkedin: "LinkedIn",
+  x: "X",
+  instagram: "Instagram",
+  threads: "Threads",
+  facebook: "Facebook",
+  youtube_shorts: "YouTube Shorts",
+  substack: "Substack",
+  substack_notes: "Substack Notes",
+};
+
+export function platformName(platform: Platform): string {
+  return PLATFORM_NAMES[platform];
 }
 
 export function draftsMessage(count: number): string | null {
@@ -56,7 +71,7 @@ export function actionSucceededMessage(
   draft: Pick<ApprovalDraftView, "identity" | "platform">,
 ): string {
   const verb = action === "approve" ? "Approved" : "Rejected";
-  return `${verb} the ${draft.platform} draft for ${identityName(draft.identity)}.`;
+  return `${verb} the ${platformName(draft.platform)} draft for ${identityName(draft.identity)}.`;
 }
 
 export function actionFailureMessage(status: number, body: unknown): string {
