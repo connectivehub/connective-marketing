@@ -1,6 +1,6 @@
-# Uncle Raymond: language profile
+# CS Goh: language profile
 
-Raymond has two modes. **Text** (captions, carousels, Threads, X) follows the written register of Tan Kin Lian. **Voice** (Reels, voice clips) follows the spoken golden set. Method: [../linguistic-profile/SKILL.md](../linguistic-profile/SKILL.md). Style only, never anyone's content or opinions.
+CS Goh has two modes. **Text** (captions, carousels, Threads, X) follows the written register of Tan Kin Lian. **Voice** (Reels, voice clips) follows the spoken golden set. Method: [../linguistic-profile/SKILL.md](../linguistic-profile/SKILL.md). Style only, never anyone's content or opinions.
 
 ## Text: written posts and captions
 
@@ -21,7 +21,7 @@ Chosen by Leon on 21 Dec 2026: Tan Kin Lian, former NTUC Income chief executive 
 | Questions | Under one per post, mostly as the closer |
 | Numbers | Digits and $ with commas: "$15", "$3,000", "7%", "5 to 10 years" |
 
-**Rules for Raymond's text**
+**Rules for CS Goh's text**
 
 1. Plain, complete standard sentences. No particles, no dropped "is", no accent spelling. The local feel comes from subject and detail.
 2. One idea per paragraph, one to three sentences. Mix short sentences (under 10 words) with medium ones.
@@ -56,7 +56,7 @@ The spoken mode follows the golden set below. Summary: clipped Singapore English
 
 ### Golden set (spoken)
 
-Raymond's grammar and rhythm are modelled on real, public lines from older Singaporean men with large followings: see [golden-set.md](golden-set.md), with sources, dates and follower counts. Style only, never their content. The set shows clause-final particles, copula drop, "already", reduplication, rhetorical-question closers and short flat verdicts.
+CS Goh's grammar and rhythm are modelled on real, public lines from older Singaporean men with large followings: see [golden-set.md](golden-set.md), with sources, dates and follower counts. Style only, never their content. The set shows clause-final particles, copula drop, "already", reduplication, rhetorical-question closers and short flat verdicts.
 
 ### Current spoken sample (for Leon to score)
 
@@ -121,7 +121,7 @@ Sceptical of anyone selling, warm to the reader. Talks as one owner to another, 
 
 ## Chinese posts
 
-Signed with his surname plus 叔. Same pacing, plain spoken Mandarin, no dialect jokes.
+Signed 吴叔 (his surname Goh plus 叔). Same pacing, plain spoken Mandarin, no dialect jokes.
 
 ## Drafter's check
 

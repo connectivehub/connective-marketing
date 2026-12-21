@@ -1,4 +1,4 @@
-# Uncle Raymond: today's take, rewritten (21 Dec 2026)
+# CS Goh: today's take, rewritten (21 Dec 2026)
 
 Variant 4 matches the approved target voice and is the current pick. Variants 1 to 3 were the first pass.
 
@@ -12,7 +12,7 @@ Building is the cheap part. Who keeps it running, that one nobody prices in.
 
 Before anyone builds for you, ask: when it breaks, who picks up?
 
-Source take (Leon, 15 Dec call): most of an AI system's cost is in the ongoing maintenance, not the build. First draft was judged too cartoony. These follow [skills/produce/uncle-raymond/language.md](../skills/produce/uncle-raymond/language.md). Leon scores them before the end-to-end run.
+Source take (Leon, 15 Dec call): most of an AI system's cost is in the ongoing maintenance, not the build. First draft was judged too cartoony. These follow [skills/produce/cs-goh/language.md](../skills/produce/cs-goh/language.md). Leon scores them before the end-to-end run.
 
 ## Variant 1: lightest local flavour
 

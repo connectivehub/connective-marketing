@@ -1,6 +1,6 @@
 # Demo week: six accounts from one call
 
-_Copied from the claude.ai Doc of the same name (rev 5, 21 Dec 2026). The sample anonymous-page posts predate the Uncle Raymond decision; the carousel at the end is the current direction. Nothing here has been posted._
+_Copied from the claude.ai Doc of the same name (rev 5, 21 Dec 2026). The sample anonymous-page posts predate the CS Goh decision; the carousel at the end is the current direction. Nothing here has been posted._
 
 
 Source: Leon’s 8 Dec call (mentor call). Only Leon’s own words are used, lightly trimmed. No client, fund or person is named. The consumer brand story is generalised so it can’t be traced.
@@ -80,9 +80,9 @@ No person, no backstory. Plain tips drawn from Leon’s takes.
 
 On realistic AI video or voice, turn on each platform’s AI label.
 
-## Sample carousel: Uncle Raymond on Kopi and Cashflow (Instagram)
+## Sample carousel: CS Goh on Kopi and Cashflow (Instagram)
 
-Uncle Raymond, the page’s cartoon towkay, delivers it. His drawing sits in the corner of each slide, and he’s clearly a character, not a real person. Built from Leon’s 15 Dec take: “Most of the AI’s cost is not in the building part, it’s really in the ongoing maintenance.” The template fills each slot. The photo slot pulls free stock (Unsplash or Pexels) by keyword, showing real Singapore scenes and no made-up faces.
+CS Goh, the page’s cartoon towkay, delivers it. His drawing sits in the corner of each slide, and he’s clearly a character, not a real person. Built from Leon’s 15 Dec take: “Most of the AI’s cost is not in the building part, it’s really in the ongoing maintenance.” The template fills each slot. The photo slot pulls free stock (Unsplash or Pexels) by keyword, showing real Singapore scenes and no made-up faces.
 
 | Slide | Text slot | Photo slot (stock keyword) |
 | --- | --- | --- |
@@ -91,7 +91,7 @@ Uncle Raymond, the page’s cartoon towkay, delivers it. His drawing sits in the
 | 3 | The trouble starts six months later. Things break when nobody’s looking after them. | Warning light on a machine panel |
 | 4 | Before you sign, ask one question: who maintains this in month six? | Two people talking at a coffee shop table |
 | 5 | If nobody has an answer, the cheap build gets expensive. | Receipt and calculator on a table |
-| 6 | Save this for your next AI quote. Uncle Raymond | None, plain end slide |
+| 6 | Save this for your next AI quote. CS Goh | None, plain end slide |
 
 **Caption:** Building an AI tool is the easy part. Ask who looks after it in month six.
 

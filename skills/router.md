@@ -1,6 +1,6 @@
 # Router: start here
 
-Every job enters the marketing system through this file. Read the job, pick one stage, open that stage's `SKILL.md`, and follow it. Each stage may send you one level deeper (for example `produce/` → `produce/uncle-raymond/`). Never load more files than the job needs.
+Every job enters the marketing system through this file. Read the job, pick one stage, open that stage's `SKILL.md`, and follow it. Each stage may send you one level deeper (for example `produce/` → `produce/cs-goh/`). Never load more files than the job needs.
 
 | If the job is… | Go to | Model |
 | --- | --- | --- |
@@ -18,7 +18,7 @@ Every job enters the marketing system through this file. Read the job, pick one 
 3. Realistic AI video or voice gets the platform's AI label.
 4. Leon approves every batch. Agents draft; the scheduler posts through official connections. Nothing skips approval.
 5. Replies on X are drafted only. Leon sends them himself.
-6. Uncle Raymond has a designed voice, never Leon's clone or anyone else's.
+6. CS Goh has a designed voice, never Leon's clone or anyone else's.
 7. Anything that repeats unchanged runs in the repo on a cheap model. Anything that needs taste goes to Opus.
 
 ## Leon's role

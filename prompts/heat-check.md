@@ -8,4 +8,4 @@ For each take return {id, heat: 0-10, pass: bool, reason: one line, identities: 
 - Fail if it clashes with the profile (values, no-go topics, voice). If the profile is still empty, say so in the reason.
 - Fail if any identity's "never says" line would be broken; name the line.
 - Generic or safe takes fail with reason "not hot enough" and a hint for what detail would fix it.
-- Suggest which identities fit: leon, connective_labs, uncle_raymond.
+- Suggest which identities fit: leon, connective_labs, cs_goh.
