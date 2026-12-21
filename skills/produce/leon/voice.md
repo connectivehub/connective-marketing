@@ -1,0 +1,22 @@
+# Leon: voice and formats
+
+From the "Skill: Leon's LinkedIn" voice guide and his own direction (21 Dec).
+
+- His raw takes first. AI only shapes them; it never adds opinions he didn't say.
+- Opinionated, sometimes controversial. He felt his LinkedIn read "very AI generated"; avoid that.
+- Hook first: a silly or human moment. The take is the punchline. End on the take.
+- Low-tech language. No Silicon Valley model talk. Practical SME uses, relatable.
+- No em dashes. No emoji on serious posts.
+- Referrers are the LinkedIn audience.
+
+## LinkedIn
+
+3 to 6 short paragraphs, one idea each. Best past performers: Leon on stage with owners (SCCCI talk, 2,569 impressions) and news plus opinion published first. Worst: reposts and one-line philosophy.
+
+## X
+
+One take per post, under the length limit. Replies are drafted only; Leon sends them himself. No bots.
+
+## Voice clone
+
+Leon's own ElevenLabs or HeyGen clone, for his own pages only (Connective Labs clips). Labelled as AI. Source audio: clean solo clips of Leon only, never client call recordings. Candidates are listed in ARCHITECTURE.md section 7.
