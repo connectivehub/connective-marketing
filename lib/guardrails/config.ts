@@ -43,6 +43,8 @@ export const BANNED_TERMS: readonly string[] = [
   "transformations",
   "game changer",
   "game changers",
+  "gamechanger",
+  "gamechangers",
 ];
 
 export const EM_DASH = "—";
@@ -62,17 +64,20 @@ export const POLICY_KEYWORDS: readonly string[] = [
   "pofma",
 ];
 
-// Phrases that claim real qualifications, clients or results. A TK Ong post
-// must never contain them, because he is an openly fictional character.
+// Phrases that claim real qualifications, clients or results for TK Ong
+// himself. A TK Ong post must never contain them, because he is an openly
+// fictional character. Claims about other people and things are left alone.
 export const TK_ONG_REAL_CLAIM_PATTERNS: readonly RegExp[] = [
   /\b(my|our)\s+(real\s+)?clients?\b/i,
-  /\b(certified|licensed|chartered|qualified)\b/i,
-  /\b(MBA|PhD|CFA|CPA|ACCA)\b/,
-  /\bI\s+(helped|grew|saved|made)\s+\d/i,
+  /\bI(?:'m| am| was)\s+(?:a\s+|an\s+)?(?:certified|licensed|chartered|qualified)\b/i,
+  /\b(?:I(?:'ve| have)\s+(?:a\s+|an\s+)?|my\s+)(?:MBA|PhD|CFA|CPA|ACCA)\b/i,
+  /\bI\s+(?:helped|grew|saved|made)\b[^.!?]{0,24}?\b\d[\d,.]*\s*(?:%|percent|x\b|k\b|m\b|million|billion|clients?|firms?|companies|businesses|shops?)/i,
+  /\bI\s+(?:helped|grew|saved|made|earned)\b[^.!?]{0,16}?(?:S\$|US\$|\$|RM|£)\s?\d/i,
 ];
 
-// A TK Ong bio passes only if it says he is fictional.
-export const TK_ONG_FICTION_PATTERN = /\b(fictional|fictitious|not a real person)\b/i;
+// A TK Ong bio passes only if a clause says he is fictional without denying it.
+export const TK_ONG_FICTION_STATEMENT = /\b(fictional|fictitious|not a real person)\b/i;
+export const TK_ONG_FICTION_NEGATION = /\b(not|never|no)\b|n['’]t\b/i;
 
 export interface GuardrailConfig {
   /** Client names that must never appear in publishable text. */
