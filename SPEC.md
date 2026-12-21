@@ -96,7 +96,7 @@ Names only. Values live in Vercel’s environment settings, never in the repo.
 | Integration | Variables | Note |
 | --- | --- | --- |
 | Notion | NOTION\_TOKEN, NOTION\_TAKE\_BANK\_DB, NOTION\_SOURCES\_DB, NOTION\_DRAFTS\_DB, NOTION\_STATS\_DB | Databases created by ticket T2 |
-| Meeting notes | GRANOLA\_API\_KEY | Confirm Granola API access; fallback is Notion meeting notes |
+| Meeting notes | GRANOLA\_API\_KEY | Confirm Granola API access; fallback is Notion meeting notes. SOURCE\_PROVIDER is granola or notion\_notes (which reads NOTION\_TOKEN) |
 | News | PERPLEXITY\_API\_KEY | Same service csocial used |
 | Models | CHEAP\_MODEL\_NAME, CHEAP\_MODEL\_API\_KEY, ANTHROPIC\_API\_KEY, OPUS\_MODEL\_NAME | Cheap model is swappable |
 | ElevenLabs | ELEVENLABS\_API\_KEY, ELEVENLABS\_VOICE\_LEON, ELEVENLABS\_VOICE\_TKONG | TK Ong’s voice is designed, not cloned |

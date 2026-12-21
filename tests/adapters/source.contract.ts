@@ -8,7 +8,7 @@ const DOCS: SourceDoc[] = [
     id: "note-1",
     startedAt: "2026-01-10T09:00:00.000Z",
     title: "Weekly planning call",
-    transcript: "speaker-a: we agreed to publish two posts a week.",
+    transcript: "speaker-a: we agreed to publish two posts a week.\nspeaker-b: Tuesday and Friday, then.",
     speakers: ["speaker-a", "speaker-b"],
     offRecord: false,
   },
@@ -23,8 +23,9 @@ const DOCS: SourceDoc[] = [
 export type SourceFactory = (docs?: SourceDoc[]) => SourceAdapter;
 
 // Every SourceAdapter implementation must behave this way (T01b contract suite). A real
-// provider reuses this function with its own fixtures or sandbox.
-export function runSourceContract(makeAdapter: SourceFactory): void {
+// provider reuses this function with its own fixtures or sandbox. namesSpeakers is false for a
+// provider that gets no speaker list from its vendor.
+export function runSourceContract(makeAdapter: SourceFactory, { namesSpeakers = true } = {}): void {
   describe("SourceAdapter contract", () => {
     useNoNetwork();
 
@@ -34,7 +35,8 @@ export function runSourceContract(makeAdapter: SourceFactory): void {
 
     it("get returns the seeded doc in its documented shape (T01b: happy path returns the documented shape)", async () => {
       const doc = await makeAdapter(DOCS).get("note-1");
-      expect(doc).toEqual(DOCS[0]);
+      const { speakers, ...unnamed } = DOCS[0];
+      expect(doc).toEqual(namesSpeakers ? { ...unnamed, speakers } : unnamed);
       expect(typeof doc.transcript).toBe("string");
       expect(Number.isNaN(Date.parse(doc.startedAt))).toBe(false);
     });
