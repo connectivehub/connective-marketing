@@ -143,7 +143,7 @@ export function checkAiLabel(
   };
 }
 
-const BIO_CLAUSE_BREAK = /[.!?;,\n]+/;
+const BIO_CLAUSE_BREAK = /[.!?;\n]+/;
 
 function statesHeIsFictional(clause: string): boolean {
   const statement = TK_ONG_FICTION_STATEMENT.exec(clause);
