@@ -1,5 +1,5 @@
 {
-  "identity": "cs_goh",
+  "identity": "tk_ong",
   "platform": "instagram",
   "format": "carousel",
   "ai_label_required": false,
@@ -9,7 +9,7 @@
     {"heading": "", "text": "The trouble starts six months later. Things break when nobody's looking after them.", "photo_query": "warning light on a machine panel"},
     {"heading": "", "text": "Before you sign, ask one question: who maintains this in month six?", "photo_query": "two people talking at a coffee shop table"},
     {"heading": "", "text": "If nobody has an answer, the cheap build gets expensive.", "photo_query": "receipt and calculator on a table"},
-    {"heading": "", "text": "Save this for your next AI quote.", "photo_query": "", "signoff": "CS Goh"}
+    {"heading": "", "text": "Save this for your next AI quote.", "photo_query": "", "signoff": "TK Ong"}
   ],
   "body": "Building an AI tool is the easy part. Ask who looks after it in month six."
 }

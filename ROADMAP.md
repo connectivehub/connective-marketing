@@ -8,7 +8,7 @@ Five phases. Each phase ends only when its exit criteria are met. Leon's part in
 
 - Leon fills [positioning.md](positioning.md) (mini positioning doc).
 - Leon answers the five question sets in [profile/leon.md](profile/leon.md).
-- Update the Leon bible from his answers; Leon confirms CS Goh's tone and the page name.
+- Update the Leon bible from his answers; Leon confirms TK Ong's tone and the page name.
 - Tickets: T01 (scaffold), T02 (Notion databases), T03 (skill files: already drafted here).
 
 **Exit:** positioning and profile filled; app builds; Notion databases exist.
@@ -31,20 +31,20 @@ Five phases. Each phase ends only when its exit criteria are met. Leon's part in
 
 - Leon creates the Kopi and Cashflow Instagram business account, Threads and Facebook page.
 - Tickets: T09 carousel template and render, T10 stock photos, T05 news-sweep, T20 news-interview, T15 publish-queue.
-- CS Goh's cartoon drawing made once (one style).
+- TK Ong's cartoon drawing made once (one style).
 
 **Exit:** two weeks of carousels and Threads posts queued through the scheduler; at least one news take a week from the mini-interview; buffer at 14 days.
 **Free tiers:** Buffer free (3 channels), Unsplash and Pexels APIs, Perplexity (paid per use, small).
 
-## Phase 3: Voice, avatar video, CS Goh launch
+## Phase 3: Voice, avatar video, TK Ong launch
 
-**Goal:** clips for Connective Labs and Reels for CS Goh.
+**Goal:** clips for Connective Labs and Reels for TK Ong.
 
-- Leon's voice clone from clean solo clips (never client calls); CS Goh's designed voice.
+- Leon's voice clone from clean solo clips (never client calls); TK Ong's designed voice.
 - Tickets: T11 ElevenLabs voice, T12 HeyGen avatar.
 - AI labels on every realistic voice or video.
 
-**Exit:** one labelled clip a week on Connective Labs Instagram and Facebook; CS Goh Reels live; all six accounts posting from the queue.
+**Exit:** one labelled clip a week on Connective Labs Instagram and Facebook; TK Ong Reels live; all six accounts posting from the queue.
 **Free tiers:** HeyGen free (1 avatar, 1 voice clone), ElevenLabs free (no cloning; Starter US$6 adds it). Lean paid stack when ready: about US$93 a month (ARCHITECTURE.md section 3).
 
 ## Phase 4: Status API, stats loop, scale

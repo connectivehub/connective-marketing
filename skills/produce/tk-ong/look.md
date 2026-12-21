@@ -1,4 +1,4 @@
-# CS Goh: look and formats
+# TK Ong: look and formats
 
 ## Look
 
@@ -9,7 +9,7 @@
 ## Carousel
 
 - 5 to 7 slides per approved take (myth-vs-fact runs 8 to 10, ending on a checklist).
-- Each slide: one text slot plus one photo keyword. Last slide: a save or "send to your partner" ask, signed CS Goh.
+- Each slide: one text slot plus one photo keyword. Last slide: a save or "send to your partner" ask, signed TK Ong.
 - Rendered free from [templates/carousel/](../../../templates/carousel/) at 1080 x 1350.
 - Sample: [demo/demo-week.md](../../../demo/demo-week.md).
 

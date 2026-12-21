@@ -18,7 +18,7 @@ Copied from the claude.ai Doc "Connective Labs Marketing Architecture" on 21 Dec
 | --- | --- | --- |
 | Leon | LinkedIn, X | Written posts in his own words; X replies drafted, he sends them |
 | Connective Labs | Instagram, Facebook, YouTube Shorts | Clips in Leon's labelled voice clone |
-| CS Goh, page Kopi and Cashflow (working names) | Instagram, Threads, Facebook, X | Carousels, Reels, tips; an openly cartoon character with a designed voice |
+| TK Ong, page Kopi and Cashflow (working names) | Instagram, Threads, Facebook, X | Carousels, Reels, tips; an openly cartoon character with a designed voice |
 
 ## Layout
 
@@ -50,7 +50,7 @@ Taste and heat only: keep or kill the week's spiciest takes, and pick or edit ne
 
 - Leon approves every post. No setting skips approval.
 - No client names or identifying client details anywhere, including tests.
-- No fake people or invented credentials. CS Goh never claims real experience, years in business or clients.
+- No fake people passed off as real. TK Ong is a fictional character, labelled as one in his bio; he never claims real qualifications, clients or results.
 - Realistic AI voice or video carries the platform's AI label.
 - No secrets in the repo.
 - Opus only for the weekly heat check and final scripts; cheap models for everything else.
@@ -63,7 +63,7 @@ Taste and heat only: keep or kill the week's spiciest takes, and pick or edit ne
 - Leon's profile (waiting on his answers).
 - Accounts: Kopi and Cashflow Instagram, Threads and Facebook page; X Premium; HeyGen; ElevenLabs; Buffer.
 - Confirm Granola API and Buffer API access before T04 and T15.
-- CS Goh's drawing and voice.
+- TK Ong's drawing and voice.
 - Old repos (NateBJones-Writer, csocial, cblog, tweeper) not read yet; see SPEC.md "Reuse".
 
 ## Free tiers for testing
