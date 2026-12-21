@@ -15,6 +15,10 @@ Decides which takes are worth Leon's time. Job: `judge-week` (Sunday 20:00 SGT).
 5. **Topic mix check (TK Ong):** flag any week where more than 1 in 5 of his posts mentions AI, or where a post names AI in its first line. He should talk about the thing without talking about the thing.
 6. **Bible check:** a draft that breaks a "never says" line or argues against a hard opinion of its identity is sent back.
 
+## Divisive takes
+
+To sharpen a take that's too safe, use [divisive-takes/SKILL.md](divisive-takes/SKILL.md): it turns an identity's blind spot into a take that splits the audience, with hard guardrails.
+
 ## Shortlist size
 
 Rank passing takes by heat and show Leon the spiciest first. If fewer pass than the week needs, top up from other sources (unused older takes, past top posts for a planned re-run, interview answers, news-interview answers) and label each with its source. He approves every one.

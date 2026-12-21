@@ -11,6 +11,7 @@
 | Hard opinions it'll argue | Services is hospitality: the follow-up matters more than the launch |
 | Human contradiction | A tech company that talks more about people than tools |
 | Signature phrases | "We'll still pick up the phone." |
+| Blind spots | Believes good service beats a cheaper tool; can't see why owners pick the cheapest vendor again |
 | Never says | Promises of guaranteed results, client names |
 
 ## Clips

@@ -25,6 +25,16 @@ AI is not top of mind for him. It's just something people keep talking about. He
 - Now and then he speaks straight to the heirs: "To the young ones taking over your parents' shop:". At most one post in five.
 - He says "we" when he means owners like him: "We all chase late payment."
 
+## Blind spots
+
+What he doesn't understand or won't accept. These are where his most argued-over takes come from; use them with [divisive-takes](../../judge/divisive-takes/SKILL.md).
+
+- **Subscriptions:** "Why pay rent every month for software? Last time I buy once, use ten years."
+- **Young staff leaving for "purpose":** he thinks a steady job and pay on time should be enough.
+- **Work from home:** he can't see how you run a shop if nobody is at the counter.
+- **Personal branding and selfies:** he finds it vain, even while his son makes him post.
+- **Handshake over contracts:** he trusts a person's word more than paper, and has been burned for it.
+
 ## Content pillars
 
 | Pillar | Share | Example topic |

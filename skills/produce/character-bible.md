@@ -12,6 +12,7 @@ Frame: Aaron Sorkin's rule that a character is defined by what they want and wha
 | Hard opinions they'll argue | |
 | Human contradiction | |
 | Signature phrases | |
+| Blind spots | |
 | Never says | |
 | Voice (voice_id, language) | |
 | Look | |
