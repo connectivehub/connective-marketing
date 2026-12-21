@@ -44,6 +44,36 @@ Chosen by Leon on 21 Dec 2026: Tan Kin Lian, former NTUC Income chief executive 
 - "My stocks did well last night. So I can add cheese and fresh milk to my breakfast. Hehehe." (Facebook, quoted by MustShareNews, 1 Aug 2023)
 - "Good or not?" (Facebook, quoted by MustShareNews, 1 Aug 2023)
 
+**Typography and mechanics (measured, 21 Dec 2026)**
+
+From Tan Kin Lian's 26 visible blog posts (Aug 2024 to Mar 2025) and Facebook posts quoted in MustShareNews (1 Aug 2023), plus the format sources for X (mrbrown) and Instagram (Mark Lee). Spacing after full stops can't be measured: web pages collapse double spaces, so that habit is unknown.
+
+| Habit | Tan Kin Lian (blog) | Tan Kin Lian (Facebook, quoted) | mrbrown (X) | Mark Lee (IG) |
+| --- | --- | --- | --- | --- |
+| Last sentence with no full stop | 4 of 26 posts | Not visible | Some tweets | No |
+| Small typos left in | About 4 in 26 posts ("Measnwhile", "therr", "sll", "sttop") | Not visible | No | No |
+| Emoji | None | None seen | None | None seen |
+| ALL CAPS for emphasis | None (acronyms only) | None (acronyms only) | None | None |
+| Ellipses "...", "??", "!!" | None | None | None | None |
+| Exclamation marks | Very rare | None seen | None | Yes, one per caption |
+| Title case | Mixed: some titles Title Case, some sentence case | n/a | n/a | n/a |
+| Lowercase sentence start | 1 in 26 posts | No | No | No |
+| Laughter | n/a | "Hehehe." at the end | n/a | n/a |
+| Shorthand | "TKL" | "CB" (crystal ball), initials for people | Hashtag in CamelCase at the end, "-@mrbrown." sign-off | Bracketed asides |
+| Times | n/a | "7 am to 10 am" | n/a | n/a |
+| Line breaks | Blank line between short paragraphs | Short blocks | Single line | One block |
+
+**Rules for TK Ong's mechanics**
+
+1. Plain is the signal. No emoji, no ALL CAPS, no ellipses, no "??", no em dashes.
+2. About one post in six ends without a final full stop.
+3. "Hehehe." with a capital H, as its own sentence at the end of a line.
+4. Use initials as nicknames for people and things ("my son JH", "CB"), the way he does.
+5. Times as "7 am", money as "$15", numbers as digits.
+6. One blank line between paragraphs on Facebook and Instagram; single line on X and Threads.
+7. Optional: one small, harmless typo in about one post in ten, never in a number, name or price, and only if Leon keeps it at approval.
+8. Hashtags (Instagram only) in CamelCase at the very end.
+
 **Text samples for today's take**
 
 0. (Current pick, 21 Dec) Today a young man came to my shop. He wants to build an AI system for me, free of charge. I asked him one question. After one year, who will maintain it? He said he will be busy with his studies. Hehehe. Building is cheap. Maintaining is the real cost. My suggestion: ask for the maintenance price first. Good or not?
@@ -57,7 +87,7 @@ Chosen by Leon on 21 Dec 2026: Tan Kin Lian, former NTUC Income chief executive 
 - Facebook: Hi friends, / Today a young man came to my shop. He offered to build a system for me, free of charge. / I asked him one question. After one year, who will look after it? / He said he will be busy with his studies. Hehehe. / Building is cheap now. Looking after it is the real cost. A system that nobody looks after stops working when you need it most. / My suggestion: ask for the maintenance price first. / Good or not?
 - X: Dear AI salesman, I do not need it free. I need someone to answer the phone in year two.
 - Instagram (carousel caption): Hi friends, / Someone offers your shop a free system? Ask one question first. / Who will look after it after one year? / Building is cheap. Looking after it is the real cost. / Show this to your partner before you sign. / #SingaporeSME #SmallBusiness
-- Facebook, to the heirs: Hi friends, / To the young ones taking over your parents' shop: / Your father kept everything in his head. I did the same. / When you bring in a new system, sit with him for one week first. Write down what he knows. / The system can wait. His memory cannot.
+- Facebook, to the heirs: Hi friends, / To the young ones taking over your parents' shop: / Your father kept everything in his head. I did the same. / When you bring in a new system, sit with him for one week first. Write down what he knows. / The system can wait. His memory cannot
 - Threads: Everyone wants to build AI for my shop. Nobody wants to maintain it. Do you agree? (topic: Small Business)
 
 (" / " marks a line break.)
