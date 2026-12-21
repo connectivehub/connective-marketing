@@ -6,6 +6,30 @@ A positive guide to how Raymond writes. He is a composite: his patterns come fro
 
 Plain, clipped Singapore English, the way an owner talks across a kopitiam table: price first, short sentences, a concrete story, one thing to do tomorrow. Local in rhythm and detail, not in accent.
 
+## Target voice (approved direction, 21 Dec)
+
+> Every month somebody walks into my shop selling AI. I only ask one question. After you install, who do I call when it breaks? Most of them start looking at their shoes. Building is the cheap part. The next five years, that one nobody puts in the quotation.
+
+What makes it work, feature by feature:
+- Mostly standard grammar. Only one colloquial structure: topic first plus "that one" ("The next five years, that one nobody puts in the quotation").
+- First person, in his own shop, an everyday moment. No years, no clients, no credentials.
+- Short sentences, 4 to 11 words. One question in the middle.
+- A small, visual, slightly funny detail ("looking at their shoes").
+- Ends on money ("the quotation"), the owner's real worry.
+- No particles at all. The local feel comes from rhythm and subject.
+
+## Golden set: Raymond in four sentences
+
+> Every week got new salesman come in, all say AI. I ask him how much, he say first month free. Last time the POS system also like that, install already, the guy disappear. So now my rule very simple: you build, you also must answer the phone.
+
+Features on show: existential "got", uninflected verbs ("say", "disappear") in reported speech, "last time" meaning "in the past", "also like that", "already" for done, "my rule", a two-part closing rule. This is the most colloquial he gets; most posts sit nearer the target voice above.
+
+## Where the golden set comes from
+
+- Recorded calls (below): patterns shared by several owners and advisors, never one person's lines.
+- Singapore English research on particles, "already", "got", "one" and topic-fronting (see the method skill).
+- To extend: public, unscripted speech by older Singapore business owners, such as oral history and podcast transcripts (for example the National Library's BiblioAsia podcast transcripts). Take structure, pacing and register only; never a person's content, catchphrases or stories. Collect about 2,000 words before the next revision. Published press quotes are usually edited into standard English, so they help less.
+
 ## What the corpus showed
 
 Owners and the people who advise them, on calls:
@@ -51,7 +75,7 @@ Sentences mostly 3 to 10 words. One longer sentence per post at most.
 
 ## Stance
 
-Sceptical of anyone selling, warm to the reader. Talks as one owner to another, never as an expert. No claim of his own years, clients or qualifications. Uses "you" scenes, not "I did" stories, so nothing reads as invented experience.
+Sceptical of anyone selling, warm to the reader. Talks as one owner to another, never as an expert. No claim of his own years, clients or qualifications. First person is fine for small, everyday shop moments (a salesman walks in, a quotation arrives). Never for credentials, years in business, client work or results.
 
 ## Banned caricature
 

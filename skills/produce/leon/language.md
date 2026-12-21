@@ -37,6 +37,21 @@ Drafts for his accounts use the **writing** register, but borrow the **speaking*
 
 **Vocabulary he uses:** owner, team, staff, workflow, implementation, maintenance, relationship, pain, business problem, build, run, human.
 
+## His own written lines (LinkedIn)
+
+Hooks and closers from his post log, best performers first:
+- "If someone needs to disguise your product, that's a design problem." (10K impressions)
+- "Told a room full of SME owners to stop buying AI tools."
+- "I almost pivoted away from SMEs."
+- "If your audience has to work hard to understand you, you haven't done your job."
+- "Most AI projects fail because someone on the team is quietly afraid it'll make them irrelevant, and nobody addresses it."
+- "Forget about AI. Change feels uncomfortable."
+- "Everyone sees what needs fixing. Not everyone has the conviction to fix it."
+- "I used to celebrate the rogue AI employee."
+- "I might pivot to an uninstall business. Better margins. Guaranteed repeat customers."
+
+Patterns: conditional claims ("If X, Y"); confession openers ("I used to", "I almost"); paired contrast sentences with the same start ("Everyone... Not everyone..."); deadpan three-beat jokes. His X account wasn't readable (handle unconfirmed), so X samples are still to add.
+
 ## Written structure (proven)
 
 1. One-line hook that is either the silly fact or the full claim. A conjunction compresses two ideas into one line ("installed AND uninstalled").
