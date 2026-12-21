@@ -174,7 +174,7 @@ describe("Telegram approval adapter: sending (Wave 2 brief, W2-B)", () => {
     );
   });
 
-  it("ends a send that outlives its timeout as a retryable transient error (T01b: a vendor that stops responding is transient)", async () => {
+  it("ends a send that outlives its timeout as a retryable transient error (Wave 2 brief: timeouts)", async () => {
     const { adapter } = make({ fetch: stallingFetch(), timeoutMs: 5 });
     const error = await expectFailure(
       () => adapter.send({ kind: "take_keep_kill", refId: "take-1", text: "x" }),
@@ -191,7 +191,7 @@ describe("Telegram approval adapter: sending (Wave 2 brief, W2-B)", () => {
     ["a bare string", '"sent"'],
     ["an array", "[]"],
   ])(
-    "reports a sendMessage reply that is %s as unknown (T01b: a malformed vendor reply yields AdapterError, never a raw error)",
+    "reports a sendMessage reply that is %s as unknown (Wave 2 brief: malformed vendor JSON)",
     async (_name, reply) => {
       const { adapter } = make({}, () => new Response(reply));
       await expectFailure(
@@ -331,7 +331,7 @@ describe("Telegram approval adapter: inbound (Wave 2 brief, W2-B)", () => {
     expect(error.message).not.toContain(TOKEN);
   });
 
-  it("reports a getFile reply that carries no file_path as unknown (T01b: a malformed vendor reply yields AdapterError)", async () => {
+  it("reports a getFile reply that carries no file_path as unknown (Wave 2 brief: malformed vendor JSON)", async () => {
     const { adapter } = make({}, () => Response.json({ ok: true, result: {} }));
     await expectFailure(
       () => adapter.parseInbound(message({ voice: { file_id: "file-9" } }), HEADERS),

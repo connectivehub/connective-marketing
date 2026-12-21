@@ -82,7 +82,7 @@ describe("ElevenLabs voice adapter (Wave 2 brief, W2-A)", () => {
     expect(error.retryable).toBe(true);
   });
 
-  it("ends a request that outlives its timeout as a retryable transient error (T01b: a vendor that stops responding is transient)", async () => {
+  it("ends a request that outlives its timeout as a retryable transient error (Wave 2 brief: timeouts)", async () => {
     const adapter = new ElevenLabsVoiceAdapter({ apiKey: KEY, fetch: stallingFetch(), timeoutMs: 5 });
     const error = await expectFailure(() => adapter.synthesize(REQUEST), "transient", "elevenlabs");
     expect(error.retryable).toBe(true);

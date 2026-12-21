@@ -184,7 +184,7 @@ describe("Granola source adapter (Wave 2 brief, W2-C)", () => {
     await expect(adapterOver(vendor([])).listSince(SINCE)).resolves.toEqual([]);
   });
 
-  it("ends a list request that outlives its timeout as a retryable transient error (T01b: a vendor that stops responding is transient)", async () => {
+  it("ends a list request that outlives its timeout as a retryable transient error (Wave 2 brief: timeouts)", async () => {
     const adapter = new GranolaSourceAdapter({ apiKey: KEY, fetch: stallingFetch(), timeoutMs: 5 });
     const error = await expectFailure(() => adapter.listSince(SINCE), "transient", "granola");
     expect(error.retryable).toBe(true);
@@ -197,14 +197,14 @@ describe("Granola source adapter (Wave 2 brief, W2-C)", () => {
     ["an array", "[]"],
     ["an object without a transcript", "{}"],
   ])(
-    "reports a note reply that is %s as unknown (T01b: a malformed vendor reply yields AdapterError, never a raw error)",
+    "reports a note reply that is %s as unknown (Wave 2 brief: malformed vendor JSON)",
     async (_name, reply) => {
       const adapter = adapterOver(async () => new Response(reply));
       await expectFailure(() => adapter.get("not_1d3tmYTlCICgjy"), "unknown", "granola");
     },
   );
 
-  it("reports a transcript page that carries no transcript list as unknown (T01b: a malformed vendor reply yields AdapterError)", async () => {
+  it("reports a transcript page that carries no transcript list as unknown (Wave 2 brief: malformed vendor JSON)", async () => {
     const fetch = vi.fn<Fetch>(async (input) => {
       const url = String(input);
       if (url.endsWith("?include=transcript")) return new Response("{}", { status: 413 });
@@ -214,7 +214,7 @@ describe("Granola source adapter (Wave 2 brief, W2-C)", () => {
     await expectFailure(() => adapterOver(fetch).get("not_longlonglonglo"), "unknown", "granola");
   });
 
-  it("keeps a call whose paged transcript comes back empty (T01b: an empty vendor reply)", async () => {
+  it("keeps a call whose paged transcript comes back empty (Wave 2 brief: empty lists)", async () => {
     const fetch = vi.fn<Fetch>(async (input) => {
       const url = String(input);
       if (url.endsWith("?include=transcript")) return new Response("{}", { status: 413 });

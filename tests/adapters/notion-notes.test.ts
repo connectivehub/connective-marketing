@@ -243,13 +243,13 @@ describe("Notion meeting notes source adapter (Wave 2 brief, W2-C)", () => {
     await expect(adapterOver(vendor([])).listSince(SINCE)).resolves.toEqual([]);
   });
 
-  it("ends a query that outlives its timeout as a retryable transient error (T01b: a vendor that stops responding is transient)", async () => {
+  it("ends a query that outlives its timeout as a retryable transient error (Wave 2 brief: timeouts)", async () => {
     const adapter = new NotionSourceAdapter({ token: TOKEN, fetch: stallingFetch(), timeoutMs: 5 });
     const error = await expectFailure(() => adapter.listSince(SINCE), "transient", "notion_notes");
     expect(error.retryable).toBe(true);
   });
 
-  it("stops paging instead of failing raw when the last note's edit time is unreadable (T01b: a malformed vendor reply yields AdapterError)", async () => {
+  it("stops paging instead of failing raw when the last note's edit time is unreadable (Wave 2 brief: malformed vendor JSON)", async () => {
     const broken = { ...block(note("a1", SINCE)), last_edited_time: "the day before" };
     const fetch = vi.fn<Fetch>(async () => Response.json({ results: [broken], has_more: true }));
     await expectFailure(() => adapterOver(fetch).listSince(SINCE), "unknown", "notion_notes");
@@ -262,7 +262,7 @@ describe("Notion meeting notes source adapter (Wave 2 brief, W2-C)", () => {
     ["a bare string", '"a block"'],
     ["an object without results", "{}"],
   ])(
-    "reports a transcript page that is %s as unknown (T01b: a malformed vendor reply yields AdapterError, never a raw error)",
+    "reports a transcript page that is %s as unknown (Wave 2 brief: malformed vendor JSON)",
     async (_name, reply) => {
       const rest = vendor([note("a1", SINCE)]);
       const fetch = vi.fn<Fetch>(async (input, init) =>
@@ -272,7 +272,7 @@ describe("Notion meeting notes source adapter (Wave 2 brief, W2-C)", () => {
     },
   );
 
-  it("keeps a note whose transcript page is empty (T01b: an empty vendor reply)", async () => {
+  it("keeps a note whose transcript page is empty (Wave 2 brief: empty lists)", async () => {
     const fetch = vi.fn<Fetch>(async (input) =>
       String(input).includes("/children")
         ? Response.json({ results: [], has_more: false, next_cursor: null })
@@ -287,7 +287,7 @@ describe("Notion meeting notes source adapter (Wave 2 brief, W2-C)", () => {
     });
   });
 
-  it("reports a meeting note with no transcript block as unknown (T01b: a malformed vendor reply yields AdapterError)", async () => {
+  it("reports a meeting note with no transcript block as unknown (Wave 2 brief: malformed vendor JSON)", async () => {
     const fetch = vi.fn<Fetch>(async (input) =>
       String(input).includes("/children")
         ? Response.json({ results: [paragraph({ id: "l1", text: "We charge by outcome now." })], has_more: false })
