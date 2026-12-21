@@ -16,6 +16,17 @@ Decides which takes are worth Leon's time. Job: `judge-week` (Sunday 20:00 SGT).
 6. **Topic mix check (TK Ong):** the weekly mix is about 5 useful or relatable, 1 divisive, at most 1 on tools or AI. Flag any week where more than 1 in 5 of his posts mentions AI, or where a post names AI in its first line. He should talk about the thing without talking about the thing.
 7. **Bible check:** a draft that breaks a "never says" line or argues against a hard opinion of its identity is sent back.
 
+## Legal note: policy posts from an anonymous account (Singapore)
+
+Not legal advice; ask a lawyer before the first policy post.
+
+- **POFMA (Protection from Online Falsehoods and Manipulation Act):** a false statement of fact about a public matter can draw a correction or takedown direction. Keep policy posts to opinion and checkable facts, with the source in the draft notes.
+- **FICA (Foreign Interference (Countermeasures) Act):** covers hostile information campaigns and can apply to accounts whose authorship is hidden. Keep TK Ong to business practice, not politics, and keep a clear record that Connective Labs runs the page.
+- **Election periods:** pause any policy or government-related posts from TK Ong during an election period, because election advertising rules apply.
+- **No astroturfing:** Leon's and Connective Labs' accounts never like, share, quote or reply to TK Ong's policy posts, and no other account is used to boost them. Platforms treat that as coordinated inauthentic behaviour.
+
+A policy draft that breaks any of these fails, whatever its heat.
+
 ## Divisive takes
 
 To sharpen a take that's too safe, use [divisive-takes/SKILL.md](divisive-takes/SKILL.md): it turns an identity's blind spot into a take that splits the audience, with hard guardrails.
