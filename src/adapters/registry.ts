@@ -1,0 +1,151 @@
+import type { AnalyticsAdapter } from "./analytics";
+import type { ApprovalAdapter } from "./approval";
+import type { AssetStoreAdapter } from "./asset-store";
+import type { ImageAdapter } from "./image";
+import type { LlmAdapter } from "./llm";
+import type { PublisherAdapter } from "./publisher";
+import type { ResearchAdapter } from "./research";
+import type { SourceAdapter } from "./source";
+import type { TranscriptionAdapter } from "./transcription";
+import type { VideoAdapter } from "./video";
+import type { VoiceAdapter } from "./voice";
+import { FakeAnalyticsAdapter } from "./providers/fake/analytics";
+import { FakeApprovalAdapter } from "./providers/fake/approval";
+import { FakeAssetStoreAdapter } from "./providers/fake/asset-store";
+import { FakeImageAdapter } from "./providers/fake/image";
+import { FakeLlmAdapter } from "./providers/fake/llm";
+import { FakePublisherAdapter } from "./providers/fake/publisher";
+import { FakeResearchAdapter } from "./providers/fake/research";
+import { FakeSourceAdapter } from "./providers/fake/source";
+import { FakeTranscriptionAdapter } from "./providers/fake/transcription";
+import { FakeVideoAdapter } from "./providers/fake/video";
+import { FakeVoiceAdapter } from "./providers/fake/voice";
+import {
+  unsupportedAnalytics,
+  unsupportedApproval,
+  unsupportedAssetStore,
+  unsupportedImage,
+  unsupportedLlm,
+  unsupportedPublisher,
+  unsupportedResearch,
+  unsupportedSource,
+  unsupportedTranscription,
+  unsupportedVideo,
+  unsupportedVoice,
+} from "./unsupported";
+
+export interface Adapters {
+  source: SourceAdapter;
+  research: ResearchAdapter;
+  llm: LlmAdapter;
+  image: ImageAdapter;
+  voice: VoiceAdapter;
+  stt: TranscriptionAdapter;
+  video: VideoAdapter;
+  assets: AssetStoreAdapter;
+  publisher: PublisherAdapter;
+  approval: ApprovalAdapter;
+  analytics: AnalyticsAdapter[];
+}
+
+type Env = Record<string, string | undefined>;
+
+const FAKE = "fake";
+const ANALYTICS_ENV = "ANALYTICS_PROVIDERS";
+
+// Accepted names per slot, other than "fake". A name listed here but not yet built resolves to
+// an unsupported stub, so the registry shape stays the same when a real provider lands.
+const ACCEPTED = {
+  SOURCE_PROVIDER: ["granola", "notion_notes"],
+  RESEARCH_PROVIDER: ["perplexity_search", "rss", "exa", "apify"],
+  LLM_PROVIDER: ["anthropic", "groq", "openrouter"],
+  IMAGE_PROVIDER: ["html_chromium", "unsplash", "fal"],
+  VOICE_PROVIDER: ["elevenlabs", "fish", "cartesia"],
+  STT_PROVIDER: ["elevenlabs", "fish"],
+  VIDEO_PROVIDER: ["heygen", "remotion", "fal"],
+  ASSET_PROVIDER: ["drive"],
+  PUBLISHER_PROVIDER: ["buffer", "zernio", "postiz", "manual"],
+  APPROVAL_PROVIDER: ["telegram", "notion"],
+  [ANALYTICS_ENV]: ["buffer", "meta", "linkedin", "youtube", "substack_csv", "attribution"],
+} as const;
+
+// Unset or blank means the fake, so local dev, tests and CI need no keys or network.
+function checkName(name: string, envVar: string, accepted: readonly string[]): string {
+  if (name !== FAKE && !accepted.includes(name)) {
+    throw new Error(`Unknown provider "${name}" for ${envVar}`);
+  }
+  return name;
+}
+
+function providerFor(env: Env, envVar: keyof typeof ACCEPTED): string {
+  const raw = env[envVar]?.trim();
+  if (!raw) return FAKE;
+  return checkName(raw, envVar, ACCEPTED[envVar]);
+}
+
+function analyticsProviders(env: Env): string[] {
+  const names = (env[ANALYTICS_ENV] ?? "")
+    .split(",")
+    .map((name) => name.trim())
+    .filter((name) => name.length > 0);
+  if (names.length === 0) return [FAKE];
+  return names.map((name) => checkName(name, ANALYTICS_ENV, ACCEPTED[ANALYTICS_ENV]));
+}
+
+function pick<T>(provider: string, fake: () => T, stub: (provider: string) => T): T {
+  return provider === FAKE ? fake() : stub(provider);
+}
+
+export function getAdapters(env: Env = process.env): Adapters {
+  return {
+    source: pick<SourceAdapter>(
+      providerFor(env, "SOURCE_PROVIDER"),
+      () => new FakeSourceAdapter(),
+      unsupportedSource,
+    ),
+    research: pick<ResearchAdapter>(
+      providerFor(env, "RESEARCH_PROVIDER"),
+      () => new FakeResearchAdapter(),
+      unsupportedResearch,
+    ),
+    llm: pick<LlmAdapter>(providerFor(env, "LLM_PROVIDER"), () => new FakeLlmAdapter(), unsupportedLlm),
+    image: pick<ImageAdapter>(
+      providerFor(env, "IMAGE_PROVIDER"),
+      () => new FakeImageAdapter(),
+      unsupportedImage,
+    ),
+    voice: pick<VoiceAdapter>(
+      providerFor(env, "VOICE_PROVIDER"),
+      () => new FakeVoiceAdapter(),
+      unsupportedVoice,
+    ),
+    stt: pick<TranscriptionAdapter>(
+      providerFor(env, "STT_PROVIDER"),
+      () => new FakeTranscriptionAdapter(),
+      unsupportedTranscription,
+    ),
+    video: pick<VideoAdapter>(
+      providerFor(env, "VIDEO_PROVIDER"),
+      () => new FakeVideoAdapter(),
+      unsupportedVideo,
+    ),
+    assets: pick<AssetStoreAdapter>(
+      providerFor(env, "ASSET_PROVIDER"),
+      () => new FakeAssetStoreAdapter(),
+      unsupportedAssetStore,
+    ),
+    publisher: pick<PublisherAdapter>(
+      providerFor(env, "PUBLISHER_PROVIDER"),
+      () => new FakePublisherAdapter(),
+      unsupportedPublisher,
+    ),
+    approval: pick<ApprovalAdapter>(
+      providerFor(env, "APPROVAL_PROVIDER"),
+      () => new FakeApprovalAdapter(),
+      unsupportedApproval,
+    ),
+    analytics: analyticsProviders(env).map((name) =>
+      pick<AnalyticsAdapter>(name, () => new FakeAnalyticsAdapter(), unsupportedAnalytics),
+    ),
+  };
+}
