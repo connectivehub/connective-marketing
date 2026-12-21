@@ -20,6 +20,7 @@ import { FakeSourceAdapter } from "./providers/fake/source";
 import { FakeTranscriptionAdapter } from "./providers/fake/transcription";
 import { FakeVideoAdapter } from "./providers/fake/video";
 import { FakeVoiceAdapter } from "./providers/fake/voice";
+import { ElevenLabsVoiceAdapter } from "./providers/elevenlabs/voice";
 import {
   unsupportedAnalytics,
   unsupportedApproval,
@@ -117,7 +118,10 @@ export function getAdapters(env: Env = process.env): Adapters {
     voice: pick<VoiceAdapter>(
       providerFor(env, "VOICE_PROVIDER"),
       () => new FakeVoiceAdapter(),
-      unsupportedVoice,
+      (provider) =>
+        provider === "elevenlabs"
+          ? new ElevenLabsVoiceAdapter({ apiKey: env.ELEVENLABS_API_KEY })
+          : unsupportedVoice(provider),
     ),
     stt: pick<TranscriptionAdapter>(
       providerFor(env, "STT_PROVIDER"),
