@@ -1,16 +1,16 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import type { ApprovalDraftView } from "../../lib/approvals/view";
 import {
   FAILED_ACTION_MESSAGE,
   KEY_PROMPT,
   KEY_REFUSED_MESSAGE,
   LIST_FAILED_MESSAGE,
-  NEEDS_NAME_MESSAGE,
   actionFailureMessage,
   actionSucceededMessage,
   draftsMessage,
+  gateDecision,
   identityName,
   type ApprovalAction,
 } from "./view";
@@ -55,6 +55,14 @@ const secondaryButtonStyle = {
 
 const alertStyle = { ...textStyle, color: "#b00020", marginTop: 0 } as const;
 
+/** A disabled button has to look disabled, not just be one. */
+function buttonLook(
+  style: { background: string; color: string; minHeight: number },
+  disabled: boolean,
+) {
+  return disabled ? { ...style, opacity: 0.55, cursor: "not-allowed" } : style;
+}
+
 export default function ApprovalsPage() {
   // The key lives in this tab's memory only: no storage, no cookie.
   const [accessKey, setAccessKey] = useState("");
@@ -62,6 +70,7 @@ export default function ApprovalsPage() {
   const [state, setState] = useState<LoadState>({ kind: "locked" });
   const [notice, setNotice] = useState<string | null>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
+  const approverRef = useRef<HTMLInputElement>(null);
 
   async function load(candidate: string) {
     setState({ kind: "loading" });
@@ -87,8 +96,10 @@ export default function ApprovalsPage() {
   }
 
   async function decide(draft: ApprovalDraftView, action: ApprovalAction) {
-    if (action === "approve" && approver.trim() === "") {
-      setNotice(NEEDS_NAME_MESSAGE);
+    const gate = gateDecision({ id: draft.id, action, approver });
+    if (gate.kind === "notice") {
+      setNotice(gate.message);
+      approverRef.current?.focus();
       return;
     }
     setBusyId(draft.id);
@@ -100,7 +111,7 @@ export default function ApprovalsPage() {
           authorization: `Bearer ${accessKey}`,
           "content-type": "application/json",
         },
-        body: JSON.stringify({ id: draft.id, action, approved_by: approver }),
+        body: JSON.stringify(gate.body),
       });
       if (response.status === 401) {
         setState({ kind: "refused" });
@@ -160,7 +171,11 @@ export default function ApprovalsPage() {
               {LIST_FAILED_MESSAGE}
             </p>
           ) : null}
-          <button type="submit" style={buttonStyle} disabled={state.kind === "loading"}>
+          <button
+            type="submit"
+            style={buttonLook(buttonStyle, state.kind === "loading")}
+            disabled={state.kind === "loading"}
+          >
             {state.kind === "loading" ? "Loading drafts" : "Show drafts"}
           </button>
         </form>

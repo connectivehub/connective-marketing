@@ -30,6 +30,27 @@ export function draftsMessage(count: number): string | null {
   return count === 0 ? NO_DRAFTS_MESSAGE : null;
 }
 
+export interface DecisionRequest {
+  id: string;
+  action: ApprovalAction;
+  approver: string;
+}
+
+export type DecisionGate =
+  | { kind: "send"; body: { id: string; action: ApprovalAction; approved_by: string } }
+  | { kind: "notice"; message: string; focus: "approver" };
+
+/** What pressing Approve or Reject does: refuse a nameless approval, otherwise send it. */
+export function gateDecision(request: DecisionRequest): DecisionGate {
+  if (request.action === "approve" && request.approver.trim() === "") {
+    return { kind: "notice", message: NEEDS_NAME_MESSAGE, focus: "approver" };
+  }
+  return {
+    kind: "send",
+    body: { id: request.id, action: request.action, approved_by: request.approver },
+  };
+}
+
 export function actionSucceededMessage(
   action: ApprovalAction,
   draft: Pick<ApprovalDraftView, "identity" | "platform">,

@@ -7,12 +7,12 @@ import {
   FAILED_ACTION_MESSAGE,
   KEY_PROMPT,
   KEY_REFUSED_MESSAGE,
-  NEEDS_NAME_MESSAGE,
   NO_DRAFTS_MESSAGE,
   STALE_ACTION_MESSAGE,
   actionFailureMessage,
   actionSucceededMessage,
   draftsMessage,
+  gateDecision,
 } from "../app/approvals/view";
 
 // The page is a tab-only surface: it starts locked, asking for the key, and
@@ -69,7 +69,22 @@ describe("T14 approvals page: a clear message for each empty or failed state", (
     );
   });
 
-  it("asks for the approver's name before an approval", () => {
-    expect(NEEDS_NAME_MESSAGE).toContain("your name");
+  it("sends a named approval and sends a rejection without one", () => {
+    expect(gateDecision({ id: "draft-a", action: "approve", approver: " Leon " })).toEqual({
+      kind: "send",
+      body: { id: "draft-a", action: "approve", approved_by: " Leon " },
+    });
+    expect(gateDecision({ id: "draft-b", action: "reject", approver: "" })).toEqual({
+      kind: "send",
+      body: { id: "draft-b", action: "reject", approved_by: "" },
+    });
+  });
+
+  it("stops a blank-name approval with a message and moves focus to the name field", () => {
+    expect(gateDecision({ id: "draft-a", action: "approve", approver: "   " })).toEqual({
+      kind: "notice",
+      message: "Enter your name before approving a draft.",
+      focus: "approver",
+    });
   });
 });

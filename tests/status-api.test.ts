@@ -15,13 +15,20 @@ const CURSOR_KEY = "status-key-two-placeholder";
 const STATUS_API_KEYS = `grok:${GROK_KEY},cursor:${CURSOR_KEY}`;
 
 const DAY_MS = 86_400_000;
+const SGT_OFFSET_MS = 8 * 60 * 60 * 1000;
 
 function utcDay(offsetDays: number): string {
   return new Date(Date.now() + offsetDays * DAY_MS).toISOString().slice(0, 10);
 }
 
+// Singapore days, placed at 10:00 Singapore time, so the queue and the buffer
+// read the same calendar day whatever the UTC clock says.
+function sgtDay(offsetDays: number): string {
+  return new Date(Date.now() + SGT_OFFSET_MS + offsetDays * DAY_MS).toISOString().slice(0, 10);
+}
+
 function at(offsetDays: number): string {
-  return `${utcDay(offsetDays)}T10:00:00.000Z`;
+  return `${sgtDay(offsetDays)}T02:00:00.000Z`;
 }
 
 type RouteModule = { GET(request: Request): Promise<Response> };
@@ -158,9 +165,18 @@ describe("T21 status API: a valid key gets data", () => {
     });
     expect(body.scheduled_buffer_days).toBe(3);
     expect(body.jobs).toEqual([
-      { job: "mine-takes", last_run_at: at(-1), result: "failed", error: "timed out waiting for the source feed" },
+      { job: "mine-takes", last_run_at: at(-1), result: "failed" },
       { job: "news-sweep", last_run_at: at(-1), result: "ok" },
     ]);
+  });
+
+  it("returns only each job's last run time and result, never its error text", async () => {
+    const body = await (await call(overviewRoute, "/api/status", `Bearer ${GROK_KEY}`)).json();
+
+    expect(body.jobs).toHaveLength(2);
+    for (const job of body.jobs) {
+      expect(Object.keys(job).sort()).toEqual(["job", "last_run_at", "result"]);
+    }
   });
 
   it("returns only the take fields SPEC.md lists, never words, source references or kill reasons", async () => {
@@ -214,16 +230,54 @@ describe("T21 status API: a valid key gets data", () => {
   it("lists the next 14 days of scheduled posts and flags the gaps", async () => {
     const body = await (await call(queueRoute, "/api/status/queue", `Bearer ${GROK_KEY}`)).json();
 
-    expect(body.from).toBe(utcDay(0));
-    expect(body.to).toBe(utcDay(13));
+    expect(body.from).toBe(sgtDay(0));
+    expect(body.to).toBe(sgtDay(13));
     expect(body.posts.map((post: Draft) => post.id)).toEqual([
       "draft-scheduled-today",
       "draft-scheduled-tomorrow",
       "draft-scheduled-next",
     ]);
     const expectedGaps: string[] = [];
-    for (let offset = 3; offset < 14; offset += 1) expectedGaps.push(utcDay(offset));
+    for (let offset = 3; offset < 14; offset += 1) expectedGaps.push(sgtDay(offset));
     expect(body.gaps).toEqual(expectedGaps);
+  });
+
+  it("counts a day that has already posted as filled instead of leaving a gap", async () => {
+    setStore(
+      createStore({
+        drafts: [
+          { id: "draft-posted-today", take_id: "take-fresh", identity: "leon", platform: "x", format: "text", body: "Went out this morning.", ai_label_required: false, status: "posted", approved_by: "Leon", approved_at: at(-1), scheduled_for: at(0), scheduler_post_id: "scheduler-9" },
+          { id: "draft-scheduled-tomorrow", take_id: "take-fresh", identity: "leon", platform: "x", format: "text", body: "Goes out tomorrow.", ai_label_required: false, status: "scheduled", approved_by: "Leon", approved_at: at(-1), scheduled_for: at(1), scheduler_post_id: "scheduler-10" },
+        ],
+      }),
+    );
+
+    const overview = await (await call(overviewRoute, "/api/status", `Bearer ${GROK_KEY}`)).json();
+    expect(overview.scheduled_buffer_days).toBe(2);
+
+    const queue = await (await call(queueRoute, "/api/status/queue", `Bearer ${GROK_KEY}`)).json();
+    expect(queue.posts.map((post: Draft) => post.id)).toEqual(["draft-scheduled-tomorrow"]);
+    expect(queue.gaps).not.toContain(sgtDay(0));
+    expect(queue.gaps).not.toContain(sgtDay(1));
+    expect(queue.gaps).toContain(sgtDay(2));
+  });
+
+  it("reads a scheduled time as the Singapore day it lands on", async () => {
+    // 16:30 UTC on this day is 00:30 the next day in Singapore.
+    const scheduledFor = `${sgtDay(3)}T16:30:00.000Z`;
+    setStore(
+      createStore({
+        drafts: [
+          { id: "draft-after-midnight", take_id: "take-fresh", identity: "leon", platform: "x", format: "text", body: "Goes out just after midnight.", ai_label_required: false, status: "scheduled", approved_by: "Leon", approved_at: at(-1), scheduled_for: scheduledFor, scheduler_post_id: "scheduler-11" },
+        ],
+      }),
+    );
+
+    const queue = await (await call(queueRoute, "/api/status/queue", `Bearer ${GROK_KEY}`)).json();
+
+    expect(queue.posts.map((post: Draft) => post.id)).toEqual(["draft-after-midnight"]);
+    expect(queue.gaps).toContain(sgtDay(3));
+    expect(queue.gaps).not.toContain(sgtDay(4));
   });
 
   it("summarises stats per account and exposes the new StatsRecord fields", async () => {
@@ -232,15 +286,16 @@ describe("T21 status API: a valid key gets data", () => {
     const leon = body.accounts.find((account: { persona: string }) => account.persona === "leon");
     expect(leon.platform).toBe("x");
     expect(leon.source).toBe("platform_api");
-    expect(leon.records).toBe(2);
+    // Two captures of one post: only the newest snapshot is counted.
+    expect(leon.records).toBe(1);
     expect(leon.topics).toEqual(["pitching"]);
-    expect(leon.metrics.impressions).toBe(300);
-    expect(leon.metrics.reach).toBe(130);
-    expect(leon.metrics.likes).toBe(10);
-    expect(leon.metrics.saves).toBe(3);
-    expect(leon.metrics.replies).toBeNull();
-    expect(leon.metrics.profile_visits).toBeNull();
-    expect(leon.metrics.clicks).toBe(12);
+    expect(leon.metrics.impressions).toBe(100);
+    expect(leon.metrics.reach).toBe(50);
+    expect(leon.metrics.likes).toBe(4);
+    expect(leon.metrics.saves).toBe(2);
+    expect(leon.metrics.replies).toBe(2);
+    expect(leon.metrics.profile_visits).toBe(40);
+    expect(leon.metrics.clicks).toBe(9);
     expect(leon.metrics.inbound_leads).toBeNull();
     expect(leon.metrics.followers).toBe(300);
 
@@ -260,13 +315,34 @@ describe("T21 status API: a valid key gets data", () => {
     expect(leon.metrics.shares).toBeNull();
     expect(leon.metrics.dm_shares).toBeNull();
     expect(leon.missing).toEqual(
-      expect.arrayContaining(["shares", "dm_shares", "replies", "profile_visits", "inbound_leads"]),
+      expect.arrayContaining(["shares", "dm_shares", "inbound_leads"]),
     );
     expect(leon.metrics.likes).not.toBeNull();
   });
 
+  it("counts a post once when stats-pull captured it on several days", async () => {
+    setStore(
+      createStore({
+        stats: [
+          { id: "stats-post-1-old", draft_id: "draft-post-1", platform: "x", captured_at: at(-2), impressions: 100, reach: 40, likes: 10, comments: 0, shares: 1, saves: 0, followers: 500, persona: "leon", topic: "pitching", source: "platform_api", missing: [] },
+          { id: "stats-post-1-new", draft_id: "draft-post-1", platform: "x", captured_at: at(-1), impressions: 250, reach: 90, likes: 20, comments: 1, shares: 2, saves: 1, followers: 520, persona: "leon", topic: "pitching", source: "platform_api", missing: [] },
+          { id: "stats-post-2", draft_id: "draft-post-2", platform: "x", captured_at: at(-1), impressions: 50, reach: 20, likes: 5, comments: 0, shares: 0, saves: 1, followers: 520, persona: "leon", topic: "hiring", source: "platform_api", missing: [] },
+        ],
+      }),
+    );
+
+    const body = await (await call(statsRoute, "/api/status/stats", `Bearer ${GROK_KEY}`)).json();
+    const account = body.accounts[0];
+
+    expect(account.records).toBe(2);
+    expect(account.metrics.impressions).toBe(300);
+    expect(account.metrics.likes).toBe(25);
+    expect(account.metrics.followers).toBe(520);
+    expect(account.topics).toEqual(["pitching", "hiring"]);
+  });
+
   it("filters stats since a date and refuses an unparseable one", async () => {
-    const body = await (await call(statsRoute, `/api/status/stats?since=${utcDay(0)}`, `Bearer ${GROK_KEY}`)).json();
+    const body = await (await call(statsRoute, `/api/status/stats?since=${sgtDay(0)}`, `Bearer ${GROK_KEY}`)).json();
     const leon = body.accounts.find((account: { persona: string }) => account.persona === "leon");
     expect(leon.records).toBe(1);
     expect(leon.metrics.impressions).toBe(100);
@@ -318,7 +394,10 @@ describe("T21 status API: no blocklisted client name is returned", () => {
         ],
         drafts: structuredClone(DRAFTS),
         stats: [{ ...structuredClone(STATS[0]), topic: "ZEPHYR HOLDINGS launch" }],
-        history: [{ ...structuredClone(HISTORY[0]), topic: "Zephyr Holdings", summary: "Work for Zephyr Holdings." }],
+        history: [
+          { ...structuredClone(HISTORY[0]), id: "history-named-topic", topic: "Zephyr Holdings", summary: "Work for Zephyr Holdings." },
+          { ...structuredClone(HISTORY[1]), id: "history-named-summary", topic: "agency pricing", summary: "Built for Zephyr Holdings." },
+        ],
         jobRuns: [
           { job: "news-sweep", started_at: at(-1), finished_at: at(-1), result: "failed", error: "Zephyr Holdings API refused" },
         ],
@@ -334,12 +413,18 @@ describe("T21 status API: no blocklisted client name is returned", () => {
     const stats = await (await call(statsRoute, "/api/status/stats", `Bearer ${GROK_KEY}`)).json();
     expect(stats.accounts[0].topics).toEqual(["[withheld]"]);
 
-    const history = await (await call(historyRoute, "/api/status/history?q=zephyr", `Bearer ${GROK_KEY}`)).json();
-    expect(history.posts[0].topic).toBe("[withheld]");
+    const history = await (await call(historyRoute, "/api/status/history?q=pricing", `Bearer ${GROK_KEY}`)).json();
+    expect(history.posts).toHaveLength(1);
+    expect(history.posts[0].topic).toBe("agency pricing");
     expect(history.posts[0].summary).toBe("[withheld]");
+  });
 
-    const overview = await (await call(overviewRoute, "/api/status", `Bearer ${GROK_KEY}`)).json();
-    expect(overview.jobs[0].error).toBe("[withheld]");
+  it("never matches a query against a withheld topic, so the name cannot be confirmed", async () => {
+    const body = await (await call(historyRoute, "/api/status/history?q=zephyr", `Bearer ${GROK_KEY}`)).json();
+    expect(body.posts).toEqual([]);
+
+    const holdings = await (await call(historyRoute, "/api/status/history?q=holdings", `Bearer ${GROK_KEY}`)).json();
+    expect(holdings.posts).toEqual([]);
   });
 
   it("leaves an invented name that is not on the blocklist alone", async () => {
