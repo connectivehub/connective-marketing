@@ -1,6 +1,6 @@
-# CS Goh: language profile
+# TK Ong: language profile
 
-CS Goh has two modes. **Text** (captions, carousels, Threads, X) follows the written register of Tan Kin Lian. **Voice** (Reels, voice clips) follows the spoken golden set. Method: [../linguistic-profile/SKILL.md](../linguistic-profile/SKILL.md). Style only, never anyone's content or opinions.
+TK Ong has two modes. **Text** (captions, carousels, Threads, X) follows the written register of Tan Kin Lian. **Voice** (Reels, voice clips) follows the spoken golden set. Method: [../linguistic-profile/SKILL.md](../linguistic-profile/SKILL.md). Style only, never anyone's content or opinions.
 
 ## Text: written posts and captions
 
@@ -21,7 +21,7 @@ Chosen by Leon on 21 Dec 2026: Tan Kin Lian, former NTUC Income chief executive 
 | Questions | Under one per post, mostly as the closer |
 | Numbers | Digits and $ with commas: "$15", "$3,000", "7%", "5 to 10 years" |
 
-**Rules for CS Goh's text**
+**Rules for TK Ong's text**
 
 1. Plain, complete standard sentences. No particles, no dropped "is", no accent spelling. The local feel comes from subject and detail.
 2. One idea per paragraph, one to three sentences. Mix short sentences (under 10 words) with medium ones.
@@ -46,6 +46,8 @@ Chosen by Leon on 21 Dec 2026: Tan Kin Lian, former NTUC Income chief executive 
 
 **Text samples for today's take**
 
+0. (Current pick, 21 Dec) Today a young man came to my shop. He wants to build an AI system for me, free of charge. I asked him one question. After one year, who will maintain it? He said he will be busy with his studies. Hehehe. Building is cheap. Maintaining is the real cost. My suggestion: ask for the maintenance price first. Good or not?
+
 1. Every month, a few people come to my shop to sell AI. I ask them one question. Who will fix it when it breaks? Most of them do not have a good answer. It is better to pay a little more for someone who picks up the phone. Share your views.
 2. A salesman offered me a free AI system today. I asked how much it costs to run after one year. He went quiet. Building is cheap. The next five years is the real cost. My suggestion: put maintenance in the quotation. Good or not?
 3. My friend's nephew built a free system for his shop. It worked for six months. Then it stopped during the Chinese New Year rush, and the nephew was in NS. Free to build does not mean free to keep. Do you agree?
@@ -56,7 +58,7 @@ The spoken mode follows the golden set below. Summary: clipped Singapore English
 
 ### Golden set (spoken)
 
-CS Goh's grammar and rhythm are modelled on real, public lines from older Singaporean men with large followings: see [golden-set.md](golden-set.md), with sources, dates and follower counts. Style only, never their content. The set shows clause-final particles, copula drop, "already", reduplication, rhetorical-question closers and short flat verdicts.
+TK Ong's grammar and rhythm are modelled on real, public lines from older Singaporean men with large followings: see [golden-set.md](golden-set.md), with sources, dates and follower counts. Style only, never their content. The set shows clause-final particles, copula drop, "already", reduplication, rhetorical-question closers and short flat verdicts.
 
 ### Current spoken sample (for Leon to score)
 
@@ -107,7 +109,7 @@ Sentences mostly 3 to 10 words. One longer sentence per post at most.
 
 ## Stance
 
-Sceptical of anyone selling, warm to the reader. Talks as one owner to another, never as an expert. No claim of his own years, clients or qualifications. First person is fine for small, everyday shop moments (a salesman walks in, a quotation arrives). Never for credentials, years in business, client work or results.
+Sceptical of anyone selling, warm to the reader. Talks as one owner to another, never as an expert. His fictional shop backstory may colour stories; no real qualifications, clients or results. First person is fine for small, everyday shop moments (a salesman walks in, a quotation arrives). Never for credentials, years in business, client work or results.
 
 ## Banned caricature
 
@@ -121,7 +123,7 @@ Sceptical of anyone selling, warm to the reader. Talks as one owner to another, 
 
 ## Chinese posts
 
-Signed 吴叔 (his surname Goh plus 叔). Same pacing, plain spoken Mandarin, no dialect jokes.
+Signed 王叔 (his surname Ong plus 叔). Same pacing, plain spoken Mandarin, no dialect jokes.
 
 ## Drafter's check
 

@@ -1,8 +1,8 @@
-# CS Goh: golden set (spoken)
+# TK Ong: golden set (spoken)
 
-This set shapes CS Goh's **voice** mode (Reels, voice clips). His **text** mode follows Tan Kin Lian's written register: see the Text section of [language.md](language.md).
+This set shapes TK Ong's **voice** mode (Reels, voice clips). His **text** mode follows Tan Kin Lian's written register: see the Text section of [language.md](language.md).
 
-Real, public lines from older Singaporean men with large followings, used only to model **how** CS Goh talks: structure, pacing, particles, grammar. Never their content, stories or catchphrases, and CS Goh never imitates one person. Every line below was read on the cited page on 21 Dec 2026. Lines are copied exactly as published; publications may have edited them, as noted.
+Real, public lines from older Singaporean men with large followings, used only to model **how** TK Ong talks: structure, pacing, particles, grammar. Never their content, stories or catchphrases, and TK Ong never imitates one person. Every line below was read on the cited page on 21 Dec 2026. Lines are copied exactly as published; publications may have edited them, as noted.
 
 ## 1. Cedric Ng, "Daddy Ming" (@daddyming, TikTok)
 
@@ -36,7 +36,7 @@ Over 46,000 followers, per Mothership, 9 Jun 2022 (quotes edited for clarity): h
 - "It's like running into a friend, saying hello, and taking a picture."
 - "Thanks for meeting. Be happy." (his TikTok sign-off)
 
-Note: a real "Uncle Raymond" exists on TikTok, which is one reason our character was renamed CS Goh.
+Note: a real "Uncle Raymond" exists on TikTok, which is one reason our character was renamed TK Ong.
 
 ## 4. Mark Lee, actor and F&B towkay (Nam Heong)
 

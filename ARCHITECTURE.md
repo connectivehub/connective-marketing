@@ -2,16 +2,16 @@
 
 Dec 21, 2026 · @Leon
 
-One pipeline turns Leon’s own words from calls into posts for several identities. Cheap models do the repeated work, Opus judges once a week, and Leon approves every batch before anything goes out. CS Goh is one instance of the system. Any new identity plugs into the same steps.
+One pipeline turns Leon’s own words from calls into posts for several identities. Cheap models do the repeated work, Opus judges once a week, and Leon approves every batch before anything goes out. TK Ong is one instance of the system. Any new identity plugs into the same steps.
 
 ## Rules that apply to every identity
 
-- No fake people, invented experience or made-up credentials. Characters are labelled as characters.
+- No fake people passed off as real. A fictional character (TK Ong) may have a fictional backstory only if his bio says he is fictional; never real-sounding credentials, clients or results.
 - Turn on each platform’s AI label for realistic AI video or voice.
 - Leon approves each batch before it posts. Agents draft; a scheduler posts through official connections.
 - Only Leon’s own words from client calls. No client, fund or person is named or traceable.
 - Replies on X are AI-drafted and sent by Leon himself. No bot-posted replies.
-- CS Goh has his own designed voice, never Leon’s clone or anyone else’s.
+- TK Ong has his own designed voice, never Leon’s clone or anyone else’s.
 
 ## 1. Meta layer
 
@@ -28,9 +28,9 @@ One pipeline turns Leon’s own words from calls into posts for several identiti
 | --- | --- | --- | --- | --- |
 | Leon | LinkedIn, X (Premium) | Written opinion posts, replies he sends himself | Referrers, peers | His own words |
 | Connective Labs | Instagram, Facebook, YouTube Shorts | Talking-head clips, talk footage | Owners | Leon’s voice clone (labelled) |
-| CS Goh (Kopi and Cashflow, working name) | Instagram, Threads, Facebook, X | Carousels, short Reels, text tips | Owners | Cartoon towkay, designed voice; Chinese posts signed 吴叔 |
+| TK Ong (Kopi and Cashflow, working name) | Instagram, Threads, Facebook, X | Carousels, short Reels, text tips | Owners | Cartoon towkay, designed voice; Chinese posts signed 王叔 |
 
-**GroundLevel:** stops running as its own brand and becomes a weekly round-up of the best Leon and CS Goh takes on the existing Substack. The Substack stays because each article carries the backlink to connective-labs.com that helps AI search.
+**GroundLevel:** stops running as its own brand and becomes a weekly round-up of the best Leon and TK Ong takes on the existing Substack. The Substack stays because each article carries the backlink to connective-labs.com that helps AI search.
 
 ## 2. Pipeline
 
@@ -87,7 +87,7 @@ One pipeline turns Leon’s own words from calls into posts for several identiti
 - Contrarian takes from Leon’s calls, for LinkedIn, X and voice clips.
 - Threads takes on Singapore business news within hours, one topic tag. Leon posts the replies himself.
 - Trial Reels, which show a hook to non-followers first, at no cost.
-- Illustrated story carousels need one drawing style, which stock photos can’t give. CS Goh’s cartoon could be that style.
+- Illustrated story carousels need one drawing style, which stock photos can’t give. TK Ong’s cartoon could be that style.
 
 **Platform rules that shape the plan:**
 
@@ -156,7 +156,7 @@ The system is written as nested skills: one router skill sends each job to a sta
   - `skills/produce/`: one sub-skill per identity.
     - `leon/`: character bible, voice guide, LinkedIn and X formats.
     - `connective-labs/`: character bible, clip scripts, voice clone settings.
-    - `cs-goh/`: character bible, voice, look, cartoon style, sign-off rules.
+    - `tk-ong/`: character bible, voice, look, cartoon style, sign-off rules.
   - `skills/publish/`: scheduler upload, AI labels, posting times.
   - `skills/learn/`: weekly stats report, peer study refresh.
 
@@ -179,9 +179,9 @@ Each identity has a character bible, so every take sounds like one consistent vo
 
 The template lives at `skills/produce/character-bible.md`. Each identity’s folder holds its filled copy. The judge stage checks every draft against the right bible: a take that breaks a “never says” line or argues against a hard opinion is sent back.
 
-**Limits for CS Goh:** he stays an openly cartoon character. He makes no claim of real credentials, years in business or client work as if true. His opinions come from the composite owner views in Leon’s calls, with no client named.
+**Limits for TK Ong:** he is an openly fictional character, and his bio says so. His backstory (draft: 30 years running a hardware and building-supplies shop) is fiction; he never claims real qualifications, clients or results. His opinions come from the composite owner views in Leon’s calls, with no client named.
 
-| Field | CS Goh (Kopi and Cashflow) | Leon (LinkedIn, X) | Connective Labs (Instagram, Facebook, clips) |
+| Field | TK Ong (Kopi and Cashflow) | Leon (LinkedIn, X) | Connective Labs (Instagram, Facebook, clips) |
 | --- | --- | --- | --- |
 | Want | Keep the business running and the family fed without being cheated | Get Singapore SMEs to use AI properly, with their own judgement intact | Be the AI team an owner trusts after the build, not just during it |
 | Obstacle | Every salesman says “AI” now, and he can’t tell who is real | Owners are too busy with operations to think about AI, and vendors oversell | Owners have been burned by vendors who disappear after the handover |
@@ -190,9 +190,9 @@ The template lives at `skills/produce/character-bible.md`. Each identity’s fol
 | Hard opinions he’ll argue | A tool that saves no hours in a month is a cost, not an investment | Building is cheap now, maintaining it is the real cost | Services is hospitality: the follow-up matters more than the launch |
 | Human contradiction | Says he hates technology, but checks his phone dashboard every night | Builds AI for a living, but says owners should trust people first | A tech company that talks more about people than tools |
 | Signature phrases | “Tell me the price first.” “Uncle ask you ah…” | Plain, short sentences; one strong line per post | “We’ll still pick up the phone.” |
-| Never says | Any claim of his own years in business, clients or qualifications; client names; Silicon Valley terms | Hype words, posts that read as written by AI, client names | Promises of guaranteed results, client names |
+| Never says | Real qualifications, real clients or results; client names; Silicon Valley terms | Hype words, posts that read as written by AI, client names | Promises of guaranteed results, client names |
 
-Leon’s column is a first draft from his recorded words on calls and his LinkedIn voice guide. His written answers to the questions below replace it. CS Goh’s signature phrases are placeholders for Leon to keep or change.
+Leon’s column is a first draft from his recorded words on calls and his LinkedIn voice guide. His written answers to the questions below replace it. TK Ong’s signature phrases are placeholders for Leon to keep or change.
 
 ## 13. Questions for the Leon profile
 
@@ -247,7 +247,7 @@ Leon approves from his phone through a Telegram bot, reusing one of his existing
 
 - Exact handles for Leon’s X and Connective Labs’ Instagram, Facebook and TikTok.
 - Which old clips have clean solo audio of Leon for the voice clone.
-- English only, or Mandarin posts too, beyond CS Goh’s sign-off.
+- English only, or Mandarin posts too, beyond TK Ong’s sign-off.
 - Hours a week Leon can give to approvals.
 - Which existing Telegram bot to reuse for approvals.
 - Where past posts can be exported from for the history archive (LinkedIn and Meta exports, X archive).

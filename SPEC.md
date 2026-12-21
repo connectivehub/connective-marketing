@@ -18,7 +18,7 @@ skills/                  the skill tree (architecture section 10)
   capture/ mine/ judge/ publish/ learn/
   produce/
     character-bible.md   template
-    leon/ connective-labs/ cs-goh/   each with bible.md
+    leon/ connective-labs/ tk-ong/   each with bible.md
 profile/leon.md          empty slot until Leon pastes his answers
 templates/carousel/      HTML slide template + slots
 jobs/                    one file per job below
@@ -59,7 +59,7 @@ TakeBankEntry {
   id, words (exact quote), speaker: "Leon", date,
   source_type: call | news_answer | profile, source_ref (meeting id; never a client name),
   topic, stance, heat: 0-10, status: fresh | kept | killed | used | retired,
-  kill_reason?, replaces? (TakeBankEntry id), identities: leon | connective_labs | cs_goh []
+  kill_reason?, replaces? (TakeBankEntry id), identities: leon | connective_labs | tk_ong []
 }
 Draft {
   id, take_id, identity, platform: linkedin | x | instagram | threads | facebook | youtube_shorts,
@@ -97,7 +97,7 @@ Names only. Values live in Vercel’s environment settings, never in the repo.
 | Meeting notes | GRANOLA\_API\_KEY | Confirm Granola API access; fallback is Notion meeting notes |
 | News | PERPLEXITY\_API\_KEY | Same service csocial used |
 | Models | CHEAP\_MODEL\_NAME, CHEAP\_MODEL\_API\_KEY, ANTHROPIC\_API\_KEY, OPUS\_MODEL\_NAME | Cheap model is swappable |
-| ElevenLabs | ELEVENLABS\_API\_KEY, ELEVENLABS\_VOICE\_LEON, ELEVENLABS\_VOICE\_CSGOH | CS Goh’s voice is designed, not cloned |
+| ElevenLabs | ELEVENLABS\_API\_KEY, ELEVENLABS\_VOICE\_LEON, ELEVENLABS\_VOICE\_TKONG | TK Ong’s voice is designed, not cloned |
 | HeyGen | HEYGEN\_API\_KEY, HEYGEN\_AVATAR\_LEON | Leon’s own pages only |
 | Scheduler | SCHEDULER\_API\_TOKEN, SCHEDULER\_PROFILE\_IDS | Buffer by default; confirm API access before T14 |
 | Google Drive | GOOGLE\_SERVICE\_ACCOUNT\_JSON, DRIVE\_MEDIA\_FOLDER\_ID | Media only |
