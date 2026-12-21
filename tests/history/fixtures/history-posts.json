@@ -1,0 +1,34 @@
+[
+  {
+    "id": "history-post-001",
+    "identity": "leon",
+    "platform": "linkedin",
+    "posted_at": "2026-09-14T01:05:00.000Z",
+    "url": "https://www.linkedin.com/posts/history-placeholder-hiring-001",
+    "text": "Most hiring rounds fail before the first interview. You write the job ad for a person who does not exist, then reject everyone who is available.",
+    "summary": "Hiring rounds fail before the first interview.",
+    "topic": "hiring",
+    "metrics": { "impressions": 1840, "likes": 52 }
+  },
+  {
+    "id": "history-post-002",
+    "identity": "connective_labs",
+    "platform": "x",
+    "posted_at": "2026-09-02T09:30:00.000Z",
+    "url": "https://x.com/history_placeholder/status/1820000000000000001",
+    "text": "Everyone quotes runway in months. Nobody quotes it in decisions.\n\nA founder with 9 months left and one clear \"no\" beats a founder with 18 months and five maybes.",
+    "summary": "Runway is measured in months, not decisions.",
+    "topic": "runway"
+  },
+  {
+    "id": "history-post-003",
+    "identity": "leon",
+    "platform": "substack",
+    "posted_at": "2026-08-21T23:10:00.000Z",
+    "url": "https://history-placeholder.substack.com/p/pricing-is-a-message",
+    "text": "Pricing is a message, not a spreadsheet. If the number needs a footnote, the offer is doing too much of the work.",
+    "summary": "Pricing is a message, not a spreadsheet.",
+    "topic": "pricing",
+    "take_id": "take-placeholder-pricing-01"
+  }
+]
