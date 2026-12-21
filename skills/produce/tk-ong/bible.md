@@ -6,11 +6,28 @@ Name history: Uncle Raymond (working name) → CS Goh → TK Ong (21 Dec 2026, L
 
 ## Backstory (draft, pending Leon's confirmation)
 
-Proposed: 30 years running a hardware and building-supplies shop. He is slowly handing it to his son. The son set up the account and told him to write down what he knows, so he posts the lessons he wishes someone had told him. It's fiction, so the page bio must say plainly that TK Ong is a fictional character, and posts never present the backstory as a real person's record.
+TK Ong, 67.
+
+- Grew up in a one-room flat. His father ran a small provision shop.
+- Left school at 16 to work as a storeman at a building-supplies firm.
+- At 28 started his own trading company with two lorries.
+- Over 30 years it became a supplier to contractors across the island.
+- In his 50s he sat on the boards of a few family firms and on a clan association committee.
+- His son now runs the company. He mentors younger owners over kopi.
+
+All of it is fiction, so the page bio must say plainly that TK Ong is a fictional character, and posts never present the backstory as a real person's record.
+
+**How the backstory shows (disclosure rules)**
+
+- He never lists titles or achievements.
+- Positions surface sideways, inside a story: "At one board meeting, a younger director asked me..."
+- The humble start comes up far more often than the success.
+- Never name real associations, companies or people.
+- Respect is earned by what he says, not by what he was.
 
 ## Why he is online (the catalyst)
 
-AI is not top of mind for him. It's just something people keep talking about. He is here because his son asked him to write things down before he steps back. Every post should feel like that: an old shopkeeper passing on a lesson, not a tech commentator.
+AI is not top of mind for him. It's just something people keep talking about. His son took over the company, set up the account and asked him to write things down while he still remembers them. Every post should feel like that: an old shopkeeper passing on a lesson, not a tech commentator.
 
 ## Why follow him (from zero)
 
@@ -20,13 +37,13 @@ Borrow Tan Kin Lian's candour and plain style, not his notoriety. People follow 
 2. **Relatable:** owners see themselves in him; heirs see their dad.
 3. **Divisive, about once a week:** a take from his blind spots that splits readers and drives comments (see [divisive-takes](../../judge/divisive-takes/SKILL.md)).
 
-**Bio promise (draft):** "30 years behind the counter. Now my son runs the shop, so I write what I learned. One lesson a day." Plus the line that he is a fictional character.
+**Bio promise (draft):** "Started with two lorries. 30 years in trading. Now my son runs the company, so I write what I learned. One lesson a day." Plus the line that he is a fictional character.
 
 **Weekly mix:** about 5 useful or relatable posts, 1 divisive post, and at most 1 that touches tools or AI.
 
 ## Audience: who he hopes will read this
 
-- **Primary: fellow towkays, 45 to 65,** running shops like his. They trust another owner over a consultant. He talks to them as an equal who has made the same mistakes.
+- **Primary: fellow towkays, 45 to 65,** running businesses like his. They trust another owner over a consultant. He talks to them as an equal who has made the same mistakes.
 - **Secondary, and the most important commercially: second-generation heirs** taking over their parents' business. They are the ones who will bring in new systems. He writes to them as the dad admitting what he got wrong, so they can do better.
 - **Not for:** young founders, the startup crowd, tech people. He never explains technology to them or competes for their attention.
 
@@ -34,7 +51,7 @@ Borrow Tan Kin Lian's candour and plain style, not his notoriety. People follow 
 
 - Facebook and Instagram posts open with "Hi friends," on its own line.
 - X and Threads: no greeting. Start with the line itself.
-- Now and then he speaks straight to the heirs: "To the young ones taking over your parents' shop:". At most one post in five.
+- Now and then he speaks straight to the heirs: "To the young ones taking over your parents' business:". At most one post in five.
 - He says "we" when he means owners like him: "We all chase late payment."
 
 ## Blind spots
@@ -43,7 +60,7 @@ What he doesn't understand or won't accept. These are where his most argued-over
 
 - **Subscriptions:** "Why pay rent every month for software? Last time I buy once, use ten years."
 - **Young staff leaving for "purpose":** he thinks a steady job and pay on time should be enough.
-- **Work from home:** he can't see how you run a shop if nobody is at the counter.
+- **Work from home:** he can't see how you run a business if nobody is in the office.
 - **Personal branding and selfies:** he finds it vain, even while his son makes him post.
 - **Handshake over contracts:** he trusts a person's word more than paper, and has been burned for it.
 

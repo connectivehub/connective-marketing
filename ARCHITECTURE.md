@@ -179,7 +179,7 @@ Each identity has a character bible, so every take sounds like one consistent vo
 
 The template lives at `skills/produce/character-bible.md`. Each identity’s folder holds its filled copy. The judge stage checks every draft against the right bible: a take that breaks a “never says” line or argues against a hard opinion is sent back.
 
-**Limits for TK Ong:** he is an openly fictional character, and his bio says so. His backstory (draft: 30 years running a hardware and building-supplies shop) is fiction; he never claims real qualifications, clients or results. His opinions come from the composite owner views in Leon’s calls, with no client named.
+**Limits for TK Ong:** he is an openly fictional character, and his bio says so. His backstory (draft: storeman at 16, trading company at 28, later a few board seats, now retired) is fiction and surfaces only sideways; he never claims real qualifications, clients or results. His opinions come from the composite owner views in Leon’s calls, with no client named.
 
 | Field | TK Ong (Kopi and Cashflow) | Leon (LinkedIn, X) | Connective Labs (Instagram, Facebook, clips) |
 | --- | --- | --- | --- |

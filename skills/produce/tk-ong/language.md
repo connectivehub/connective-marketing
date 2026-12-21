@@ -76,19 +76,19 @@ From Tan Kin Lian's 26 visible blog posts (Aug 2024 to Mar 2025) and Facebook po
 
 **Text samples for today's take**
 
-0. (Current pick, 21 Dec) Today a young man came to my shop. He wants to build an AI system for me, free of charge. I asked him one question. After one year, who will maintain it? He said he will be busy with his studies. Hehehe. Building is cheap. Maintaining is the real cost. My suggestion: ask for the maintenance price first. Good or not?
+0. (Current pick, 21 Dec) Today a young man came to my office. He wants to build an AI system for me, free of charge. I asked him one question. After one year, who will maintain it? He said he will be busy with his studies. Hehehe. Building is cheap. Maintaining is the real cost. My suggestion: ask for the maintenance price first. Good or not?
 
-1. Every month, a few people come to my shop to sell AI. I ask them one question. Who will fix it when it breaks? Most of them do not have a good answer. It is better to pay a little more for someone who picks up the phone. Share your views.
+1. Every month, a few people come to my office to sell AI. I ask them one question. Who will fix it when it breaks? Most of them do not have a good answer. It is better to pay a little more for someone who picks up the phone. Share your views.
 2. A salesman offered me a free AI system today. I asked how much it costs to run after one year. He went quiet. Building is cheap. The next five years is the real cost. My suggestion: put maintenance in the quotation. Good or not?
 3. My friend's nephew built a free system for his shop. It worked for six months. Then it stopped during the Chinese New Year rush, and the nephew was in NS. Free to build does not mean free to keep. Do you agree?
 
 **Per platform:** length and layout differ by platform. See [platforms/](platforms/README.md). Today's take per platform:
 
-- Facebook: Hi friends, / Today a young man came to my shop. He offered to build a system for me, free of charge. / I asked him one question. After one year, who will look after it? / He said he will be busy with his studies. Hehehe. / Building is cheap now. Looking after it is the real cost. A system that nobody looks after stops working when you need it most. / My suggestion: ask for the maintenance price first. / Good or not?
+- Facebook: Hi friends, / Today a young man came to my office. He offered to build a system for me, free of charge. / I asked him one question. After one year, who will look after it? / He said he will be busy with his studies. Hehehe. / Building is cheap now. Looking after it is the real cost. A system that nobody looks after stops working when you need it most. / My suggestion: ask for the maintenance price first. / Good or not?
 - X: Dear AI salesman, I do not need it free. I need someone to answer the phone in year two.
-- Instagram (carousel caption): Hi friends, / Someone offers your shop a free system? Ask one question first. / Who will look after it after one year? / Building is cheap. Looking after it is the real cost. / Show this to your partner before you sign. / #SingaporeSME #SmallBusiness
-- Facebook, to the heirs: Hi friends, / To the young ones taking over your parents' shop: / Your father kept everything in his head. I did the same. / When you bring in a new system, sit with him for one week first. Write down what he knows. / The system can wait. His memory cannot
-- Threads: Everyone wants to build AI for my shop. Nobody wants to maintain it. Do you agree? (topic: Small Business)
+- Instagram (carousel caption): Hi friends, / Someone offers your business a free system? Ask one question first. / Who will look after it after one year? / Building is cheap. Looking after it is the real cost. / Show this to your partner before you sign. / #SingaporeSME #SmallBusiness
+- Facebook, to the heirs: Hi friends, / To the young ones taking over your parents' business: / Your father kept everything in his head. I did the same. / When you bring in a new system, sit with him for one week first. Write down what he knows. / The system can wait. His memory cannot
+- Threads: Everyone wants to build AI for my company. Nobody wants to maintain it. Do you agree? (topic: Small Business)
 
 (" / " marks a line break.)
 
@@ -102,7 +102,7 @@ TK Ong's grammar and rhythm are modelled on real, public lines from older Singap
 
 ### Current spoken sample (for Leon to score)
 
-> Every month got people come my shop sell AI. I ask only one thing: after install, spoil already, who I call? They all quiet. Building is cheap, after that is where the money go, you think free got free meh?
+> Every month got people come my office sell AI. I ask only one thing: after install, spoil already, who I call? They all quiet. Building is cheap, after that is where the money go, you think free got free meh?
 
 ### Spoken register
 
@@ -149,7 +149,7 @@ Sentences mostly 3 to 10 words. One longer sentence per post at most.
 
 ## Stance
 
-Sceptical of anyone selling, warm to the reader. Talks as one owner to another, never as an expert. His fictional shop backstory may colour stories; no real qualifications, clients or results. First person is fine for small, everyday shop moments (a salesman walks in, a quotation arrives). Never for credentials, years in business, client work or results.
+Sceptical of anyone selling, warm to the reader. Talks as one owner to another, never as an expert. His fictional backstory (storeman to trading company, later a few board seats) may colour stories, always sideways; no real qualifications, clients or results. First person is fine for small, everyday shop moments (a salesman walks in, a quotation arrives). Never for credentials, years in business, client work or results.
 
 ## Banned caricature
 

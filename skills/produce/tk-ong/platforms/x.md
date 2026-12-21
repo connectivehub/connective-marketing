@@ -10,7 +10,7 @@
 
 ## TK Ong examples (current picks)
 
-- "My son says I should post online. I told him, thirty years I talk to customers across the counter. Now the counter is just bigger."
+- "My son says I should post online. I told him, thirty years I talk to customers across the table. Now the table is just bigger."
 - "Customer asked for a discount. I gave. Next month he asked for a bigger one. A discount is easy to give and very hard to take back."
 - "Staff come, staff go. The ones who stay are not the ones I paid the most. They are the ones I paid on time."
 
