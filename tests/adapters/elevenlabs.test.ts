@@ -3,7 +3,7 @@ import { ElevenLabsVoiceAdapter } from "../../src/adapters/providers/elevenlabs/
 import type { Fetch } from "../../src/adapters/providers/shared/http";
 import { getAdapters } from "../../src/adapters/registry";
 import type { VoiceRequest } from "../../src/adapters/voice";
-import { adapterErrorFrom, expectFailure, expectInvalidInput, useNoNetwork } from "./support";
+import { adapterErrorFrom, expectFailure, expectInvalidInput, stallingFetch, useNoNetwork } from "./support";
 import { runVoiceContract } from "./voice.contract";
 
 // Intent: docs/handoff/WAVE-2-BRIEF.md, W2-A.
@@ -82,6 +82,12 @@ describe("ElevenLabs voice adapter (Wave 2 brief, W2-A)", () => {
     expect(error.retryable).toBe(true);
   });
 
+  it("ends a request that outlives its timeout as a retryable transient error (Wave 2 brief: timeouts)", async () => {
+    const adapter = new ElevenLabsVoiceAdapter({ apiKey: KEY, fetch: stallingFetch(), timeoutMs: 5 });
+    const error = await expectFailure(() => adapter.synthesize(REQUEST), "transient", "elevenlabs");
+    expect(error.retryable).toBe(true);
+  });
+
   it.each([
     ["a vendor error body that echoes it", () => new Response(`bad key ${KEY}`, { status: 401 })],
     [
@@ -114,6 +120,10 @@ describe("ElevenLabs voice adapter (Wave 2 brief, W2-A)", () => {
   it.each([
     ["an empty body", () => new Response(new Uint8Array(), { headers: { "content-type": "audio/mpeg" } })],
     ["a JSON page", () => Response.json({ detail: "not audio" })],
+    [
+      "an HTML page",
+      () => new Response("<html>maintenance</html>", { headers: { "content-type": "text/html" } }),
+    ],
   ])("refuses a 200 that carries %s instead of audio", async (_name, respond) => {
     const { adapter } = stubbed(respond);
     await expectFailure(() => adapter.synthesize(REQUEST), "unknown", "elevenlabs");

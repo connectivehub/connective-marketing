@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, expect, vi } from "vitest";
+import type { Fetch } from "../../src/adapters/providers/shared/http";
 import { AdapterException, type AdapterError } from "../../src/adapters/types";
 
 // T01b: no test in this suite may perform a network call. Any fetch attempt fails the test,
@@ -13,6 +14,17 @@ export function useNoNetwork(): void {
   afterEach(() => {
     vi.unstubAllGlobals();
   });
+}
+
+// A fetch that never answers by itself: it settles only when the request's abort signal
+// fires, which is what a vendor that has stopped responding looks like to an adapter.
+export function stallingFetch(): Fetch {
+  return ((_input: RequestInfo | URL, init?: RequestInit) =>
+    new Promise<Response>((_resolve, reject) => {
+      const fail = () => reject(new DOMException("The operation was aborted.", "AbortError"));
+      if (init?.signal?.aborted) fail();
+      else init?.signal?.addEventListener("abort", fail, { once: true });
+    })) as Fetch;
 }
 
 export function expectNonEmptyName(adapter: { name: string }): void {

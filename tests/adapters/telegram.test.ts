@@ -8,7 +8,7 @@ import {
 import { getAdapters } from "../../src/adapters/registry";
 import type { MediaRef } from "../../src/adapters/types";
 import { runApprovalContract, type ApprovalWire } from "./approval.contract";
-import { adapterErrorFrom, expectFailure, expectInvalidInput, useNoNetwork } from "./support";
+import { adapterErrorFrom, expectFailure, expectInvalidInput, stallingFetch, useNoNetwork } from "./support";
 
 // Intent: docs/handoff/WAVE-2-BRIEF.md, W2-B; wire shapes from core.telegram.org/bots/api.
 
@@ -174,6 +174,34 @@ describe("Telegram approval adapter: sending (Wave 2 brief, W2-B)", () => {
     );
   });
 
+  it("ends a send that outlives its timeout as a retryable transient error (Wave 2 brief: timeouts)", async () => {
+    const { adapter } = make({ fetch: stallingFetch(), timeoutMs: 5 });
+    const error = await expectFailure(
+      () => adapter.send({ kind: "take_keep_kill", refId: "take-1", text: "x" }),
+      "transient",
+      "telegram",
+    );
+    expect(error.retryable).toBe(true);
+  });
+
+  it.each([
+    ["an empty body", ""],
+    ["a body that is not JSON", "<html>maintenance</html>"],
+    ["a null body", "null"],
+    ["a bare string", '"sent"'],
+    ["an array", "[]"],
+  ])(
+    "reports a sendMessage reply that is %s as unknown (Wave 2 brief: malformed vendor JSON)",
+    async (_name, reply) => {
+      const { adapter } = make({}, () => new Response(reply));
+      await expectFailure(
+        () => adapter.send({ kind: "take_keep_kill", refId: "take-1", text: "x" }),
+        "unknown",
+        "telegram",
+      );
+    },
+  );
+
   it("fails with auth, sending nothing, when the bot token is unset", async () => {
     const { adapter, fetch } = make({ botToken: "" });
     await expectFailure(
@@ -301,6 +329,15 @@ describe("Telegram approval adapter: inbound (Wave 2 brief, W2-B)", () => {
     );
     expect(error.code).toBe("transient");
     expect(error.message).not.toContain(TOKEN);
+  });
+
+  it("reports a getFile reply that carries no file_path as unknown (Wave 2 brief: malformed vendor JSON)", async () => {
+    const { adapter } = make({}, () => Response.json({ ok: true, result: {} }));
+    await expectFailure(
+      () => adapter.parseInbound(message({ voice: { file_id: "file-9" } }), HEADERS),
+      "unknown",
+      "telegram",
+    );
   });
 });
 

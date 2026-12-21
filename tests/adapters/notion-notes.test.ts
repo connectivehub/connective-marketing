@@ -3,7 +3,7 @@ import { NotionSourceAdapter } from "../../src/adapters/providers/notion/source"
 import type { Fetch } from "../../src/adapters/providers/shared/http";
 import { getAdapters } from "../../src/adapters/registry";
 import type { SourceDoc } from "../../src/adapters/source";
-import { adapterErrorFrom, expectFailure, useNoNetwork } from "./support";
+import { adapterErrorFrom, expectFailure, stallingFetch, useNoNetwork } from "./support";
 import { runSourceContract } from "./source.contract";
 
 // Intent: docs/handoff/WAVE-2-BRIEF.md, W2-C. Reply shapes follow Notion's API reference for
@@ -241,6 +241,64 @@ describe("Notion meeting notes source adapter (Wave 2 brief, W2-C)", () => {
 
   it("returns nothing when there are no notes", async () => {
     await expect(adapterOver(vendor([])).listSince(SINCE)).resolves.toEqual([]);
+  });
+
+  it("ends a query that outlives its timeout as a retryable transient error (Wave 2 brief: timeouts)", async () => {
+    const adapter = new NotionSourceAdapter({ token: TOKEN, fetch: stallingFetch(), timeoutMs: 5 });
+    const error = await expectFailure(() => adapter.listSince(SINCE), "transient", "notion_notes");
+    expect(error.retryable).toBe(true);
+  });
+
+  it("stops paging instead of failing raw when the last note's edit time is unreadable (Wave 2 brief: malformed vendor JSON)", async () => {
+    const broken = { ...block(note("a1", SINCE)), last_edited_time: "the day before" };
+    const fetch = vi.fn<Fetch>(async () => Response.json({ results: [broken], has_more: true }));
+    await expectFailure(() => adapterOver(fetch).listSince(SINCE), "unknown", "notion_notes");
+    expect(fetch).toHaveBeenCalledTimes(1);
+  });
+
+  it.each([
+    ["an empty body", ""],
+    ["a null body", "null"],
+    ["a bare string", '"a block"'],
+    ["an object without results", "{}"],
+  ])(
+    "reports a transcript page that is %s as unknown (Wave 2 brief: malformed vendor JSON)",
+    async (_name, reply) => {
+      const rest = vendor([note("a1", SINCE)]);
+      const fetch = vi.fn<Fetch>(async (input, init) =>
+        String(input).includes("/children") ? new Response(reply) : rest(input, init),
+      );
+      await expectFailure(() => adapterOver(fetch).get("a1"), "unknown", "notion_notes");
+    },
+  );
+
+  it("keeps a note whose transcript page is empty (Wave 2 brief: empty lists)", async () => {
+    const fetch = vi.fn<Fetch>(async (input) =>
+      String(input).includes("/children")
+        ? Response.json({ results: [], has_more: false, next_cursor: null })
+        : Response.json(block(note("a1", SINCE))),
+    );
+    await expect(adapterOver(fetch).get("a1")).resolves.toEqual({
+      id: "a1",
+      startedAt: SINCE,
+      title: "Pricing review",
+      transcript: "",
+      offRecord: false,
+    });
+  });
+
+  it("reports a meeting note with no transcript block as unknown (Wave 2 brief: malformed vendor JSON)", async () => {
+    const fetch = vi.fn<Fetch>(async (input) =>
+      String(input).includes("/children")
+        ? Response.json({ results: [paragraph({ id: "l1", text: "We charge by outcome now." })], has_more: false })
+        : Response.json({
+            id: "a1",
+            type: "meeting_notes",
+            created_time: "2026-03-01T00:00:00.000Z",
+            meeting_notes: { title: rich("Pricing review"), status: "notes_ready" },
+          }),
+    );
+    await expectFailure(() => adapterOver(fetch).get("a1"), "unknown", "notion_notes");
   });
 
   it.each([

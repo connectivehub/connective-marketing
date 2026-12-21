@@ -7,7 +7,7 @@ import { GroqLlmAdapter } from "../../src/adapters/providers/groq/llm";
 import { RoutedLlmAdapter } from "../../src/adapters/providers/routed/llm";
 import { getAdapters } from "../../src/adapters/registry";
 import { runLlmContract } from "./llm.contract";
-import { adapterErrorFrom, expectFailure } from "./support";
+import { adapterErrorFrom, expectFailure, stallingFetch } from "./support";
 
 const ANTHROPIC_KEY = "anthropic-test-key";
 const GROQ_KEY = "groq-test-key";
@@ -268,12 +268,51 @@ describe("replies that cannot be used", () => {
   });
 
   it.each([
-    ["anthropic", () => anthropic(() => Response.json({ type: "message" })).adapter],
-    ["groq", () => groq(() => Response.json({ object: "chat.completion", choices: [] })).adapter],
-    ["anthropic", () => anthropic(() => new Response("<html>")).adapter],
-    ["groq", () => groq(() => groqReply("   ")).adapter],
-  ])("reports a malformed %s reply as unknown", async (provider, make) => {
-    await expectFailure(() => make().complete({ tier: "cheap", prompt: "x" }), "unknown", provider);
+    ["anthropic", "a message with no content", () => anthropic(() => Response.json({ type: "message" }))],
+    ["anthropic", "content that is not a list", () => anthropic(() => Response.json({ content: "Keep it." }))],
+    ["anthropic", "a null body", () => anthropic(() => Response.json(null))],
+    ["anthropic", "an array", () => anthropic(() => Response.json([]))],
+    ["anthropic", "an empty body", () => anthropic(() => new Response(""))],
+    ["anthropic", "an HTML page", () => anthropic(() => new Response("<html>"))],
+    ["anthropic", "an empty answer", () => anthropic(() => claude(""))],
+    ["groq", "no choices", () => groq(() => Response.json({ object: "chat.completion", choices: [] }))],
+    ["groq", "choices that are not a list", () => groq(() => Response.json({ choices: "none" }))],
+    ["groq", "null content", () => groq(() => Response.json({ choices: [{ message: { content: null } }] }))],
+    ["groq", "a null body", () => groq(() => Response.json(null))],
+    ["groq", "an empty body", () => groq(() => new Response(""))],
+    ["groq", "a blank answer", () => groq(() => groqReply("   "))],
+  ])("reports a %s reply with %s as unknown", async (provider, _what, make) => {
+    await expectFailure(() => make().adapter.complete({ tier: "cheap", prompt: "x" }), "unknown", provider);
+  });
+
+  it.each([
+    ["anthropic", () => new AnthropicLlmAdapter({ apiKey: ANTHROPIC_KEY, model: OPUS, fetch: stallingFetch(), timeoutMs: 5 })],
+    ["groq", () => new GroqLlmAdapter({ apiKey: GROQ_KEY, model: CHEAP, fetch: stallingFetch(), timeoutMs: 5 })],
+  ])("turns an overlong %s response into a retryable transient error (Wave 2 brief: timeouts)", async (provider, make) => {
+    const error = await expectFailure(
+      () => make().complete({ tier: "cheap", prompt: "x" }),
+      "transient",
+      provider,
+    );
+    expect(error.retryable).toBe(true);
+  });
+
+  it("reports a tier's timeout as that vendor's transient error, having no timeout of its own", async () => {
+    const adapter = new RoutedLlmAdapter({
+      cheap: groq().adapter,
+      judge: new AnthropicLlmAdapter({
+        apiKey: ANTHROPIC_KEY,
+        model: OPUS,
+        fetch: stallingFetch(),
+        timeoutMs: 5,
+      }),
+    });
+    const error = await expectFailure(
+      () => adapter.complete({ tier: "judge", prompt: "x" }),
+      "transient",
+      "anthropic",
+    );
+    expect(error.retryable).toBe(true);
   });
 });
 
