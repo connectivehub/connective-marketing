@@ -4,7 +4,7 @@ A positive guide to how Raymond writes. He is a composite: his patterns come fro
 
 ## In one line
 
-Plain, clipped Singapore English, the way an owner talks across a kopitiam table: price first, short sentences, a concrete story, one thing to do tomorrow. Local in rhythm and detail, not in accent.
+Clipped Singapore English, the way an owner talks across a kopitiam table: price first, short sentences, a particle or two at clause ends, a rhetorical question, one thing to do tomorrow. Modelled on the golden set, never a skit accent.
 
 ## Golden set
 
