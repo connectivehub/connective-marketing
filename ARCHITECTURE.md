@@ -210,9 +210,44 @@ Short answers with one example each work best. Anything Leon marks off the recor
 
 The full spec is in [SPEC.md](SPEC.md), with one file per ticket in [tickets/](tickets/).
 
+## 15. Positioning first
+
+Leon is drafting a mini positioning doc before any content work. It lives at [positioning.md](positioning.md) and outranks the bibles: the judge stage checks every take against it once it's filled. Until then, section 1 is the working positioning.
+
+## 16. Leon's inputs: taste and heat only
+
+Leon's time goes only to the highest-taste, highest-heat decisions. Everything else is the system's job.
+
+- **Weekly takes:** the system brings his spiciest takes from the last week of calls, ranked by heat. He keeps or kills each. If too few pass, the system fills the gap from other sources (older Take Bank entries not yet used, his past posts, interview answers, the news sweep) and marks where each came from. He still approves every one.
+- **News:** for each strong news item, the system runs a tiny interview: it offers the most likely provocative takes Leon could hold, as short options. He picks one, edits it in his own words, or writes his own. Only his edited version enters the Take Bank.
+- **Propagation:** once a take is approved, the produce stage turns it into a version for every identity and channel it fits, following each bible, with no further input from him beyond the weekly batch approval.
+
+## 17. Content history
+
+Every past post is kept in a history archive, so material is never repeated.
+
+- **Import:** past posts from LinkedIn, X, Instagram, Facebook, TikTok, YouTube Shorts and GroundLevel are imported once (exports or APIs), then every new post is added when it publishes.
+- **Check:** before a take reaches Leon, the judge stage compares it with the archive. A take or draft that says the same thing as a past post is flagged with a link to that post. Leon can still keep it as a deliberate repeat, but by default it fails.
+- **Reuse on purpose:** a top past performer can be marked for a planned re-run with a new angle, logged so it isn't re-run again too soon.
+
+## 18. Status API
+
+The dashboard exposes a read-only API so other AI agents (Grok, Capy, Cursor, Claude) can see pipeline progress without Notion access: takes waiting, drafts by status, the scheduled queue and its days of buffer, recent stats, and job runs with errors. It's authenticated by API key, returns no secrets, transcripts or client details, and can't change anything. Details are in SPEC.md.
+
+## 19. Telegram approvals
+
+Leon approves from his phone through a Telegram bot, reusing one of his existing bots ("Celestia" or another; name to confirm). Notion stays the record; the bot is only the surface.
+
+- **Weekly takes:** one message per take with Keep, Kill and Edit buttons. Kill asks for a one-line reason.
+- **News mini-interview:** the item plus 3 to 4 take options as buttons. He taps one, edits it, or replies with his own text or a voice note, which is transcribed and saved in his words.
+- **Batch approval:** a summary of the week's drafts with Approve all and per-draft Reject.
+- **Only Leon's chat counts:** the bot acts only on messages from his own Telegram account, set by ID. Anyone else is ignored.
+
 ## Open questions
 
 - Exact handles for Leon’s X and Connective Labs’ Instagram, Facebook and TikTok.
 - Which old clips have clean solo audio of Leon for the voice clone.
 - English only, or Mandarin posts too, beyond Uncle Raymond’s sign-off.
 - Hours a week Leon can give to approvals.
+- Which existing Telegram bot to reuse for approvals.
+- Where past posts can be exported from for the history archive (LinkedIn and Meta exports, X archive).

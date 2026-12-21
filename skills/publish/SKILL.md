@@ -6,6 +6,8 @@ Puts approved posts in the scheduler. Jobs: `render-assets` (on approval), `publ
 **Outputs:** scheduled post with `scheduler_post_id`; assets saved to Drive.
 **Model:** none.
 
+Batch approval can come from Telegram (Approve all, per-draft Reject) or the approvals page.
+
 ## Steps
 
 1. Render: slide PNGs 1080 x 1350 from [templates/carousel/](../../templates/carousel/); voice MP3 (ElevenLabs); avatar MP4 (HeyGen, Leon's pages only); stock photo with credit (Unsplash or Pexels).

@@ -19,3 +19,7 @@ Score top posts of Singapore and Southeast Asian SME advice accounts by engageme
 ## Retiring an identity
 
 Retire it if engagement stays flat after eight weeks (playbook, ARCHITECTURE.md section 6).
+
+## Status API
+
+Other AI agents read progress from the read-only status API (SPEC.md, "Status API"). Keep what it returns free of secrets, transcripts and client names.

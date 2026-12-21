@@ -6,6 +6,10 @@ Turns kept takes into drafts for each identity and platform. Job: `produce-draft
 **Outputs:** one Draft per identity and platform, under each platform's length limit.
 **Model:** cheap for posts and slide text; Opus for video scripts (in the weekly session).
 
+## Propagate
+
+One approved take becomes a version for every identity and channel it fits, each written to that identity's bible and platform. Leon gives no input here beyond the weekly batch approval. Check each draft against the history archive before saving.
+
 ## Pick the identity, then open its folder
 
 | Identity | Folder | Accounts | Format |

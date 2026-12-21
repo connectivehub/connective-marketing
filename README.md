@@ -8,7 +8,7 @@ Copied from the claude.ai Doc "Connective Labs Marketing Architecture" on 21 Dec
 
 ## If you're an AI agent, start here
 
-1. Read [ARCHITECTURE.md](ARCHITECTURE.md) for the why and the rules.
+1. Read [ARCHITECTURE.md](ARCHITECTURE.md) for the why and the rules, and [ROADMAP.md](ROADMAP.md) for what comes next.
 2. Open [skills/router.md](skills/router.md). It sends each job to one stage skill, which may send you one level deeper. Load only what the job needs.
 3. To build code, read [SPEC.md](SPEC.md), then pick a ticket from [tickets/](tickets/) whose "Needs" are done. One ticket per session.
 
@@ -23,9 +23,11 @@ Copied from the claude.ai Doc "Connective Labs Marketing Architecture" on 21 Dec
 ## Layout
 
 ```
-ARCHITECTURE.md      the plan (14 sections)
+ARCHITECTURE.md      the plan (19 sections)
+ROADMAP.md           phases 0 to 4 with tickets and exit criteria
+positioning.md       empty slot: Leon's mini positioning doc
 SPEC.md              build spec: stack, jobs, schemas, env names, approval flow, tests
-tickets/             T01 to T17, one file each
+tickets/             T01 to T22, one file each
 skills/router.md     entry point to the nested skill tree
 skills/<stage>/      capture, mine, judge, produce, publish, learn (each has SKILL.md)
 skills/produce/<identity>/   bible.md plus voice, look and format files
@@ -40,6 +42,10 @@ demo/                demo week of drafts from one call
 
 Notion is the brain (Take Bank, calendar, approvals, stats). Google Drive holds media. GitHub holds code and skills.
 
+## Leon's role
+
+Taste and heat only: keep or kill the week's spiciest takes, and pick or edit news takes, from Telegram. The system fills, propagates and schedules the rest, and checks every draft against past posts so nothing repeats.
+
 ## Rules that never bend
 
 - Leon approves every post. No setting skips approval.
@@ -51,7 +57,9 @@ Notion is the brain (Take Bank, calendar, approvals, stats). Google Drive holds 
 
 ## Not built yet
 
-- All 17 tickets in SPEC.md.
+- All 22 tickets in SPEC.md.
+- Positioning (Leon is drafting it).
+- Which existing Telegram bot to reuse for approvals.
 - Leon's profile (waiting on his answers).
 - Accounts: Kopi and Cashflow Instagram, Threads and Facebook page; X Premium; HeyGen; ElevenLabs; Buffer.
 - Confirm Granola API and Buffer API access before T04 and T15.

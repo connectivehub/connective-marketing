@@ -2,7 +2,7 @@
 
 Decides which takes are worth Leon's time. Job: `judge-week` (Sunday 20:00 SGT). One Opus session a week, together with final video scripts.
 
-**Inputs:** fresh takes; [profile/leon.md](../../profile/leon.md); the character bibles under [produce/](../produce/).
+**Inputs:** last week's fresh takes; [positioning.md](../../positioning.md); the history archive; [profile/leon.md](../../profile/leon.md); the character bibles under [produce/](../produce/).
 **Outputs:** heat score 0 to 10, pass or fail, one-line reason; a shortlist in the Notion approvals view.
 **Model:** Opus. Prompt: [prompts/heat-check.md](../../prompts/heat-check.md).
 
@@ -10,7 +10,17 @@ Decides which takes are worth Leon's time. Job: `judge-week` (Sunday 20:00 SGT).
 
 1. **Heat check:** passes only with a real Singapore detail plus a stance someone could disagree with.
 2. **Profile check:** fails anything that clashes with `profile/leon.md` (values, no-go topics, voice). While the profile is empty, use Leon's draft column in the bible and flag it.
-3. **Bible check:** a draft that breaks a "never says" line or argues against a hard opinion of its identity is sent back.
+3. **Repeat check:** compare against the history archive and used takes. Same point as a past post → fail with a link to that post, unless Leon marks it a planned re-run with a new angle.
+4. **Positioning check:** once positioning.md is filled, fail takes that pull against it.
+5. **Bible check:** a draft that breaks a "never says" line or argues against a hard opinion of its identity is sent back.
+
+## Shortlist size
+
+Rank passing takes by heat and show Leon the spiciest first. If fewer pass than the week needs, top up from other sources (unused older takes, past top posts for a planned re-run, interview answers, news-interview answers) and label each with its source. He approves every one.
+
+## Where Leon decides
+
+In Telegram (Keep, Kill, Edit buttons) or the Notion approvals view. Both write the same fields. Only messages from Leon's own chat ID count.
 
 ## After Leon decides
 

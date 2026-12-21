@@ -24,6 +24,9 @@ templates/carousel/      HTML slide template + slots
 jobs/                    one file per job below
 lib/                     llm, notion, sources, news, elevenlabs, heygen, drive, stock, scheduler, guardrails
 app/approvals/           approvals page
+app/api/status/          read-only status API (T21)
+app/api/telegram/        Telegram webhook for approvals (T22)
+positioning.md           Leon's positioning, filled by him
 tests/                   one test file per job
 vercel.json              cron schedules
 .env.example             variable names only
@@ -37,8 +40,10 @@ Vercel Cron runs in UTC; Singapore is UTC+8. Every job route checks `CRON_SECRET
 | --- | --- | --- | --- | --- |
 | capture-sources | Daily 23:00 SGT (cron `0 15 * * *`) | Meeting notes since last run (Granola or Notion meeting notes) | Source records in Notion | None |
 | news-sweep | Daily 07:00 SGT (`0 23 * * *`) | News search results | 3 to 5 take prompts in Notion | Cheap |
+| history-import | Once, then after each publish | Past post exports; newly posted drafts | HistoryPost records | Cheap (embeddings or summary for matching) |
+| news-interview | After news-sweep | Top news items | For each item, 3 to 4 provocative take options for Leon to pick and edit | Cheap; Opus if heat is weak |
 | mine-takes | Daily 23:30 SGT (`30 15 * * *`) | New sources, Leon’s answers to prompts | Take Bank entries, status fresh | Cheap |
-| judge-week | Sunday 20:00 SGT (`0 12 * * 0`) | Fresh takes, profile, bibles | Heat score, pass or fail, reason | Opus |
+| judge-week | Sunday 20:00 SGT (`0 12 * * 0`) | Last week's fresh takes, profile, bibles, positioning, history archive | Ranked shortlist with heat score, pass or fail, reason, repeat flag; filled from other sources if under the weekly target | Opus |
 | produce-drafts | When Leon marks a take Keep | Kept take, identity bible | One draft per identity and platform | Cheap; Opus for video scripts |
 | render-assets | When a draft is approved | Draft | Slide PNGs, voice MP3, avatar MP4, stock photo, saved to Drive | None (APIs) |
 | publish-queue | After render-assets succeeds | Approved draft and assets | Scheduled post in the scheduler | None |
@@ -69,6 +74,13 @@ Asset {
 StatsRecord {
   id, draft_id, platform, captured_at, impressions, reach, likes, comments, shares, saves, dm_shares?, followers
 }
+HistoryPost {
+  id, identity, platform, posted_at, url, text, summary, topic, take_id?, metrics?,
+  rerun_of? (HistoryPost id), source: import | published
+}
+NewsPrompt {
+  id, news_url, headline, options [string] (3-4 provocative takes), leon_choice?, leon_edit?, status: open | answered | skipped
+}
 CharacterBible {
   identity, want, obstacle, tactics [], pet_peeves [], hard_opinions [], contradiction,
   signature_phrases [], never_says [], voice_id?, look?
@@ -91,14 +103,32 @@ Names only. Values live in Vercel’s environment settings, never in the repo.
 | Google Drive | GOOGLE\_SERVICE\_ACCOUNT\_JSON, DRIVE\_MEDIA\_FOLDER\_ID | Media only |
 | Stock photos | UNSPLASH\_ACCESS\_KEY, PEXELS\_API\_KEY | Keep photographer credit |
 | Jobs and alerts | CRON\_SECRET, ALERT\_WEBHOOK\_URL |  |
+| Telegram approvals | TELEGRAM\_BOT\_TOKEN, TELEGRAM\_WEBHOOK\_SECRET, TELEGRAM\_LEON\_CHAT\_ID, SPEECH\_TO\_TEXT\_API\_KEY | Reuse an existing bot of Leon’s (TODO: which one) |
+| History and status API | NOTION\_HISTORY\_DB, NOTION\_NEWS\_PROMPTS\_DB, STATUS\_API\_KEYS | Comma-separated read-only keys, one per agent, so a key can be revoked alone |
+
+## Status API (read-only)
+
+For other AI agents to see progress. All routes are GET, require `Authorization: Bearer <key>` matching one of `STATUS_API_KEYS`, and return JSON. No route writes anything.
+
+| Route | Returns |
+| --- | --- |
+| `/api/status` | Counts: takes fresh, kept, killed this week; drafts by status; days of scheduled buffer; last run time and result of each job |
+| `/api/status/takes?status=` | Take Bank entries: id, topic, stance, heat, status, date (no source transcript) |
+| `/api/status/drafts?status=&identity=` | Drafts: id, identity, platform, format, status, scheduled_for |
+| `/api/status/queue` | Scheduled posts for the next 14 days, with gaps flagged |
+| `/api/status/stats?since=` | StatsRecord summaries per account |
+| `/api/status/history?q=` | Past posts matching a topic, to check before writing |
+
+Never returned: secrets, full transcripts, source meeting content, client names, Leon's killed-take reasons. Rate limited per key. Every call is logged with the key's label.
 
 ## Approval flow
 
-1. judge-week puts the week’s passing takes in a Notion view. Leon marks each Keep or Kill, with a reason for a kill.
+1. judge-week puts the week’s spiciest passing takes in a Notion view, topped up from other sources if too few. Leon’s only inputs are this keep-or-kill and editing news interview answers. Leon marks each Keep or Kill, with a reason for a kill.
 2. produce-drafts writes drafts for kept takes. Leon approves the batch in one weekly sitting.
 3. publish-queue only accepts drafts with status approved and approved\_by set. There is no setting or flag that skips approval.
 4. A kill reason becomes a suggested line for `profile/leon.md`, added only when Leon confirms it.
 5. Replies on X are drafted, never sent: Leon posts them himself.
+6. Steps 1, 2 and the news interview can be done in Telegram (T22). The bot writes the same Notion fields as the approvals page and acts only on messages from `TELEGRAM_LEON_CHAT_ID`.
 
 ## Error handling
 
@@ -123,6 +153,10 @@ Names only. Values live in Vercel’s environment settings, never in the repo.
 | guardrails | A draft with a blocklisted client name is blocked |
 | stats-pull | Writes one record per post per day, no duplicates |
 | weekly-report | A queue under 14 days shows a flag |
+| history-import | A draft that repeats a past post is flagged with that post’s link |
+| news-interview | Each item gets 3 to 4 options; only Leon’s chosen or edited text reaches the Take Bank |
+| telegram | A Keep tap sets the take to kept; a message from any other chat ID changes nothing; a voice note is saved as text in the Take Bank |
+| status API | No key or a wrong key gets 401; a valid key gets data; no route accepts POST, PUT or DELETE; responses hold no blocklisted client name |
 
 ## Tickets
 
@@ -147,6 +181,11 @@ Each ticket fits one agent session (Capy, Grok, Cursor or Claude Code) and has i
 | T15 | publish-queue job | T7, T13, T14 | Its acceptance test passes |
 | T16 | stats-pull job | T15 | Its acceptance test passes |
 | T17 | weekly-report job | T16 | Its acceptance test passes |
+| T18 | history-import job and HistoryPost database | T2 | Its acceptance test passes |
+| T19 | Repeat check in judge-week and produce-drafts | T8, T18 | A repeat take fails with a link to the past post unless Leon marks it a re-run |
+| T20 | news-interview job and Notion prompt view | T5 | Its acceptance test passes |
+| T21 | Read-only status API | T2, T14 | Its acceptance test passes |
+| T22 | Telegram approvals bot: takes, news interview, batch approval, voice notes | T14, T20 | Its acceptance test passes |
 
 ## Reuse from old projects
 
