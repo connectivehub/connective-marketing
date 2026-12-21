@@ -23,6 +23,7 @@ export class FakePublisherAdapter extends FakeBase implements PublisherAdapter {
   readonly name = FAKE_PROVIDER;
   private readonly results = new Map<string, PublishResult>();
   private readonly posts = new Map<string, ScheduledPost>();
+  private nextPostNumber = 0;
 
   capabilities(): Record<Platform, { autoPublish: boolean; notes?: string }> {
     this.enter("capabilities");
@@ -38,6 +39,7 @@ export class FakePublisherAdapter extends FakeBase implements PublisherAdapter {
   // The same idempotencyKey returns the result it got the first time, with the same providerPostId.
   async schedule(req: PublishRequest): Promise<PublishResult> {
     this.enter("schedule", req);
+    if (req.idempotencyKey.trim() === "") throw invalidInput("idempotencyKey is empty");
     const seen = this.results.get(req.idempotencyKey);
     if (seen) return seen;
     if (req.text.trim() === "" && req.media.length === 0) {
@@ -52,7 +54,8 @@ export class FakePublisherAdapter extends FakeBase implements PublisherAdapter {
         handoff: { text: req.text, media: req.media },
       };
     } else {
-      const providerPostId = `fake-post-${this.posts.size + 1}`;
+      this.nextPostNumber += 1;
+      const providerPostId = `fake-post-${this.nextPostNumber}`;
       this.posts.set(providerPostId, {
         channelId: req.channelId,
         idempotencyKey: req.idempotencyKey,

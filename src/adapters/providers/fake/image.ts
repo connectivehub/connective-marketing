@@ -9,9 +9,16 @@ export class FakeImageAdapter extends FakeBase implements ImageAdapter {
     if (!Number.isInteger(req.width) || req.width <= 0 || !Number.isInteger(req.height) || req.height <= 0) {
       throw invalidInput(`size ${req.width}x${req.height} is not a positive whole number`);
     }
+    if (req.kind === "stock" && (req.query ?? "").trim() === "") throw invalidInput("stock image needs a query");
+    if (req.kind === "generated" && (req.prompt ?? "").trim() === "") {
+      throw invalidInput("generated image needs a prompt");
+    }
+    if (req.kind === "carousel_slide" && (req.template ?? "").trim() === "") {
+      throw invalidInput("carousel slide needs a template");
+    }
     return {
       media: {
-        url: `memory://image/${this.calls.length}.png`,
+        url: `memory://image/${slugFor(req)}.png`,
         mime: "image/png",
         kind: "image",
       },
@@ -20,4 +27,13 @@ export class FakeImageAdapter extends FakeBase implements ImageAdapter {
       provider: FAKE_PROVIDER,
     };
   }
+}
+
+// The url depends on the request only, so the same request always names the same asset.
+function slugFor(req: ImageRequest): string {
+  const subject = req.template ?? req.query ?? req.prompt ?? "media";
+  return `${req.kind}-${subject}-${req.width}x${req.height}`
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
 }

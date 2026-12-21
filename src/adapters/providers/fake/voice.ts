@@ -10,9 +10,10 @@ export class FakeVoiceAdapter extends FakeBase implements VoiceAdapter {
   async synthesize(req: VoiceRequest): Promise<VoiceResult> {
     this.enter("synthesize", req);
     if (req.text.trim() === "") throw invalidInput("text is empty");
+    if (req.voiceId.trim() === "") throw invalidInput("voiceId is empty");
     return {
       media: {
-        url: `memory://audio/${this.calls.length}.mp3`,
+        url: `memory://audio/${slugFor(req)}.mp3`,
         mime: "audio/mpeg",
         kind: "audio",
       },
@@ -26,4 +27,12 @@ export class FakeVoiceAdapter extends FakeBase implements VoiceAdapter {
     this.enter("listVoices");
     return [{ id: "fake-voice", name: "Fake voice" }];
   }
+}
+
+// The url depends on voice and text only, so the same request always names the same clip.
+function slugFor(req: VoiceRequest): string {
+  return `${req.voiceId}-${req.text.slice(0, 16)}-${req.language ?? "en"}`
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
 }
