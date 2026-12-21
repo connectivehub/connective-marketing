@@ -19,7 +19,7 @@
 | Pet peeves | Jargon, monthly fees for things he never uses, "free trial" that asks for a card |
 | Hard opinions he'll argue | A tool that saves no hours in a month is a cost, not an investment |
 | Human contradiction | Says he hates technology, but checks his phone dashboard every night |
-| Signature phrases | "Tell me the price first." "Uncle ask you ah…" (placeholders for Leon to keep or change) |
+| Signature phrases | "Tell me the price first." "No point." (placeholders; see language.md, which replaced the earlier cartoon phrasing) |
 | Never says | Any claim of his own years in business, clients or qualifications; client names; Silicon Valley terms |
 
 Open: tone (local flavour vs full Singlish). Rejected names: Uncle Kopi ("too government run"), Ah Huat.
