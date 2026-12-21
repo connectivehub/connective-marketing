@@ -1,0 +1,41 @@
+<!doctype html>
+<!--
+  Carousel slide template (Kopi and Cashflow / Uncle Raymond by default).
+  One slide per render at 1080 x 1350. The render script (ticket T09) fills the
+  {{slots}} from a Draft's slides[] and screenshots each slide to PNG.
+  Slots: {{heading}} {{text}} {{photo_url}} {{photo_credit}} {{slide_no}} {{slide_total}} {{character_url}} {{signoff}}
+  Colours are placeholders: this page has its own look, not Connective Labs branding.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  :root { --bg:#f6efe3; --ink:#2b2118; --accent:#b5562b; --muted:#7a6a5c; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { width:1080px; height:1350px; background:var(--bg); color:var(--ink);
+         font-family:"Inter","Helvetica Neue",Arial,sans-serif; }
+  .slide { position:relative; width:1080px; height:1350px; padding:96px 88px; display:flex; flex-direction:column; }
+  .photo { width:100%; height:620px; border-radius:24px; background:#ddd center/cover no-repeat;
+           background-image:url("{{photo_url}}"); }
+  .photo:empty[data-none] { display:none; }
+  h1 { margin-top:64px; font-size:64px; line-height:1.15; font-weight:800; }
+  p  { margin-top:32px; font-size:44px; line-height:1.35; }
+  .credit { position:absolute; left:88px; bottom:56px; font-size:22px; color:var(--muted); }
+  .count  { position:absolute; right:88px; top:48px; font-size:26px; color:var(--muted); }
+  .character { position:absolute; right:64px; bottom:64px; width:200px; height:200px;
+               background:url("{{character_url}}") center/contain no-repeat; }
+  .signoff { margin-top:auto; font-size:36px; font-weight:700; color:var(--accent); }
+</style>
+</head>
+<body>
+  <section class="slide">
+    <div class="count">{{slide_no}}/{{slide_total}}</div>
+    <div class="photo"></div>
+    <h1>{{heading}}</h1>
+    <p>{{text}}</p>
+    <div class="signoff">{{signoff}}</div>
+    <div class="credit">{{photo_credit}}</div>
+    <div class="character" aria-label="Uncle Raymond, cartoon character"></div>
+  </section>
+</body>
+</html>
