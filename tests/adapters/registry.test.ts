@@ -60,7 +60,7 @@ const UNBUILT: { envVar: string; provider: string; call: (adapters: Adapters) =>
   },
   {
     envVar: "VOICE_PROVIDER",
-    provider: "elevenlabs",
+    provider: "fish",
     call: (a) => a.voice.synthesize({ text: "hello", voiceId: "voice-a", persona: "leon" }),
   },
   {
