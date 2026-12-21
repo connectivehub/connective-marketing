@@ -50,7 +50,6 @@ const SLOT_CALLS: { envVar: string; call: (adapters: Adapters) => Promise<unknow
 ];
 
 const UNBUILT: { envVar: string; provider: string; call: (adapters: Adapters) => Promise<unknown> }[] = [
-  { envVar: "SOURCE_PROVIDER", provider: "granola", call: (a) => a.source.listSince("2026-01-01T00:00:00.000Z") },
   { envVar: "RESEARCH_PROVIDER", provider: "rss", call: (a) => a.research.search({ query: "anything" }) },
   { envVar: "LLM_PROVIDER", provider: "openrouter", call: (a) => a.llm.complete({ tier: "cheap", prompt: "hi" }) },
   {
@@ -152,6 +151,14 @@ describe("adapter registry (T01b: registry table)", () => {
       "buffer",
     );
   });
+
+  it.each(["granola", "notion_notes"])(
+    "builds SOURCE_PROVIDER=%s even with no key, failing with auth instead of using the fake (W2-C: both providers resolve from the registry)",
+    async (provider) => {
+      const adapters = getAdapters({ SOURCE_PROVIDER: provider });
+      await expectFailure(() => adapters.source.listSince("2026-01-01T00:00:00.000Z"), "auth", provider);
+    },
+  );
 
   it.each(UNBUILT)(
     "a real $provider for $envVar is not built yet and fails with unsupported (T01b: unsupported stub)",

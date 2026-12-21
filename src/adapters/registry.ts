@@ -21,6 +21,8 @@ import { RoutedLlmAdapter } from "./providers/routed/llm";
 import { FakePublisherAdapter } from "./providers/fake/publisher";
 import { FakeResearchAdapter } from "./providers/fake/research";
 import { FakeSourceAdapter } from "./providers/fake/source";
+import { GranolaSourceAdapter } from "./providers/granola/source";
+import { NotionSourceAdapter } from "./providers/notion/source";
 import { FakeTranscriptionAdapter } from "./providers/fake/transcription";
 import { FakeVideoAdapter } from "./providers/fake/video";
 import { FakeVoiceAdapter } from "./providers/fake/voice";
@@ -112,12 +114,18 @@ function llmFrom(provider: string, env: Env): LlmAdapter {
   return unsupportedLlm(provider);
 }
 
+function sourceFrom(provider: string, env: Env): SourceAdapter {
+  if (provider === "granola") return new GranolaSourceAdapter({ apiKey: env.GRANOLA_API_KEY });
+  if (provider === "notion_notes") return new NotionSourceAdapter({ token: env.NOTION_TOKEN });
+  return unsupportedSource(provider);
+}
+
 export function getAdapters(env: Env = process.env): Adapters {
   return {
     source: pick<SourceAdapter>(
       providerFor(env, "SOURCE_PROVIDER"),
       () => new FakeSourceAdapter(),
-      unsupportedSource,
+      (provider) => sourceFrom(provider, env),
     ),
     research: pick<ResearchAdapter>(
       providerFor(env, "RESEARCH_PROVIDER"),
