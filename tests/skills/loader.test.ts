@@ -237,6 +237,18 @@ describe("skill loader: front matter in a folder the test owns", () => {
     expect(() => createSkillLoader({ root })).toThrow(/no skills folder at .*skills/);
   });
 
+  it("lists the bible before a persona file whose name sorts ahead of it", () => {
+    const root = tempRepo({
+      "skills/produce/SKILL.md": "# Produce\n",
+      "skills/produce/leon/avatar.md": "# Avatar\n",
+      "skills/produce/leon/bible.md": "# Bible\n",
+    });
+    expect(paths(createSkillLoader({ root }).resolve("produce", "leon").files)).toEqual([
+      "skills/produce/leon/bible.md",
+      "skills/produce/leon/avatar.md",
+    ]);
+  });
+
   it("reads the tree the given root points at, so a test or deployed app can supply its own", () => {
     const root = tempRepo({
       "skills/publish/SKILL.md": "# Custom publish\n",
