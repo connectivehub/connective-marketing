@@ -1,34 +1,24 @@
 // Renders one Draft's slides[] through templates/carousel/index.html to PNG
-// (T09). Chromium is the renderer; assets leave through an injected store, so
-// nothing here writes to Drive or knows about a vendor.
+// (T09). Chromium is the renderer; assets leave through the injected asset
+// store, so nothing here writes to Drive or knows about a vendor.
 
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { chromium } from "playwright";
+import type { AssetStoreAdapter } from "../../src/adapters/asset-store";
+import type { MediaRef } from "../../src/adapters/types";
 import { readPngSize, SLIDE_HEIGHT, SLIDE_WIDTH } from "./png";
-import { safeUrl, slideHtml, type CarouselDraft } from "./template";
+import { photoUrl, slideHtml, type CarouselDraft } from "./template";
 
 export { SLIDE_HEIGHT, SLIDE_WIDTH };
-export type { CarouselDraft, SlideContent } from "./template";
+export type { CarouselDraft, CarouselSlide } from "./template";
 
-// The AssetStoreAdapter.put shape from tickets/T01b-adapters.md.
-export interface StoredAsset {
-  url: string;
-  mime: string;
-  kind: "image" | "video" | "audio";
-  bytes?: number;
-}
-
-export interface CarouselAssetStore {
-  put(assetPath: string, data: Uint8Array, mime: string): Promise<StoredAsset>;
-}
+export type CarouselAssetStore = Pick<AssetStoreAdapter, "put">;
 
 export interface RenderedSlide {
   slide: number;
   path: string;
-  url: string;
-  mime: string;
-  bytes: number;
+  ref: MediaRef;
   width: number;
   height: number;
   text: string;
@@ -63,23 +53,36 @@ export async function renderCarousel(
       deviceScaleFactor: 1,
     });
     // T09: the renderer makes no network request. Whatever the page asks for,
-    // it never leaves the machine, so a stock-photo URL cannot leak a call.
+    // it never leaves the machine.
     await page.route("**/*", (route) => route.abort());
 
     for (const [index, slide] of slides.entries()) {
-      const photoUrl = safeUrl(slide.photo_url);
+      const slideNumber = index + 1;
+      const inlinePhoto = photoUrl(slide, slideNumber);
       await page.setContent(slideHtml(template, slide, index, slides.length), { waitUntil: "load" });
       await page.evaluate((hidePhoto) => {
         const photo = document.querySelector(".photo");
         if (hidePhoto && photo) photo.setAttribute("data-none", "");
-      }, photoUrl === "");
+      }, inlinePhoto === "");
+
+      const measured = await page.evaluate(() => {
+        const element = document.querySelector(".slide");
+        if (!element) return null;
+        return { width: element.scrollWidth, height: element.scrollHeight };
+      });
+      if (!measured) throw new Error("carousel template has no .slide element");
+      if (measured.width > SLIDE_WIDTH || measured.height > SLIDE_HEIGHT) {
+        throw new Error(
+          `slide ${slideNumber} does not fit ${SLIDE_WIDTH}x${SLIDE_HEIGHT}: content needs ${measured.width}x${measured.height}, so shorten the text`,
+        );
+      }
 
       const element = await page.$(".slide");
       if (!element) throw new Error("carousel template has no .slide element");
       const png = new Uint8Array(await element.screenshot({ type: "png" }));
       const { width, height } = readPngSize(png);
       if (width !== SLIDE_WIDTH || height !== SLIDE_HEIGHT) {
-        throw new Error(`slide ${index + 1} rendered at ${width}x${height}, expected ${SLIDE_WIDTH}x${SLIDE_HEIGHT}`);
+        throw new Error(`slide ${slideNumber} rendered at ${width}x${height}, expected ${SLIDE_WIDTH}x${SLIDE_HEIGHT}`);
       }
 
       const snapshot = await page.evaluate(() => {
@@ -91,14 +94,12 @@ export async function renderCarousel(
         };
       });
 
-      const assetPath = `${keyPrefix ? `${keyPrefix}/` : ""}slide-${String(index + 1).padStart(2, "0")}.png`;
-      const stored = await options.store.put(assetPath, png, "image/png");
+      const assetPath = `${keyPrefix ? `${keyPrefix}/` : ""}slide-${String(slideNumber).padStart(2, "0")}.png`;
+      const ref = await options.store.put(assetPath, png, "image/png");
       rendered.push({
-        slide: index + 1,
+        slide: slideNumber,
         path: assetPath,
-        url: stored.url,
-        mime: stored.mime,
-        bytes: png.byteLength,
+        ref,
         width,
         height,
         text: snapshot.text,

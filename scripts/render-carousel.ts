@@ -7,8 +7,8 @@ import { renderCarousel, type CarouselAssetStore, type CarouselDraft } from "../
 const OUT_DIR = path.resolve("renders");
 const SAMPLE_DRAFT = path.resolve("templates", "carousel", "sample-draft.json");
 
-// The store the renderer gets here writes to disk; later tickets plug the same
-// shape into AssetStoreAdapter.
+// The store the renderer gets here writes to disk; the pipeline plugs the real
+// AssetStoreAdapter into the same shape.
 const diskStore: CarouselAssetStore = {
   async put(assetPath, data, mime) {
     const file = path.join(OUT_DIR, assetPath);
@@ -22,6 +22,6 @@ const draft = JSON.parse(await readFile(SAMPLE_DRAFT, "utf8")) as CarouselDraft;
 const slides = await renderCarousel(draft, { store: diskStore });
 
 for (const slide of slides) {
-  console.log(`${slide.path}  ${slide.width}x${slide.height}  ${slide.bytes} bytes`);
+  console.log(`${slide.path}  ${slide.width}x${slide.height}  ${slide.ref.bytes} bytes`);
 }
 console.log(`rendered ${slides.length} slide(s) into ${OUT_DIR}`);

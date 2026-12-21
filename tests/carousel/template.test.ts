@@ -1,17 +1,28 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { escapeHtml, fillSlots, safeUrl, slideHtml, slideSlots } from "../../lib/carousel/template";
+import {
+  escapeHtml,
+  fillSlots,
+  photoUrl,
+  slideHtml,
+  slideSlots,
+  type CarouselSlide,
+} from "../../lib/carousel/template";
 
 const TEMPLATE = path.join(process.cwd(), "templates", "carousel", "index.html");
 
-async function template(): Promise<string> {
+function template(): Promise<string> {
   return readFile(TEMPLATE, "utf8");
+}
+
+function slide(overrides: Partial<CarouselSlide> & { text: string }): CarouselSlide {
+  return { heading: "", photo_query: "", ...overrides };
 }
 
 describe("carousel template slots (T09: fill every template slot from the draft)", () => {
   it("fills all eight slots and leaves no {{token}} behind", async () => {
-    const html = slideHtml(await template(), { heading: "Heading", text: "Body" }, 0, 6);
+    const html = slideHtml(await template(), slide({ heading: "Heading", text: "Body" }), 0, 6);
     expect(html).not.toContain("{{");
     expect(html).toContain("<h1>Heading</h1>");
     expect(html).toContain("<p>Body</p>");
@@ -19,22 +30,28 @@ describe("carousel template slots (T09: fill every template slot from the draft)
   });
 
   it("throws instead of shipping a template slot it has no value for", async () => {
-    const slots = slideSlots({ text: "Body" }, 1, 6);
+    const slots = slideSlots(slide({ text: "Body" }), 1, 6);
     expect(() => fillSlots('<p>{{text}}</p><span>{{caption}}</span>', slots)).toThrow(
       "carousel template has a slot the renderer cannot fill: {{caption}}",
     );
+  });
+
+  it("fills in one pass, so braces inside slide copy stay literal", () => {
+    const slots = slideSlots(slide({ text: "Ask {{anything}} and end with {{signoff}}" }), 2, 6);
+    const html = fillSlots("<p>{{text}}</p><b>{{signoff}}</b>", slots);
+    expect(html).toBe("<p>Ask {{anything}} and end with {{signoff}}</p><b></b>");
   });
 });
 
 describe("carousel slot escaping (T09: HTML-escape slot values)", () => {
   it("escapes markup and quotes in every text slot", () => {
     const slots = slideSlots(
-      {
+      slide({
         heading: '<script>alert("x")</script>',
         text: "Tom & Jerry's <b>bold</b>",
         photo_credit: 'Photo: "A" & B',
         signoff: "TK <Ong>",
-      },
+      }),
       1,
       6,
     );
@@ -50,26 +67,28 @@ describe("carousel slot escaping (T09: HTML-escape slot values)", () => {
   });
 });
 
-describe("carousel photo URL hardening (T09: no network, no CSS breakout)", () => {
-  it("keeps an http(s) or data URL so the photo block can paint", () => {
-    expect(safeUrl("https://images.example.test/shop.jpg?w=1080&h=1350")).toBe(
-      "https://images.example.test/shop.jpg?w=1080&h=1350",
-    );
-    expect(safeUrl("data:image/png;base64,iVBORw0KGgo=")).toBe("data:image/png;base64,iVBORw0KGgo=");
+describe("carousel photo URL rule (T09: no network until the stock picker lands)", () => {
+  it("keeps an inline data:image URL so the photo block can paint", () => {
+    const url = "data:image/png;base64,iVBORw0KGgo=";
+    expect(photoUrl(slide({ text: "Body", photo_url: url }), 1)).toBe(url);
+    expect(photoUrl(slide({ text: "Body" }), 1)).toBe("");
   });
 
-  it("drops a URL that would close the url() or the style block", () => {
-    expect(safeUrl('"); background:red; /*')).toBe("");
-    expect(safeUrl('https://images.example.test/x.png");}body{background:red}')).toBe("");
-    expect(safeUrl("</style><script>alert(1)</script>")).toBe("");
-    expect(safeUrl("javascript:alert(1)")).toBe("");
-    expect(safeUrl("file:///C:/secrets.png")).toBe("");
-    expect(safeUrl("")).toBe("");
-    expect(safeUrl(undefined)).toBe("");
+  it("refuses a remote photo URL and names the slide", () => {
+    const remote = slide({ text: "Body", photo_url: "https://images.example.test/shop.jpg" });
+    expect(() => photoUrl(remote, 3)).toThrow(
+      'slide 3: photo_url must be an inline "data:image/…" URL until the stock photo picker lands (T10)',
+    );
+  });
+
+  it("refuses a data: URL whose characters would close url() or the style block", () => {
+    for (const bad of ['data:image/png;base64,AA");}body{background:red}', "data:text/html,<h1>x</h1>"]) {
+      expect(() => photoUrl(slide({ text: "Body", photo_url: bad }), 1)).toThrow("photo_url must be an inline");
+    }
   });
 
   it("leaves the character slot empty: no character drawing exists yet", async () => {
-    const html = slideHtml(await template(), { text: "Body" }, 0, 6);
+    const html = slideHtml(await template(), slide({ text: "Body" }), 0, 6);
     expect(html).toContain('background:url("") center/contain no-repeat');
   });
 });
