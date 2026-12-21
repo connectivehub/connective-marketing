@@ -8,7 +8,8 @@ import {
   EM_DASH,
   PLATFORM_CHAR_LIMITS,
   POLICY_KEYWORDS,
-  TK_ONG_FICTION_PATTERN,
+  TK_ONG_FICTION_NEGATION,
+  TK_ONG_FICTION_STATEMENT,
   TK_ONG_REAL_CLAIM_PATTERNS,
   type GuardrailConfig,
 } from "./config.ts";
@@ -142,8 +143,17 @@ export function checkAiLabel(
   };
 }
 
+const BIO_CLAUSE_BREAK = /[.!?;\n]+/;
+
+function statesHeIsFictional(clause: string): boolean {
+  const statement = TK_ONG_FICTION_STATEMENT.exec(clause);
+  if (statement === null) return false;
+  // "not fictional" reads as a denial, so only the words before it count.
+  return !TK_ONG_FICTION_NEGATION.test(clause.slice(0, statement.index));
+}
+
 export function checkTkOngBio(bio: string): CheckResult {
-  if (TK_ONG_FICTION_PATTERN.test(bio)) {
+  if (bio.split(BIO_CLAUSE_BREAK).some(statesHeIsFictional)) {
     return { check: "tk_ong_bio", pass: true, reason: "The bio says the character is fictional." };
   }
   return {
