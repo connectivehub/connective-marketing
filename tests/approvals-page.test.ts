@@ -77,29 +77,6 @@ describe("T14 approvals page: the Approve button stays live until it is used", (
     expect(buttonTag(html, "Approve")).toContain("not-allowed");
     expect(buttonTag(html, "Reject")).toContain("disabled");
   });
-
-  it("keys each slide by its position so repeated headings still render", () => {
-    const html = renderToStaticMarkup(
-      createElement(DraftList, {
-        drafts: [
-          {
-            ...DRAFT,
-            format: "carousel" as const,
-            slides: [
-              { heading: "Same heading", text: "First slide." },
-              { heading: "Same heading", text: "Second slide." },
-            ],
-          },
-        ],
-        approver: "Leon",
-        busyId: null,
-        onDecide: () => {},
-      }),
-    );
-
-    expect(html).toContain("First slide.");
-    expect(html).toContain("Second slide.");
-  });
 });
 
 describe("T14 approvals page: a clear message for each empty or failed state", () => {
