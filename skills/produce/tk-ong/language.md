@@ -52,6 +52,15 @@ Chosen by Leon on 21 Dec 2026: Tan Kin Lian, former NTUC Income chief executive 
 2. A salesman offered me a free AI system today. I asked how much it costs to run after one year. He went quiet. Building is cheap. The next five years is the real cost. My suggestion: put maintenance in the quotation. Good or not?
 3. My friend's nephew built a free system for his shop. It worked for six months. Then it stopped during the Chinese New Year rush, and the nephew was in NS. Free to build does not mean free to keep. Do you agree?
 
+**Per platform:** length and layout differ by platform. See [platforms/](platforms/README.md). Today's take per platform:
+
+- Facebook: Today a young man came to my shop. He offered to build an AI system for me, free of charge. / I asked him one question. After one year, who will maintain it? / He said he will be busy with his studies. Hehehe. / Building is cheap now. Maintaining is the real cost. A system that nobody looks after stops working when you need it most. / My suggestion: ask for the maintenance price first. / Good or not?
+- X: Dear AI salesman, I do not need it free. I need someone to answer the phone in year two.
+- Instagram (carousel caption): Free AI system for your shop? Ask one question first. / Who will maintain it after one year? / Building is cheap. Maintaining is the real cost. / Show this to your partner before you sign. / #SingaporeSME #SmallBusiness
+- Threads: Everyone wants to build AI for my shop. Nobody wants to maintain it. Do you agree? (topic: Small Business)
+
+(" / " marks a line break.)
+
 ## Voice: Reels and voice clips
 
 The spoken mode follows the golden set below. Summary: clipped Singapore English, the way an owner talks across a kopitiam table, with a particle or two at clause ends and a rhetorical question.
