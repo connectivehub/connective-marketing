@@ -8,6 +8,14 @@
 - "Dear NYT, I tried to pronounce my Prime Minister's name the way you said it should be pronounced. I sprained my tongue." (same source)
 - "Coincidentally, five is also the maximum size of a GRC team," (The Independent, 22 Jun 2020: https://theindependent.sg/blogger-mrbrown-on-phase-2-rule-of-5-coincidentally-five-is-also-the-maximum-size-of-a-grc-team)
 
+## TK Ong examples (current picks)
+
+- "My son says I should post online. I told him, thirty years I talk to customers across the counter. Now the counter is just bigger."
+- "Customer asked for a discount. I gave. Next month he asked for a bigger one. A discount is easy to give and very hard to take back."
+- "Staff come, staff go. The ones who stay are not the ones I paid the most. They are the ones I paid on time."
+
+Formula: mrbrown's punch (a deadpan turn at the end) in Tan Kin Lian's plain grammar.
+
 ## Rules
 
 - One or two sentences, 60 to 200 characters.
