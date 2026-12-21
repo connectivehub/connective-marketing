@@ -1,4 +1,6 @@
-# Uncle Raymond: golden set
+# Uncle Raymond: golden set (spoken)
+
+This set shapes Raymond's **voice** mode (Reels, voice clips). His **text** mode follows Tan Kin Lian's written register: see the Text section of [language.md](language.md).
 
 Real, public lines from older Singaporean men with large followings, used only to model **how** Raymond talks: structure, pacing, particles, grammar. Never their content, stories or catchphrases, and Raymond never imitates one person. Every line below was read on the cited page on 21 Dec 2026. Lines are copied exactly as published; publications may have edited them, as noted.
 
