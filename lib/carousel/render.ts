@@ -61,8 +61,12 @@ export async function renderCarousel(
       const inlinePhoto = photoUrl(slide, slideNumber);
       await page.setContent(slideHtml(template, slide, index, slides.length), { waitUntil: "load" });
       await page.evaluate((hidePhoto) => {
-        const photo = document.querySelector(".photo");
-        if (hidePhoto && photo) photo.setAttribute("data-none", "");
+        const photo = document.querySelector<HTMLElement>(".photo");
+        if (!photo) return;
+        if (hidePhoto) photo.setAttribute("data-none", "");
+        // The photo is a flex item, so it would shrink to make long copy fit and
+        // hide the overflow from the fit check below. Keep its template height.
+        photo.style.flexShrink = "0";
       }, inlinePhoto === "");
 
       const measured = await page.evaluate(() => {

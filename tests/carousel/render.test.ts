@@ -115,6 +115,30 @@ describe("carousel render refusals (T09: refuse rather than render something wro
     expect(fake.put.mock.calls.map(([assetPath]) => assetPath)).toEqual(["slide-01.png"]);
   }, TEST_TIMEOUT);
 
+  it("refuses copy that only fits by squashing the photo, and stores nothing", async () => {
+    const copy = [
+      "The trouble starts six months later.",
+      "Things break when nobody is looking.",
+      "The cheap build gets expensive fast.",
+      "Ask who maintains this in month six.",
+      "Ask who answers the call at midnight.",
+    ];
+    const text = Array.from({ length: 14 }, (_, index) => copy[index % copy.length]).join(" ");
+    const draft = (photo: boolean): CarouselDraft => ({
+      slides: [slide({ heading: "Who looks after it?", text, ...(photo ? { photo_url: RED_DOT } : {}) })],
+    });
+
+    const bare = fakeStore();
+    const [withoutPhoto] = await renderCarousel(draft(false), { store: bare.store });
+    expect(withoutPhoto).toMatchObject({ width: 1080, height: 1350 });
+
+    const fake = fakeStore();
+    await expect(renderCarousel(draft(true), { store: fake.store })).rejects.toThrow(
+      "slide 1 does not fit 1080x1350",
+    );
+    expect(fake.put).not.toHaveBeenCalled();
+  }, TEST_TIMEOUT);
+
   it("refuses a slide whose text does not fit 1080x1350, and names the slide", async () => {
     const fake = fakeStore();
     const draft: CarouselDraft = {
