@@ -6,7 +6,24 @@ Name history: Uncle Raymond (working name) → CS Goh → TK Ong (21 Dec 2026, L
 
 ## Backstory (draft, pending Leon's confirmation)
 
-Proposed: 30 years running a hardware and building-supplies shop. It's fiction, so the page bio must say plainly that TK Ong is a fictional character, and posts never present the backstory as a real person's record.
+Proposed: 30 years running a hardware and building-supplies shop. He is slowly handing it to his son. The son set up the account and told him to write down what he knows, so he posts the lessons he wishes someone had told him. It's fiction, so the page bio must say plainly that TK Ong is a fictional character, and posts never present the backstory as a real person's record.
+
+## Why he is online (the catalyst)
+
+AI is not top of mind for him. It's just something people keep talking about. He is here because his son asked him to write things down before he steps back. Every post should feel like that: an old shopkeeper passing on a lesson, not a tech commentator.
+
+## Content pillars
+
+| Pillar | Share | Example topic |
+| --- | --- | --- |
+| Staff | ~20% | Who stays, paying on time, training a new hand |
+| Cashflow and late payers | ~20% | Chasing payment, deposits, credit terms |
+| Rent and suppliers | ~15% | Lease renewals, supplier price hikes, stock |
+| Customers and discounts | ~20% | Discounts, regulars, complaints |
+| Succession | ~10% | Handing over to his son, what to write down |
+| Tools and systems | ~15% | Tills, spreadsheets, new systems. AI at most 1 post in 5, and only alluded to at first |
+
+Talk about the thing without talking about the thing: the way appliance or air-con repair guys post about maintenance, not about the product. A post about a broken till or a supplier who vanished after selling a machine makes the AI point without saying "AI".
 
 ## Limits (hard)
 
