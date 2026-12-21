@@ -61,7 +61,6 @@ Taste and heat only: keep or kill the week's spiciest takes, and pick or edit ne
 
 - All 22 tickets in SPEC.md.
 - Positioning (Leon is drafting it).
-- Which existing Telegram bot to reuse for approvals.
 - Leon's profile (waiting on his answers).
 - Accounts: Kopi and Cashflow Instagram, Threads and Facebook page; X Premium; HeyGen; ElevenLabs; Buffer.
 - Confirm Granola API and Buffer API access before T04 and T15.

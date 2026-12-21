@@ -91,7 +91,7 @@ const UNBUILT: { envVar: string; provider: string; call: (adapters: Adapters) =>
   },
   {
     envVar: "APPROVAL_PROVIDER",
-    provider: "telegram",
+    provider: "notion",
     call: (a) => a.approval.send({ kind: "batch", refId: "batch-1", text: "Approve all?" }),
   },
   {

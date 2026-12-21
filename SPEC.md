@@ -105,7 +105,7 @@ Names only. Values live in Vercel’s environment settings, never in the repo.
 | Google Drive | GOOGLE\_SERVICE\_ACCOUNT\_JSON, DRIVE\_MEDIA\_FOLDER\_ID | Media only |
 | Stock photos | UNSPLASH\_ACCESS\_KEY, PEXELS\_API\_KEY | Keep photographer credit |
 | Jobs and alerts | CRON\_SECRET, ALERT\_WEBHOOK\_URL |  |
-| Telegram approvals | TELEGRAM\_BOT\_TOKEN, TELEGRAM\_WEBHOOK\_SECRET, TELEGRAM\_LEON\_CHAT\_ID, SPEECH\_TO\_TEXT\_API\_KEY | Reuse an existing bot of Leon’s (TODO: which one) |
+| Telegram approvals | TELEGRAM\_BOT\_TOKEN, TELEGRAM\_WEBHOOK\_SECRET, TELEGRAM\_LEON\_CHAT\_ID, TELEGRAM\_ALLOWED\_USER\_IDS, SPEECH\_TO\_TEXT\_API\_KEY | The dedicated Nova bot. The allowed list is optional and comma separated |
 | History and status API | NOTION\_HISTORY\_DB, NOTION\_NEWS\_PROMPTS\_DB, STATUS\_API\_KEYS | Comma-separated read-only keys, one per agent, so a key can be revoked alone |
 
 ## Status API (read-only)
@@ -130,7 +130,7 @@ Never returned: secrets, full transcripts, source meeting content, client names,
 3. publish-queue only accepts drafts with status approved and approved\_by set. There is no setting or flag that skips approval.
 4. A kill reason becomes a suggested line for `profile/leon.md`, added only when Leon confirms it.
 5. Replies on X are drafted, never sent: Leon posts them himself.
-6. Steps 1, 2 and the news interview can be done in Telegram (T22). The bot writes the same Notion fields as the approvals page and acts only on messages from `TELEGRAM_LEON_CHAT_ID`.
+6. Steps 1, 2 and the news interview can be done in Telegram (T22). The bot writes the same Notion fields as the approvals page and acts only on messages from the ids in `TELEGRAM_ALLOWED_USER_IDS`, or from `TELEGRAM_LEON_CHAT_ID` when that list is unset. Only Leon approves drafts and adds voice notes to the Take Bank.
 
 ## Error handling
 

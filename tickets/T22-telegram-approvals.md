@@ -9,7 +9,7 @@ telegram: A Keep tap sets the take to kept; a message from any other chat ID cha
 
 ## Notes
 
-Reuse one of Leon's existing bots (TODO: confirm which). Webhook at `app/api/telegram/`, checked with `TELEGRAM_WEBHOOK_SECRET`. Buttons: Keep, Kill (asks a reason), Edit; news options as buttons; Approve all and per-draft Reject. Voice notes are transcribed and saved in Leon's words.
+Use the dedicated Nova bot. Webhook at `app/api/telegram/`, checked with `TELEGRAM_WEBHOOK_SECRET`. Buttons: Keep, Kill (asks a reason), Edit; news options as buttons; Approve all and per-draft Reject. Voice notes are transcribed and saved in Leon's words.
 
 ## Read first
 
