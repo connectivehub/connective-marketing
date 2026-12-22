@@ -1,6 +1,6 @@
 # T26: Read only the calls Leon marks
 
-**Status:** open
+**Status:** done (#62)
 **Needs:** nothing
 **Who:** Infinitary
 
