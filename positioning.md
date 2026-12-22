@@ -17,7 +17,8 @@
 | | | |
 | --- | --- | --- |
 | **Goal** | More first calls with owners who already trust us | Agreed, 22 Dec 2026 |
-| **For** | Owners of established Singapore SMEs, 20 to 250 staff, with a costly manual job holding back growth, who have tried AI or been let down by a tech vendor | Guess, built on what Leon said and the sales guide |
+| **For, 1** | Leaders of design-led firms (architecture, interiors, landscape) who are comfortable with software but aren't tech companies. They read the house note | Said, 22 Dec 2026, as the ideal persona |
+| **For, 2** | Owners of traditional Singapore SMEs, 20 to 250 staff, with a costly manual job holding back growth. They get shorter pieces, mostly through advisors | Said, 22 Dec 2026, and Notes, Aug 2026 sales guide |
 | **Known for** | Telling owners which AI is worth buying, then looking after it once it's in | Guess |
 | **How we convince** | A straight opinion, even when it's "you don't need us" | Guess, built on what Leon said |
 | **What we count** | First calls with owners each month, not likes or followers | Guess |
@@ -30,36 +31,56 @@
 - So each piece should also give advisors something worth forwarding. (Guess)
 - Count: first calls with owners each month, and who or what sent them. No starting number has been written down yet. (Guess)
 
-## Who we're for: the ideal customer
+## Who we're for: two buyers, and the people who reach them
 
-**In one sentence:** the owner of an established Singapore small business, usually a family one, who has a costly manual job holding back growth, has already tried AI or been let down by a tech vendor, and wants someone to do it for them. (Guess, built from the lines below)
+Buyers pay us. Readers refer us or vouch for us. The house note is written for people who study AI properly for SME change. Most traditional owners won't read it, so they get something else. (Said, 22 Dec 2026, call with Claude)
 
-| | The ideal customer | Where it comes from |
+| | Buyer 1: the design-led firm | Buyer 2: the traditional owner |
 | --- | --- | --- |
-| **Business** | A Singapore SME, usually behind on technology | Said, 21 Dec 2026, call with Claude |
-| **Size** | 20 to 250 staff, trading for at least five years. Smaller ones struggle to pay for monthly upkeep | Notes, Aug 2026 sales guide |
-| **Type** | Wholesale, trading and manufacturing first, because that is where most of our proof is | Guess, from the case study pages, 2026 |
-| **Who decides** | The owner, or the son or daughter taking over, and they are in the room | Notes, Aug 2026 sales guide |
-| **What they're like** | Often older. Staff of 10 years or more feel like family. They need patience and sincerity | Said, 22 Dec 2026, advisor call |
-| **Who sends them** | A consultant, an SME Centre advisor, or a trade or clan association that already has their trust | Said, 21 Dec 2026, call with Claude |
+| **What they do** | Architecture, interiors, landscape and similar design work | Wholesale, trading, manufacturing (Guess, from the case study pages, 2026) |
+| **Why them** | The ideal persona for the house note (Said, 22 Dec 2026, call with Claude). "IT adjacent": works in software all day, but isn't a tech company (Said, 8 Dec 2026, mentor call) | The need is real, but it isn't obvious to them why they need an AI person (Said, 8 Dec 2026, mentor call) |
+| **Who decides** | A founder, partner or design director, with a studio manager and a finance lead (Notes, 2026) | The owner, or the son or daughter taking over (Notes, Aug 2026 sales guide) |
+| **Background** | Trained designers who run a firm. Comfortable with cloud files, licences and design software (Said, 8 Dec 2026, mentor call) | Staff of 10 years or more feel like family (Said, 22 Dec 2026, advisor call). Learned the trade on the job (Guess) |
+| **Age** | Mostly 40s and 50s. Estimate only: Singapore's planning authority showcases architects under 45 as ["young and emerging"](https://www.ura.gov.sg/news/media/pr26-06/) | "A bit older" (Said, 22 Dec 2026, advisor call). Mostly 50s and 60s is an estimate |
+| **Size** | About 15 to 60 staff, often across several countries (Guess, from a small number of firms) | 20 to 250 staff, trading at least five years (Notes, Aug 2026 sales guide) |
+| **What hurts** | Senior judgement sits in one or two heads, past projects are hard to find, and proposals eat days (Notes, 2026) | One manual task holds back growth (Said, 3 Nov 2026, intro call), and a vendor has let them down (Said, 22 Dec 2026, advisor call) |
+| **AI today** | Already testing tools, and unsure which to keep (Notes, 2026) | Has tried ChatGPT or Claude (Said, 22 Dec 2026, advisor call) |
+| **Buys first** | Advice, then maybe a build (Said, 8 Dec 2026, mentor call) | A build that is looked after every month (Notes, Aug 2026 sales guide) |
 
-**What is going on when they come to us.** Two or more of these is a strong sign. (The "two or more" test is a Guess)
+### Who gets which piece
 
-- One manual task is holding back growth. (Said, 3 Nov 2026, intro call)
-- They have tried ChatGPT or Claude themselves. (Said, 22 Dec 2026, advisor call) Now they pay for several AI tools and don't know which to keep. (Said, same call)
-- A tech vendor has let them down. "All of our clients have been burnt." (Said, 22 Dec 2026, advisor call)
-- The next generation is coming into the business. (Guess. Leon asks every owner about it: Said, 22 Dec 2026, advisor call)
+The pairing of piece to reader is a Guess, unless marked.
 
-**The test that matters most:** a real business problem, and an owner willing to fix it. Leon puts this above industry: it is about "solving the problem rather than a specific profile of companies". (Said, 15 Dec 2026, advisor call)
+| Who | Role | What they get | How it leads to first calls with owners |
+| --- | --- | --- | --- |
+| Design-led firm leaders | Buyer | The house note, and Leon's LinkedIn and X | They read it and ask for a call |
+| Traditional owners | Buyer | Not the note (Said, 22 Dec 2026). A one-page version in plain words, short clips, the cartoon, and one local business story a month | An advisor they trust sends it, then introduces us |
+| SME advisors and consultants | Reader who refers | The house note, plus the one-page version to forward | They introduce owners. This is the main route |
+| Leaders and AI champions in larger companies | Reader, sometimes a buyer of training | The house note | They take it upstairs as backing, and pass it to owners they know |
+| Policymakers and public research agencies | Reader who vouches | The house note | They add standing. Don't expect calls from them, and don't count them |
 
-**Not a fit:**
+### Does the design-led idea hold up?
 
-- Big companies, which already have their own consultants. (Said, 10 Nov 2026, intro call)
+Partly. It is a good first reader. It isn't yet proven as the best buyer.
+
+- **For:** professional services firms in Singapore use AI far more than most small firms: 57.5%, against 23.4% in retail and 21.9% in food and beverage. ([Ministry of Manpower survey, early 2026](https://stats.mom.gov.sg/iMAS_PdfLibrary/mrsd-Adoption-of-Artificial-Intelligence-Adoption-Among-Firms.pdf))
+- **For:** 74% of UK architecture practices now use AI on most projects, up from 59% a year earlier. ([RIBA, Jul 2026](https://www.riba.org/news/ai-adoption-reaches-tipping-point-across-uk-architecture/)) No Singapore figure for design firms was found.
+- **Against:** it rests on a small number of firms. (Notes, 2026)
+- **Against:** they can test off-the-shelf tools themselves, so the bar for a custom build is higher. (Notes, 2026)
+- **What would settle it:** three more first calls with design-led firms, and whether they pay for advice. (Guess)
+
+### The test for both buyers
+
+A real business problem, and a leader willing to fix it. Leon puts this above industry: it is about "solving the problem rather than a specific profile of companies". (Said, 15 Dec 2026, advisor call)
+
+**Not a fit as a buyer:**
+
+- Big companies looking for a full AI consultant, because they already have their own. (Said, 10 Nov 2026, intro call) They can still read the note.
 - Anyone whose only reason to talk is a grant. Asking about grants is fine, and most do. (Notes, Aug 2026 sales guide and team call)
 - Anyone who wants AI for its own sake, with no problem behind it. (Said, 3 Nov 2026, intro call)
 - Owners who want to learn to build it themselves. Point them to the free tools. (Guess)
 
-**The second audience: the people who refer them.** Consultants, SME Centre advisors, and trade and clan associations. They put their own name at risk when they introduce us, so write things they can forward safely. (Said, 21 Dec 2026, and Notes, LinkedIn guide) In a larger company it can be a manager who wants to lead AI there. (Said, 15 Dec 2026, advisor call)
+**Take care of the people who refer.** They put their own name at risk when they introduce us, so write things they can forward safely. (Said, 21 Dec 2026, and Notes, LinkedIn guide)
 
 ## The problem they feel
 
@@ -82,7 +103,7 @@ The house note argues these in full.
 
 We build AI around how your business already runs, look after it every month, and keep improving it. (Notes, Aug 2026 sales guide)
 
-Advice without a build is newer, and Leon hasn't said yet how much marketing should push it.
+Advice without a build is newer. Design-led firms have bought it first. (Said, 8 Dec 2026, mentor call) Leon hasn't said yet how much marketing should push it.
 
 ## How we convince people
 
@@ -115,8 +136,10 @@ Leon settles these. Until he does, this page follows his newest words.
 
 | Question | Older | Newer | This page says |
 | --- | --- | --- | --- |
-| Who comes first? | 8 Dec 2026: firms already at ease with technology are a better fit than traditional ones, and Singapore may not be the right market | 21 and 22 Dec 2026: Singapore small business owners who are behind on technology | Singapore owners who have already tried AI |
-| How strict is the size and type? | Aug 2026 sales guide: 20 to 250 staff, five years trading. An older note sizes them by yearly sales instead | 15 Dec 2026: the problem matters more than the profile, even for a one-shop food business | Problem first, then 20 to 250 staff |
+| Who comes first? | 21 Dec 2026: Singapore small business owners who are behind on technology | 22 Dec 2026: design-led firms as the ideal persona, with traditional owners served by other pieces. This matches 8 Dec 2026 | Design-led firms first for the house note, traditional owners second |
+| Is Singapore the right market? | 8 Dec 2026: maybe not, because foreign-owned firms don't wait for grants | 21 and 22 Dec 2026: Singapore SMEs | Singapore, including foreign-owned firms based here |
+| Are big companies in or out? | 10 Nov 2026: out, because they have their own consultants | 22 Dec 2026: leaders at larger companies are among the readers | Readers, not the main buyer |
+| How strict is the size and type? | Aug 2026 sales guide: 20 to 250 staff, five years trading. Some design-led firms are smaller. An older note sizes them by yearly sales instead | 15 Dec 2026: the problem matters more than the profile, even for a one-shop food business | Problem first, then 20 to 250 staff |
 | Lead with advice or builds? | Handbook: custom builds are the only offer | 15 Dec 2026: also advice on its own, with no build | Builds and upkeep, with advice left open |
 | Do we still say "AI Worker"? | May 2026 notes: it is the official term. The website still opens with "Start hiring AI Workers" | Dec 2026 calls: people first, and headcount talk doesn't land | Leaves the term out |
 | Do we chase inbound? | Dec 2025 review: no inbound, and Leon is not a public voice | Dec 2026: he publishes opinions and is the face | Publish |

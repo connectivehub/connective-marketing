@@ -1,0 +1,1951 @@
+[
+  {
+    "id": "take-s001",
+    "words": "If the tool saves nobody an hour, why am I paying for it?",
+    "speaker": "Leon",
+    "date": "2026-11-03",
+    "source_ref": "sample-call-08",
+    "source_type": "call",
+    "topic": "software cost",
+    "stance": "Against tools that save no time.",
+    "heat": 6,
+    "status": "fresh",
+    "identities": [
+      "leon"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s002",
+    "words": "Show me the hours back first, then we talk about the monthly fee.",
+    "speaker": "Leon",
+    "date": "2026-11-19",
+    "source_ref": "sample-call-15",
+    "source_type": "call",
+    "topic": "software cost",
+    "stance": "Time saved comes before price.",
+    "heat": 5,
+    "status": "fresh",
+    "identities": [
+      "leon"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s003",
+    "words": "The monthly fee is small. Do not overthink a subscription that keeps the lights on.",
+    "speaker": "Leon",
+    "date": "2026-07-14",
+    "source_ref": "sample-call-22",
+    "source_type": "call",
+    "topic": "software cost",
+    "stance": "Small fees are not worth arguing about.",
+    "heat": 2,
+    "status": "fresh",
+    "identities": [
+      "leon"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s004",
+    "words": "A subscription that buys no time is a donation.",
+    "speaker": "Leon",
+    "date": "2026-10-12",
+    "source_ref": "sample-call-06",
+    "source_type": "call",
+    "topic": "software cost",
+    "stance": "Paying without a time return is charity.",
+    "heat": 5,
+    "status": "fresh",
+    "identities": [
+      "leon"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s005",
+    "words": "Every line of software has to earn its place in the month.",
+    "speaker": "Leon",
+    "date": "2026-09-28",
+    "source_ref": "sample-call-13",
+    "source_type": "call",
+    "topic": "software cost",
+    "stance": "Each charge must justify itself monthly.",
+    "heat": 4,
+    "status": "fresh",
+    "identities": [
+      "leon"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s006",
+    "words": "If nobody opened it since the last bill, cut it.",
+    "speaker": "Leon",
+    "date": "2026-10-05",
+    "source_ref": "sample-call-20",
+    "source_type": "call",
+    "topic": "unused software",
+    "stance": "Unopened tools get cancelled.",
+    "heat": 5,
+    "status": "fresh",
+    "identities": [
+      "leon"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s007",
+    "words": "We go through the card charges once a quarter and kill the quiet ones.",
+    "speaker": "Leon",
+    "date": "2026-11-11",
+    "source_ref": "sample-call-04",
+    "source_type": "call",
+    "topic": "unused software",
+    "stance": "Quarterly sweep of silent charges.",
+    "heat": 4,
+    "status": "fresh",
+    "identities": [
+      "leon",
+      "connective_labs"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s008",
+    "words": "Dead weight in the tool list costs more than the fees.",
+    "speaker": "Leon",
+    "date": "2026-09-16",
+    "source_ref": "sample-call-11",
+    "source_type": "call",
+    "topic": "unused software",
+    "stance": "Idle tools cost more than their price.",
+    "heat": 5,
+    "status": "fresh",
+    "identities": [
+      "leon"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s009",
+    "words": "每个月没用过的东西就取消，不要留着过年。",
+    "speaker": "Leon",
+    "date": "2026-12-02",
+    "source_ref": "sample-call-18",
+    "source_type": "call",
+    "topic": "unused software",
+    "stance": "Unused seats go, this month.",
+    "heat": 4,
+    "status": "fresh",
+    "identities": [
+      "leon",
+      "tk_ong"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s010",
+    "words": "I can teach the software. I cannot teach someone to care.",
+    "speaker": "Leon",
+    "date": "2026-08-20",
+    "source_ref": "sample-call-02",
+    "source_type": "call",
+    "topic": "hiring",
+    "stance": "Caring is not trainable.",
+    "heat": 6,
+    "status": "fresh",
+    "identities": [
+      "leon"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s011",
+    "words": "Hire the person you would trust with a customer on day one.",
+    "speaker": "Leon",
+    "date": "2026-10-22",
+    "source_ref": "sample-call-09",
+    "source_type": "call",
+    "topic": "hiring",
+    "stance": "Trust with customers decides it.",
+    "heat": 5,
+    "status": "fresh",
+    "identities": [
+      "leon"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s012",
+    "words": "Attitude first, résumé second.",
+    "speaker": "Leon",
+    "date": "2026-09-09",
+    "source_ref": "sample-call-16",
+    "source_type": "call",
+    "topic": "hiring",
+    "stance": "Résumés come after character.",
+    "heat": 6,
+    "status": "fresh",
+    "identities": [
+      "leon"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s013",
+    "words": "Skills are a curriculum; energy is not.",
+    "speaker": "Leon",
+    "date": "2026-11-30",
+    "source_ref": "sample-call-23",
+    "source_type": "call",
+    "topic": "hiring",
+    "stance": "Drive is not on a syllabus.",
+    "heat": 5,
+    "status": "fresh",
+    "identities": [
+      "leon"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s014",
+    "words": "选人看态度，剩下都可以训练。",
+    "speaker": "Leon",
+    "date": "2026-10-30",
+    "source_ref": "sample-call-07",
+    "source_type": "call",
+    "topic": "hiring",
+    "stance": "Attitude decides, training follows.",
+    "heat": 5,
+    "status": "fresh",
+    "identities": [
+      "leon",
+      "connective_labs"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s015",
+    "words": "A fast learner beats an experienced one who has stopped learning.",
+    "speaker": "Leon",
+    "date": "2026-12-08",
+    "source_ref": "sample-call-14",
+    "source_type": "call",
+    "topic": "hiring",
+    "stance": "Curiosity outranks tenure.",
+    "heat": 4,
+    "status": "fresh",
+    "identities": [
+      "leon"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s016",
+    "words": "Stay lean, then rent the specialist when the job shows up.",
+    "speaker": "Leon",
+    "date": "2026-09-02",
+    "source_ref": "sample-call-21",
+    "source_type": "call",
+    "topic": "team size",
+    "stance": "Lean core, rented expertise.",
+    "heat": 5,
+    "status": "fresh",
+    "identities": [
+      "leon"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s017",
+    "words": "Two good people and a good freelancer beat five average salaries.",
+    "speaker": "Leon",
+    "date": "2026-11-14",
+    "source_ref": "sample-call-05",
+    "source_type": "call",
+    "topic": "team size",
+    "stance": "Quality over headcount.",
+    "heat": 5,
+    "status": "fresh",
+    "identities": [
+      "leon"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s018",
+    "words": "Headcount is a commitment; a contract is a choice you make again each time.",
+    "speaker": "Leon",
+    "date": "2026-12-10",
+    "source_ref": "sample-call-12",
+    "source_type": "call",
+    "topic": "team size",
+    "stance": "Contracts renew, hires don't.",
+    "heat": 4,
+    "status": "fresh",
+    "identities": [
+      "leon",
+      "tk_ong"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s019",
+    "words": "The invoice should follow the result, not the clock.",
+    "speaker": "Leon",
+    "date": "2026-08-14",
+    "source_ref": "sample-call-19",
+    "source_type": "call",
+    "topic": "pricing",
+    "stance": "Result before clock.",
+    "heat": 6,
+    "status": "fresh",
+    "identities": [
+      "leon"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s020",
+    "words": "We sell the outcome. Hours are our problem, not the customer's.",
+    "speaker": "Leon",
+    "date": "2026-10-08",
+    "source_ref": "sample-call-03",
+    "source_type": "call",
+    "topic": "pricing",
+    "stance": "Hours are ours to manage.",
+    "heat": 5,
+    "status": "fresh",
+    "identities": [
+      "leon"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s021",
+    "words": "Charge by the hour. Everyone understands an hourly rate.",
+    "speaker": "Leon",
+    "date": "2026-07-02",
+    "source_ref": "sample-call-10",
+    "source_type": "call",
+    "topic": "pricing",
+    "stance": "Hourly rates are the safe default.",
+    "heat": 2,
+    "status": "fresh",
+    "identities": [
+      "leon",
+      "connective_labs"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s022",
+    "words": "Time and materials punishes the person who gets faster.",
+    "speaker": "Leon",
+    "date": "2026-09-25",
+    "source_ref": "sample-call-17",
+    "source_type": "call",
+    "topic": "pricing",
+    "stance": "Hourly billing punishes speed.",
+    "heat": 5,
+    "status": "fresh",
+    "identities": [
+      "leon"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s023",
+    "words": "把价钱挂在结果上，不要挂在时间上。",
+    "speaker": "Leon",
+    "date": "2026-12-04",
+    "source_ref": "sample-call-01",
+    "source_type": "call",
+    "topic": "pricing",
+    "stance": "Price the result, not the time.",
+    "heat": 4,
+    "status": "fresh",
+    "identities": [
+      "leon"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s024",
+    "words": "If the first conversation is about the discount, the last one will be too.",
+    "speaker": "Leon",
+    "date": "2026-09-11",
+    "source_ref": "sample-call-08",
+    "source_type": "call",
+    "topic": "choosing customers",
+    "stance": "Discount talk predicts trouble.",
+    "heat": 5,
+    "status": "fresh",
+    "identities": [
+      "leon"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s025",
+    "words": "Some customers cost more than they pay us. Learn to say no.",
+    "speaker": "Leon",
+    "date": "2026-10-29",
+    "source_ref": "sample-call-15",
+    "source_type": "call",
+    "topic": "choosing customers",
+    "stance": "Some customers are a loss.",
+    "heat": 6,
+    "status": "fresh",
+    "identities": [
+      "leon"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s026",
+    "words": "Take every customer; a full calendar teaches you things.",
+    "speaker": "Leon",
+    "date": "2026-06-24",
+    "source_ref": "sample-call-22",
+    "source_type": "call",
+    "topic": "choosing customers",
+    "stance": "A full calendar is worth the pain.",
+    "heat": 2,
+    "status": "fresh",
+    "identities": [
+      "leon"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s027",
+    "words": "A client who haggles on the fee haggles on everything.",
+    "speaker": "Leon",
+    "date": "2026-11-05",
+    "source_ref": "sample-call-06",
+    "source_type": "call",
+    "topic": "choosing customers",
+    "stance": "Fee haggling spreads.",
+    "heat": 5,
+    "status": "fresh",
+    "identities": [
+      "leon",
+      "tk_ong"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s028",
+    "words": "Customers already live in the chat app. Meet them there.",
+    "speaker": "Leon",
+    "date": "2026-09-04",
+    "source_ref": "sample-call-13",
+    "source_type": "call",
+    "topic": "where customers talk",
+    "stance": "Go where the messages are.",
+    "heat": 5,
+    "status": "fresh",
+    "identities": [
+      "leon",
+      "connective_labs"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s029",
+    "words": "Nobody installs another app for a shop. They send a message.",
+    "speaker": "Leon",
+    "date": "2026-10-16",
+    "source_ref": "sample-call-20",
+    "source_type": "call",
+    "topic": "where customers talk",
+    "stance": "No one installs a new app.",
+    "heat": 4,
+    "status": "fresh",
+    "identities": [
+      "leon"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s030",
+    "words": "The message thread is the front door now.",
+    "speaker": "Leon",
+    "date": "2026-11-08",
+    "source_ref": "sample-call-04",
+    "source_type": "call",
+    "topic": "where customers talk",
+    "stance": "The thread is the shopfront.",
+    "heat": 5,
+    "status": "fresh",
+    "identities": [
+      "leon"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s031",
+    "words": "Put the catalogue where the conversation happens.",
+    "speaker": "Leon",
+    "date": "2026-12-01",
+    "source_ref": "sample-call-11",
+    "source_type": "call",
+    "topic": "where customers talk",
+    "stance": "Catalogue sits inside the chat.",
+    "heat": 4,
+    "status": "fresh",
+    "identities": [
+      "leon"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s032",
+    "words": "客人在哪里说话，我们就在哪里回复。",
+    "speaker": "Leon",
+    "date": "2026-10-20",
+    "source_ref": "sample-call-18",
+    "source_type": "call",
+    "topic": "where customers talk",
+    "stance": "Answer where they speak.",
+    "heat": 4,
+    "status": "fresh",
+    "identities": [
+      "leon"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s033",
+    "words": "Let the machine draft, let a person sign.",
+    "speaker": "Leon",
+    "date": "2026-08-27",
+    "source_ref": "sample-call-02",
+    "source_type": "call",
+    "topic": "using AI",
+    "stance": "Machine drafts, human signs.",
+    "heat": 6,
+    "status": "fresh",
+    "identities": [
+      "leon"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s034",
+    "words": "If you cannot check the answer in five minutes, do not let the machine write it.",
+    "speaker": "Leon",
+    "date": "2026-09-30",
+    "source_ref": "sample-call-09",
+    "source_type": "call",
+    "topic": "using AI",
+    "stance": "Uncheckable output is banned.",
+    "heat": 5,
+    "status": "fresh",
+    "identities": [
+      "leon"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s035",
+    "words": "Automation without a checker is a rumour generator.",
+    "speaker": "Leon",
+    "date": "2026-10-25",
+    "source_ref": "sample-call-16",
+    "source_type": "call",
+    "topic": "using AI",
+    "stance": "No checker, no automation.",
+    "heat": 5,
+    "status": "fresh",
+    "identities": [
+      "leon",
+      "connective_labs"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s036",
+    "words": "AI is not ready for real client work. Keep it out.",
+    "speaker": "Leon",
+    "date": "2026-07-08",
+    "source_ref": "sample-call-23",
+    "source_type": "call",
+    "topic": "using AI",
+    "stance": "Keep AI away from clients.",
+    "heat": 2,
+    "status": "fresh",
+    "identities": [
+      "leon",
+      "tk_ong"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s037",
+    "words": "Use the machine for the boring middle and keep judgement with the team.",
+    "speaker": "Leon",
+    "date": "2026-12-15",
+    "source_ref": "sample-call-07",
+    "source_type": "call",
+    "topic": "using AI",
+    "stance": "Machine in the middle, people at the edges.",
+    "heat": 4,
+    "status": "fresh",
+    "identities": [
+      "leon"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s038",
+    "words": "AI 可以起草，最后拍板还是人。",
+    "speaker": "Leon",
+    "date": "2026-12-06",
+    "source_ref": "sample-call-14",
+    "source_type": "call",
+    "topic": "using AI",
+    "stance": "Draft by machine, decide by person.",
+    "heat": 4,
+    "status": "fresh",
+    "identities": [
+      "leon"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s039",
+    "words": "Bill the day the work lands.",
+    "speaker": "Leon",
+    "date": "2026-09-19",
+    "source_ref": "sample-call-21",
+    "source_type": "call",
+    "topic": "getting paid",
+    "stance": "Bill on delivery day.",
+    "heat": 5,
+    "status": "fresh",
+    "identities": [
+      "leon"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s040",
+    "words": "A finished job with an unsent invoice is a loan we never agreed to give.",
+    "speaker": "Leon",
+    "date": "2026-11-02",
+    "source_ref": "sample-call-05",
+    "source_type": "call",
+    "topic": "getting paid",
+    "stance": "Unbilled work is a free loan.",
+    "heat": 4,
+    "status": "fresh",
+    "identities": [
+      "leon"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s041",
+    "words": "Thirty days to pay is thirty days of our money in their pocket.",
+    "speaker": "Leon",
+    "date": "2026-12-09",
+    "source_ref": "sample-call-12",
+    "source_type": "call",
+    "topic": "getting paid",
+    "stance": "Slow payment is their float.",
+    "heat": 4,
+    "status": "fresh",
+    "identities": [
+      "leon"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s042",
+    "words": "No agenda, no meeting.",
+    "speaker": "Leon",
+    "date": "2026-08-31",
+    "source_ref": "sample-call-19",
+    "source_type": "call",
+    "topic": "meetings",
+    "stance": "Agenda or cancel.",
+    "heat": 6,
+    "status": "fresh",
+    "identities": [
+      "leon",
+      "connective_labs"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s043",
+    "words": "If it can be a message, do not book a room.",
+    "speaker": "Leon",
+    "date": "2026-10-19",
+    "source_ref": "sample-call-03",
+    "source_type": "call",
+    "topic": "meetings",
+    "stance": "Message before meeting.",
+    "heat": 5,
+    "status": "fresh",
+    "identities": [
+      "leon"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s044",
+    "words": "Every meeting needs one person who owns the decision.",
+    "speaker": "Leon",
+    "date": "2026-11-26",
+    "source_ref": "sample-call-10",
+    "source_type": "call",
+    "topic": "meetings",
+    "stance": "One decision owner.",
+    "heat": 4,
+    "status": "fresh",
+    "identities": [
+      "leon"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s045",
+    "words": "Fifteen minutes with a page of notes beats an hour of talking.",
+    "speaker": "Leon",
+    "date": "2026-12-13",
+    "source_ref": "sample-call-17",
+    "source_type": "call",
+    "topic": "meetings",
+    "stance": "Notes beat talk.",
+    "heat": 3,
+    "status": "fresh",
+    "identities": [
+      "leon",
+      "tk_ong"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s046",
+    "words": "Write it down once so we never explain it twice.",
+    "speaker": "Leon",
+    "date": "2026-09-08",
+    "source_ref": "sample-call-01",
+    "source_type": "call",
+    "topic": "written records",
+    "stance": "Written once, explained never again.",
+    "heat": 5,
+    "status": "fresh",
+    "identities": [
+      "leon"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s047",
+    "words": "Talking it through beats writing it down; documents go stale.",
+    "speaker": "Leon",
+    "date": "2026-06-18",
+    "source_ref": "sample-call-08",
+    "source_type": "call",
+    "topic": "written records",
+    "stance": "Documents age badly.",
+    "heat": 2,
+    "status": "fresh",
+    "identities": [
+      "leon"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s048",
+    "words": "If it is not in the document, it did not happen.",
+    "speaker": "Leon",
+    "date": "2026-11-23",
+    "source_ref": "sample-call-15",
+    "source_type": "call",
+    "topic": "written records",
+    "stance": "Undocumented work is invisible.",
+    "heat": 5,
+    "status": "fresh",
+    "identities": [
+      "leon"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s049",
+    "words": "Link the page, not the person.",
+    "speaker": "Leon",
+    "date": "2026-12-05",
+    "source_ref": "sample-call-22",
+    "source_type": "call",
+    "topic": "written records",
+    "stance": "Send links, not questions.",
+    "heat": 4,
+    "status": "fresh",
+    "identities": [
+      "leon",
+      "connective_labs"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s050",
+    "words": "写下来一次，就不用每次都问同一个人。",
+    "speaker": "Leon",
+    "date": "2026-10-11",
+    "source_ref": "sample-call-06",
+    "source_type": "call",
+    "topic": "written records",
+    "stance": "Write once, ask never.",
+    "heat": 3,
+    "status": "fresh",
+    "identities": [
+      "leon"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s051",
+    "words": "Do it by hand three times before you automate it.",
+    "speaker": "Leon",
+    "date": "2026-08-18",
+    "source_ref": "sample-call-13",
+    "source_type": "call",
+    "topic": "automation timing",
+    "stance": "Three manual runs first.",
+    "heat": 6,
+    "status": "fresh",
+    "identities": [
+      "leon"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s052",
+    "words": "Manual work tells you what the process actually is.",
+    "speaker": "Leon",
+    "date": "2026-09-23",
+    "source_ref": "sample-call-20",
+    "source_type": "call",
+    "topic": "automation timing",
+    "stance": "Hands teach the process.",
+    "heat": 5,
+    "status": "fresh",
+    "identities": [
+      "leon"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s053",
+    "words": "Automate the thing you are sick of, not the thing that sounds clever.",
+    "speaker": "Leon",
+    "date": "2026-10-14",
+    "source_ref": "sample-call-04",
+    "source_type": "call",
+    "topic": "automation timing",
+    "stance": "Boredom picks the target.",
+    "heat": 5,
+    "status": "fresh",
+    "identities": [
+      "leon"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s054",
+    "words": "Third repetition, then we build the robot.",
+    "speaker": "Leon",
+    "date": "2026-11-09",
+    "source_ref": "sample-call-11",
+    "source_type": "call",
+    "topic": "automation timing",
+    "stance": "Third time triggers the build.",
+    "heat": 6,
+    "status": "fresh",
+    "identities": [
+      "leon",
+      "tk_ong"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s055",
+    "words": "Rules first, scripts second: fix the process while it is still human.",
+    "speaker": "Leon",
+    "date": "2026-11-27",
+    "source_ref": "sample-call-18",
+    "source_type": "call",
+    "topic": "automation timing",
+    "stance": "Fix the process before scripting.",
+    "heat": 4,
+    "status": "fresh",
+    "identities": [
+      "leon"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s056",
+    "words": "A script that hides a broken process just breaks it faster.",
+    "speaker": "Leon",
+    "date": "2026-12-11",
+    "source_ref": "sample-call-02",
+    "source_type": "call",
+    "topic": "automation timing",
+    "stance": "Automation hides broken steps.",
+    "heat": 5,
+    "status": "fresh",
+    "identities": [
+      "leon",
+      "connective_labs"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s057",
+    "words": "同样的步骤做过三次，才交给机器。",
+    "speaker": "Leon",
+    "date": "2026-12-16",
+    "source_ref": "sample-call-09",
+    "source_type": "call",
+    "topic": "automation timing",
+    "stance": "Third pass, then automate.",
+    "heat": 4,
+    "status": "fresh",
+    "identities": [
+      "leon"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s058",
+    "words": "Client data sleeps in our own database or nowhere.",
+    "speaker": "Leon",
+    "date": "2026-09-15",
+    "source_ref": "sample-call-16",
+    "source_type": "call",
+    "topic": "client data",
+    "stance": "Our database or nowhere.",
+    "heat": 6,
+    "status": "fresh",
+    "identities": [
+      "leon"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s059",
+    "words": "Cloud tools are fine; everyone uses them.",
+    "speaker": "Leon",
+    "date": "2026-07-21",
+    "source_ref": "sample-call-23",
+    "source_type": "call",
+    "topic": "client data",
+    "stance": "Cloud tools are ordinary.",
+    "heat": 2,
+    "status": "fresh",
+    "identities": [
+      "leon"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s060",
+    "words": "I am not uploading someone else's customer list to a website I cannot audit.",
+    "speaker": "Leon",
+    "date": "2026-10-31",
+    "source_ref": "sample-call-07",
+    "source_type": "call",
+    "topic": "client data",
+    "stance": "No audit, no upload.",
+    "heat": 5,
+    "status": "fresh",
+    "identities": [
+      "leon"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s061",
+    "words": "Privacy is a promise we keep by architecture, not by policy.",
+    "speaker": "Leon",
+    "date": "2026-11-29",
+    "source_ref": "sample-call-14",
+    "source_type": "call",
+    "topic": "client data",
+    "stance": "Architecture, not policy.",
+    "heat": 5,
+    "status": "fresh",
+    "identities": [
+      "leon"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s062",
+    "words": "One screen, three numbers, no scrolling.",
+    "speaker": "Leon",
+    "date": "2026-09-22",
+    "source_ref": "sample-call-21",
+    "source_type": "call",
+    "topic": "dashboards",
+    "stance": "Three numbers, one screen.",
+    "heat": 5,
+    "status": "fresh",
+    "identities": [
+      "leon"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s063",
+    "words": "If the owner needs a dashboard tour, the dashboard failed.",
+    "speaker": "Leon",
+    "date": "2026-10-24",
+    "source_ref": "sample-call-05",
+    "source_type": "call",
+    "topic": "dashboards",
+    "stance": "No tour should be needed.",
+    "heat": 4,
+    "status": "fresh",
+    "identities": [
+      "leon",
+      "tk_ong"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s064",
+    "words": "A dashboard nobody opens is furniture.",
+    "speaker": "Leon",
+    "date": "2026-11-12",
+    "source_ref": "sample-call-12",
+    "source_type": "call",
+    "topic": "dashboards",
+    "stance": "Unopened dashboards are furniture.",
+    "heat": 5,
+    "status": "fresh",
+    "identities": [
+      "leon"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s065",
+    "words": "Show cash, work in progress and what is late. That is the business.",
+    "speaker": "Leon",
+    "date": "2026-12-07",
+    "source_ref": "sample-call-19",
+    "source_type": "call",
+    "topic": "dashboards",
+    "stance": "Cash, work in progress, late work.",
+    "heat": 4,
+    "status": "fresh",
+    "identities": [
+      "leon"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s066",
+    "words": "一页三个数字，多了没人看。",
+    "speaker": "Leon",
+    "date": "2026-11-06",
+    "source_ref": "sample-call-03",
+    "source_type": "call",
+    "topic": "dashboards",
+    "stance": "Three numbers on one page.",
+    "heat": 3,
+    "status": "fresh",
+    "identities": [
+      "leon"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s067",
+    "words": "Put the ugly version in front of a customer this week.",
+    "speaker": "Leon",
+    "date": "2026-09-05",
+    "source_ref": "sample-call-10",
+    "source_type": "call",
+    "topic": "shipping speed",
+    "stance": "Ugly and early wins.",
+    "heat": 5,
+    "status": "fresh",
+    "identities": [
+      "leon"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s068",
+    "words": "Perfect later beats perfect never.",
+    "speaker": "Leon",
+    "date": "2026-10-18",
+    "source_ref": "sample-call-17",
+    "source_type": "call",
+    "topic": "shipping speed",
+    "stance": "Finished beats flawless.",
+    "heat": 5,
+    "status": "fresh",
+    "identities": [
+      "leon"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s069",
+    "words": "Momentum is a feature; polish can follow.",
+    "speaker": "Leon",
+    "date": "2026-11-25",
+    "source_ref": "sample-call-01",
+    "source_type": "call",
+    "topic": "shipping speed",
+    "stance": "Momentum first.",
+    "heat": 4,
+    "status": "fresh",
+    "identities": [
+      "leon"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s070",
+    "words": "Fix the thing customers complain about twice. Ignore the rest.",
+    "speaker": "Leon",
+    "date": "2026-08-22",
+    "source_ref": "sample-call-08",
+    "source_type": "call",
+    "topic": "quality bar",
+    "stance": "Second complaint decides.",
+    "heat": 6,
+    "status": "fresh",
+    "identities": [
+      "leon",
+      "connective_labs"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s071",
+    "words": "One complaint is taste. Two is a defect.",
+    "speaker": "Leon",
+    "date": "2026-09-27",
+    "source_ref": "sample-call-15",
+    "source_type": "call",
+    "topic": "quality bar",
+    "stance": "Repetition turns taste into defect.",
+    "heat": 5,
+    "status": "fresh",
+    "identities": [
+      "leon"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s072",
+    "words": "Never ship below our own standard, whatever customers say.",
+    "speaker": "Leon",
+    "date": "2026-07-11",
+    "source_ref": "sample-call-22",
+    "source_type": "call",
+    "topic": "quality bar",
+    "stance": "Our standard beats feedback.",
+    "heat": 2,
+    "status": "fresh",
+    "identities": [
+      "leon",
+      "tk_ong"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s073",
+    "words": "The third complaint is a decision we already made for us.",
+    "speaker": "Leon",
+    "date": "2026-10-26",
+    "source_ref": "sample-call-06",
+    "source_type": "call",
+    "topic": "quality bar",
+    "stance": "Waiting for three is waiting.",
+    "heat": 4,
+    "status": "fresh",
+    "identities": [
+      "leon"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s074",
+    "words": "Quality is what people notice without being asked.",
+    "speaker": "Leon",
+    "date": "2026-11-16",
+    "source_ref": "sample-call-13",
+    "source_type": "call",
+    "topic": "quality bar",
+    "stance": "Quiet quality counts.",
+    "heat": 4,
+    "status": "fresh",
+    "identities": [
+      "leon"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s075",
+    "words": "客户投诉两次就要改，一次也许只是个人口味。",
+    "speaker": "Leon",
+    "date": "2026-12-17",
+    "source_ref": "sample-call-20",
+    "source_type": "call",
+    "topic": "quality bar",
+    "stance": "Two complaints, then fix it.",
+    "heat": 4,
+    "status": "fresh",
+    "identities": [
+      "leon"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s076",
+    "words": "Anything we cannot wait for gets a second supplier.",
+    "speaker": "Leon",
+    "date": "2026-09-13",
+    "source_ref": "sample-call-04",
+    "source_type": "call",
+    "topic": "suppliers",
+    "stance": "Second source for anything urgent.",
+    "heat": 5,
+    "status": "fresh",
+    "identities": [
+      "leon"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s077",
+    "words": "One supplier keeps the price down and the relationship simple.",
+    "speaker": "Leon",
+    "date": "2026-06-29",
+    "source_ref": "sample-call-11",
+    "source_type": "call",
+    "topic": "suppliers",
+    "stance": "One supplier, simple prices.",
+    "heat": 2,
+    "status": "fresh",
+    "identities": [
+      "leon",
+      "connective_labs"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s078",
+    "words": "A single source is a single point of failure with a phone number.",
+    "speaker": "Leon",
+    "date": "2026-10-28",
+    "source_ref": "sample-call-18",
+    "source_type": "call",
+    "topic": "suppliers",
+    "stance": "Single source, single failure.",
+    "heat": 5,
+    "status": "fresh",
+    "identities": [
+      "leon"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s079",
+    "words": "Two vendors, one honest relationship with each.",
+    "speaker": "Leon",
+    "date": "2026-11-20",
+    "source_ref": "sample-call-02",
+    "source_type": "call",
+    "topic": "suppliers",
+    "stance": "Two vendors, two relationships.",
+    "heat": 4,
+    "status": "fresh",
+    "identities": [
+      "leon"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s080",
+    "words": "A backup supplier costs little; a stalled delivery costs the month.",
+    "speaker": "Leon",
+    "date": "2026-12-18",
+    "source_ref": "sample-call-09",
+    "source_type": "call",
+    "topic": "suppliers",
+    "stance": "Backups are cheap insurance.",
+    "heat": 4,
+    "status": "fresh",
+    "identities": [
+      "leon"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s081",
+    "words": "Cheaper to keep the customer we have than to buy a new one.",
+    "speaker": "Leon",
+    "date": "2026-09-29",
+    "source_ref": "sample-call-16",
+    "source_type": "call",
+    "topic": "marketing money",
+    "stance": "Keeping costs less than buying.",
+    "heat": 5,
+    "status": "fresh",
+    "identities": [
+      "leon",
+      "tk_ong"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s082",
+    "words": "Retention before acquisition. Always.",
+    "speaker": "Leon",
+    "date": "2026-10-23",
+    "source_ref": "sample-call-23",
+    "source_type": "call",
+    "topic": "marketing money",
+    "stance": "Retention comes first.",
+    "heat": 6,
+    "status": "fresh",
+    "identities": [
+      "leon"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s083",
+    "words": "Spend on making people come back, then on finding new ones.",
+    "speaker": "Leon",
+    "date": "2026-11-15",
+    "source_ref": "sample-call-07",
+    "source_type": "call",
+    "topic": "marketing money",
+    "stance": "Come-back money first.",
+    "heat": 4,
+    "status": "fresh",
+    "identities": [
+      "leon"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s084",
+    "words": "先做好回头客，再花钱找新客。",
+    "speaker": "Leon",
+    "date": "2026-12-19",
+    "source_ref": "sample-call-14",
+    "source_type": "call",
+    "topic": "marketing money",
+    "stance": "Returning customers first.",
+    "heat": 4,
+    "status": "fresh",
+    "identities": [
+      "leon",
+      "connective_labs"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s085",
+    "words": "Pay for the course they choose themselves.",
+    "speaker": "Leon",
+    "date": "2026-09-07",
+    "source_ref": "sample-call-21",
+    "source_type": "call",
+    "topic": "training budget",
+    "stance": "Let them pick the course.",
+    "heat": 5,
+    "status": "fresh",
+    "identities": [
+      "leon"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s086",
+    "words": "Training happens on the job. Courses are a waste of a week.",
+    "speaker": "Leon",
+    "date": "2026-07-16",
+    "source_ref": "sample-call-05",
+    "source_type": "call",
+    "topic": "training budget",
+    "stance": "On-the-job only.",
+    "heat": 2,
+    "status": "fresh",
+    "identities": [
+      "leon"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s087",
+    "words": "People learn what they are curious about; fund the curiosity.",
+    "speaker": "Leon",
+    "date": "2026-10-21",
+    "source_ref": "sample-call-12",
+    "source_type": "call",
+    "topic": "training budget",
+    "stance": "Fund curiosity.",
+    "heat": 4,
+    "status": "fresh",
+    "identities": [
+      "leon"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s088",
+    "words": "A training budget nobody can spend is a poster, not a policy.",
+    "speaker": "Leon",
+    "date": "2026-11-10",
+    "source_ref": "sample-call-19",
+    "source_type": "call",
+    "topic": "training budget",
+    "stance": "Unspent budgets are decoration.",
+    "heat": 5,
+    "status": "fresh",
+    "identities": [
+      "leon"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s089",
+    "words": "Give them a week and the bill; they bring back something useful.",
+    "speaker": "Leon",
+    "date": "2026-11-28",
+    "source_ref": "sample-call-03",
+    "source_type": "call",
+    "topic": "training budget",
+    "stance": "A week and a bill.",
+    "heat": 4,
+    "status": "fresh",
+    "identities": [
+      "leon"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s090",
+    "words": "Work from anywhere, but everyone is in the room once a month.",
+    "speaker": "Leon",
+    "date": "2026-09-18",
+    "source_ref": "sample-call-10",
+    "source_type": "call",
+    "topic": "remote work",
+    "stance": "Remote daily, together monthly.",
+    "heat": 5,
+    "status": "fresh",
+    "identities": [
+      "leon",
+      "tk_ong"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s091",
+    "words": "Distance is fine daily, poison weekly.",
+    "speaker": "Leon",
+    "date": "2026-11-01",
+    "source_ref": "sample-call-17",
+    "source_type": "call",
+    "topic": "remote work",
+    "stance": "Daily distance, weekly presence.",
+    "heat": 4,
+    "status": "fresh",
+    "identities": [
+      "leon",
+      "connective_labs"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s092",
+    "words": "The office day is for the arguments you cannot have by text.",
+    "speaker": "Leon",
+    "date": "2026-12-02",
+    "source_ref": "sample-call-01",
+    "source_type": "call",
+    "topic": "remote work",
+    "stance": "In-person for hard arguments.",
+    "heat": 4,
+    "status": "fresh",
+    "identities": [
+      "leon"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s093",
+    "words": "Let people work where they think best and measure the work.",
+    "speaker": "Leon",
+    "date": "2026-10-02",
+    "source_ref": "sample-call-08",
+    "source_type": "call",
+    "topic": "remote work",
+    "stance": "Measure output, not seats.",
+    "heat": 4,
+    "status": "fresh",
+    "identities": [
+      "leon"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s094",
+    "words": "Pay an accountant. My hour is worth more than the bookkeeping.",
+    "speaker": "Leon",
+    "date": "2026-09-12",
+    "source_ref": "sample-call-15",
+    "source_type": "call",
+    "topic": "accounting",
+    "stance": "Buy the hour back.",
+    "heat": 4,
+    "status": "fresh",
+    "identities": [
+      "leon"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s095",
+    "words": "Tax and payroll go to a professional, not to me at midnight.",
+    "speaker": "Leon",
+    "date": "2026-10-15",
+    "source_ref": "sample-call-22",
+    "source_type": "call",
+    "topic": "accounting",
+    "stance": "Midnight tax work is a false saving.",
+    "heat": 5,
+    "status": "fresh",
+    "identities": [
+      "leon"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s096",
+    "words": "Doing our own books is buying peace of mind at the wrong price.",
+    "speaker": "Leon",
+    "date": "2026-11-18",
+    "source_ref": "sample-call-06",
+    "source_type": "call",
+    "topic": "accounting",
+    "stance": "Self-booking has a hidden cost.",
+    "heat": 4,
+    "status": "fresh",
+    "identities": [
+      "leon"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s097",
+    "words": "The accountant catches things my spreadsheet never will.",
+    "speaker": "Leon",
+    "date": "2026-12-16",
+    "source_ref": "sample-call-13",
+    "source_type": "call",
+    "topic": "accounting",
+    "stance": "Spreads miss what accountants see.",
+    "heat": 4,
+    "status": "fresh",
+    "identities": [
+      "leon"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s098",
+    "words": "No work before the scope is on paper.",
+    "speaker": "Leon",
+    "date": "2026-09-01",
+    "source_ref": "sample-call-20",
+    "source_type": "call",
+    "topic": "contracts",
+    "stance": "Paper scope before work.",
+    "heat": 6,
+    "status": "fresh",
+    "identities": [
+      "leon",
+      "connective_labs"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s099",
+    "words": "For small jobs a handshake is faster and friendlier.",
+    "speaker": "Leon",
+    "date": "2026-06-27",
+    "source_ref": "sample-call-04",
+    "source_type": "call",
+    "topic": "contracts",
+    "stance": "Small jobs run on trust.",
+    "heat": 2,
+    "status": "fresh",
+    "identities": [
+      "leon",
+      "tk_ong"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s100",
+    "words": "先写清楚做什么，再开始做。",
+    "speaker": "Leon",
+    "date": "2026-12-21",
+    "source_ref": "sample-call-11",
+    "source_type": "call",
+    "topic": "contracts",
+    "stance": "Scope first, then start.",
+    "heat": 4,
+    "status": "fresh",
+    "identities": [
+      "leon"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s101",
+    "words": "If we cannot write down what is included, we do not understand the job.",
+    "speaker": "Leon",
+    "date": "2026-11-04",
+    "source_ref": "sample-call-18",
+    "source_type": "call",
+    "topic": "contracts",
+    "stance": "Unwritable scope means unknown job.",
+    "heat": 5,
+    "status": "fresh",
+    "identities": [
+      "leon"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s102",
+    "words": "Add a customer before you add a person.",
+    "speaker": "Leon",
+    "date": "2026-09-06",
+    "source_ref": "sample-call-02",
+    "source_type": "call",
+    "topic": "growth order",
+    "stance": "Customers first, then hires.",
+    "heat": 5,
+    "status": "fresh",
+    "identities": [
+      "leon"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s103",
+    "words": "Revenue grows the team; the team does not grow revenue.",
+    "speaker": "Leon",
+    "date": "2026-10-13",
+    "source_ref": "sample-call-09",
+    "source_type": "call",
+    "topic": "growth order",
+    "stance": "Revenue pulls hiring.",
+    "heat": 5,
+    "status": "fresh",
+    "identities": [
+      "leon"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s104",
+    "words": "New hires follow new customers, never the other way round.",
+    "speaker": "Leon",
+    "date": "2026-11-22",
+    "source_ref": "sample-call-16",
+    "source_type": "call",
+    "topic": "growth order",
+    "stance": "Hires trail customers.",
+    "heat": 4,
+    "status": "fresh",
+    "identities": [
+      "leon"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s105",
+    "words": "先有客户，再加人。",
+    "speaker": "Leon",
+    "date": "2026-12-22",
+    "source_ref": "sample-call-23",
+    "source_type": "call",
+    "topic": "growth order",
+    "stance": "Customers before hires.",
+    "heat": 3,
+    "status": "fresh",
+    "identities": [
+      "leon",
+      "connective_labs"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s106",
+    "words": "Ask for the review the day the work lands, while it is still warm.",
+    "speaker": "Leon",
+    "date": "2026-08-25",
+    "source_ref": "sample-call-07",
+    "source_type": "call",
+    "topic": "asking for reviews",
+    "stance": "Ask on delivery day.",
+    "heat": 4,
+    "status": "fresh",
+    "identities": [
+      "leon"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s107",
+    "words": "Satisfaction has a half-life. Collect the quote immediately.",
+    "speaker": "Leon",
+    "date": "2026-09-26",
+    "source_ref": "sample-call-14",
+    "source_type": "call",
+    "topic": "asking for reviews",
+    "stance": "Collect while it is fresh.",
+    "heat": 4,
+    "status": "fresh",
+    "identities": [
+      "leon"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s108",
+    "words": "The best testimonial is the one you ask for inside the first hour.",
+    "speaker": "Leon",
+    "date": "2026-11-07",
+    "source_ref": "sample-call-21",
+    "source_type": "call",
+    "topic": "asking for reviews",
+    "stance": "First hour, best quote.",
+    "heat": 5,
+    "status": "fresh",
+    "identities": [
+      "leon",
+      "tk_ong"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s109",
+    "words": "交付当天就要评价，隔天就冷掉了。",
+    "speaker": "Leon",
+    "date": "2026-12-19",
+    "source_ref": "sample-call-05",
+    "source_type": "call",
+    "topic": "asking for reviews",
+    "stance": "Same-day reviews only.",
+    "heat": 3,
+    "status": "fresh",
+    "identities": [
+      "leon"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s110",
+    "words": "Do not wait a week to ask how we did.",
+    "speaker": "Leon",
+    "date": "2026-12-08",
+    "source_ref": "sample-call-12",
+    "source_type": "call",
+    "topic": "asking for reviews",
+    "stance": "A week is too late.",
+    "heat": 3,
+    "status": "fresh",
+    "identities": [
+      "leon"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s111",
+    "words": "The rain decides the schedule here. Logistics is a weather problem.",
+    "speaker": "Leon",
+    "date": "2026-09-21",
+    "source_ref": "sample-call-01",
+    "source_type": "call",
+    "topic": "local logistics",
+    "stance": "Local logistics overview.",
+    "heat": 2,
+    "status": "fresh",
+    "identities": [
+      "leon",
+      "tk_ong"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s112",
+    "words": "My father's shop never had a website and did fine for thirty years.",
+    "speaker": "Leon",
+    "date": "2026-10-06",
+    "source_ref": "sample-note-02",
+    "source_type": "profile",
+    "topic": "family shop",
+    "stance": "Old shops survived without sites.",
+    "heat": 3,
+    "status": "fresh",
+    "identities": [
+      "leon"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s113",
+    "words": "Coffee in the office is not a perk, it is machinery.",
+    "speaker": "Leon",
+    "date": "2026-08-19",
+    "source_ref": "sample-call-03",
+    "source_type": "news_answer",
+    "topic": "office supplies",
+    "stance": "Office coffee is infrastructure.",
+    "heat": 2,
+    "status": "fresh",
+    "identities": [
+      "leon"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s114",
+    "words": "The MRT is the best sales channel nobody counts.",
+    "speaker": "Leon",
+    "date": "2026-11-13",
+    "source_ref": "sample-call-04",
+    "source_type": "call",
+    "topic": "transport",
+    "stance": "Transit is an unmeasured channel.",
+    "heat": 3,
+    "status": "fresh",
+    "identities": [
+      "leon"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s115",
+    "words": "I read the news at six, not at nine.",
+    "speaker": "Leon",
+    "date": "2026-07-05",
+    "source_ref": "sample-note-05",
+    "source_type": "profile",
+    "topic": "routine",
+    "stance": "Early reading habit.",
+    "heat": 1,
+    "status": "fresh",
+    "identities": [
+      "leon",
+      "tk_ong"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s116",
+    "words": "Every January I rewrite the plan and by March it is different.",
+    "speaker": "Leon",
+    "date": "2026-12-12",
+    "source_ref": "sample-call-06",
+    "source_type": "call",
+    "topic": "planning",
+    "stance": "Plans drift by March.",
+    "heat": 3,
+    "status": "fresh",
+    "identities": [
+      "leon"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s117",
+    "words": "A good logo does not sell a bad product twice.",
+    "speaker": "Leon",
+    "date": "2026-10-10",
+    "source_ref": "sample-call-07",
+    "source_type": "news_answer",
+    "topic": "brand",
+    "stance": "Design cannot rescue a bad product.",
+    "heat": 2,
+    "status": "fresh",
+    "identities": [
+      "leon"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s118",
+    "words": "周末不谈生意，陪家人。",
+    "speaker": "Leon",
+    "date": "2026-11-23",
+    "source_ref": "sample-note-08",
+    "source_type": "profile",
+    "topic": "family time",
+    "stance": "Weekends belong to family.",
+    "heat": 3,
+    "status": "fresh",
+    "identities": [
+      "leon"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s119",
+    "words": "Sports teach you how to lose in front of people.",
+    "speaker": "Leon",
+    "date": "2026-09-14",
+    "source_ref": "sample-call-09",
+    "source_type": "news_answer",
+    "topic": "sport",
+    "stance": "Sport teaches public losing.",
+    "heat": 1,
+    "status": "fresh",
+    "identities": [
+      "leon",
+      "tk_ong"
+    ],
+    "categories": []
+  },
+  {
+    "id": "take-s120",
+    "words": "Hokkien in the warehouse, English in the meeting room — both are work languages.",
+    "speaker": "Leon",
+    "date": "2026-12-15",
+    "source_ref": "sample-note-10",
+    "source_type": "profile",
+    "topic": "language at work",
+    "stance": "Two languages, one day.",
+    "heat": 2,
+    "status": "fresh",
+    "identities": [
+      "leon"
+    ],
+    "categories": []
+  }
+]
