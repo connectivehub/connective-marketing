@@ -17,6 +17,9 @@ export const GROUP_CLOSENESS_CUTOFF = 0.75;
 /** No review list may hold more than this, however many pairs look wrong. */
 export const MAX_REVIEW_PAIRS = 30;
 
+/** And no more than this from any one position. */
+export const MAX_PAIRS_PER_POSITION = 2;
+
 export interface GroupTake {
   id: string;
   words: string;
@@ -78,6 +81,9 @@ const OPPOSITION = [
   "waste",
   "wrong",
   "ban",
+  "nowhere",
+  "stale",
+  "out",
   "不",
   "没",
   "别",
@@ -103,6 +109,9 @@ const OPPOSITES: Array<[string, string]> = [
   ["handshake", "paper"],
   ["hour", "result"],
   ["small", "why"],
+  ["ours", "customer"],
+  ["own", "they"],
+  ["talk", "write it down"],
 ];
 
 const CJK = /[\u4e00-\u9fff]/;
@@ -223,7 +232,11 @@ export function groupTakes(
 }
 
 /** Pairs inside one position that may disagree, newest first, with a plain reason. */
-export function reviewPairs(takes: GroupTake[], clusters: Cluster[], maxPairs = MAX_REVIEW_PAIRS): ReviewPair[] {
+export function reviewPairs(
+  takes: GroupTake[],
+  clusters: Array<{ id: string; members: GroupTake[] }>,
+  maxPairs = MAX_REVIEW_PAIRS,
+): ReviewPair[] {
   const byId = new Map(takes.map((take) => [take.id, take]));
   const scored: Array<{ pair: ReviewPair; score: number }> = [];
 
@@ -234,11 +247,15 @@ export function reviewPairs(takes: GroupTake[], clusters: Cluster[], maxPairs = 
         const [older, newer] = [members[i], members[j]].sort(byDateThenId);
         const olderMarkers = oppositionCount(older.words);
         const newerMarkers = oppositionCount(newer.words);
+        const markerDifference = Math.min(Math.abs(olderMarkers - newerMarkers), 2);
         const oneSided = (olderMarkers === 0) !== (newerMarkers === 0);
         const opposite = hasOppositePair(older.words, newer.words);
         if (!oneSided && !opposite) continue;
         const days = Math.abs(Date.parse(newer.date) - Date.parse(older.date)) / 86400000;
-        const score = (oneSided ? 1 : 0) + (opposite ? 1 : 0) + Math.min(days / 365, 1) * 0.5;
+        const semanticDistance = 1 - cosine(older.vector, newer.vector);
+        const lexicalDistance = 1 - textSimilarity(older.words, newer.words);
+        const score =
+          (opposite ? 1 : 0) + 0.5 * markerDifference + 0.5 * semanticDistance + 0.5 * lexicalDistance;
         const reasons: string[] = [];
         if (oneSided) reasons.push("one take says no where the other says yes");
         if (opposite) reasons.push("they use opposite words for the same thing");
@@ -255,7 +272,25 @@ export function reviewPairs(takes: GroupTake[], clusters: Cluster[], maxPairs = 
       }
   }
 
-  return scored
+  // One position's best pair first, then everyone's second, and so on, so one busy
+  // subject cannot fill the list. No position gives more than MAX_PAIRS_PER_POSITION.
+  const byPosition = new Map<string, Array<{ pair: ReviewPair; score: number }>>();
+  for (const entry of scored
+    .slice()
+    .sort((left, right) =>
+      right.score === left.score ? left.pair.position_id.localeCompare(right.pair.position_id) : right.score - left.score,
+    )) {
+    byPosition.set(entry.pair.position_id, [...(byPosition.get(entry.pair.position_id) ?? []), entry]);
+  }
+  const spread: Array<{ pair: ReviewPair; score: number }> = [];
+  for (let round = 0; round < MAX_PAIRS_PER_POSITION; round += 1) {
+    for (const positionId of [...byPosition.keys()].sort()) {
+      const pair = byPosition.get(positionId)![round];
+      if (pair) spread.push(pair);
+    }
+  }
+
+  return spread
     .sort((left, right) => {
       if (right.score !== left.score) return right.score - left.score;
       const leftNewest = byId.get(left.pair.newest)?.date ?? "";
