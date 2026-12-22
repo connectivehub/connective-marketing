@@ -17,7 +17,7 @@ const DEFAULT_MAX_TOKENS = 16_000;
 const DEFAULT_TIMEOUT_MS = 600_000;
 // Models whose safety classifiers can decline a request and that accept a server-side
 // fallback. Older models reject the parameter.
-const TAKES_FALLBACKS = /^claude-(fable-5|opus-5|sonnet-5-5)/;
+const TAKES_FALLBACKS = /^claude-(fable-5|opus-5|sonnet-5-[56])/;
 
 export interface AnthropicOptions extends VendorLlmOptions {
   fetch?: Fetch;
@@ -86,6 +86,8 @@ export class AnthropicLlmAdapter extends VendorLlmAdapter {
 
 function stopOf(reason: unknown): VendorCompletion["stop"] {
   if (reason === "refusal") return "declined";
+  // Claude 5.6 can answer HTTP 200 with output that never matched the schema.
+  if (reason === "schema_enforcement_failed") return "bad_json";
   if (reason === "max_tokens" || reason === "model_context_window_exceeded") return "cut_off";
   return "done";
 }

@@ -1,5 +1,7 @@
 // Intent: the Wave 2 brief, W2-D. Cheap calls go to Groq and judge calls to Anthropic, JSON is
 // parsed with one retry, token use is counted, failures are typed, and a key is never logged.
+// And the Wave 3A brief, W3A-1: a JSON reply is checked against the schema here, and Sonnet can
+// be named for drafting without moving other work off Groq.
 // Every request is answered by a stub; nothing here reaches a vendor.
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { AnthropicLlmAdapter } from "../../src/adapters/providers/anthropic/llm";
@@ -13,6 +15,7 @@ const ANTHROPIC_KEY = "anthropic-test-key";
 const GROQ_KEY = "groq-test-key";
 const OPUS = "claude-opus-5-5";
 const CHEAP = "llama-3.3-70b-versatile";
+const SONNET = "claude-sonnet-5-6";
 const ANTHROPIC_URL = "https://api.anthropic.com/v1/messages";
 const GROQ_URL = "https://api.groq.com/openai/v1/chat/completions";
 
@@ -169,6 +172,13 @@ describe("tier routing", () => {
     expect(sent[0].headers).not.toHaveProperty("anthropic-beta");
   });
 
+  it.each(["claude-opus-5-6", SONNET])("asks for a server-side fallback on %s", async (model) => {
+    const { fetch, sent } = stub(() => claude("ok"));
+    await new AnthropicLlmAdapter({ apiKey: ANTHROPIC_KEY, model, fetch }).complete({ tier: "judge", prompt: "x" });
+    expect(sent[0].body.fallbacks).toBe("default");
+    expect(sent[0].headers["anthropic-beta"]).toBe("server-side-fallback-2026-07-01");
+  });
+
   it("names the model that answered when it is not the one asked", async () => {
     const { adapter } = anthropic(() => claude("ok", { model: "claude-opus-4-8" }));
     const reply = await adapter.complete({ tier: "judge", prompt: "x" });
@@ -246,6 +256,87 @@ describe("JSON replies", () => {
     );
     expect((await adapter.complete(request)).json).toEqual(parsed);
     expect(sent).toHaveLength(2);
+  });
+});
+
+describe("JSON replies checked against the schema", () => {
+  const request = { tier: "judge" as const, prompt: "Judge this.", jsonSchema: SCHEMA };
+  const good = '{"pass":true,"reasons":["specific"]}';
+  const wrong = '{"pass":"yes","reasons":["specific"]}';
+  const vendors = [
+    ["anthropic", (texts: string[]) => anthropic((_, call) => claude(texts[call - 1] ?? texts[0])), 82, 34],
+    ["groq", (texts: string[]) => groq((_, call) => groqReply(texts[call - 1] ?? texts[0])), 60, 24],
+  ] as const;
+
+  it.each(vendors)(
+    "asks %s again after valid JSON that breaks the schema, counting both calls' tokens",
+    async (_provider, make, inputTokens, outputTokens) => {
+      const { adapter, sent } = make([wrong, good]);
+      const reply = await adapter.complete(request);
+
+      expect(reply.json).toEqual({ pass: true, reasons: ["specific"] });
+      expect(sent).toHaveLength(2);
+      expect(reply).toMatchObject({ inputTokens, outputTokens });
+      expect(adapter.usage).toEqual({ calls: 2, inputTokens, outputTokens });
+    },
+  );
+
+  it.each(vendors)(
+    "stops after two %s replies that break the schema, naming the fields",
+    async (provider, make, inputTokens, outputTokens) => {
+      const { adapter, sent } = make([wrong]);
+      const error = await expectFailure(() => adapter.complete(request), "unknown", provider);
+
+      expect(error.message).toBe(
+        `${provider} gave no reply matching the schema in 2 attempts; last: pass: expected boolean`,
+      );
+      expect(error.retryable).toBe(false);
+      expect(sent).toHaveLength(2);
+      expect(adapter.usage).toEqual({ calls: 2, inputTokens, outputTokens });
+    },
+  );
+
+  it("repeats nothing the reply said in the error, not even a property name", async () => {
+    const leaky = JSON.stringify({ pass: ANTHROPIC_KEY, reasons: [1], [ANTHROPIC_KEY]: "private note" });
+    const { adapter } = anthropic(() => claude(leaky));
+    const error = await adapterErrorFrom(() =>
+      adapter.complete({ ...request, jsonSchema: { ...SCHEMA, additionalProperties: false } }),
+    );
+
+    expect(error.message).toContain("pass: expected boolean, reasons[0]: expected string");
+    expect(error.message).not.toContain(ANTHROPIC_KEY);
+    expect(error.message).not.toContain("private note");
+  });
+
+  it("names the first five faults of a long reply and counts the rest", async () => {
+    const reply = JSON.stringify({ pass: true, reasons: [1, 2, 3, 4, 5, 6, 7] });
+    const { adapter } = anthropic(() => claude(reply));
+    const error = await adapterErrorFrom(() => adapter.complete(request));
+
+    expect(error.message).toContain("reasons[4]: expected string and 2 more");
+    expect(error.message).not.toContain("reasons[5]");
+  });
+
+  it("discards a reply Claude ends with schema_enforcement_failed, even one that parses and matches", async () => {
+    const disowned = '{"pass":false,"reasons":[]}';
+    const { adapter, sent } = anthropic((_, call) =>
+      call === 1 ? claude(disowned, { stop_reason: "schema_enforcement_failed" }) : claude(good),
+    );
+
+    expect((await adapter.complete(request)).json).toEqual({ pass: true, reasons: ["specific"] });
+    expect(sent).toHaveLength(2);
+  });
+
+  it("refuses a schema it cannot check before anything is sent", async () => {
+    const { adapter, sent } = anthropic();
+    const error = await expectFailure(
+      () => adapter.complete({ ...request, jsonSchema: { type: "number", minimum: 0 } }),
+      "invalid_input",
+      "anthropic",
+    );
+
+    expect(error.message).toBe('jsonSchema cannot be checked: schema uses "minimum"');
+    expect(sent).toHaveLength(0);
   });
 });
 
@@ -418,5 +509,34 @@ describe("registry", () => {
     expect(sent.map((request) => request.body.model)).toEqual(
       [cheap, judge].map((vendor) => (vendor === "groq" ? CHEAP : OPUS)),
     );
+  });
+
+  // The models asked, in order: a drafting call, a drafting judge call, then an ordinary cheap call.
+  async function modelsAsked(over: Record<string, string>) {
+    const { fetch, sent } = stub((request) =>
+      request.url === GROQ_URL ? groqReply("ok") : claude("ok"),
+    );
+    vi.stubGlobal("fetch", fetch);
+    const adapters = getAdapters({ ...env, ...over });
+    await adapters.draftingLlm.complete({ tier: "cheap", prompt: "x" });
+    await adapters.draftingLlm.complete({ tier: "judge", prompt: "x" });
+    await adapters.llm.complete({ tier: "cheap", prompt: "x" });
+    return sent.map((request) => request.body.model);
+  }
+
+  it.each([
+    ["routed", [SONNET, OPUS, CHEAP]],
+    ["anthropic", [SONNET, OPUS, OPUS]],
+    ["groq", [CHEAP, CHEAP, CHEAP]],
+  ])("with SONNET_MODEL_NAME set, LLM_PROVIDER=%s asks %j", async (provider, models) => {
+    expect(await modelsAsked({ LLM_PROVIDER: provider, SONNET_MODEL_NAME: SONNET })).toEqual(models);
+  });
+
+  it.each(["", "   "])("drafts on the same models as other work when SONNET_MODEL_NAME is %j", async (blank) => {
+    expect(await modelsAsked({ LLM_PROVIDER: "routed", SONNET_MODEL_NAME: blank })).toEqual([CHEAP, OPUS, CHEAP]);
+  });
+
+  it("drafts on the fake when LLM_PROVIDER is unset, whatever SONNET_MODEL_NAME says", async () => {
+    expect(await modelsAsked({ SONNET_MODEL_NAME: SONNET })).toEqual([]);
   });
 });

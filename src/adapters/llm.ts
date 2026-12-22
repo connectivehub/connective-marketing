@@ -4,6 +4,11 @@ export interface LlmRequest {
   tier: LlmTier;
   system?: string;
   prompt: string;
+  /**
+   * A vendor reply's `json` is checked against this before it is returned. The checker covers
+   * type, properties, required, items, enum and additionalProperties; a schema using any other
+   * constraint is refused before the call.
+   */
   jsonSchema?: object;
   maxTokens?: number;
 }
