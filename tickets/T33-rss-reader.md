@@ -1,6 +1,6 @@
 # T33: Read news and newsletters from their feeds
 
-**Status:** done
+**Status:** done (#64)
 **Needs:** nothing
 **Who:** Capy or Infinitary (`capy-safe`)
 
