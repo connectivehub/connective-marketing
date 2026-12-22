@@ -74,7 +74,7 @@ CLI exit code: `0` every draft passed, `1` at least one hard fail, `2` invalid i
     "score": 0,          // 0 to 100; any hard fail makes it 0
     "passed": false,
     "hardFails": [{ "check": "em_dash", "reason": "..." }],
-    "signals": [{ "id": "x.reply_chain", "group": "x_ranking", "weight": 10, "score": 0, "maxScore": 14.71, "reason": "..." }],
+    "signals": [{ "id": "x.reply_chain", "group": "x_ranking", "weight": 10, "score": 0, "maxScore": 11.76, "reason": "..." }],
     "fixes": [{ "signal": "em_dash", "instruction": "...", "priority": 1 }]  // 1 clears a hard fail, 2 large gain, 3 small
   },
   "layer2": { "status": "skipped", "provider": "none", "notes": "..." }  // only when asked for
