@@ -3,6 +3,8 @@
 // library moves to Turso, which speaks the same SQL, so nothing outside this
 // file may know which database it is talking to.
 
+import { mkdirSync } from "node:fs";
+import { dirname } from "node:path";
 import { createClient, type Client, type Row } from "@libsql/client";
 import type {
   Identity,
@@ -176,12 +178,23 @@ function checkPosition(position: OpinionPosition): void {
   }
 }
 
+/** A file: address needs its folder to exist before SQLite can make the file. */
+function prepareFolder(address: string): void {
+  if (!address.startsWith("file:")) return;
+  let path = decodeURIComponent(address.slice("file:".length));
+  if (path.startsWith("//")) path = path.slice(2);
+  else if (path.startsWith("/") && /^\/[A-Za-z]:/.test(path)) path = path.slice(1);
+  if (path === "" || path.startsWith(":memory:")) return;
+  mkdirSync(dirname(path), { recursive: true });
+}
+
 class SqliteOpinionStore implements OpinionStore {
   private readonly client: Client;
   private ready = false;
 
   constructor(address: string) {
     if (address.trim() === "") throw new Error("The store needs an address such as file:./private/opinions.db");
+    prepareFolder(address);
     this.client = createClient({ url: address });
   }
 
@@ -234,11 +247,11 @@ class SqliteOpinionStore implements OpinionStore {
     return Number(result.rows[0].total);
   }
 
-  async savePosition(position: OpinionPosition): Promise<void> {
+  async savePosition(position: OpinionPosition, options: { restore?: boolean } = {}): Promise<void> {
     await this.init();
     checkPosition(position);
     const existing = await this.getPosition(position.id);
-    if (!existing && position.status !== "proposed") {
+    if (!existing && position.status !== "proposed" && options.restore !== true) {
       throw new Error(`New position ${position.id} must start proposed, not ${position.status}.`);
     }
     await this.client.execute({
@@ -262,7 +275,7 @@ class SqliteOpinionStore implements OpinionStore {
         tool: position.tool ?? null,
         view: position.view,
         owner_version: position.owner_version ?? null,
-        status: existing ? position.status : "proposed",
+        status: existing || options.restore ? position.status : "proposed",
         first_held: position.first_held,
         last_said: position.last_said,
         recheck_on: position.recheck_on ?? null,
