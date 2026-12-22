@@ -58,7 +58,7 @@ Until the daily job is live, a sweep of his calls every two weeks fills it, as h
 
 **X bookmarks** are the weakest signal. They only suggest a subject to ask Leon about.
 
-**The build** of the database, grouping and search is written up for Capy in [CAPY-OPINION-MAP.md](../handoff/CAPY-OPINION-MAP.md), on made-up data and without tying it to one database.
+**The build** of the database, grouping and search is written up for Capy in [CAPY-OPINION-MAP.md](../handoff/CAPY-OPINION-MAP.md), on made-up data in a local file.
 
 **Model scores** already on the website stay there. The report links to them instead of repeating them.
 
@@ -122,14 +122,14 @@ Not started. Listed so they can become tickets once Leon accepts the draft.
 3. New `Position` record: id, anchor_id, pillar, topic, tool, view, owner_version, take_ids, sources with dates, prediction, recheck_on, status (current, changed, retired), result (open, held, missed, too_early), replaces.
 4. `runTextPipeline` splits in two: capture and mine, then draft from `kept` takes only.
 5. Capture reads only calls Leon marks as usable, instead of every call not marked off the record.
-6. The store stays behind `RecordStore`, so any database can be plugged in. It gains search by meaning over takes and positions.
+6. The store stays behind `RecordStore`, with Turso behind it. It gains search by meaning over takes and positions.
 7. The weekly report counts by pillar as well as by account.
 
 ## Setup, in order
 
 | # | Step | Who |
 | --- | --- | --- |
-| 1 | Choose where the opinions live. A move off Notion is planned, so hold the Notion databases (T02) until then | Leon |
+| 1 | Open the opinion database on Turso (Leon signs in once; no database or key exists yet). Do not create the Notion databases in T02 | Leon, then agents |
 | 2 | Fill in [positioning.md](../../positioning.md) and [profile/leon.md](../../profile/leon.md) | Leon |
 | 3 | Load `GUARDRAIL_CLIENT_BLOCKLIST` and switch capture to marked calls, before `GRANOLA_API_KEY` is set | Leon, then agents |
 | 4 | Create the Vercel project and add keys: `CRON_SECRET`, `APPROVALS_SECRET`, Granola, the cheap model, Anthropic, Telegram | Leon, then agents |
@@ -138,10 +138,13 @@ Not started. Listed so they can become tickets once Leon accepts the draft.
 | 7 | Two weeks of Leon's LinkedIn and X, posted by hand | Leon |
 | 8 | Scheduler and TK Ong's accounts, then voice and video | Leon, then agents |
 
+## Decided
+
+- **The opinion database lives on Turso, as long as it stays free** (Leon, 22 December 2026). It sorts by tag and has [search by meaning built in](https://docs.turso.tech/guides/vector-search). Supabase bought Turso in October 2026, so the free plan could change. That is why the library keeps a plain export and hides the database behind one file.
+
 ## Open choices
 
 - **Is the report public?** Suggested: yes, free to download like the 200+ owners report. Client versions stay private.
-- **Where does the opinion database live?** Suggested: Turso, which TowkayAI already runs on. It sorts by tag, has [search by meaning built in](https://docs.turso.tech/guides/vector-search), and can sit behind the MCP server Leon has in mind. Settle this before any database is made, so nothing moves twice.
 - **Is the rhythm right?** Quarterly report, monthly GroundLevel issue, weekly posts.
 
 ## What would change in the architecture Doc
@@ -150,7 +153,7 @@ The Doc has not been touched. If Leon accepts this draft:
 
 - **Section 1, meta layer:** add the four pillars.
 - **Section 2, pipeline:** add the report, and bring news in through the same door as calls.
-- **Section 4, storage:** one opinion database, no longer tied to Notion.
+- **Section 4, storage:** one opinion database on Turso, in place of Notion.
 - **Section 5, learning loop:** score predictions, and count results by pillar.
 - **Section 7, running at scale:** add the quarterly report and monthly issue above the weekly cycle.
 - **GroundLevel:** a monthly issue, one story and one position, in place of the weekly round-up.

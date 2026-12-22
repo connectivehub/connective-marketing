@@ -76,7 +76,7 @@ If `TakeBankEntry` on `main` has gained a field such as `categories`, include it
 
 `lib/opinions/types.ts` and `lib/opinions/store.ts`.
 
-- An `OpinionStore` interface, and one implementation on a local SQLite file through `@libsql/client` with a `file:` address. No account or server is needed. The final home of the database is not decided, so nothing outside `store.ts` may know which database it is.
+- An `OpinionStore` interface, and one implementation on a local SQLite file through `@libsql/client` with a `file:` address. No account, server or key is needed, and none may be created. The finished library will run on Turso, which speaks the same SQL, so the address must be the only thing that changes. Nothing outside `store.ts` may know which database it is.
 - `takes`: the `TakeBankEntry` fields as they are. Fields the store does not know are kept in a JSON column, never dropped.
 - `positions`: `id`, `pillar` (`market`, `organisation`, `upkeep`, `shop` or empty), `topic`, `tool?`, `view`, `owner_version?`, `status` (`proposed`, `current`, `changed`, `retired`), `first_held`, `last_said`, `recheck_on?`, `replaces?`.
 - `position_takes`: which takes sit behind which position, with a closeness score.
@@ -97,17 +97,18 @@ If the package will not install or the model will not run in your machine, stop 
 
 Done when: the vectors file covers every take and question, and unit tests pass offline.
 
-### 4. Import
+### 4. Import and export
 
-`lib/opinions/import.ts` and `npm run opinions:import -- <file.json>`.
+`lib/opinions/import.ts`, `lib/opinions/export.ts`, `npm run opinions:import -- <file.json>` and `npm run opinions:export -- <folder>`.
 
 - Reads a JSON list in the `TakeBankEntry` shape, with optional `pillar` and `tool` on each entry.
 - Bad entries are refused one by one, with the entry's id and the reason. The good ones still go in.
 - Uses the existing `checkClientName` from `lib/guardrails` and refuses any take that names a client on the blocklist. The message gives the id and never the name.
 - Importing the same file twice changes nothing.
+- **Export** writes takes, positions and their links as plain JSON files that any other tool can read. Turso is free today and may not stay so, so leaving must be easy. Vectors are left out, since they can be made again.
 - Add `/private/` to `.gitignore`. Real files will sit there and must never be committed.
 
-Done when: tests cover a good file, a mixed file, a repeat import and a blocked name.
+Done when: tests cover a good file, a mixed file, a repeat import, a blocked name, and an export that imports into an empty file with nothing lost.
 
 ### 5. Grouping
 
@@ -142,7 +143,7 @@ Tune on the main split only. Look at the holdout once, at the end.
 
 ## After this goal
 
-Not for Capy. Infinitary connects the finished library to the main run and to whichever database Leon chooses. The real opinions are then imported on Leon's side, and only Leon confirms a position.
+Not for Capy. Infinitary connects the finished library to the main run and to the Turso database, once Leon has signed in there. The real opinions are then imported on Leon's side, and only Leon confirms a position.
 
 ## Why real calls stay out
 
