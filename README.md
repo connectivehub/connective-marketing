@@ -2,7 +2,7 @@
 
 The marketing system for Connective Labs: one pipeline that turns Leon's own words from calls into posts for three identities, with Leon approving every batch before anything goes out.
 
-**Status:** plans, skills and templates, plus the T01 app scaffold: a Next.js app with the job route pattern, a `CRON_SECRET` check and cron entries in `vercel.json`. Only the `ping` smoke job is built. Nothing is deployed, no accounts are connected, nothing has been posted.
+**Status (22 Dec 2026):** the text loop from call notes to drafts awaiting approval works in tests, on stand-in services. Of the scheduled jobs only the `ping` smoke job runs; the rest answer 501. Nothing is deployed, no accounts are connected, nothing has been posted. Stop by stop: [docs/flow](docs/flow/README.md), which also holds a draft of the content pillars and a simpler flow for Leon's review.
 
 Run the checks with `npm run typecheck`, `npm test` and `npm run build`. Node 22 or newer.
 
@@ -66,7 +66,7 @@ Taste and heat only: keep or kill the week's spiciest takes, and pick or edit ne
 
 ## Not built yet
 
-- All 22 tickets in SPEC.md.
+- The scheduled jobs (T04 to T06, T08, T13, T15, T16, T20), stock photos (T10), avatar video (T12) and a store that outlasts a restart. The libraries behind some of these are built.
 - Positioning (Leon is drafting it).
 - Leon's profile (waiting on his answers).
 - Accounts: Kopi and Cashflow Instagram, Threads and Facebook page; X Premium; HeyGen; ElevenLabs; Buffer.
