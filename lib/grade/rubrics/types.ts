@@ -30,6 +30,8 @@ export interface PlatformRules {
   penalisesLinks: boolean;
   /** For a short caption under media: how many lines it should run to. */
   captionLines?: { min: number; max: number };
+  /** The opening line this format asks for, or refuses. Absent scores nothing either way. */
+  greeting?: { line: string; mode: "required" | "banned" };
 }
 
 export interface PersonaRules {
@@ -47,6 +49,20 @@ export interface PersonaRules {
   caricature: RegExp[];
   /** When true, grading fails unless a bio is supplied to check for the fictional disclosure. */
   requireDisclosureBio: boolean;
+}
+
+/** A kind of post a rubric holds out of every approval queue until its owner approves it. */
+export type BlockedCategory = "policy" | "divisive";
+
+/**
+ * The intended mix for one week. It is data for the person planning the week, not a rule a
+ * grader can enforce: a single post cannot be counted against a weekly total.
+ */
+export interface WeeklyMix {
+  useful: number;
+  divisive: number;
+  /** At most this many posts a week may touch tools or AI. */
+  ai: number;
 }
 
 export interface Rubric {
@@ -87,4 +103,16 @@ export interface Rubric {
     officialClaims: RegExp[];
   };
   personas: Partial<Record<Identity, PersonaRules>>;
+  /**
+   * Categories this rubric blocks from any approval queue. A post in one is a
+   * `blocked_category` hard fail. Absent means nothing is blocked, as in `default`.
+   */
+  blockedCategories?: BlockedCategory[];
+  /**
+   * Whole words that put a post in the policy category for the block, beside the grader's
+   * own policy detection. They change no other policy check.
+   */
+  blockedPolicyTerms?: string[];
+  /** The intended weekly mix. Absent where the pilot's mix says nothing. */
+  weeklyMix?: WeeklyMix;
 }

@@ -61,6 +61,7 @@ CLI exit code: `0` every draft passed, `1` at least one hard fail, `2` invalid i
 | `bio` | The page bio, checked for TK Ong's fictional disclosure. |
 | `links` | Source URLs behind the post's claims. They are not links shown in the post. |
 | `isPolicyPost` | Treats the draft as policy content whatever its wording. |
+| `isDivisive` | Marks the draft as a divisive take. No wording reveals one, so the caller has to declare it. Only a rubric that blocks the category acts on it. |
 | `rubric` | A name from `list_rubrics`. Defaults to `default`. |
 | `layer2` | `true` asks for the model verdict. |
 
@@ -85,7 +86,7 @@ A refused call returns `{ "error": { "code": "invalid_input" | "unknown_rubric",
 
 ## Layer 1
 
-Hard fails: the guardrail checks in `lib/guardrails` (`client_name`, `banned_word`, `em_dash`, `platform_length`, `never_says`, `ai_label`, `tk_ong_bio`, `tk_ong_claims`, `policy_source`, `election_period`), plus `repeat`, `foreign_interference` and `forbidden_topic`.
+Hard fails: the guardrail checks in `lib/guardrails` (`client_name`, `banned_word`, `em_dash`, `platform_length`, `never_says`, `ai_label`, `tk_ong_bio`, `tk_ong_claims`, `policy_source`, `election_period`), plus `repeat`, `foreign_interference`, `forbidden_topic` and `blocked_category`.
 
 Differences from the publishing guardrails, all stricter:
 
@@ -99,7 +100,36 @@ Scored signals cover X ranking traits, Singapore SME grounding, platform habits,
 
 ### Tuning and new rubrics
 
-Edit `lib/grade/rubrics/default.ts` and raise its `version`. For a pilot, add a file beside it that spreads `DEFAULT_RUBRIC`, and list it in `lib/grade/rubrics/index.ts`.
+Edit `lib/grade/rubrics/default.ts` and raise its `version`. For a pilot, add a file beside it that spreads `DEFAULT_RUBRIC`, and list it in `lib/grade/rubrics/index.ts`. Two optional rubric fields are a pilot's own: `blockedCategories` and `weeklyMix`. A rubric that sets neither behaves exactly as before.
+
+## The TK Ong pilot rubric
+
+`tk-ong-pilot-1` is the rubric for the Kopi and Cashflow pilot. It spreads `default`, so the weights and word lists are the same, and adds the formats and rules the pilot needs.
+
+**The bio must say he is fictional.** A draft with no `bio`, or with a bio that does not say so, hard-fails `tk_ong_bio`.
+
+**Policy and divisive posts are blocked.** The rubric sets `blockedCategories: ["policy", "divisive"]`, so either one is a `blocked_category` hard fail whose fix is to hold the post until Leon approves that category. Policy is what the grader already detects (`POLICY_KEYWORDS`, an official claim, or `isPolicyPost`) and, for this block only, the words "grant", "grants", "subsidy" and "subsidies". A policy take that uses none of these has to arrive as `isPolicyPost: true`. A divisive take cannot be read off the wording, so it has to arrive as `isDivisive: true`. A policy post reports `blocked_category` beside its own compliance check; a post in both categories gets one `blocked_category` naming both. The block reaches an approval queue only where that queue grades with this rubric: `lib/pipeline/text-drafts.ts` passes no rubric, so it grades TK Ong drafts with `default`.
+
+**Its own officialdom terms.** "named official", "civil servant", "permanent secretary" and "statutory board" join the "ministers or officials" topic, matched as whole words.
+
+**Its own per-platform formats**, from `skills/produce/tk-ong/platforms/`. The other platforms keep the default bands.
+
+| Platform | Scored |
+| --- | --- |
+| X | 60 to 200 characters, at most 1 hashtag, no greeting ("Dear [someone]," is allowed). |
+| Threads | 40 characters to under 300, no hashtags in the text, no greeting. |
+| Instagram | A caption of 2 to 5 lines, at most 3 hashtags, opening "Hi friends,". |
+| Facebook | 40 to 120 words, no hashtags, opening "Hi friends,". `platforms/facebook.md` counts words, and this grader counts characters, so the band is a stand-in: about six characters a word puts 40 to 120 words at roughly 240 to 720 characters. |
+
+A greeting is one `PlatformRules` field, `greeting: { line, mode }`, and it is scored as part of `platform.structure` with a fix that names the greeting. A rubric that sets no greeting scores exactly as before.
+
+What those format files say that is **not** scored, because it needs a person or a news event: X threads for a news item and a hashtag for a live topic; Threads' one topic tag, posting within hours of news, and answering early replies; Instagram's carousel carrying the content and its plain search words; Facebook's photo choice, the once-a-week "Hehehe", and replies to comments. Sentence counts are not scored either, on any platform: the current X picks run three to four short sentences.
+
+`weeklyMix` records the intended week from the bible: `{ useful: 5, divisive: 1, ai: 1 }`, which is about five useful or relatable posts, one divisive post, and at most one that touches tools or AI. It is data for whoever plans the week. **A per-post grader cannot enforce a weekly count**, because one draft says nothing about how many others were published that week. Nothing here counts, schedules or publishes a post.
+
+### The golden eval
+
+`tests/grade/fixtures/tk-ong-golden-50.json` holds 50 invented posts against this rubric, labelled `great`, `slop` or `violation`, over X, Threads, Instagram and Facebook. Each entry carries its grade inputs and its expected outcome. `npm test` checks that every post gets the outcome it lists, that every `great` post scores above every `slop` post, that every `slop` post has no hard fail (so the ranking rests on the soft signals), and that two runs agree.
 
 ## Layer 2
 

@@ -2,7 +2,7 @@
 // the grader as untrusted JSON from remote workers.
 
 import { describe, expect, it } from "vitest";
-import { parseGradeInput } from "../../lib/grade/input.ts";
+import { GRADE_INPUT_SCHEMA, parseGradeInput } from "../../lib/grade/input.ts";
 import { callTool, contextFromEnv } from "../../mcp/grade-content/tools.ts";
 
 const VALID = { text: "Pay on time.", platform: "x", identity: "leon" };
@@ -22,6 +22,7 @@ describe("a draft that does not match the schema is refused", () => {
     ["history without text", { ...VALID, history: [{ url: "https://x.com/a" }] }, "history[0].text is required"],
     ["a link that is not a URL", { ...VALID, links: ["see the notice"] }, "links[0] must be an http or https URL"],
     ["layer2 as a string", { ...VALID, layer2: "yes" }, "layer2 must be true or false"],
+    ["isDivisive as a string", { ...VALID, isDivisive: "yes" }, "isDivisive must be true or false"],
   ])("%s", (_, value, message) => {
     expect(() => parseGradeInput(value)).toThrow(message);
   });
@@ -31,6 +32,22 @@ describe("a draft that does not match the schema is refused", () => {
 
     expect(attempt).toThrow("platform must be one of");
     expect(attempt).not.toThrow("Zephyr");
+  });
+
+  it("takes the declared policy and divisive flags as booleans", () => {
+    const parsed = parseGradeInput({ ...VALID, isPolicyPost: true, isDivisive: true });
+
+    expect(parsed).toEqual({
+      text: "Pay on time.",
+      platform: "x",
+      identity: "leon",
+      isPolicyPost: true,
+      isDivisive: true,
+    });
+  });
+
+  it("advertises isDivisive to MCP clients", () => {
+    expect(GRADE_INPUT_SCHEMA.properties.isDivisive.type).toBe("boolean");
   });
 
   it("takes a whole HistoryPost record as history", () => {
@@ -73,6 +90,9 @@ describe("tool errors", () => {
   it("lists the rubrics with their versions", async () => {
     const outcome = await callTool("list_rubrics", {}, context);
 
-    expect(outcome.payload.rubrics).toMatchObject([{ name: "default", version: "1.0.0" }]);
+    expect(outcome.payload.rubrics).toMatchObject([
+      { name: "default", version: "1.0.0" },
+      { name: "tk-ong-pilot-1", version: "1.0.0" },
+    ]);
   });
 });

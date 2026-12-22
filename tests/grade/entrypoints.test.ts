@@ -102,6 +102,13 @@ const PERSONA = {
   layer2: true,
   history: [{ text: "Pay your staff on time.", url: "https://example.com/p/1" }],
 };
+const PILOT = {
+  text: "The till in our kopitiam broke at 11 am on a Saturday.\n\nAsk the supplier for the repair price. Good or not?",
+  platform: "threads",
+  identity: "tk_ong",
+  rubric: "tk-ong-pilot-1",
+  bio: "Kopi and Cashflow. TK Ong is a fictional character.",
+};
 
 let stdio: Client;
 let http: Client;
@@ -137,6 +144,14 @@ describe("the three entrypoints agree", () => {
     ["a failing draft", "grade_content", FAILING, []],
     ["a persona draft with layer2 and history", "grade_content", PERSONA, []],
     ["a mixed batch", "grade_batch", { items: [CLEAN, { text: "" }, FAILING] }, []],
+    ["a pilot draft", "grade_content", PILOT, []],
+    ["a pilot draft in a blocked category", "grade_content", { ...PILOT, isDivisive: true }, []],
+    [
+      "a pilot batch with an invalid item",
+      "grade_batch",
+      { items: [PILOT, { text: "" }, { ...PILOT, platform: "facebook" }] },
+      [],
+    ],
     ["an unknown rubric", "grade_content", { ...CLEAN, rubric: "nope" }, []],
     ["a missing field", "grade_content", { text: "Pay on time." }, []],
     ["the rubric list", "list_rubrics", {}, ["--list-rubrics"]],
@@ -161,6 +176,15 @@ describe("CLI", () => {
     );
 
     expect(codes).toEqual([0, 1, 1, 2]);
+  });
+
+  it("grades a blocked category with --rubric and exits 1", async () => {
+    // The draft names no rubric, so only the flag can select the pilot's.
+    const draft = { ...PILOT, rubric: undefined, isDivisive: true };
+    const result = await run(["--rubric", "tk-ong-pilot-1"], JSON.stringify(draft));
+
+    expect(result.code).toBe(1);
+    expect(JSON.parse(result.stdout).layer1.hardFails).toMatchObject([{ check: "blocked_category" }]);
   });
 
   it("reads a file, byte-order mark and all", async () => {

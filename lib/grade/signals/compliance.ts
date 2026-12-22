@@ -4,8 +4,20 @@
 import { checkElectionPeriod, checkPolicySource, checkTkOngBio } from "../../guardrails/checks.ts";
 import { POLICY_KEYWORDS } from "../../guardrails/config.ts";
 import type { GuardrailConfig } from "../../guardrails/index.ts";
+import type { BlockedCategory } from "../rubrics/index.ts";
 import { violationsFrom } from "./guardrails.ts";
 import { phraseHits, type Evaluation, type SignalContext, type Violation } from "./shared.ts";
+
+const BLOCKED: Record<BlockedCategory, { phrase: string; fix: string }> = {
+  policy: {
+    phrase: "a policy post",
+    fix: "Hold it until Leon approves the policy category, or take the policy content out.",
+  },
+  divisive: {
+    phrase: "a divisive post",
+    fix: "Hold it until Leon approves the divisive category, or change it to a useful post.",
+  },
+};
 
 function policyViolations(context: SignalContext, config: GuardrailConfig): Violation[] {
   const { input, draft, policy, officialClaim } = context;
@@ -39,6 +51,31 @@ function policyViolations(context: SignalContext, config: GuardrailConfig): Viol
   }
 
   return violations;
+}
+
+/**
+ * A category the rubric keeps out of the approval queue. Policy is what the grader already
+ * detects plus the rubric's own words for it; divisive has to be declared, because no wording
+ * says a take is meant to split readers.
+ */
+function blockedCategory(context: SignalContext): Violation[] {
+  const { rubric, input, policy, tokens } = context;
+  const blocked = rubric.blockedCategories ?? [];
+  const isPolicy = policy || phraseHits(tokens, rubric.blockedPolicyTerms ?? []).length > 0;
+  const hits = [
+    ...(isPolicy && blocked.includes("policy") ? (["policy"] as const) : []),
+    ...(input.isDivisive === true && blocked.includes("divisive") ? (["divisive"] as const) : []),
+  ];
+  if (hits.length === 0) return [];
+  return [
+    {
+      check: "blocked_category",
+      reason: `Blocked from the approval queue: this rubric holds ${hits
+        .map((hit) => BLOCKED[hit].phrase)
+        .join(" and ")} until Leon approves that category.`,
+      instruction: hits.map((hit) => BLOCKED[hit].fix).join(" "),
+    },
+  ];
 }
 
 function foreignInterference(context: SignalContext): Violation[] {
@@ -101,6 +138,7 @@ export function complianceSignals(
       ...policyViolations(context, config),
       ...foreignInterference(context),
       ...forbiddenTopics(context),
+      ...blockedCategory(context),
       ...bio.violations,
     ],
     evaluations: bio.evaluations,
