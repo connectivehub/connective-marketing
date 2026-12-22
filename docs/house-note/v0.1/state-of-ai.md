@@ -120,7 +120,7 @@ Each quarter:
 
 **Ask your leaders:** If drafting became instant, who would be drowning by Friday?
 
-**Takes:** 5, 7, 8, 23. **For the first edition:** Argument is ready. Needs one timed example.
+**Takes:** 5, 7, 8, 23. **For the first edition:** [Drafted in full](chapter-4-limiting-step.md) for Leon to judge the format. Needs one timed example.
 
 #### 5. What it really costs
 
