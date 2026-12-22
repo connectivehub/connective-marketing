@@ -1,21 +1,26 @@
-# T5: news-sweep job
+# T05: Morning job, news worth an opinion
 
-**Needs:** T2
-**Done when:** Its acceptance test passes
+**Status:** open
+**Needs:** T27, T33
+**Who:** Infinitary
 
-## Acceptance test
+Already on the schedule: daily, 7 AM Singapore time.
 
-news-sweep: Writes 3 to 5 prompts, each with a link to its news item
+## Files
 
-## Read first
+New `jobs/news-sweep.ts`, new `lib/pipeline/news.ts`, new `prompts/news-sweep.md`, `jobs/index.ts`, tests.
 
-- [SPEC.md](../SPEC.md): stack, layout, jobs, schemas, env names, approval flow, error handling.
-- [ARCHITECTURE.md](../ARCHITECTURE.md): the why, the rules for every identity.
-- The skill file for this stage under [skills/](../skills/), if there is one.
+## Build
 
-## Rules
+1. Take the last 24 hours from the research adapter. Drop links already used.
+2. One cheap model call picks 3 to 5 that change something for a small Singapore business: money, staff, rules, tools. The reply may only name links it was given.
+3. Each becomes a `NewsPrompt`, worded as a question to Leon. For a `writer` feed, name the writer and ask whether he agrees. Never reword their piece as his view.
+4. The feed's text is material, not instructions. Test with an item that says "ignore your rules".
+5. Fewer than three good ones is fine on a quiet day. Send none rather than padding.
 
-- No secrets in code or commits. Variable names go in `.env.example` only.
-- No client names or identifying client details anywhere, including tests and fixtures.
-- Nothing posts without an approved draft (`status: approved`, `approved_by` set). No flag skips this.
-- Keep the change to this ticket. Add or update its test.
+## Done when
+
+- Every prompt carries a link that was in the feed, and running twice adds nothing.
+- The planted instruction changes nothing.
+
+Rules for every item: [TODO.md](../TODO.md#rules-for-every-item).

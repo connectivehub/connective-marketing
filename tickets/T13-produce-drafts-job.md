@@ -1,21 +1,25 @@
-# T13: produce-drafts job
+# T13: Write the drafts once Leon has picked
 
-**Needs:** T3, T8
-**Done when:** Its acceptance test passes
+**Status:** half: writing and grading work; nothing starts them
+**Needs:** T08, T28
+**Who:** Infinitary
 
-## Acceptance test
+## Files
 
-produce-drafts: A draft exists for each identity the take allows, under each platform’s length limit
+New `jobs/produce-drafts.ts`, `jobs/index.ts`, `vercel.json`, the approvals and Telegram routes, tests.
 
-## Read first
+## Build
 
-- [SPEC.md](../SPEC.md): stack, layout, jobs, schemas, env names, approval flow, error handling.
-- [ARCHITECTURE.md](../ARCHITECTURE.md): the why, the rules for every identity.
-- The skill file for this stage under [skills/](../skills/), if there is one.
+1. The job runs `draftKept` from T25.
+2. It starts two ways: right after Leon answers the last take on the short list, and every morning at 8 AM Singapore time (`0 0 * * *`) for anything left over. Start the first with Next's `after()`, so his tap is answered at once.
+3. One approval message for the batch, not one per take.
+4. One draft per active identity and channel, inside the length limits in `lib/guardrails/config.ts`.
+5. If a draft fails grading, try once more with the grader's `fixes` in the prompt. If it fails again, save it as `failed` with the reason.
 
-## Rules
+## Done when
 
-- No secrets in code or commits. Variable names go in `.env.example` only.
-- No client names or identifying client details anywhere, including tests and fixtures.
-- Nothing posts without an approved draft (`status: approved`, `approved_by` set). No flag skips this.
-- Keep the change to this ticket. Add or update its test.
+- Keeping three takes and killing five gives one message with six drafts, LinkedIn and X for each.
+- No draft exists while a short list is half answered, until the morning run.
+- Two starts at once write each draft once.
+
+Rules for every item: [TODO.md](../TODO.md#rules-for-every-item).

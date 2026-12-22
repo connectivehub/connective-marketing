@@ -1,21 +1,24 @@
-# T16: stats-pull job
+# T16: Collect the results
 
-**Needs:** T15
-**Done when:** Its acceptance test passes
+**Status:** open
+**Needs:** T29
+**Who:** Infinitary
 
-## Acceptance test
+Two steps. Merge the first by itself; the second waits for T15.
 
-stats-pull: Writes one record per post per day, no duplicates
+## Files
 
-## Read first
+`app/approvals/` (Posted list), new `src/adapters/providers/manual/analytics.ts`, later `src/adapters/providers/buffer/analytics.ts`, `jobs/stats-pull.ts`, `src/adapters/registry.ts`, tests.
 
-- [SPEC.md](../SPEC.md): stack, layout, jobs, schemas, env names, approval flow, error handling.
-- [ARCHITECTURE.md](../ARCHITECTURE.md): the why, the rules for every identity.
-- The skill file for this stage under [skills/](../skills/), if there is one.
+## Build
 
-## Rules
+**Step 1, typed in.** Each posted draft gets a small form: impressions, reactions, comments, shares, saves, followers. Any box may be blank. Blank goes in `missing`, never as 0. Saves a `StatsRecord` with `source: "manual"`. Also one box a week for first calls with owners and what sent them, saved as `inbound_leads`, because that is the number [positioning.md](../positioning.md) counts.
 
-- No secrets in code or commits. Variable names go in `.env.example` only.
-- No client names or identifying client details anywhere, including tests and fixtures.
-- Nothing posts without an approved draft (`status: approved`, `approved_by` set). No flag skips this.
-- Keep the change to this ticket. Add or update its test.
+**Step 2, automatic.** A Buffer analytics adapter behind the same interface, run daily at 6 AM Singapore time (already on the schedule). Read Buffer's current API pages first. If it doesn't give post results on our plan, stop and say so in the ticket.
+
+## Done when
+
+- One record per post per day, and a second run or a second save that day updates it.
+- A blank box is reported as missing in the weekly report.
+
+Rules for every item: [TODO.md](../TODO.md#rules-for-every-item).

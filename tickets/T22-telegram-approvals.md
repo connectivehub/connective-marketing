@@ -1,25 +1,15 @@
-# T22: Telegram approvals bot
+# T22: The Telegram bot
 
-**Needs:** T14, T20
-**Done when:** Its acceptance test passes
+**Status:** half: Keep, Kill, Approve all, Reject and voice notes work in tests; no real bot is connected
+**Needs:** T28, T34, T38
+**Who:** nobody: closes by itself
 
-## Acceptance test
+Nothing to build here. What's left sits in T28 (editing), T20 (news answers), T34 (voice to text) and T38 (connecting the Nova bot).
 
-telegram: A Keep tap sets the take to kept; a message from any other chat ID changes nothing; a voice note is saved as text in the Take Bank
+## Done when
 
-## Notes
+- A Keep tap on the real bot sets a real take to kept.
+- A message from any other account changes nothing.
+- A voice note from Leon is saved as text.
 
-Use the dedicated Nova bot. Webhook at `app/api/telegram/`, checked with `TELEGRAM_WEBHOOK_SECRET`. Buttons: Keep, Kill (asks a reason), Edit; news options as buttons; Approve all and per-draft Reject. Voice notes are transcribed and saved in Leon's words.
-
-## Read first
-
-- [SPEC.md](../SPEC.md): stack, layout, jobs, schemas, env names, approval flow, error handling.
-- [ARCHITECTURE.md](../ARCHITECTURE.md): the why, the rules for every identity.
-- The skill file for this stage under [skills/](../skills/), if there is one.
-
-## Rules
-
-- No secrets in code or commits. Variable names go in `.env.example` only.
-- No client names or identifying client details anywhere, including tests and fixtures.
-- Nothing posts without an approved draft (`status: approved`, `approved_by` set). No flag skips this.
-- Keep the change to this ticket. Add or update its test.
+Rules for every item: [TODO.md](../TODO.md#rules-for-every-item).

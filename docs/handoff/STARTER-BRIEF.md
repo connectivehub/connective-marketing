@@ -1,5 +1,7 @@
 # Starter build brief: Infinitary + Capy AI (stack-agnostic wave)
 
+> **Finished.** This is the record of the first build wave, kept for its reasons. Work now comes from [TODO.md](../../TODO.md), and tools from [STACK.md](../../STACK.md).
+
 **Owner:** Camille (CMO). **For:** Infinitary (local, Sonnet 5.5 orchestrator / Haiku 5.5 simpler tasks) and Capy AI (free Particle 1, tightly scoped subtasks). **Repo:** \`connectivehub/connective-marketing\`, base \`main\` @ \`c63f2b6\`. **Date:** 21 Dec 2026.
 
 This file is the single source of truth for the first build wave. GitHub is the shared bus: open PRs against \`main\`, and write status notes in the PR description.

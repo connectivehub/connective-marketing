@@ -1,27 +1,30 @@
 # T01b: Provider adapter layer (interfaces, registry, fakes, contract tests)
 
+**Status:** done (#11, #15). The live tool choices now live in [STACK.md](../STACK.md).
+**Status:** done (#11, #15). The live tool choices now live in [STACK.md](../STACK.md).
+**Status:** done (#11, #15). The live tool choices now live in [STACK.md](../STACK.md).
 **Needs:** T01
-**Done when:** Every adapter interface and its fake implementation exist; the registry picks providers from env and defaults to fakes; the contract test suite passes against every fake; no vendor SDK or HTTP call exists anywhere in the repo; \`npm run typecheck\`, \`npm test\` and \`npm run build\` are green.
+**Done when:** Every adapter interface and its fake implementation exist; the registry picks providers from env and defaults to fakes; the contract test suite passes against every fake; no vendor SDK or HTTP call exists anywhere in the repo; `npm run typecheck`, `npm test` and `npm run build` are green.
 
-Source: Kenji (CTO) swappable stack decision for \`connectivehub/connective-marketing\` @ \`c63f2b6\`. This ticket is stack-agnostic: it defines the seams only. Live vendor implementations come in later tickets (T04, T05, T08 to T13, T15, T16, T22) and are **out of scope** here.
+Source: Kenji (CTO) swappable stack decision for `connectivehub/connective-marketing` @ `c63f2b6`. This ticket is stack-agnostic: it defines the seams only. Live vendor implementations come in later tickets (T04, T05, T08 to T13, T15, T16, T22) and are **out of scope** here.
 
 ## Why
 
-SPEC.md puts vendor code in \`lib/\` (\`lib/elevenlabs\`, \`lib/heygen\`, \`lib/scheduler\`), which binds every job to one vendor. With this layer, every job imports only from \`src/adapters/*\`. Swapping a vendor later means adding a provider folder and changing one env var.
+SPEC.md puts vendor code in `lib/` (`lib/elevenlabs`, `lib/heygen`, `lib/scheduler`), which binds every job to one vendor. With this layer, every job imports only from `src/adapters/*`. Swapping a vendor later means adding a provider folder and changing one env var.
 
 ## Rules
 
-- Jobs and routes import only from \`src/adapters/*\` (interfaces, types, registry). They never import a provider.
-- Vendor SDKs and HTTP calls live only inside \`src/adapters/providers/<vendor>/\`. In this wave that folder holds only fakes.
-- Provider selection is env-driven in \`registry.ts\`.
-- Every adapter exposes \`readonly name: string\` and never throws vendor-specific error types; failures come back as \`AdapterError\` (returned or wrapped in a typed \`AdapterException\`).
-- No secrets in code or commits. \`.env.example\` holds variable names only.
+- Jobs and routes import only from `src/adapters/*` (interfaces, types, registry). They never import a provider.
+- Vendor SDKs and HTTP calls live only inside `src/adapters/providers/<vendor>/`. In this wave that folder holds only fakes.
+- Provider selection is env-driven in `registry.ts`.
+- Every adapter exposes `readonly name: string` and never throws vendor-specific error types; failures come back as `AdapterError` (returned or wrapped in a typed `AdapterException`).
+- No secrets in code or commits. `.env.example` holds variable names only.
 - No client names or identifying client details anywhere, including fixtures.
-- Nothing posts without an approved draft (\`status: approved\`, \`approved_by\` set). No flag skips this. The \`PublisherAdapter\` interface does not relax this; the publish job (T15, later) checks approval before calling it.
+- Nothing posts without an approved draft (`status: approved`, `approved_by` set). No flag skips this. The `PublisherAdapter` interface does not relax this; the publish job (T15, later) checks approval before calling it.
 
 ## Files
 
-\`\`\`
+```
 src/adapters/
   types.ts          shared types (Platform, Persona, MediaRef, AdapterError)
   source.ts         SourceAdapter
@@ -38,21 +41,21 @@ src/adapters/
   registry.ts       getAdapters(env)
   providers/fake/   one fake per adapter (in-memory, deterministic)
 tests/adapters/     contract tests, one file per adapter, run against fakes
-\`\`\`
+```
 
 ## Shared types
 
-\`\`\`ts
+```ts
 // src/adapters/types.ts
 export type Platform = "linkedin" | "x" | "instagram" | "threads" | "facebook" | "youtube_shorts" | "substack" | "substack_notes";
 export type Persona = "leon" | "connective_labs" | "tk_ong" | "groundlevel";
 export interface MediaRef { url: string; mime: string; kind: "image" | "video" | "audio"; bytes?: number }
 export interface AdapterError { provider: string; code: "auth" | "rate_limit" | "invalid_input" | "unsupported" | "transient" | "unknown"; message: string; retryable: boolean }
-\`\`\`
+```
 
 ## Interfaces (Kenji's spec, copied verbatim apart from file placement)
 
-\`\`\`ts
+```ts
 // src/adapters/source.ts  (call notes: Granola, Notion meeting notes)
 export interface SourceDoc { id: string; startedAt: string; title?: string; transcript: string; speakers?: string[]; offRecord?: boolean }
 export interface SourceAdapter { readonly name: string; listSince(sinceIso: string): Promise<SourceDoc[]>; get(id: string): Promise<SourceDoc> }
@@ -130,13 +133,13 @@ export interface AnalyticsAdapter {
   pullAccountMetrics?(q: AnalyticsQuery): Promise<{ persona: Persona; platform: Platform; followers: number; profileVisits?: number; capturedAt: string }[]>;
   importCsv?(platform: Platform, csv: string): Promise<PostMetrics[]>; // Substack
 }
-\`\`\`
+```
 
 ## Registry
 
-Kenji's registry, adapted for this wave: every slot accepts \`"fake"\`, and an **unset** provider resolves to \`fake\` so local dev, tests and CI never need keys or network. The real provider names and Kenji's production defaults are registered now, but map to a stub that throws a clear \`AdapterError\` with \`code: "unsupported"\` ("provider X not implemented yet"). A later ticket replaces each stub with the real provider; the registry shape does not change.
+Kenji's registry, adapted for this wave: every slot accepts `"fake"`, and an **unset** provider resolves to `fake` so local dev, tests and CI never need keys or network. The real provider names and Kenji's production defaults are registered now, but map to a stub that throws a clear `AdapterError` with `code: "unsupported"` ("provider X not implemented yet"). A later ticket replaces each stub with the real provider; the registry shape does not change.
 
-\`\`\`ts
+```ts
 // src/adapters/registry.ts (shape)
 import type { SourceAdapter } from "./source"; /* ...other imports */
 
@@ -147,62 +150,62 @@ export interface Adapters {
 }
 
 export function getAdapters(env: Record<string, string | undefined> = process.env): Adapters { /* see table */ }
-\`\`\`
+```
 
 | Slot | Env var | Accepted values (production default in bold, Kenji) | This wave |
 | --- | --- | --- | --- |
-| source | \`SOURCE_PROVIDER\` | fake, granola, **notion_notes** | fake; others unsupported stub |
-| research | \`RESEARCH_PROVIDER\` | fake, perplexity_search, **rss**, exa, apify | fake; others unsupported stub |
-| llm | \`LLM_PROVIDER\` | fake, anthropic, **groq**, openrouter | fake; others unsupported stub |
-| image | \`IMAGE_PROVIDER\` | fake, **html_chromium**, unsplash, fal | fake; \`html_chromium\` may point at the T09 renderer once it lands |
-| voice | \`VOICE_PROVIDER\` | fake, **elevenlabs**, fish, cartesia | fake; others unsupported stub |
-| stt | \`STT_PROVIDER\` | fake, **elevenlabs**, fish | fake; others unsupported stub |
-| video | \`VIDEO_PROVIDER\` | fake, **heygen**, remotion, fal | fake; others unsupported stub |
-| assets | \`ASSET_PROVIDER\` | fake, **drive** | fake; drive unsupported stub |
-| publisher | \`PUBLISHER_PROVIDER\` | fake, **buffer**, zernio, postiz, manual | fake; others unsupported stub |
-| approval | \`APPROVAL_PROVIDER\` | fake, **telegram**, notion | fake; others unsupported stub |
-| analytics | \`ANALYTICS_PROVIDERS\` (comma-separated list) | fake, **buffer**, meta, linkedin, youtube, substack_csv, attribution | fake; others unsupported stub |
+| source | `SOURCE_PROVIDER` | fake, granola, **notion_notes** | fake; others unsupported stub |
+| research | `RESEARCH_PROVIDER` | fake, perplexity_search, **rss**, exa, apify | fake; others unsupported stub |
+| llm | `LLM_PROVIDER` | fake, anthropic, **groq**, openrouter | fake; others unsupported stub |
+| image | `IMAGE_PROVIDER` | fake, **html_chromium**, unsplash, fal | fake; `html_chromium` may point at the T09 renderer once it lands |
+| voice | `VOICE_PROVIDER` | fake, **elevenlabs**, fish, cartesia | fake; others unsupported stub |
+| stt | `STT_PROVIDER` | fake, **elevenlabs**, fish | fake; others unsupported stub |
+| video | `VIDEO_PROVIDER` | fake, **heygen**, remotion, fal | fake; others unsupported stub |
+| assets | `ASSET_PROVIDER` | fake, **drive** | fake; drive unsupported stub |
+| publisher | `PUBLISHER_PROVIDER` | fake, **buffer**, zernio, postiz, manual | fake; others unsupported stub |
+| approval | `APPROVAL_PROVIDER` | fake, **telegram**, notion | fake; others unsupported stub |
+| analytics | `ANALYTICS_PROVIDERS` (comma-separated list) | fake, **buffer**, meta, linkedin, youtube, substack_csv, attribution | fake; others unsupported stub |
 
 Registry behaviour:
-- Unknown provider name: throw \`Unknown provider "<name>" for <ENV_VAR>\`.
-- \`analytics\` is a list: split \`ANALYTICS_PROVIDERS\` on commas, trim, and look each name up in a small map. Default \`["fake"]\` in this wave (Kenji's production default is \`buffer\`).
-- Vendor keys keep per-vendor names (\`BUFFER_API_KEY\`, \`ELEVENLABS_API_KEY\`, ...). Add the new provider env names above to \`.env.example\` as names only.
+- Unknown provider name: throw `Unknown provider "<name>" for <ENV_VAR>`.
+- `analytics` is a list: split `ANALYTICS_PROVIDERS` on commas, trim, and look each name up in a small map. Default `["fake"]` in this wave (Kenji's production default is `buffer`).
+- Vendor keys keep per-vendor names (`BUFFER_API_KEY`, `ELEVENLABS_API_KEY`, ...). Add the new provider env names above to `.env.example` as names only.
 
 ## Fake implementations (local dev and tests)
 
-One fake per adapter in \`src/adapters/providers/fake/\`. Each fake:
+One fake per adapter in `src/adapters/providers/fake/`. Each fake:
 - is in-memory and deterministic (no clock drift: accept an injected clock or fixed timestamps; no randomness);
-- records its calls so tests can assert on them (\`calls\` array or similar);
-- can be seeded with fixture data and can be told to fail with a given \`AdapterError\`;
+- records its calls so tests can assert on them (`calls` array or similar);
+- can be seeded with fixture data and can be told to fail with a given `AdapterError`;
 - makes no network calls and reads no secrets.
 
 Fake-specific behaviour to cover:
-- **fake publisher:** same \`idempotencyKey\` twice returns the same \`providerPostId\`; \`platform: "substack"\` returns \`manual_required\` with the drafted text and media in \`handoff\`; \`capabilities()\` marks \`substack\` as \`autoPublish: false\`.
-- **fake video:** \`submit\` returns \`queued\`; \`poll\` moves \`queued\` to \`running\` to \`done\` across calls.
-- **fake approval:** \`parseInbound\` returns an event only for a valid payload; \`isAuthorized\` is true only for a configured test actor id.
-- **fake analytics:** returns metrics with \`source\` set and \`missing\` listing fields the simulated platform cannot supply; never reports an unavailable field as \`0\`.
-- **fake asset store:** \`put\` stores bytes in memory; \`getPublicUrl\` returns a stable \`memory://\` style URL.
+- **fake publisher:** same `idempotencyKey` twice returns the same `providerPostId`; `platform: "substack"` returns `manual_required` with the drafted text and media in `handoff`; `capabilities()` marks `substack` as `autoPublish: false`.
+- **fake video:** `submit` returns `queued`; `poll` moves `queued` to `running` to `done` across calls.
+- **fake approval:** `parseInbound` returns an event only for a valid payload; `isAuthorized` is true only for a configured test actor id.
+- **fake analytics:** returns metrics with `source` set and `missing` listing fields the simulated platform cannot supply; never reports an unavailable field as `0`.
+- **fake asset store:** `put` stores bytes in memory; `getPublicUrl` returns a stable `memory://` style URL.
 
 ## Contract test suite
 
-\`tests/adapters/<adapter>.contract.ts\` exports a function \`runXContract(makeAdapter)\` that asserts the behaviour every implementation of that interface must share. In this wave it runs against the fakes. Later, a real provider reuses the same contract function with recorded fixtures or a sandbox, without rewriting tests.
+`tests/adapters/<adapter>.contract.ts` exports a function `runXContract(makeAdapter)` that asserts the behaviour every implementation of that interface must share. In this wave it runs against the fakes. Later, a real provider reuses the same contract function with recorded fixtures or a sandbox, without rewriting tests.
 
 Minimum contract checks:
-- \`name\` is a non-empty string.
+- `name` is a non-empty string.
 - Happy path returns the documented shape.
-- Invalid input yields \`AdapterError\` with \`code: "invalid_input"\` (or rejects with the typed wrapper), never a raw vendor error.
-- Failures are reported as \`AdapterError\` with a correct \`retryable\` flag.
-- Idempotency where the interface implies it (publisher \`idempotencyKey\`, asset \`put\` to the same path).
-- Registry: unset env gives fakes; unknown name throws; \`ANALYTICS_PROVIDERS\` list parsing; selecting a not-yet-implemented real provider gives \`unsupported\`.
-- No test performs a network call (fail the test run if \`fetch\` is called, e.g. by stubbing global \`fetch\` to throw).
+- Invalid input yields `AdapterError` with `code: "invalid_input"` (or rejects with the typed wrapper), never a raw vendor error.
+- Failures are reported as `AdapterError` with a correct `retryable` flag.
+- Idempotency where the interface implies it (publisher `idempotencyKey`, asset `put` to the same path).
+- Registry: unset env gives fakes; unknown name throws; `ANALYTICS_PROVIDERS` list parsing; selecting a not-yet-implemented real provider gives `unsupported`.
+- No test performs a network call (fail the test run if `fetch` is called, e.g. by stubbing global `fetch` to throw).
 
 ## Acceptance
 
-- [ ] All files under \`src/adapters/\` exist with the interfaces above.
+- [ ] All files under `src/adapters/` exist with the interfaces above.
 - [ ] Fakes exist for all 11 adapters.
 - [ ] Registry behaves as in the table.
 - [ ] Contract tests pass against every fake.
-- [ ] \`npm run typecheck\`, \`npm test\`, \`npm run build\` green.
+- [ ] `npm run typecheck`, `npm test`, `npm run build` green.
 - [ ] No vendor SDK dependency added; no secret or key value in the repo.
 
 ## Out of scope

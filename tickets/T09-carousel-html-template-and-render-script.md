@@ -1,17 +1,15 @@
-# T9: Carousel HTML template and render script
+# T09: Carousel slides to PNG
 
-**Needs:** T1
-**Done when:** Renders 6 PNGs from a sample draft
+**Status:** done (#14)
+**Needs:** nothing
+**Who:** closed
 
-## Read first
+## Proof
 
-- [SPEC.md](../SPEC.md): stack, layout, jobs, schemas, env names, approval flow, error handling.
-- [ARCHITECTURE.md](../ARCHITECTURE.md): the why, the rules for every identity.
-- The skill file for this stage under [skills/](../skills/), if there is one.
+`tests/carousel/render.test.ts`: six 1080 x 1350 PNGs from the sample draft. It needs Chromium, which the checks on GitHub install.
 
-## Rules
+## Left
 
-- No secrets in code or commits. Variable names go in `.env.example` only.
-- No client names or identifying client details anywhere, including tests and fixtures.
-- Nothing posts without an approved draft (`status: approved`, `approved_by` set). No flag skips this.
-- Keep the change to this ticket. Add or update its test.
+It runs on a computer, not yet on Vercel. T35 does that.
+
+Rules for every item: [TODO.md](../TODO.md#rules-for-every-item).

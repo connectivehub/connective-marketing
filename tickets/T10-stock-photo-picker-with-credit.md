@@ -1,17 +1,23 @@
-# T10: Stock photo picker with credit
+# T10: Stock photos with credit
 
-**Needs:** T9
-**Done when:** Returns a photo and credit for a keyword
+**Status:** open
+**Needs:** nothing
+**Who:** Capy or Infinitary (`capy-safe`)
 
-## Read first
+## Files
 
-- [SPEC.md](../SPEC.md): stack, layout, jobs, schemas, env names, approval flow, error handling.
-- [ARCHITECTURE.md](../ARCHITECTURE.md): the why, the rules for every identity.
-- The skill file for this stage under [skills/](../skills/), if there is one.
+New `src/adapters/providers/unsplash/image.ts` and `src/adapters/providers/pexels/image.ts`, `src/adapters/registry.ts` (only the `IMAGE_PROVIDER` part), `tests/adapters/`.
 
-## Rules
+## Build
 
-- No secrets in code or commits. Variable names go in `.env.example` only.
-- No client names or identifying client details anywhere, including tests and fixtures.
-- Nothing posts without an approved draft (`status: approved`, `approved_by` set). No flag skips this.
-- Keep the change to this ticket. Add or update its test.
+- Image adapters that answer `kind: "stock"` with one photo for a few words: upright, at least 1080 pixels wide, with the photographer's name in `credit`.
+- Read each service's current rules first. Unsplash asks for a download notice and a link to the photographer; do what it asks.
+- Any other `kind` is refused as `unsupported`.
+- Return the picture as data, because the slide template refuses outside addresses.
+
+## Done when
+
+- `runImageContract` passes with stubbed `fetch` for both.
+- No result comes back without a credit.
+
+Rules for every item: [TODO.md](../TODO.md#rules-for-every-item).

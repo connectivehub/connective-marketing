@@ -1,21 +1,29 @@
-# T15: publish-queue job
+# T15: The scheduler
 
-**Needs:** T7, T13, T14
-**Done when:** Its acceptance test passes
+**Status:** open, starts after two weeks of posting by hand
+**Needs:** T29, T37
+**Who:** Infinitary
 
-## Acceptance test
+## Files
 
-publish-queue: A draft not approved is refused; an approved draft gets a scheduler post id
+New `src/adapters/providers/buffer/publisher.ts`, new `jobs/publish-queue.ts`, `jobs/index.ts`, `vercel.json`, `src/adapters/registry.ts`, tests.
 
-## Read first
+## Build
 
-- [SPEC.md](../SPEC.md): stack, layout, jobs, schemas, env names, approval flow, error handling.
-- [ARCHITECTURE.md](../ARCHITECTURE.md): the why, the rules for every identity.
-- The skill file for this stage under [skills/](../skills/), if there is one.
+1. Read Buffer's current API pages first. If new accounts can't get a key, or a channel we need is missing, stop and write that in this ticket.
+2. A `PublisherAdapter` named `buffer`. `idempotencyKey` is the draft id.
+3. The job takes `approved` drafts with `approved_by` set and nothing else. Check again right before sending, and run the guardrails again on the exact text.
+4. Spread posts over the next 14 days, at most one a day on each channel, from a small table of times in one file.
+5. Set the platform's AI label when `ai_label_required` is true. If the scheduler can't set it, hand the post to Leon instead.
+6. X replies are never queued.
+7. A post that went out is written to the history, as T29 does by hand.
+8. A `PUBLISHING_PAUSED` setting stops everything at once. It starts as `true`.
 
-## Rules
+## Done when
 
-- No secrets in code or commits. Variable names go in `.env.example` only.
-- No client names or identifying client details anywhere, including tests and fixtures.
-- Nothing posts without an approved draft (`status: approved`, `approved_by` set). No flag skips this.
-- Keep the change to this ticket. Add or update its test.
+- A draft that isn't approved is refused. An approved one gets a scheduler id.
+- Two runs schedule each post once.
+- With the pause on, nothing is sent.
+- A text changed after approval is refused.
+
+Rules for every item: [TODO.md](../TODO.md#rules-for-every-item).

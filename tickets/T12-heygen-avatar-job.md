@@ -1,17 +1,22 @@
-# T12: HeyGen avatar job
+# T12: Video
 
-**Needs:** T11
-**Done when:** Makes an MP4 from a sample MP3
+**Status:** later: a tactic
+**Needs:** T11, and a HeyGen account
+**Who:** Infinitary
 
-## Read first
+## Files
 
-- [SPEC.md](../SPEC.md): stack, layout, jobs, schemas, env names, approval flow, error handling.
-- [ARCHITECTURE.md](../ARCHITECTURE.md): the why, the rules for every identity.
-- The skill file for this stage under [skills/](../skills/), if there is one.
+New `src/adapters/providers/heygen/video.ts`, `src/adapters/registry.ts`, new `lib/pipeline/video.ts`, tests.
 
-## Rules
+## Build
 
-- No secrets in code or commits. Variable names go in `.env.example` only.
-- No client names or identifying client details anywhere, including tests and fixtures.
-- Nothing posts without an approved draft (`status: approved`, `approved_by` set). No flag skips this.
-- Keep the change to this ticket. Add or update its test.
+- A `VideoAdapter` named `heygen`: `submit`, then `poll` from a timed job rather than waiting.
+- Leon's likeness is only for Leon's and Connective Labs' pages. TK Ong's Reels are drawn, not filmed: a second adapter named `remotion`, in its own pull request, turns his slides and voice into a 9:16 video. Check Remotion's licence for our team size first.
+- Upright 9:16 with captions, saved as an `Asset` with `ai_generated: true`, and the AI label required.
+- Show the cost of each clip before making it. Nothing is made without approval of the script.
+
+## Done when
+
+- `runVideoContract` passes with stubbed `fetch`, and a sample MP3 becomes a finished job on the stand-in.
+
+Rules for every item: [TODO.md](../TODO.md#rules-for-every-item).

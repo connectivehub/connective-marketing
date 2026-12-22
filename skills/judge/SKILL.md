@@ -3,7 +3,7 @@
 Decides which takes are worth Leon's time. Job: `judge-week` (Sunday 20:00 SGT). One Opus session a week, together with final video scripts.
 
 **Inputs:** last week's fresh takes; [positioning.md](../../positioning.md); the history archive; [profile/leon.md](../../profile/leon.md); the character bibles under [produce/](../produce/).
-**Outputs:** heat score 0 to 10, pass or fail, one-line reason; a shortlist in the Notion approvals view.
+**Outputs:** heat score 0 to 10, pass or fail, one-line reason; a shortlist sent to Leon.
 **Model:** Opus. Prompt: [prompts/heat-check.md](../../prompts/heat-check.md).
 
 ## Checks, in order
@@ -11,7 +11,7 @@ Decides which takes are worth Leon's time. Job: `judge-week` (Sunday 20:00 SGT).
 1. **Heat check:** passes only with a real Singapore detail plus a stance someone could disagree with.
 2. **Profile check:** fails anything that clashes with `profile/leon.md` (values, no-go topics, voice). While the profile is empty, use Leon's draft column in the bible and flag it.
 3. **Repeat check:** compare against the history archive and used takes. Same point as a past post → fail with a link to that post, unless Leon marks it a planned re-run with a new angle.
-4. **Positioning check:** once positioning.md is filled, fail takes that pull against it.
+4. **Positioning check:** fail takes that pull against a line marked Agreed or Said in positioning.md. A clash with a Notes or Guess line is a flag for Leon, not a fail.
 5. **Follow check:** would a towkay follow him for this? Each take must be useful, relatable or divisive (the identity's "Why follow" section). If none, fail it.
 6. **Topic mix check (TK Ong):** the weekly mix is about 5 useful or relatable, 1 divisive, at most 1 on tools or AI. Flag any week where more than 1 in 5 of his posts mentions AI, or where a post names AI in its first line. He should talk about the thing without talking about the thing.
 7. **Bible check:** a draft that breaks a "never says" line or argues against a hard opinion of its identity is sent back.
@@ -37,7 +37,7 @@ Rank passing takes by heat and show Leon the spiciest first. If fewer pass than 
 
 ## Where Leon decides
 
-In Telegram (Keep, Kill, Edit buttons) or the Notion approvals view. Both write the same fields. In Telegram only allowed accounts count (Leon's own chat ID when no list is set), and only Leon approves a draft.
+In Telegram (Keep, Kill, Edit buttons) or on the approvals page. Both write the same fields. In Telegram only allowed accounts count (Leon's own chat ID when no list is set), and only Leon approves a draft.
 
 ## After Leon decides
 

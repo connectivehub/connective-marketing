@@ -1,21 +1,29 @@
-# T18: history-import job and HistoryPost database
+# T18: Bring in past posts
 
-**Needs:** T2
-**Done when:** Its acceptance test passes
+**Status:** half: the importer works on our own CSV and JSON layout, not on the files LinkedIn, X or Meta give
+**Needs:** T23
+**Who:** Capy or Infinitary (`capy-safe`)
 
-## Acceptance test
+The repeat check only works if it knows what was already posted. The core is in `lib/history/import.ts` and tested. What's missing is reading the real export files.
 
-history-import: A draft that repeats a past post is flagged with that post’s link
+## Files
 
-## Read first
+New `lib/history/formats/` with `linkedin.ts`, `x.ts`, `meta.ts`, `substack.ts`; new `scripts/history-import.ts`; `package.json`; `tests/history/`.
 
-- [SPEC.md](../SPEC.md): stack, layout, jobs, schemas, env names, approval flow, error handling.
-- [ARCHITECTURE.md](../ARCHITECTURE.md): the why, the rules for every identity.
-- The skill file for this stage under [skills/](../skills/), if there is one.
+## Build
 
-## Rules
+1. Each format turns one platform's export into rows for `importHistory`. Look up the platform's current export layout in its own help pages first, and say in the pull request which page you used.
+2. Exports have no `summary` or `topic`. Use the first 200 characters for `summary` and leave `topic` as `unsorted`. Don't call a model.
+3. `npm run history:import -- <file> --from linkedin --identity leon`, with `--dry-run` to print counts and save nothing.
+4. Skip reposts with no words of their own, and say how many were skipped.
+5. The command never prints a post's text.
 
-- No secrets in code or commits. Variable names go in `.env.example` only.
-- No client names or identifying client details anywhere, including tests and fixtures.
-- Nothing posts without an approved draft (`status: approved`, `approved_by` set). No flag skips this.
-- Keep the change to this ticket. Add or update its test.
+Fixtures are made up, five posts each. Real exports stay in `/private/` and are never committed or shown to Capy.
+
+## Done when
+
+- Each fixture imports, and importing it twice adds nothing.
+- An export with columns nobody expected stops with a message naming the missing column.
+- A draft repeating an imported post is refused with that post's link.
+
+Rules for every item: [TODO.md](../TODO.md#rules-for-every-item).

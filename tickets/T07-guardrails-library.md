@@ -1,21 +1,15 @@
-# T7: Guardrails library
+# T07: Guardrails
 
-**Needs:** T2
-**Done when:** Its acceptance test passes
+**Status:** done (#13, #17)
+**Needs:** nothing
+**Who:** closed
 
-## Acceptance test
+## Proof
 
-guardrails: A draft with a blocklisted client name is blocked
+`tests/guardrails.test.ts` and `tests/guardrails/edge-cases.test.ts`: a draft naming a blocklisted client is blocked.
 
-## Read first
+## Left
 
-- [SPEC.md](../SPEC.md): stack, layout, jobs, schemas, env names, approval flow, error handling.
-- [ARCHITECTURE.md](../ARCHITECTURE.md): the why, the rules for every identity.
-- The skill file for this stage under [skills/](../skills/), if there is one.
+The real client list is Leon's to load (TODO.md, Only Leon).
 
-## Rules
-
-- No secrets in code or commits. Variable names go in `.env.example` only.
-- No client names or identifying client details anywhere, including tests and fixtures.
-- Nothing posts without an approved draft (`status: approved`, `approved_by` set). No flag skips this.
-- Keep the change to this ticket. Add or update its test.
+Rules for every item: [TODO.md](../TODO.md#rules-for-every-item).
