@@ -1,6 +1,6 @@
 import type { SourceAdapter, SourceDoc } from "../../source";
 import { callVendor, readJson, vendorError, type Fetch } from "../shared/http";
-import { field, list, sinceTime, str, titledOffRecord } from "../shared/notes";
+import { field, list, readTitle, sinceTime, str } from "../shared/notes";
 
 const PROVIDER = "granola";
 const API = "https://public-api.granola.ai/v1";
@@ -20,7 +20,7 @@ export class GranolaSourceAdapter implements SourceAdapter {
   // opened before its call, and writing the transcript always updates it.
   async listSince(sinceIso: string): Promise<SourceDoc[]> {
     const since = sinceTime(PROVIDER, sinceIso);
-    const ids: string[] = [];
+    const notes: { id: string; summary: unknown }[] = [];
     let cursor: string | undefined;
     do {
       const query = new URLSearchParams({
@@ -31,23 +31,38 @@ export class GranolaSourceAdapter implements SourceAdapter {
       const page = await this.read(`/notes?${query}`);
       for (const note of list(PROVIDER, field(page, "notes"), "notes")) {
         const id = str(field(note, "id"));
-        if (id && !field(note, "deleted_at")) ids.push(id);
+        if (id && !field(note, "deleted_at")) notes.push({ id, summary: note });
       }
       cursor = field(page, "hasMore") === true ? str(field(page, "cursor")) : undefined;
     } while (cursor);
 
     // One at a time: the API allows about five requests a second.
     const docs: SourceDoc[] = [];
-    for (const id of ids) {
-      const doc = await this.get(id);
+    for (const { id, summary } of notes) {
+      // A listed title settles whether to ask anything more about the call. An entry with no
+      // title field settles nothing, so get reads the note to find out.
+      const title = field(summary, "title");
+      const doc =
+        title === undefined
+          ? await this.get(id)
+          : readTitle(str(title)).usable
+            ? await this.withTranscript(id)
+            : toDoc(id, summary, []);
       if (Date.parse(doc.startedAt) >= since) docs.push(doc);
     }
     return docs.sort((a, b) => Date.parse(a.startedAt) - Date.parse(b.startedAt));
   }
 
+  // Reads the note without its transcript first, because only the title says whether the
+  // transcript may be asked for.
   async get(id: string): Promise<SourceDoc> {
     if (id.trim() === "") throw vendorError(PROVIDER, "invalid_input", "note id is empty");
-    const path = `/notes/${encodeURIComponent(id)}`;
+    const note = await this.read(notePath(id));
+    return readTitle(str(field(note, "title"))).usable ? this.withTranscript(id) : toDoc(id, note, []);
+  }
+
+  private async withTranscript(id: string): Promise<SourceDoc> {
+    const path = notePath(id);
     // 413 means the transcript is too large to come with the note and has to be paged.
     let reply = await this.call(`${path}?include=transcript`, 413);
     const paged = reply.status === 413;
@@ -89,6 +104,10 @@ export class GranolaSourceAdapter implements SourceAdapter {
   }
 }
 
+function notePath(id: string): string {
+  return `/notes/${encodeURIComponent(id)}`;
+}
+
 function toDoc(id: string, note: unknown, segments: unknown): SourceDoc {
   // Granola sends null when a workspace admin has turned transcript access off. Passing
   // that on as an empty call would lose the words for good, so it is an error.
@@ -120,13 +139,13 @@ function toDoc(id: string, note: unknown, segments: unknown): SourceDoc {
   if (!startedAt || Number.isNaN(Date.parse(startedAt))) {
     throw vendorError(PROVIDER, "unknown", "granola returned a note with no start time");
   }
-  const title = str(field(note, "title"));
+  const read = readTitle(str(field(note, "title")));
   return {
     id: str(field(note, "id")) ?? id,
     startedAt: new Date(startedAt).toISOString(),
-    ...(title ? { title } : {}),
-    transcript: lines.join("\n"),
-    ...(speakers.size ? { speakers: [...speakers] } : {}),
-    offRecord: titledOffRecord(title),
+    ...read,
+    // The mark can be taken off between the listing and this read: the newer title decides.
+    transcript: read.usable ? lines.join("\n") : "",
+    ...(read.usable && speakers.size ? { speakers: [...speakers] } : {}),
   };
 }

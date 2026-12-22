@@ -48,7 +48,6 @@ Start at the top. Each ticket holds the full spec; the last column is only the m
 
 | # | Ticket | Build | Needs | Who | Finished when |
 | --- | --- | --- | --- | --- | --- |
-| 2 | [T26](tickets/T26-only-calls-leon-marks.md) | Read only the calls Leon marks |  | Infinitary | An unmarked call's transcript is never requested |
 | 3 | [T25](tickets/T25-draft-only-what-leon-kept.md) | Draft only what Leon kept | T24, T26 | Infinitary | A fresh take gets no draft; a kept one does |
 | 4 | [T23](tickets/T23-a-store-that-lasts.md) | A store that lasts | T25 | Infinitary | A saved record is there after a restart |
 | 5 | [T27](tickets/T27-job-runner.md) | One way to run every job | T23 | Infinitary | Good, failing and overlapping runs are each logged |

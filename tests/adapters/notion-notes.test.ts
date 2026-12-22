@@ -2,12 +2,12 @@ import { describe, expect, it, vi } from "vitest";
 import { NotionSourceAdapter } from "../../src/adapters/providers/notion/source";
 import type { Fetch } from "../../src/adapters/providers/shared/http";
 import { getAdapters } from "../../src/adapters/registry";
-import type { SourceDoc } from "../../src/adapters/source";
 import { adapterErrorFrom, expectFailure, stallingFetch, useNoNetwork } from "./support";
 import { runSourceContract } from "./source.contract";
 
-// Intent: docs/handoff/WAVE-2-BRIEF.md, W2-C. Reply shapes follow Notion's API reference for
-// POST /v1/blocks/meeting_notes/query and the block endpoints. All words are invented.
+// Intent: docs/handoff/WAVE-2-BRIEF.md, W2-C, and tickets/T26-only-calls-leon-marks.md. Reply
+// shapes follow Notion's API reference for POST /v1/blocks/meeting_notes/query and the block
+// endpoints. All words are invented.
 
 const TOKEN = "test-token-91bd";
 const API = "https://api.notion.com/v1";
@@ -33,7 +33,7 @@ interface Note {
 function note(id: string, startedAt: string, over: Partial<Note> = {}): Note {
   return {
     id,
-    title: "Pricing review",
+    title: "[use] Pricing review",
     status: "notes_ready",
     edited: startedAt,
     recording: startedAt,
@@ -109,14 +109,13 @@ const after = (date: string, time: string) => ({
 });
 
 runSourceContract(
-  (docs: SourceDoc[] = []) =>
+  (notes = []) =>
     adapterOver(
       vendor(
-        docs.map((doc) =>
-          note(doc.id, doc.startedAt, {
-            // The title is how a call is marked off the record.
-            title: doc.offRecord ? "Off the record" : (doc.title ?? ""),
-            lines: doc.transcript.split("\n").map((text, index) => ({ id: `${doc.id}-${index}`, text })),
+        notes.map((seed) =>
+          note(seed.id, seed.startedAt, {
+            title: seed.title ?? "",
+            lines: seed.transcript.split("\n").map((text, index) => ({ id: `${seed.id}-${index}`, text })),
           }),
         ),
       ),
@@ -147,6 +146,32 @@ describe("Notion meeting notes source adapter (Wave 2 brief, W2-C)", () => {
     }
   });
 
+  it("never asks for the transcript of a call that is not marked, or is off the record (T26)", async () => {
+    const fetch = vendor([
+      note("unmarked", "2026-03-03T02:00:00.000Z", { title: "Pricing review" }),
+      note("untitled", "2026-03-04T02:00:00.000Z", { title: "" }),
+      note("both", "2026-03-05T02:00:00.000Z", { title: "[use] Hiring, off the record" }),
+      note("marked", "2026-03-06T02:00:00.000Z", { title: "Supplier catch-up [USE]" }),
+    ]);
+    const docs = await adapterOver(fetch).listSince(SINCE);
+
+    expect(fetch.mock.calls.slice(1).map(([url]) => String(url))).toEqual([
+      `${API}/blocks/marked-transcript/children?page_size=100`,
+    ]);
+    expect(docs.map((doc) => [doc.id, doc.usable, doc.transcript])).toEqual([
+      ["unmarked", false, ""],
+      ["untitled", false, ""],
+      ["both", false, ""],
+      ["marked", true, "We charge by outcome now."],
+    ]);
+  });
+
+  it("gets an unmarked call by its id without asking for the transcript (T26)", async () => {
+    const fetch = vendor([note("a1", "2026-03-03T02:00:00.000Z", { title: "Pricing review" })]);
+    await adapterOver(fetch).get("a1");
+    expect(fetch.mock.calls.map(([url]) => String(url))).toEqual([`${API}/blocks/a1`]);
+  });
+
   it("maps a note to its title and the transcript's paragraphs, nested ones included", async () => {
     const fetch = vendor([
       note("a1", "2026-03-03T02:00:00.000Z", {
@@ -163,6 +188,7 @@ describe("Notion meeting notes source adapter (Wave 2 brief, W2-C)", () => {
       startedAt: "2026-03-03T02:00:00.000Z",
       title: "Pricing review",
       transcript: "We charge by outcome now.\nSince January.\nNext item.",
+      usable: true,
       offRecord: false,
     });
   });
@@ -283,6 +309,7 @@ describe("Notion meeting notes source adapter (Wave 2 brief, W2-C)", () => {
       startedAt: SINCE,
       title: "Pricing review",
       transcript: "",
+      usable: true,
       offRecord: false,
     });
   });
@@ -295,7 +322,7 @@ describe("Notion meeting notes source adapter (Wave 2 brief, W2-C)", () => {
             id: "a1",
             type: "meeting_notes",
             created_time: "2026-03-01T00:00:00.000Z",
-            meeting_notes: { title: rich("Pricing review"), status: "notes_ready" },
+            meeting_notes: { title: rich("[use] Pricing review"), status: "notes_ready" },
           }),
     );
     await expectFailure(() => adapterOver(fetch).get("a1"), "unknown", "notion_notes");

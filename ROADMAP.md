@@ -35,7 +35,7 @@ Checked piece by piece against the code on 22 December 2026, and again at `ca417
 
 | Piece | Works in tests | Missing | Ticket |
 | --- | --- | --- | --- |
-| Reading calls | Granola and Notion readers | It reads every call, and no job runs it | [T26](tickets/T26-only-calls-leon-marks.md), [T04](tickets/T04-capture-sources-job.md) |
+| Reading calls | Granola and Notion readers, only calls marked `[use]` | No job runs it | [T04](tickets/T04-capture-sources-job.md) |
 | Cutting quotes and drafting | Exact quotes, drafts, grading | It drafts before Leon picks, and no job runs it | [T25](tickets/T25-draft-only-what-leon-kept.md), [T06](tickets/T06-mine-takes-job.md), [T13](tickets/T13-produce-drafts-job.md) |
 | Picking takes | Keep and Kill in Telegram | Edit, and takes on the page | [T28](tickets/T28-edit-and-pick.md) |
 | Telegram bot | Buttons, approvals, voice notes on stand-ins | A real bot | [T22](tickets/T22-telegram-approvals.md) |

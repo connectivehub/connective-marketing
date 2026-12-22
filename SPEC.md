@@ -150,6 +150,7 @@ Never returned: secrets, full transcripts, source meeting content, client names,
 - Guardrails run before publish and block the post if any fails: a client name from the blocklist appears; an AI-generated asset has no AI label; the text breaks the bible’s never\_says list.
 - Once a scheduler is in use, the weekly report flags a queue under 14 days.
 - Logs never print secrets or full transcripts.
+- While `GUARDRAIL_CLIENT_BLOCKLIST` is blank, no call is read from a real source, and the error names the setting.
 
 ## Reuse from old projects
 

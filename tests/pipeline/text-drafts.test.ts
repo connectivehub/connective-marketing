@@ -2,7 +2,8 @@
 // calls excluded; hard failed drafts never queued; the approval prompt goes only through the
 // fake or stubbed Telegram adapter; nothing marked approved), tickets T06 (words as Leon
 // said them), T19 (repeats) and SPEC.md "Error handling" (a rerun never duplicates). The
-// same brief, W3A-4: TK Ong's policy and divisive posts stay blocked from the approval queue.
+// same brief, W3A-4: TK Ong's policy and divisive posts stay blocked from the approval queue,
+// and ticket T26 (only calls Leon marks are read, and no real source without a blocklist).
 // Every call, post and name here is invented.
 
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -17,11 +18,13 @@ import { createStore, resetStore, type RecordStore } from "../../lib/store";
 import type { LlmResponse } from "../../src/adapters/llm";
 import { FakeApprovalAdapter } from "../../src/adapters/providers/fake/approval";
 import { FakeLlmAdapter } from "../../src/adapters/providers/fake/llm";
-import { FakeSourceAdapter } from "../../src/adapters/providers/fake/source";
+import { FakeSourceAdapter, type FakeNote } from "../../src/adapters/providers/fake/source";
 import { FakeTranscriptionAdapter } from "../../src/adapters/providers/fake/transcription";
+import { GranolaSourceAdapter } from "../../src/adapters/providers/granola/source";
 import type { Fetch } from "../../src/adapters/providers/shared/http";
 import { TelegramApprovalAdapter } from "../../src/adapters/providers/telegram/approval";
 import type { SourceDoc } from "../../src/adapters/source";
+import { note, urls, vendor } from "../adapters/granola.vendor";
 import { useNoNetwork } from "../adapters/support";
 import { CONFIG, TK_FACEBOOK, TK_INSTAGRAM } from "../grade/support";
 
@@ -39,11 +42,11 @@ const QUOTE = "Chasing invoices on day 8 instead of day 60 is the cheapest cashf
 const SECRET_LINE = "My private view on their payroll is not for posting.";
 const BIO = "Kopi and Cashflow. TK Ong is a fictional character, not a real person.";
 
-const CALL: SourceDoc = {
+const CALL: FakeNote = {
   id: "meeting-101",
   // 1 am on 21 December in Singapore.
   startedAt: "2026-12-20T17:00:00.000Z",
-  title: "Weekly planning call",
+  title: "[use] Weekly planning call",
   speakers: ["Speaker B", "Leon"],
   transcript: [
     "Speaker B: So when do you chase a late payer?",
@@ -53,13 +56,15 @@ const CALL: SourceDoc = {
   ].join("\n"),
 };
 
-const OFF_RECORD: SourceDoc = {
+// CALL as an adapter hands it over.
+const READ: SourceDoc = { ...CALL, title: "Weekly planning call", usable: true };
+
+const OFF_RECORD: FakeNote = {
   id: "meeting-102",
   startedAt: "2026-12-21T02:00:00.000Z",
-  title: "Off the record: staffing",
+  title: "[use] Off the record: staffing",
   speakers: ["Leon"],
   transcript: `Leon: ${SECRET_LINE}`,
-  offRecord: true,
 };
 
 const reply = (json: unknown): LlmResponse => ({
@@ -94,7 +99,7 @@ interface Loop {
   options: TextPipelineOptions;
 }
 
-function loop(replies: LlmResponse[], docs: SourceDoc[] = [CALL], over: Partial<TextPipelineOptions> = {}): Loop {
+function loop(replies: LlmResponse[], docs: FakeNote[] = [CALL], over: Partial<TextPipelineOptions> = {}): Loop {
   const store = createStore();
   const llm = new FakeLlmAdapter(replies);
   const approval = new FakeApprovalAdapter();
@@ -183,7 +188,7 @@ describe("the whole text loop on fakes (W3A-3)", () => {
   });
 
   it("saves no client name, from a call's title or from a failed draft", async () => {
-    const { store, options } = loop(replies(), [{ ...CALL, title: "Zephyr Holdings weekly call" }]);
+    const { store, options } = loop(replies(), [{ ...CALL, title: "[use] Zephyr Holdings weekly call" }]);
 
     await runTextPipeline(options);
 
@@ -200,6 +205,42 @@ describe("the whole text loop on fakes (W3A-3)", () => {
     expect(llm.calls.length).toBeGreaterThan(0);
     expect(JSON.stringify(llm.calls)).not.toContain(SECRET_LINE);
     expect(store.sources.map((source) => source.meeting_id)).toEqual(["meeting-101"]);
+  });
+
+  it("neither requests, saves nor reads for takes a Granola call Leon has not marked (T26)", async () => {
+    const said = (text: string) => [
+      { speaker: { source: "microphone", attribution: "me", name: "Leon" }, text, start_time: CALL.startedAt },
+    ];
+    const fetch = vendor([
+      note("not_markedmarkedma", CALL.startedAt, { title: "[use] Weekly planning call", transcript: said(QUOTE) }),
+      note("not_unmarkedunmark", "2026-12-21T03:00:00.000Z", { title: "Payroll catch-up", transcript: said(SECRET_LINE) }),
+    ]);
+    const { store, llm, options } = loop(replies(), [], {
+      source: new GranolaSourceAdapter({ apiKey: "test-key", fetch }),
+    });
+
+    await runTextPipeline(options);
+
+    expect(urls(fetch).filter((url) => url.includes("not_unmarkedunmark"))).toEqual([]);
+    expect(store.sources.map((source) => [source.meeting_id, source.title])).toEqual([
+      ["not_markedmarkedma", "Weekly planning call"],
+    ]);
+    expect(store.takes.map((take) => take.source_ref)).toEqual(["not_markedmarkedma"]);
+    expect(JSON.stringify(llm.calls)).not.toContain(SECRET_LINE);
+  });
+
+  it.each([
+    ["granola", "GRANOLA_API_KEY"],
+    ["notion_notes", "NOTION_TOKEN"],
+  ])("asks nothing of %s while the client blocklist is blank, and says which setting is missing (T26)", async (provider, key) => {
+    vi.stubEnv("SOURCE_PROVIDER", provider);
+    vi.stubEnv(key, "test-key");
+    vi.stubEnv("GUARDRAIL_CLIENT_BLOCKLIST", " , ");
+    const fetch = vi.fn<Fetch>();
+    vi.stubGlobal("fetch", fetch);
+
+    await expect(runTextPipeline({ since: SINCE, store: createStore() })).rejects.toThrow("GUARDRAIL_CLIENT_BLOCKLIST");
+    expect(fetch).not.toHaveBeenCalled();
   });
 
   it("saves the take in Leon's words, dated by the Singapore day of the call", async () => {
@@ -429,7 +470,7 @@ describe("repeats (T19)", () => {
 });
 
 describe("mined takes are Leon's own words (T06, prompts/mine-takes.md)", () => {
-  async function mine(words: string, doc: SourceDoc = CALL) {
+  async function mine(words: string, doc: SourceDoc = READ) {
     const llm = new FakeLlmAdapter([takesReply(proposal(words, ["leon"]))]);
     const mined = await mineTakes(doc, {
       complete: llm.complete.bind(llm),
@@ -452,7 +493,7 @@ describe("mined takes are Leon's own words (T06, prompts/mine-takes.md)", () => 
   });
 
   it("checks only the wording where the notes name no speakers", async () => {
-    const notes: SourceDoc = { id: "note-7", startedAt: CALL.startedAt, transcript: "We chase on day 8.\nNot day 60." };
+    const notes: SourceDoc = { ...READ, speakers: [], transcript: "We chase on day 8.\nNot day 60." };
 
     expect(await mine("We chase on day 8. Not day 60.", notes)).toEqual(["We chase on day 8. Not day 60."]);
   });
@@ -461,7 +502,7 @@ describe("mined takes are Leon's own words (T06, prompts/mine-takes.md)", () => 
     const { categories: _, ...unmarked } = proposal(QUOTE, ["tk_ong"]);
     const llm = new FakeLlmAdapter([reply({ takes: [unmarked] })]);
 
-    const mined = await mineTakes(CALL, { complete: llm.complete.bind(llm), prompt: "mine", blocklist: [] });
+    const mined = await mineTakes(READ, { complete: llm.complete.bind(llm), prompt: "mine", blocklist: [] });
 
     expect(mined).toEqual({ takes: [], dropped: ["fake returned takes in the wrong shape."] });
   });
@@ -471,13 +512,13 @@ describe("mined takes are Leon's own words (T06, prompts/mine-takes.md)", () => 
       takesReply(proposal(QUOTE, ["tk_ong"], ["divisive"]), proposal(QUOTE, ["tk_ong"], ["policy"]), proposal(QUOTE, ["tk_ong"])),
     ]);
 
-    const mined = await mineTakes(CALL, { complete: llm.complete.bind(llm), prompt: "mine", blocklist: [] });
+    const mined = await mineTakes(READ, { complete: llm.complete.bind(llm), prompt: "mine", blocklist: [] });
 
     expect(mined.takes.map((take) => take.categories)).toEqual([["divisive", "policy"]]);
   });
 
   it("drops a take that names a blocklisted client", async () => {
-    const doc: SourceDoc = { ...CALL, transcript: "Leon: Zephyr Holdings always pays late." };
+    const doc: SourceDoc = { ...READ, transcript: "Leon: Zephyr Holdings always pays late." };
 
     expect(await mine("Zephyr Holdings always pays late.", doc)).toEqual([]);
   });

@@ -2,82 +2,29 @@ import { describe, expect, it, vi } from "vitest";
 import { GranolaSourceAdapter } from "../../src/adapters/providers/granola/source";
 import type { Fetch } from "../../src/adapters/providers/shared/http";
 import { getAdapters } from "../../src/adapters/registry";
-import type { SourceDoc } from "../../src/adapters/source";
+import { note, urls, vendor } from "./granola.vendor";
 import { adapterErrorFrom, expectFailure, stallingFetch, useNoNetwork } from "./support";
 import { runSourceContract } from "./source.contract";
 
-// Intent: docs/handoff/WAVE-2-BRIEF.md, W2-C. Reply shapes follow Granola's public API
-// reference for GET /v1/notes and GET /v1/notes/{note_id}. All names are invented.
+// Intent: docs/handoff/WAVE-2-BRIEF.md, W2-C, and tickets/T26-only-calls-leon-marks.md.
 
 const KEY = "test-key-7c1e";
 const API = "https://public-api.granola.ai/v1";
 const SINCE = "2026-03-02T00:00:00.000Z";
 
-interface Segment {
-  speaker: { source: string; attribution?: string; diarization_label?: string; name?: string };
-  text: string;
-  start_time: string;
-}
-
-interface Note {
-  id: string;
-  title: string | null;
-  owner?: { name: string; email: string };
-  created_at: string;
-  deleted_at: string | null;
-  calendar_event?: { scheduled_start_time: string } | null;
-  transcript: Segment[] | null;
-}
-
-function note(id: string, startedAt: string, over: Partial<Note> = {}): Note {
-  return {
-    id,
-    title: "Pricing review",
-    owner: { name: "Sam Tan", email: "sam@example.com" },
-    created_at: startedAt,
-    deleted_at: null,
-    calendar_event: null,
-    transcript: [
-      { speaker: { source: "microphone", attribution: "me" }, text: "We charge by outcome now.", start_time: startedAt },
-    ],
-    ...over,
-  };
-}
-
-// Serves the notes one list page per array, as the vendor's cursor does.
-function vendor(...pages: Note[][]) {
-  return vi.fn<Fetch>(async (input) => {
-    const url = new URL(String(input));
-    if (url.pathname === "/v1/notes") {
-      const index = Number(url.searchParams.get("cursor") ?? 0);
-      const hasMore = index + 1 < pages.length;
-      return Response.json({
-        notes: (pages[index] ?? []).map(({ transcript: _words, ...summary }) => summary),
-        hasMore,
-        cursor: hasMore ? String(index + 1) : null,
-      });
-    }
-    const found = pages.flat().find((n) => url.pathname === `/v1/notes/${n.id}`);
-    return found ? Response.json(found) : Response.json({ code: "NOTE_NOT_FOUND" }, { status: 404 });
-  });
-}
-
 function adapterOver(fetch: Fetch) {
   return new GranolaSourceAdapter({ apiKey: KEY, fetch });
 }
 
-const urls = (fetch: ReturnType<typeof vendor>) => fetch.mock.calls.map(([url]) => String(url));
-
-runSourceContract((docs: SourceDoc[] = []) =>
+runSourceContract((notes = []) =>
   adapterOver(
     vendor(
-      docs.map((doc) =>
-        note(doc.id, doc.startedAt, {
-          // The title is how a call is marked off the record.
-          title: doc.offRecord ? "Off the record" : (doc.title ?? null),
-          transcript: doc.transcript.split("\n").map((line) => {
+      notes.map((seed) =>
+        note(seed.id, seed.startedAt, {
+          title: seed.title ?? null,
+          transcript: seed.transcript.split("\n").map((line) => {
             const [name, ...words] = line.split(": ");
-            return { speaker: { source: "speaker", name }, text: words.join(": "), start_time: doc.startedAt };
+            return { speaker: { source: "speaker", name }, text: words.join(": "), start_time: seed.startedAt };
           }),
         }),
       ),
@@ -88,7 +35,7 @@ runSourceContract((docs: SourceDoc[] = []) =>
 describe("Granola source adapter (Wave 2 brief, W2-C)", () => {
   useNoNetwork();
 
-  it("asks for notes updated since the date, then for each note's transcript", async () => {
+  it("asks for notes updated since the date, then for each marked note's transcript", async () => {
     const fetch = vendor([note("not_1d3tmYTlCICgjy", "2026-03-03T02:00:00Z")]);
     await adapterOver(fetch).listSince(SINCE);
 
@@ -99,6 +46,61 @@ describe("Granola source adapter (Wave 2 brief, W2-C)", () => {
     for (const [, init] of fetch.mock.calls) {
       expect(new Headers(init?.headers).get("authorization")).toBe(`Bearer ${KEY}`);
     }
+  });
+
+  it("never asks for the transcript of a call that is not marked, or is off the record (T26)", async () => {
+    const fetch = vendor([
+      note("not_unmarkedunmark", "2026-03-03T02:00:00Z", { title: "Pricing review" }),
+      note("not_untitleduntitl", "2026-03-04T02:00:00Z", { title: null }),
+      note("not_bothbothbothbo", "2026-03-05T02:00:00Z", { title: "[use] Hiring, off the record" }),
+      note("not_markedmarkedma", "2026-03-06T02:00:00Z", { title: "Supplier catch-up [USE]" }),
+    ]);
+    const docs = await adapterOver(fetch).listSince(SINCE);
+
+    expect(urls(fetch).slice(1)).toEqual([`${API}/notes/not_markedmarkedma?include=transcript`]);
+    expect(docs.map((doc) => [doc.id, doc.usable, doc.transcript])).toEqual([
+      ["not_unmarkedunmark", false, ""],
+      ["not_untitleduntitl", false, ""],
+      ["not_bothbothbothbo", false, ""],
+      ["not_markedmarkedma", true, "Sam Tan: We charge by outcome now."],
+    ]);
+  });
+
+  it("reads a note without its transcript first when the list shows no title for it (T26)", async () => {
+    const serve = vendor([
+      note("not_unmarkedunmark", "2026-03-03T02:00:00Z", { title: "Pricing review" }),
+      note("not_markedmarkedma", "2026-03-04T02:00:00Z"),
+    ]);
+    const fetch = vi.fn<Fetch>(async (input, init) => {
+      const reply = await serve(input, init);
+      if (new URL(String(input)).pathname !== "/v1/notes") return reply;
+      const page = (await reply.json()) as { notes: { title?: string }[] };
+      return Response.json({ ...page, notes: page.notes.map(({ title: _title, ...entry }) => entry) });
+    });
+    await adapterOver(fetch).listSince(SINCE);
+
+    expect(urls(fetch).slice(1)).toEqual([
+      `${API}/notes/not_unmarkedunmark`,
+      `${API}/notes/not_markedmarkedma`,
+      `${API}/notes/not_markedmarkedma?include=transcript`,
+    ]);
+  });
+
+  it("gets an unmarked call by its id without asking for the transcript (T26)", async () => {
+    const fetch = vendor([note("not_unmarkedunmark", "2026-03-03T02:00:00Z", { title: "Pricing review" })]);
+    await adapterOver(fetch).get("not_unmarkedunmark");
+    expect(urls(fetch)).toEqual([`${API}/notes/not_unmarkedunmark`]);
+  });
+
+  it("hands over no words when the mark is gone by the time the transcript arrives (T26)", async () => {
+    const listed = vendor([note("not_markedmarkedma", "2026-03-03T02:00:00Z")]);
+    const renamed = vendor([note("not_markedmarkedma", "2026-03-03T02:00:00Z", { title: "Pricing review" })]);
+    const fetch = vi.fn<Fetch>(async (input, init) =>
+      new URL(String(input)).pathname === "/v1/notes" ? listed(input, init) : renamed(input, init),
+    );
+    const [doc] = await adapterOver(fetch).listSince(SINCE);
+    expect(doc).toMatchObject({ title: "Pricing review", usable: false, transcript: "" });
+    expect(doc?.speakers).toBeUndefined();
   });
 
   it("follows the cursor through every page and returns the calls oldest first", async () => {
@@ -143,6 +145,7 @@ describe("Granola source adapter (Wave 2 brief, W2-C)", () => {
       title: "Pricing review",
       transcript: "Sam Tan: We charge by outcome now.\nSpeaker B: Since when?\nPriya: Since January.\nSam Tan: Yes.",
       speakers: ["Sam Tan", "Speaker B", "Priya"],
+      usable: true,
       offRecord: false,
     });
   });
@@ -201,15 +204,28 @@ describe("Granola source adapter (Wave 2 brief, W2-C)", () => {
     async (_name, reply) => {
       const adapter = adapterOver(async () => new Response(reply));
       await expectFailure(() => adapter.get("not_1d3tmYTlCICgjy"), "unknown", "granola");
+
+      // The same reply to the second request, the one that asks for the transcript.
+      const rest = vendor([note("not_1d3tmYTlCICgjy", "2026-03-03T02:00:00Z")]);
+      const marked = adapterOver(async (input, init) =>
+        String(input).endsWith("?include=transcript") ? new Response(reply) : rest(input, init),
+      );
+      await expectFailure(() => marked.get("not_1d3tmYTlCICgjy"), "unknown", "granola");
     },
   );
+
+  it("reports a marked note that comes back without its transcript as unknown (Wave 2 brief: malformed vendor JSON)", async () => {
+    const serve = vendor([note("not_1d3tmYTlCICgjy", "2026-03-03T02:00:00Z")]);
+    const adapter = adapterOver((input, init) => serve(String(input).replace("?include=transcript", ""), init));
+    await expectFailure(() => adapter.get("not_1d3tmYTlCICgjy"), "unknown", "granola");
+  });
 
   it("reports a transcript page that carries no transcript list as unknown (Wave 2 brief: malformed vendor JSON)", async () => {
     const fetch = vi.fn<Fetch>(async (input) => {
       const url = String(input);
       if (url.endsWith("?include=transcript")) return new Response("{}", { status: 413 });
       if (url.includes("/transcript?")) return Response.json({ transcript: null });
-      return Response.json({ id: "not_longlonglonglo", created_at: "2026-03-03T02:00:00Z" });
+      return Response.json({ id: "not_longlonglonglo", title: "[use] Long call", created_at: "2026-03-03T02:00:00Z" });
     });
     await expectFailure(() => adapterOver(fetch).get("not_longlonglonglo"), "unknown", "granola");
   });
@@ -221,13 +237,15 @@ describe("Granola source adapter (Wave 2 brief, W2-C)", () => {
       if (url.includes("/transcript?")) {
         return Response.json({ transcript: [], hasMore: false, cursor: null });
       }
-      return Response.json({ id: "not_silentsilentsi", created_at: "2026-03-03T02:00:00Z" });
+      return Response.json({ id: "not_silentsilentsi", title: "[use] Quiet call", created_at: "2026-03-03T02:00:00Z" });
     });
 
     await expect(adapterOver(fetch).get("not_silentsilentsi")).resolves.toEqual({
       id: "not_silentsilentsi",
       startedAt: "2026-03-03T02:00:00.000Z",
+      title: "Quiet call",
       transcript: "",
+      usable: true,
       offRecord: false,
     });
   });

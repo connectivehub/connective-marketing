@@ -25,10 +25,20 @@ export function sinceTime(provider: string, sinceIso: string): number {
   return since;
 }
 
-// Neither Granola nor Notion has an off-record flag, so the call's title carries it:
-// "off record" or "off the record", spaced or hyphenated. It only ever keeps a call out.
+// Neither Granola nor Notion has a field for either mark, so the call's title carries them.
+// "[use]" lets a call in. "off record" or "off the record", spaced or hyphenated, keeps it
+// out, and wins over "[use]".
+const USE_TAG = /\[use\]/gi;
 const OFF_RECORD = /\boff[\s-]*(the[\s-]*)?record\b/i;
 
 export function titledOffRecord(title: string | undefined): boolean {
   return title !== undefined && OFF_RECORD.test(title);
+}
+
+/** What a title says about its call, and the title without the tag, which is the one to keep. */
+export function readTitle(title = ""): { title?: string; usable: boolean; offRecord: boolean } {
+  const untagged = title.replace(USE_TAG, " ");
+  const kept = untagged.replace(/\s+/g, " ").trim();
+  const offRecord = titledOffRecord(title);
+  return { ...(kept ? { title: kept } : {}), usable: untagged !== title && !offRecord, offRecord };
 }

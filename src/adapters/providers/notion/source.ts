@@ -1,6 +1,6 @@
 import type { SourceAdapter, SourceDoc } from "../../source";
 import { callVendor, readJson, vendorError, type Fetch } from "../shared/http";
-import { field, list, sinceTime, str, titledOffRecord } from "../shared/notes";
+import { field, list, readTitle, sinceTime, str } from "../shared/notes";
 
 const PROVIDER = "notion_notes";
 const API = "https://api.notion.com/v1";
@@ -95,18 +95,23 @@ export class NotionSourceAdapter implements SourceAdapter {
     if (!startedAt || Number.isNaN(Date.parse(startedAt))) {
       throw vendorError(PROVIDER, "unknown", "notion returned a note with no start time");
     }
+    // The block carries the title and only points to the transcript, so an unmarked call's
+    // words are never asked for.
+    const read = readTitle(plain(field(note, "title")));
+    return {
+      id,
+      startedAt: new Date(startedAt).toISOString(),
+      ...read,
+      transcript: read.usable ? await this.transcript(note) : "",
+    };
+  }
+
+  private async transcript(note: unknown): Promise<string> {
     const transcriptId = str(field(field(note, "children"), "transcript_block_id"));
     if (!transcriptId) {
       throw vendorError(PROVIDER, "unknown", "notion returned a note with no transcript block");
     }
-    const title = plain(field(note, "title")) || undefined;
-    return {
-      id,
-      startedAt: new Date(startedAt).toISOString(),
-      ...(title ? { title } : {}),
-      transcript: (await this.lines(transcriptId, 0)).join("\n"),
-      offRecord: titledOffRecord(title),
-    };
+    return (await this.lines(transcriptId, 0)).join("\n");
   }
 
   private async lines(blockId: string, depth: number): Promise<string[]> {
