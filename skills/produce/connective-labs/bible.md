@@ -2,9 +2,14 @@
 
 **Accounts:** Instagram, Facebook, YouTube Shorts. **Audience:** SME owners. **Voice:** Leon's voice clone, labelled as AI. **Format:** talking-head clips, talk footage (Drive: Events & PR folder).
 
-## Why follow it (slot)
+## Why follow it (draft)
 
-To fill: the one reason an owner follows Connective Labs from zero, the bio promise, and the weekly mix. Draft guess: plain before-and-after stories of owners getting hours back.
+Not confirmed by Leon. Each line says where it came from, as in [positioning.md](../../../positioning.md).
+
+- **The one reason:** an owner finds out what happens after the AI is installed: what breaks, who fixes it and what it costs to keep. (Guess, built on "most of the AI's cost is not in the building part", 15 Dec 2026, advisor call)
+- **Bio promise:** "AI for Singapore SMEs, looked after long after launch." (Guess)
+- **Weekly mix:** one clip a week at first, on upkeep or on looking after the team. (Guess. One clip a week is the target in [ROADMAP.md](../../../ROADMAP.md), phase 3)
+- **Before-and-after stories:** only with a case Leon has cleared, with nothing that points to a client. (Notes, press kit)
 
 | Field | Connective Labs |
 | --- | --- |
