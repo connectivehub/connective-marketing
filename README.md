@@ -31,13 +31,13 @@ Copied from the claude.ai Doc "Connective Labs Marketing Architecture" on 21 Dec
 ```
 ARCHITECTURE.md      the plan (19 sections)
 ROADMAP.md           phases 0 to 4 with tickets and exit criteria
-positioning.md       empty slot: Leon's mini positioning doc
+positioning.md       who we're for and the marketing goal (first draft; only the goal is agreed)
 SPEC.md              build spec: stack, jobs, schemas, env names, approval flow, tests
 tickets/             T01 to T22, one file each
 skills/router.md     entry point to the nested skill tree
 skills/<stage>/      capture, mine, judge, produce, publish, learn (each has SKILL.md)
 skills/produce/<identity>/   bible.md plus voice, look and format files
-profile/leon.md      empty slot: Leon's interview answers go here
+profile/leon.md      Leon's profile (part filled; Leon still to correct it)
 templates/carousel/  HTML slide template and a sample draft
 lib/grade/           draft grader: hard fails, score, fixes
 lib/pipeline/        text loop: call notes to takes, drafts and the approval queue
