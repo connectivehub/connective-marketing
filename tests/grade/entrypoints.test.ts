@@ -22,14 +22,15 @@ const TOKEN = "grade-test-token";
 
 // Whatever the machine running the tests has set, the servers start with no provider and
 // only the guardrail settings named here.
-function environment(over: Record<string, string> = {}): Record<string, string> {
+function environment(over: Record<string, string> = {}) {
   const env: Record<string, string> = {};
   for (const [name, value] of Object.entries(process.env)) {
     if (value !== undefined && !/(_PROVIDER|_API_KEY|^GUARDRAIL_|^ELECTION_|^GRADE_MCP_)/.test(name)) {
       env[name] = value;
     }
   }
-  return { ...env, GUARDRAIL_CLIENT_BLOCKLIST: "Zephyr Holdings", ...over };
+  // Next types NODE_ENV as required on a child process environment.
+  return { ...env, GUARDRAIL_CLIENT_BLOCKLIST: "Zephyr Holdings", ...over, NODE_ENV: "test" as const };
 }
 
 const start = (script: string, args: string[] = [], env = environment()): ChildProcessWithoutNullStreams =>
