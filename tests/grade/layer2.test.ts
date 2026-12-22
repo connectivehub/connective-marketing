@@ -3,9 +3,11 @@
 // stubbed; nothing here reaches a vendor.
 
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { addTasteVerdict } from "../../lib/grade/layer2.ts";
+import { DEFAULT_RUBRIC } from "../../lib/grade/rubrics/index.ts";
 import { callTool, contextFromEnv } from "../../mcp/grade-content/tools.ts";
 import type { GradeResult } from "../../lib/grade/types.ts";
-import { GOOD_LINKEDIN } from "./support.ts";
+import { GOOD_LINKEDIN, grade } from "./support.ts";
 
 const DRAFT = { text: GOOD_LINKEDIN, platform: "linkedin", identity: "leon", layer2: true };
 const KEY = "anthropic-test-key";
@@ -85,9 +87,11 @@ describe("Layer 2", () => {
     expect(result.layer1.score).toBeLessThan(100);
   });
 
-  it("does not call the model on a hard-failed draft, and leaves it failed", async () => {
+  it("does not call the model on a hard-failed draft, even at a threshold of 0", async () => {
     const fetch = useAnthropic(() => verdict({ score: 100, notes: "Ship it.", fixes: [] }));
-    const result = await graded({ ...DRAFT, text: `${GOOD_LINKEDIN} —` });
+    const text = `${GOOD_LINKEDIN} —`;
+    const everyDraft = { ...DEFAULT_RUBRIC, layer2: { minScore: 0 } };
+    const result = await addTasteVerdict({ text, platform: "linkedin", identity: "leon" }, grade(text), everyDraft);
 
     expect(fetch).not.toHaveBeenCalled();
     expect(result.layer1).toMatchObject({ passed: false, score: 0 });
