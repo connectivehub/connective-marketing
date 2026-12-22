@@ -1,5 +1,5 @@
 {
-  "about": "Invented posts for the tk-ong-pilot-1 rubric. Every post here was written for this fixture; no skill sample, client or real person is copied. Identity is tk_ong for every entry and is set by the test. Labels: great (useful SG SME posts in TK Ong's register and formats), slop (AI-sounding posts with no hard fail), violation (an otherwise good post that breaks one rule). expected.hardFails lists the exact checks, in report order.",
+  "about": "Invented posts for the tk-ong-pilot-1 rubric. Every post here was written for this fixture; no client or real person appears, and apart from the stock frames in the skill files no sample post is copied. Identity is tk_ong for every entry and is set by the test. Labels: great (useful SG SME posts in TK Ong's register and formats), slop (AI-sounding posts with no hard fail), violation (an otherwise good post that breaks one rule). expected.hardFails lists the exact checks, in report order.",
   "clientBlocklist": [
     "Zephyr Holdings"
   ],
@@ -14,7 +14,7 @@
       "platform": "facebook",
       "input": {
         "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
-        "text": "Hi friends,\n\nA supplier sent a quotation of S$3,200 for 40 cartons of paper. I asked him for the price in year two.\n\nHe said S$3,600. That is 12 percent more, but I only found out because I asked.\n\nMy suggestion: ask for the price in year two before you sign. Write it into the quotation.\n\nGood or not?"
+        "text": "Hi friends,\n\nA supplier sent a quotation of S$3,200 for 40 cartons of paper. I asked him for the price in year two.\n\nHe said S$3,600. That is S$400 more, and I only found out because I asked.\n\nMy suggestion: ask for the price in year two before you sign. Write it into the quotation.\n\nGood or not?"
       },
       "expected": {
         "passed": true,
@@ -92,7 +92,7 @@
       "platform": "x",
       "input": {
         "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
-        "text": "Customer asked for 10 percent off. I gave 5, and next month he asked for 15.\n\nPut the terms on the invoice first. A discount is easy to give and very hard to take back.\n\nDo you agree?"
+        "text": "Customer asked for 10 percent off. I gave 5, and next month he asked for 15.\n\nPut the terms on the invoice first. A cut is not a favour. It is the new price.\n\nDo you agree?"
       },
       "expected": {
         "passed": true,
@@ -105,7 +105,7 @@
       "platform": "x",
       "input": {
         "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
-        "text": "New customer wanted 40 shirts on credit. The quotation said 30 days.\n\nA deposit is not a penalty. Ask before the supplier cuts the cloth, and you will know if he is serious.\n\nDo you agree?"
+        "text": "New customer wanted 40 shirts on credit. The quotation said 30 days.\n\nA deposit is not a penalty. Ask for it before the supplier cuts the cloth. Then you know if he is serious.\n\nDo you agree?"
       },
       "expected": {
         "passed": true,
@@ -131,7 +131,7 @@
       "platform": "x",
       "input": {
         "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
-        "text": "The till broke at 11 am on a Saturday. The repair cost S$1,200.\n\nA cheap till with no repair man is the real cost, and it eats the cash flow.\n\nAsk the supplier for the price first. Good or not?"
+        "text": "The till broke at 11 am on a Saturday. The repair cost S$1,200.\n\nA cheap till with no repair man is the real cost, and it eats the cash flow.\n\nAsk who repairs it before you pay. Good or not?"
       },
       "expected": {
         "passed": true,
@@ -144,7 +144,7 @@
       "platform": "x",
       "input": {
         "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
-        "text": "2 of my 9 staff stayed.\n\nA good wage is not the reason they stay. It is the payroll and CPF that land on the 7th.\n\nPay on time and write the date down. Do you agree?"
+        "text": "I have 9 staff. The 2 I can count on are not the best paid.\n\nWhat keeps them is payroll and CPF on the 7th, every time.\n\nWrite the date down. Do you agree?"
       },
       "expected": {
         "passed": true,
@@ -183,7 +183,7 @@
       "platform": "threads",
       "input": {
         "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
-        "text": "A system that 2 or 3 salesmen push each month is not free. Ask the supplier who signs the invoice in year two. Do you agree?"
+        "text": "Every month 2 or 3 salesmen offer my kopitiam a system. Ask each one who answers the phone in year two, not only for the price today. Do you agree?"
       },
       "expected": {
         "passed": true,
@@ -196,7 +196,7 @@
       "platform": "threads",
       "input": {
         "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
-        "text": "Your father's 12 supplier prices and 3 phone numbers are not written down anywhere. Sit with him for one week and write them down for your parents' business. Good or not?"
+        "text": "To the young ones taking over your parents' business: 12 supplier prices sit in your father's head. Sit with him for one week and write them down. Good or not?"
       },
       "expected": {
         "passed": true,
@@ -222,7 +222,7 @@
       "platform": "instagram",
       "input": {
         "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
-        "text": "Hi friends,\nA discount given to one regular at a kopitiam is a discount every regular hears about by Friday.\nGive 5 percent to the first, and 20 percent is what the next one asks for. That is not a price, it is a habit that eats the cash flow.\nShow this to your partner before you sign. Good or not?\n#SmallBusiness"
+        "text": "Hi friends,\nA discount given to one regular at a kopitiam is a discount every regular hears about by Friday.\nGive 5 percent to the first, and 20 percent is what the next one asks for. That is not a price, it is a habit that eats the cash flow.\nSave this before the next regular asks. Good or not?\n#SmallBusiness"
       },
       "expected": {
         "passed": true,
@@ -235,7 +235,7 @@
       "platform": "instagram",
       "input": {
         "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
-        "text": "Hi friends,\nWe counted the drawer against the till every night for 30 days.\nTwo nights were S$40 short after payroll day. A S$40 gap is not a mistake.\nCount the invoice against the drawer yourself for one week. Good or not?\n#SingaporeSME #Cashflow"
+        "text": "Hi friends,\nWe counted the drawer against the till every night for 30 days.\nTwo nights were S$40 short after payroll day. A S$40 gap is worth asking about.\nCount the drawer yourself for one week, and save this for closing time. Good or not?\n#SingaporeSME #Cashflow"
       },
       "expected": {
         "passed": true,
@@ -248,7 +248,7 @@
       "platform": "instagram",
       "input": {
         "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
-        "text": "Hi friends,\nRent is S$6,400 a month and the lease ends in 9 months. Most owners read the renewal page in the last week.\nRead it now, while you still have 9 months of choice. The landlord is not your friend at month 10.\nShow this to your partner before you sign. Good or not?\n#SmallBusiness"
+        "text": "Hi friends,\nRent is S$6,400 a month and the lease ends in 9 months. Most owners read the renewal page in the last week.\nRead it now, while you still have 9 months of choice. By the last month, the choice is the landlord's.\nShow this to your partner before you sign. Good or not?\n#SmallBusiness"
       },
       "expected": {
         "passed": true,

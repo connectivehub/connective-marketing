@@ -73,14 +73,22 @@ describe("the pilot's platform formats", () => {
     const greeted = pilot(`Hi friends,\n${caption}`, { platform: "instagram" });
     const barePost = pilot(post, { platform: "facebook" });
     const greetedPost = pilot(`Hi friends,\n\n${post}`, { platform: "facebook" });
+    const sameLine = pilot(`Hi friends, ${post}`, { platform: "facebook" });
 
     for (const result of [greeted, greetedPost]) {
       expect(reading(result, "platform.structure").score).toBe(reading(result, "platform.structure").maxScore);
     }
-    for (const result of [bare, barePost]) {
+    for (const result of [bare, barePost, sameLine]) {
       expect(reading(result, "platform.structure").score).toBeLessThan(reading(result, "platform.structure").maxScore);
     }
-    expect(fixFor(bare, "platform.structure")).toContain('"Hi friends,"');
+    // The fix names only the greeting: these paragraphs are already short.
+    expect(fixFor(barePost, "platform.structure")).toBe('Open with "Hi friends," on its own line.');
+  });
+
+  it("lets an x post open on \"Dear [someone],\"", () => {
+    const result = pilot("Dear AI salesman,\n\nWho answers the phone in year two? My suggestion: put it in the quotation.");
+
+    expect(reading(result, "platform.structure").score).toBe(reading(result, "platform.structure").maxScore);
   });
 
   it("takes no greeting on x or threads", () => {

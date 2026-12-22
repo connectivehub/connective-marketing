@@ -1,13 +1,11 @@
-// The TK Ong pilot rubric: Kopi and Cashflow Pilot #1. It spreads DEFAULT_RUBRIC, so the
-// weights, lists and compliance rules are the default's; what it adds is what the pilot
-// demands, from skills/produce/tk-ong/bible.md and language.md.
+// Kopi and Cashflow Pilot #1. Spread from the default so a tune-up there reaches the pilot;
+// only what the files in skills/produce/tk-ong/ demand differs.
 
 import { DEFAULT_RUBRIC } from "./default.ts";
 import { TK_ONG_PERSONA } from "./tk-ong.ts";
 import type { PlatformRules, Rubric } from "./types.ts";
 
-// skills/produce/tk-ong/platforms/. The pilot publishes to these four only, so they carry
-// their own formats and the default bands stay for every other platform.
+// From skills/produce/tk-ong/platforms/. The pilot publishes to these four only.
 const X: PlatformRules = {
   idealChars: { min: 60, max: 200 },
   maxHashtags: 1,
@@ -15,7 +13,7 @@ const X: PlatformRules = {
   greeting: { line: "Hi friends,", mode: "banned" },
 };
 const THREADS: PlatformRules = {
-  idealChars: { min: 40, max: 300 },
+  idealChars: { min: 40, max: 299 },
   maxHashtags: 0,
   penalisesLinks: true,
   greeting: { line: "Hi friends,", mode: "banned" },
@@ -41,7 +39,7 @@ export const TK_ONG_PILOT_1: Rubric = {
   name: "tk-ong-pilot-1",
   version: "1.0.0",
   description:
-    "Kopi and Cashflow pilot: TK Ong's written register and per-platform formats, a bio that says he is fictional, and policy or divisive posts held back from the queue.",
+    "Kopi and Cashflow pilot: TK Ong's written register and per-platform formats, a bio that says he is fictional, and no policy or divisive posts until their category is approved.",
   platforms: { ...DEFAULT_RUBRIC.platforms, x: X, threads: THREADS, instagram: INSTAGRAM, facebook: FACEBOOK },
   personas: {
     ...DEFAULT_RUBRIC.personas,

@@ -108,7 +108,7 @@ Edit `lib/grade/rubrics/default.ts` and raise its `version`. For a pilot, add a 
 
 **The bio must say he is fictional.** A draft with no `bio`, or with a bio that does not say so, hard-fails `tk_ong_bio`.
 
-**Policy and divisive posts stay out of the approval queue.** The rubric sets `blockedCategories: ["policy", "divisive"]`, so either one is a `blocked_category` hard fail whose fix is to hold the post until Leon approves that category. Policy is what the grader already detects: `POLICY_KEYWORDS`, an official claim, or `isPolicyPost`. A divisive take cannot be read off the wording, so it has to arrive as `isDivisive: true`. A policy post reports `blocked_category` beside its own compliance check; a post in both categories gets one `blocked_category` naming both.
+**Policy and divisive posts are blocked.** The rubric sets `blockedCategories: ["policy", "divisive"]`, so either one is a `blocked_category` hard fail whose fix is to hold the post until Leon approves that category. Policy is what the grader already detects: `POLICY_KEYWORDS`, an official claim, or `isPolicyPost`. A divisive take cannot be read off the wording, so it has to arrive as `isDivisive: true`. A policy post reports `blocked_category` beside its own compliance check; a post in both categories gets one `blocked_category` naming both. The block reaches an approval queue only where that queue grades with this rubric: `lib/pipeline/text-drafts.ts` passes no rubric, so it grades TK Ong drafts with `default`.
 
 **Its own officialdom terms.** "named official", "civil servant", "permanent secretary" and "statutory board" join the "ministers or officials" topic, matched as whole words.
 
@@ -116,8 +116,8 @@ Edit `lib/grade/rubrics/default.ts` and raise its `version`. For a pilot, add a 
 
 | Platform | Scored |
 | --- | --- |
-| X | 60 to 200 characters, at most 1 hashtag, no greeting. |
-| Threads | 40 to 300 characters, no hashtags in the text, no greeting. |
+| X | 60 to 200 characters, at most 1 hashtag, no greeting ("Dear [someone]," is allowed). |
+| Threads | 40 characters to under 300, no hashtags in the text, no greeting. |
 | Instagram | A caption of 2 to 5 lines, at most 3 hashtags, opening "Hi friends,". |
 | Facebook | 40 to 120 words, no hashtags, opening "Hi friends,". `platforms/facebook.md` counts words, and this grader counts characters, so the band is a stand-in: about six characters a word puts 40 to 120 words at roughly 240 to 720 characters. |
 
