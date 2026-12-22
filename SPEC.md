@@ -59,21 +59,30 @@ Vercel Cron runs in UTC; Singapore is UTC+8. Every job route checks `CRON_SECRET
 
 ## Data schemas
 
-`lib/schemas/types.ts` is the home for these. This is a guide to them. T24 adds pillars, positions and the fields marked in its ticket.
+`lib/schemas/types.ts` is the home for these. This is a guide to them.
+
+`pillar` is one of market | organisation | upkeep | shop. The wording people see is `PILLAR_NAMES` in that file.
 
 ```
+SourceRecord {
+  id, title, meeting_id (never a client name), started_at, off_record: bool,
+  mined_at? (set once the call has been read for takes)
+}
 TakeBankEntry {
   id, words (exact quote), speaker: "Leon", date,
   source_type: call | news_answer | profile, source_ref (meeting id; never a client name),
   topic, stance, heat: 0-10, status: fresh | kept | killed | used | retired,
   kill_reason?, replaces? (TakeBankEntry id), identities: leon | connective_labs | tk_ong [],
-  categories: policy | divisive [] (empty for an ordinary take)
+  categories: policy | divisive [] (empty for an ordinary take),
+  pillar?, position_id?, edited_words? (Leon's rewrite; words stays exact), rerun_of? (HistoryPost id),
+  judged_on?, judge_pass?: bool, judge_reason?, shortlisted_on?
 }
 Draft {
   id, take_id, identity, platform: linkedin | x | instagram | threads | facebook | youtube_shorts | substack | substack_notes,
   format: text | carousel | clip | reel, body, slides? [{heading, text, photo_query}], script?,
   ai_label_required: bool, status: draft | approved | rejected | scheduled | posted | failed,
-  approved_by?, approved_at?, scheduled_for?, scheduler_post_id?, error?
+  approved_by?, approved_at?, scheduled_for?, scheduler_post_id?, error?,
+  pillar?, position_id?, posted_at?, posted_url?
 }
 Asset {
   id, draft_id, kind: slide_png | voice_mp3 | avatar_mp4 | stock_photo,
@@ -81,15 +90,27 @@ Asset {
 }
 StatsRecord {
   id, draft_id, platform, captured_at, impressions, reach, likes, comments, shares, saves, dm_shares?, followers,
-  persona, topic?, replies?, profile_visits?, clicks?, inbound_leads?, source: aggregator | platform_api | csv_import | manual | attribution,
+  persona, topic?, pillar?, replies?, profile_visits?, clicks?, inbound_leads?, source: aggregator | platform_api | csv_import | manual | attribution,
   missing: string[] (fields the platform or source cannot supply; left unset, never 0)
 }
 HistoryPost {
-  id, identity, platform, posted_at, url, text, summary, topic, take_id?, metrics?,
+  id, identity, platform, posted_at, url, text, summary, topic, pillar?, take_id?, metrics?,
   rerun_of? (HistoryPost id), source: import | published
 }
 NewsPrompt {
   id, news_url, headline, options [string] (3-4 provocative takes), leon_choice?, leon_edit?, status: open | answered | skipped
+}
+Position {
+  id, pillar, topic, tool?, view, owner_version?, sources [{url, title, checked_on}], prediction?,
+  status: proposed | current | changed | retired (only Leon makes one current), first_held, last_said,
+  recheck_on?, result: open | held | missed | too_early, replaces? (Position id)
+}
+Anchor {
+  id, kind: house_note | issue | talk | checklist | lessons, title, pillar?, edition?, published_on?,
+  next_check_on?, url?
+}
+ReportRecord {
+  id, week_of, body, made_at
 }
 CharacterBible {
   identity, want, obstacle, tactics [], pet_peeves [], hard_opinions [], contradiction,

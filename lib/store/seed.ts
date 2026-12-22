@@ -1,6 +1,7 @@
 import type {
   Draft,
   HistoryPost,
+  Position,
   StatsRecord,
   TakeBankEntry,
 } from "../schemas/types.ts";
@@ -36,6 +37,7 @@ export function seedRecords(now: Date = new Date()): RecordStore {
       status: "fresh",
       identities: ["leon", "connective_labs"],
       categories: [],
+      pillar: "upkeep",
     },
     {
       id: "take-002",
@@ -50,6 +52,7 @@ export function seedRecords(now: Date = new Date()): RecordStore {
       status: "fresh",
       identities: ["leon"],
       categories: [],
+      pillar: "shop",
     },
     {
       id: "take-003",
@@ -64,6 +67,8 @@ export function seedRecords(now: Date = new Date()): RecordStore {
       status: "kept",
       identities: ["leon", "connective_labs"],
       categories: [],
+      pillar: "organisation",
+      position_id: "position-001",
     },
     {
       id: "take-004",
@@ -79,6 +84,7 @@ export function seedRecords(now: Date = new Date()): RecordStore {
       kill_reason: "Says nothing new about the work.",
       identities: ["leon"],
       categories: [],
+      pillar: "market",
     },
     {
       id: "take-005",
@@ -389,5 +395,36 @@ export function seedRecords(now: Date = new Date()): RecordStore {
     },
   ];
 
-  return { sources: [], takes, drafts, stats, history, jobRuns };
+  const positions: Position[] = [
+    {
+      id: "position-001",
+      pillar: "organisation",
+      topic: "founder time",
+      view: "A founder should hand the inbox to someone else.",
+      sources: [
+        {
+          url: "https://example.com/sources/placeholder-001",
+          title: "Placeholder source on founder time",
+          checked_on: dateAt(now, -2),
+        },
+      ],
+      status: "current",
+      first_held: dateAt(now, -2),
+      last_said: dateAt(now, -2),
+      result: "open",
+    },
+  ];
+
+  return {
+    sources: [],
+    takes,
+    drafts,
+    stats,
+    history,
+    jobRuns,
+    positions,
+    anchors: [],
+    prompts: [],
+    reports: [],
+  };
 }

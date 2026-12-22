@@ -6,9 +6,9 @@ Checked piece by piece against the code on 22 December 2026, and again at `ca417
 
 | | Pieces |
 | --- | --- |
-| **Done** | 12 |
+| **Done** | 13 |
 | **Half done** | 8 |
-| **Missing** | 14 |
+| **Missing** | 13 |
 
 **Proof:** `npm test` ran 970 tests: 959 passed, 5 were skipped, and 6 carousel tests couldn't run on that computer because it has no Chromium. They pass in the checks on GitHub, which install it. No test has ever called a real service.
 
@@ -19,6 +19,7 @@ Checked piece by piece against the code on 22 December 2026, and again at `ca417
 | App, timed job routes and their secret | `tests/job-route.test.ts`, `tests/cron-auth.test.ts` | [T01](tickets/T01-scaffold.md) |
 | One socket for every outside tool, with stand-ins | `tests/adapters/` | [T01b](tickets/T01b-adapters.md) |
 | Record shapes | `tests/schemas.test.ts` | [T02](tickets/T02-notion-databases-and-types.md) |
+| Pillars and positions on records | `tests/schemas.test.ts` | [T24](tickets/T24-pillars-and-positions.md) |
 | Skill files, character bibles and their loader | `tests/skills/loader.test.ts` | [T03](tickets/T03-skill-files.md) |
 | Guardrails: client names, banned words, lengths, TK Ong's limits | `tests/guardrails.test.ts`, `tests/guardrails/` | [T07](tickets/T07-guardrails-library.md) |
 | Draft grader, as a command and for agents | `tests/grade/`, 50 scored sample posts | [guide](docs/GRADE-CONTENT.md) |
@@ -47,7 +48,6 @@ Checked piece by piece against the code on 22 December 2026, and again at `ca417
 | Piece | Why it matters | Ticket |
 | --- | --- | --- |
 | A store that lasts | A restart clears everything and shows made-up records | [T23](tickets/T23-a-store-that-lasts.md) |
-| Pillars and positions on records | Nothing can be sorted or counted by pillar | [T24](tickets/T24-pillars-and-positions.md) |
 | A way to run jobs, with alerts | Six are on the schedule and all answer "not built" | [T27](tickets/T27-job-runner.md) |
 | Weekly judging | Nobody ranks the takes | [T08](tickets/T08-judge-week-job.md) |
 | Posting by hand, and marking it | The system can't learn what went out | [T29](tickets/T29-post-by-hand.md) |

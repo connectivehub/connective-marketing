@@ -10,6 +10,6 @@
 
 ## Left
 
-The Notion databases won't be made ([DECISIONS.md](../DECISIONS.md)). T24 removes the unused script.
+The Notion databases won't be made ([DECISIONS.md](../DECISIONS.md)). T24 removed the unused script.
 
 Rules for every item: [TODO.md](../TODO.md#rules-for-every-item).

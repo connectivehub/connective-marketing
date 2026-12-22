@@ -1,6 +1,6 @@
 # T24: Pillars, positions and the fields the flow needs
 
-**Status:** open
+**Status:** done (#56)
 **Needs:** nothing
 **Who:** Infinitary
 
