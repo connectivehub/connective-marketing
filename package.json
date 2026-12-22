@@ -24,7 +24,9 @@
     "opinions:embed-fixtures": "tsx scripts/opinions/embed-fixtures.ts",
     "opinions:map": "tsx scripts/opinions/map.ts",
     "eval:opinions": "tsx scripts/opinions/eval.ts",
-    "score:sync-weights": "tsx scripts/score-x/sync-weights.ts"
+    "score:sync-weights": "tsx scripts/score-x/sync-weights.ts",
+    "score:cli": "tsx mcp/score-x/cli.ts",
+    "score:mcp:stdio": "tsx mcp/score-x/stdio.ts"
   },
   "dependencies": {
     "@huggingface/transformers": "^4.3.2",
