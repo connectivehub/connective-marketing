@@ -25,7 +25,7 @@ const HISTORY_LIMIT = 20;
 const SINGAPORE_OFFSET_MS = 8 * 60 * 60 * 1000;
 
 /** The Singapore calendar day (YYYY-MM-DD) an instant falls on. */
-function singaporeDay(instantMs: number): string {
+export function singaporeDay(instantMs: number): string {
   return new Date(instantMs + SINGAPORE_OFFSET_MS).toISOString().slice(0, 10);
 }
 

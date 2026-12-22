@@ -1,3 +1,4 @@
+import type { SourceRecord } from "../schemas/notion-databases.ts";
 import type { Draft, HistoryPost, StatsRecord, TakeBankEntry } from "../schemas/types.ts";
 import { seedRecords } from "./seed.ts";
 
@@ -16,6 +17,7 @@ export interface JobRun {
  * without changing the routes.
  */
 export interface RecordStore {
+  sources: SourceRecord[];
   takes: TakeBankEntry[];
   drafts: Draft[];
   stats: StatsRecord[];
@@ -25,6 +27,7 @@ export interface RecordStore {
 
 export function createStore(seed?: Partial<RecordStore>): RecordStore {
   return {
+    sources: seed?.sources ?? [],
     takes: seed?.takes ?? [],
     drafts: seed?.drafts ?? [],
     stats: seed?.stats ?? [],
