@@ -55,8 +55,8 @@ function policyViolations(context: SignalContext, config: GuardrailConfig): Viol
 
 /**
  * A category the rubric keeps out of the approval queue. Policy is what the grader already
- * detects; divisive has to be declared, because no wording says a take is meant to split
- * readers.
+ * detects plus the rubric's own words for it; divisive has to be declared, because no wording
+ * says a take is meant to split readers.
  */
 function blockedCategory(context: SignalContext): Violation[] {
   const { rubric, input, policy, tokens } = context;
