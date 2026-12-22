@@ -1,6 +1,7 @@
 // Intent: ticket T40. "Adding a link, stuffing hashtags and asking for likes each move the
 // score the way X's weights say", "Give a score, each part of it, and what to change",
 // "every estimate is marked as one", and one post scores the same however it is sent.
+// And a fixed bug: the rewrite offered for an insult reads as a correct sentence.
 
 import { describe, expect, it } from "vitest";
 import { scoreDraft, type ScoreResult } from "../../lib/score-x/score.ts";
@@ -9,6 +10,7 @@ import { callTool } from "../../mcp/score-x/tools.ts";
 const POST = "Most small shops lose 3 hours a week to invoicing.";
 const COMPLAINTS = ["not_interested", "mute_author", "block_author", "report"];
 const LIKE_FIX = "Stop asking for likes: X weighs a like lightly and a complaint far more heavily.";
+const INSULT_FIX = "Drop the insult: it costs report and mute weight.";
 
 const part = (result: ScoreResult, key: string) => result.actions.find((action) => action.key === key)!.contribution;
 
@@ -95,10 +97,26 @@ describe("what to change", () => {
     const fixes = scoreDraft(post).fixes;
 
     expect(fixes.map((fix) => [fix.suggestion, fix.after.posts[0], fix.after.hasMedia ?? false])).toEqual([
-      ["Drop the insult: it costs report and mute weight.", "You are an wrong if you chase invoices by hand.", false],
+      [INSULT_FIX, "You are a beginner if you chase invoices by hand.", false],
       ["End with a question that invites a reply.", `${post}\n\nWhat would you add?`, false],
       ["Add an image or video; the text cannot stand in for one.", post, true],
     ]);
+  });
+});
+
+describe("dropping an insult", () => {
+  it.each([
+    ["Some clown told me to chase invoices by hand.", "Some beginner told me to chase invoices by hand."],
+    ["Only losers chase invoices by hand.", "Only beginners chase invoices by hand."],
+    ["Stupid advice: chase every invoice yourself.", "Wrong advice: chase every invoice yourself."],
+    ["Chasing invoices by hand is a pathetic use of a Friday.", "Chasing invoices by hand is a weak use of a Friday."],
+    ["Most invoicing advice is garbage.", "Most invoicing advice is noise."],
+    ['An "idiot" chases invoices by hand.', 'A "beginner" chases invoices by hand.'],
+    ["YOU ARE AN IDIOT IF YOU CHASE INVOICES BY HAND.", "YOU ARE A BEGINNER IF YOU CHASE INVOICES BY HAND."],
+  ])("rewrites '%s' as a sentence", (post, rewrite) => {
+    const fix = scoreDraft(post).fixes.find((candidate) => candidate.suggestion === INSULT_FIX)!;
+
+    expect(fix.after.posts).toEqual([rewrite]);
   });
 });
 
