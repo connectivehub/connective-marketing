@@ -8,10 +8,11 @@ The picture: [content-flow.html](content-flow.html) (open it in a browser). The 
 flowchart LR
   calls([Leon's calls]) --> listen
   news([Daily news, answered by Leon]) --> listen
-  writers([Writers Leon rates, answered by Leon]) --> listen
+  writers([Nate B. Jones, Stratechery, X bookmarks, answered by Leon]) --> listen
   listen[1 Listen] --> bank[(2 Take Bank)]
   bank --> anchor{{3 Anchor: quarterly report}}
-  anchor --> gl[GroundLevel, monthly] --> pick{{4 Pick, weekly}}
+  anchor --> gl[GroundLevel, monthly]
+  anchor --> pick{{4 Pick, weekly}}
   bank -. hottest takes .-> pick
   pick --> make[5 Make] --> check[6 Check] --> approve{{7 Approve}} --> post[8 Post] --> learn[9 Learn]
   learn -- right and wrong --> anchor
@@ -35,7 +36,7 @@ Orange stops are the ones where Leon decides.
 | Layer | How often | What it is |
 | --- | --- | --- |
 | Report | Each quarter | The Connective Take: AI for Singapore SMEs. The official, dated position |
-| GroundLevel | Each month | One position, explained in owners' words, with what changed since the report |
+| GroundLevel | Each month | One Singapore business story, then Connective's position on it (suggested) |
 | Posts | Each week | Leon argues the week's position. TK Ong tells it as a shop story, mostly without saying AI |
 
 A quarter has 13 weeks: 12 lead with one position each, and week 13 shows what we got right and wrong. If a position changes between editions, it is updated at once and the next GroundLevel issue says so.
@@ -51,7 +52,13 @@ Every position carries a pillar, a topic, the tool it is about, Leon's view, the
 
 Until the daily job is live, a sweep of his calls every two weeks fills it, as he planned.
 
-**Writers he rates** (Nate B. Jones, Ben Thompson, some on X) work like the news: a piece becomes a question to Leon, and only his answer is stored. Their words are never copied or lightly reworded, and an idea that is theirs is credited.
+**Feeds go to the database, not to an agent.** A job in this repo reads each feed on a schedule and saves the title, link, date and a short note. Every agent then reads the same rows. The repo holds code and rules; the database holds content. A paid feed's private address is a secret, so it lives in the environment settings and never in this repo.
+
+**Writers he rates** (Nate B. Jones, and Ben Thompson's Stratechery) work like the news: a piece becomes a question to Leon, and only his answer is stored. Their words are never copied or lightly reworded, and an idea that is theirs is credited.
+
+**X bookmarks** are the weakest signal. They only suggest a subject to ask Leon about.
+
+**The build** of the database, grouping and search is written up for Capy in [CAPY-OPINION-MAP.md](../handoff/CAPY-OPINION-MAP.md), on made-up data and without tying it to one database.
 
 **Model scores** already on the website stay there. The report links to them instead of repeating them.
 
@@ -146,5 +153,5 @@ The Doc has not been touched. If Leon accepts this draft:
 - **Section 4, storage:** one opinion database, no longer tied to Notion.
 - **Section 5, learning loop:** score predictions, and count results by pillar.
 - **Section 7, running at scale:** add the quarterly report and monthly issue above the weekly cycle.
-- **GroundLevel:** a monthly issue on one position, in place of the weekly round-up.
+- **GroundLevel:** a monthly issue, one story and one position, in place of the weekly round-up.
 - **Catching up with this repo:** the Doc still says Uncle Raymond, and has no sections on positioning, Leon's inputs, content history, the status API or Telegram approvals (15 to 19 here).
