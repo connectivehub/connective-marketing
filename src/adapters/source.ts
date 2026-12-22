@@ -3,8 +3,11 @@ export interface SourceDoc {
   id: string;
   startedAt: string;
   title?: string;
+  /** Empty when the call is not usable: an adapter does not ask for those words. */
   transcript: string;
   speakers?: string[];
+  /** The title holds "[use]" and does not mark the call off the record. */
+  usable: boolean;
   offRecord?: boolean;
 }
 

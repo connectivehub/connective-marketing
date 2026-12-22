@@ -18,8 +18,8 @@ import { checkForRepeat } from "../history/repeat-check.ts";
 import { complete as completeCheap, completeDraft as completeDrafting } from "../llm.ts";
 import type { Draft, Identity, Platform, TakeBankEntry } from "../schemas/types.ts";
 import { createSkillLoader, type SkillLoader } from "../skills/loader.ts";
-import { captureSources } from "../sources/capture.ts";
-import { excludeOffRecord } from "../sources/exclude-off-record.ts";
+import { captureSources, listCalls } from "../sources/capture.ts";
+import { onlyUsable } from "../sources/only-usable.ts";
 import { withClientNamesWithheld } from "../status/withheld.ts";
 import { getStore, type RecordStore } from "../store/index.ts";
 import { batchPrompts, type Graded } from "./approval-prompts.ts";
@@ -164,14 +164,14 @@ export async function runTextPipeline(options: TextPipelineOptions): Promise<Tex
     store.drafts.push(record);
   }
 
-  const docs = await source.listSince(options.since);
+  const docs = await listCalls(source, options.since, blocklist);
   const known = new Map(store.sources.map((record) => [record.meeting_id, record]));
   for (const record of captureSources(known, docs).values()) {
     if (known.has(record.meeting_id)) continue;
     store.sources.push({ ...record, title: withClientNamesWithheld(record.title, blocklist) });
   }
 
-  for (const doc of excludeOffRecord(docs)) {
+  for (const doc of onlyUsable(docs)) {
     for (const take of await takesFrom(doc)) {
       // Leon may have killed or used it since an earlier run.
       if (take.status !== "fresh" && take.status !== "kept") continue;
