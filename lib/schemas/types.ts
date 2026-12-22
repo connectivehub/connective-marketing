@@ -1,7 +1,17 @@
-﻿// Record types for the seven schemas in SPEC.md ("Data schemas"), with Kenji's
-// changes from docs/handoff/STARTER-BRIEF.md applied. Field names are the Notion
-// property names. Enum values are exported as const arrays so the Notion schema
-// (lib/schemas/notion-databases.ts) and tests read the same list the types use.
+﻿// The record shapes. SPEC.md ("Data schemas") is the guide to them. Enum values are
+// exported as const arrays so code that checks a value reads the same list the types use.
+
+export const PILLARS = ["market", "organisation", "upkeep", "shop"] as const;
+export type Pillar = (typeof PILLARS)[number];
+
+// Draft wording, from the table in ARCHITECTURE.md ("Pillars"). Code shows a pillar through
+// this table and spells no name anywhere else, so new wording is one edit.
+export const PILLAR_NAMES: Record<Pillar, string> = {
+  market: "What to buy, what to skip",
+  organisation: "Busier is not faster",
+  upkeep: "The real cost is upkeep",
+  shop: "Running the shop",
+};
 
 export const PLATFORMS = [
   "linkedin",
@@ -28,6 +38,17 @@ export type TakeStatus = (typeof TAKE_STATUSES)[number];
 export const TAKE_CATEGORIES = ["policy", "divisive"] as const;
 export type TakeCategory = (typeof TAKE_CATEGORIES)[number];
 
+export interface SourceRecord {
+  id: string;
+  title: string;
+  /** Granola or Notion meeting id. Never a client name. */
+  meeting_id: string;
+  started_at: string;
+  off_record: boolean;
+  /** When the call was read for takes, even if it gave none. Unset means not read yet. */
+  mined_at?: string;
+}
+
 export interface TakeBankEntry {
   id: string;
   /** Leon's exact words. */
@@ -48,6 +69,19 @@ export interface TakeBankEntry {
   identities: Identity[];
   /** Empty for an ordinary take. */
   categories: TakeCategory[];
+  pillar?: Pillar;
+  /** Position id this take backs. */
+  position_id?: string;
+  /** Leon's own rewrite. `words` stays the exact quote. */
+  edited_words?: string;
+  /** HistoryPost id this take re-runs on purpose. */
+  rerun_of?: string;
+  /** When the weekly judge read it, then its verdict and why. */
+  judged_on?: string;
+  judge_pass?: boolean;
+  judge_reason?: string;
+  /** When it went to Leon in a short list. */
+  shortlisted_on?: string;
 }
 
 export const DRAFT_FORMATS = ["text", "carousel", "clip", "reel"] as const;
@@ -85,6 +119,10 @@ export interface Draft {
   scheduled_for?: string;
   scheduler_post_id?: string;
   error?: string;
+  pillar?: Pillar;
+  position_id?: string;
+  posted_at?: string;
+  posted_url?: string;
 }
 
 export const ASSET_KINDS = ["slide_png", "voice_mp3", "avatar_mp4", "stock_photo"] as const;
@@ -136,6 +174,7 @@ export interface StatsRecord {
   followers: number;
   persona: Identity;
   topic?: string;
+  pillar?: Pillar;
   replies?: number;
   profile_visits?: number;
   clicks?: number;
@@ -161,6 +200,7 @@ export interface HistoryPost {
   text: string;
   summary: string;
   topic: string;
+  pillar?: Pillar;
   take_id?: string;
   metrics?: Record<string, number>;
   /** HistoryPost id this post re-runs. */
@@ -180,6 +220,65 @@ export interface NewsPrompt {
   leon_choice?: string;
   leon_edit?: string;
   status: NewsPromptStatus;
+}
+
+export const POSITION_STATUSES = ["proposed", "current", "changed", "retired"] as const;
+/** Only Leon makes a position `current`. */
+export type PositionStatus = (typeof POSITION_STATUSES)[number];
+
+export const POSITION_RESULTS = ["open", "held", "missed", "too_early"] as const;
+export type PositionResult = (typeof POSITION_RESULTS)[number];
+
+export interface PositionSource {
+  url: string;
+  title: string;
+  checked_on: string;
+}
+
+// What Connective thinks now about one subject. A field the opinion library's position also
+// has (lib/opinions/types.ts) keeps the same name, so its positions can be saved as these.
+export interface Position {
+  id: string;
+  pillar: Pillar;
+  topic: string;
+  tool?: string;
+  view: string;
+  owner_version?: string;
+  sources: PositionSource[];
+  prediction?: string;
+  status: PositionStatus;
+  /** Date of the first take behind it. */
+  first_held: string;
+  /** Date of the latest take behind it. */
+  last_said: string;
+  recheck_on?: string;
+  /** How the prediction turned out. */
+  result: PositionResult;
+  /** Position id this one replaces. */
+  replaces?: string;
+}
+
+export const ANCHOR_KINDS = ["house_note", "issue", "talk", "checklist", "lessons"] as const;
+export type AnchorKind = (typeof ANCHOR_KINDS)[number];
+
+/** A big piece kept up to date behind a pillar. */
+export interface Anchor {
+  id: string;
+  kind: AnchorKind;
+  title: string;
+  pillar?: Pillar;
+  edition?: string;
+  published_on?: string;
+  next_check_on?: string;
+  url?: string;
+}
+
+/** One saved weekly report. */
+export interface ReportRecord {
+  id: string;
+  week_of: string;
+  body: string;
+  made_at: string;
 }
 
 export interface CharacterBible {

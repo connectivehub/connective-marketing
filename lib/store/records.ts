@@ -1,5 +1,14 @@
-import type { SourceRecord } from "../schemas/notion-databases.ts";
-import type { Draft, HistoryPost, StatsRecord, TakeBankEntry } from "../schemas/types.ts";
+import type {
+  Anchor,
+  Draft,
+  HistoryPost,
+  NewsPrompt,
+  Position,
+  ReportRecord,
+  SourceRecord,
+  StatsRecord,
+  TakeBankEntry,
+} from "../schemas/types.ts";
 import { seedRecords } from "./seed.ts";
 
 /** One finished job run, as the status API reports it. */
@@ -11,11 +20,7 @@ export interface JobRun {
   error?: string;
 }
 
-/**
- * The records the approvals page and the status API work on, held in memory.
- * T02's types are the contract, so a Notion-backed store can replace this one
- * without changing the routes.
- */
+/** The records the app works on, held in memory, so a restart clears them. */
 export interface RecordStore {
   sources: SourceRecord[];
   takes: TakeBankEntry[];
@@ -23,6 +28,10 @@ export interface RecordStore {
   stats: StatsRecord[];
   history: HistoryPost[];
   jobRuns: JobRun[];
+  positions: Position[];
+  anchors: Anchor[];
+  prompts: NewsPrompt[];
+  reports: ReportRecord[];
 }
 
 export function createStore(seed?: Partial<RecordStore>): RecordStore {
@@ -33,6 +42,10 @@ export function createStore(seed?: Partial<RecordStore>): RecordStore {
     stats: seed?.stats ?? [],
     history: seed?.history ?? [],
     jobRuns: seed?.jobRuns ?? [],
+    positions: seed?.positions ?? [],
+    anchors: seed?.anchors ?? [],
+    prompts: seed?.prompts ?? [],
+    reports: seed?.reports ?? [],
   };
 }
 

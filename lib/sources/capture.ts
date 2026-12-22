@@ -1,5 +1,5 @@
 import type { SourceDoc } from "../../src/adapters/source";
-import type { SourceRecord } from "../schemas/notion-databases";
+import type { SourceRecord } from "../schemas/types";
 import { excludeOffRecord } from "./exclude-off-record.ts";
 
 // Records keyed by meeting id. A meeting already saved is left as it is, so running twice

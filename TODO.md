@@ -48,7 +48,6 @@ Start at the top. Each ticket holds the full spec; the last column is only the m
 
 | # | Ticket | Build | Needs | Who | Finished when |
 | --- | --- | --- | --- | --- | --- |
-| 1 | [T24](tickets/T24-pillars-and-positions.md) | Pillars, positions and the new record fields |  | Infinitary | Old takes still type-check, and one of each new record builds |
 | 2 | [T26](tickets/T26-only-calls-leon-marks.md) | Read only the calls Leon marks |  | Infinitary | An unmarked call's transcript is never requested |
 | 3 | [T25](tickets/T25-draft-only-what-leon-kept.md) | Draft only what Leon kept | T24, T26 | Infinitary | A fresh take gets no draft; a kept one does |
 | 4 | [T23](tickets/T23-a-store-that-lasts.md) | A store that lasts | T25 | Infinitary | A saved record is there after a restart |
