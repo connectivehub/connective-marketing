@@ -1,37 +1,38 @@
 # House note format
 
-**Status: agreed as a document by Leon on 22 December 2026.** He asked for a very clear ICP, a professional look, plenty of charts, and one compilation of many research notes. Items marked *proposed* are suggestions he hasn't settled.
+**Status: agreed as a document by Leon on 22 December 2026.** He asked for a very clear reader, a professional look, plenty of charts, and one compilation of many research notes. Later that day he set the readers: people who study AI properly for SME change, not most traditional owners. Items marked *proposed* are suggestions he hasn't settled.
 
-The house note is **The Connective Take: AI for Singapore SMEs** (working title), once a quarter. It says what Connective thinks, dated, so an owner can act on it or take it upstairs as backing. If this page and [positioning.md](../../positioning.md) ever differ on who we're for, positioning.md wins.
+The house note is **The Connective Take: AI for Singapore SMEs** (working title), once a quarter. It says what Connective thinks, dated, so a reader can act on it, check it, or take it upstairs as backing. If this page and [positioning.md](../../positioning.md) ever differ on who we're for, positioning.md wins.
 
 ## Who it's for
 
-| | |
+[positioning.md](../../positioning.md) holds the full profiles. This is what each reader needs from the page.
+
+| Reader | What they need from the note |
 | --- | --- |
-| **The reader** | The owner of an established Singapore small business, usually a family one. Wholesale, trading and manufacturing first |
-| **Why they read** | A manual job is holding back growth, and they have already tried AI or been let down by a tech vendor |
-| **Size** | The problem comes first. After that, 20 to 250 staff and at least five years in business |
-| **How they work** | Excel and WhatsApp run the day. The boss still approves every purchase order. One or two people know how everything works |
-| **Where they are with AI** | Curious, maybe burnt once, and no tech team. Fewer than 1 in 3 have moved past exploring |
-| **What they ask** | Is this worth my money, will my people use it, and who fixes it when it breaks? |
-| **Second reader** | The son or daughter taking over, and the consultant or association that introduces us. Page 2 is written so they can forward it |
-| **Not for** | Tech start-ups, large companies with their own AI team, or anyone who wants model rankings |
+| **Leaders of design-led firms.** In software all day, but not a tech company | Whether a tool is worth it for their studio, and what it costs to keep |
+| **SME advisors and consultants** | Something safe to forward, with a question to ask the owner |
+| **AI leads in larger companies** | A dated view they can take upstairs |
+| **Policy and public research teams** | How the evidence was reached, and its limits |
+| **Not for** | Most traditional owners, who get the owner's page below, and anyone who wants model rankings |
 
-Sources: positioning.md for who they are and their size, and the 200+ owners report (2026) for how they work. That report covered 10 to 200 staff and S$2 million to S$100 million turnover, so its figures describe a slightly smaller group.
+**The test for every page:** could an advisor defend it to an owner, and could a researcher check it?
 
-**The test for every page:** could this owner say what to do on Monday after reading it?
+### The owner's page
+
+One page in plain words for traditional owners, drawn from each note. It has three things to do, no charts and no model talk. It's made to be sent on WhatsApp by someone the owner already trusts. Sample wording is on the sample pages.
 
 ## Pages, in order
 
-About 20 A4 pages. An owner can stop after page 2 and still have the point.
+About 20 A4 pages. A reader can stop after page 2 and still have the point.
 
 | # | Page | What it's for | Length | Chart | Numbers from |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Cover | One striking fact about firms like theirs | 1 | 100 shophouses, lit by share using AI | IMDA |
-| 2 | The view on one page | The whole answer, plus a rating for each tool | 1 | Rating bars, from Use now to Wait | Leon's marked opinions |
+| 2 | The view on one page | The whole answer, plus a rating for each tool and what it rests on | 1 | Rating bars, from Use now to Wait | Leon's marked opinions |
 | 3 | What changed | Ratings that moved since last quarter, and why | 1 | Before and after ratings | Last edition and the live page |
-| 4 | Where small firms stand | Shows the owner where they sit | 1 | SMEs against larger firms, by year | IMDA |
-| 5 | Research notes | The body. 12 notes, one position each | 12 | One chart in each note | Public source, named in the note |
+| 4 | Where firms stand | How many use AI, how deeply, and what stops them | 2 | SMEs against larger firms, then stage, industry and barriers | IMDA and the Ministry of Manpower, never mixed in one chart |
+| 5 | Research notes | The body. 12 notes, one position each | 11 to 12 | One chart in each note | Public source, named in the note |
 | 6 | The real cost | One job over 12 months: build, upkeep, usage, staff time | 1 | Cost bars | Connective project totals, **not collected yet** |
 | 7 | Where it's going | Five dated calls we can be marked on | 1 | Timeline, then a scorecard from edition 2 | Our own calls |
 | 8 | This quarter | Five steps to print and pin up | 1 | None | The notes above |
@@ -39,15 +40,15 @@ About 20 A4 pages. An owner can stop after page 2 and still have the point.
 
 ## One research note, one page
 
-Every note has the same seven parts, so 12 notes read as one report and each can also travel alone.
+Every note has the same seven parts, so all the notes read as one report and each can also travel alone.
 
-1. **The claim** as the headline, in words an owner would use.
+1. **The claim** as the headline, in plain words.
 2. **Our view** in two or three sentences.
 3. **One chart** that proves the claim.
 4. **The source and date** directly under the chart.
-5. **Do this:** one action.
-6. **What would change our view.**
-7. **When we look again.**
+5. **What this means** for each reader: a design-led firm, an advisor, policy and research.
+6. **How we know:** what is fact, what is our view, the limits, and the best evidence against us.
+7. **What would change our view,** and when we look again.
 
 ## Look
 
@@ -80,10 +81,12 @@ The live page adds an opinion beside the [Model index](https://www.connective-la
 
 ## Who gets what (*proposed*)
 
+How people get the full note is still open with Leon: free, for an email address, or paid. The table is the suggestion.
+
 | Piece | Price | Why |
 | --- | --- | --- |
 | One-page view and live page | Open on the website | Owners, Google and AI assistants can read and quote it |
-| Single research notes | Free to pass on | An owner can forward one page to a partner |
+| Single research notes and the owner's page | Free to pass on | An advisor can forward the right one to each person |
 | Full PDF | An email address | Tells us who to follow up with. Joining GroundLevel is a separate, unticked box |
 | Paid edition | Not now | The goal is more first calls with owners who already trust us. Look again after two editions |
 
