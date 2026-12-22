@@ -96,17 +96,20 @@ Check everything at first. You're teaching the system what good looks like. Once
 
 ## Do this yourself
 
-- **Time one job.** Write down the hours for each step before you change anything. Without that, you'll never know if AI helped.
+- **Try it on a small job first.** One curious person, one real job, a few weeks. You'll find out what AI can't do before you pay anyone.
+- **Time that job.** Write down the hours for each step before you change anything. Without that, you'll never know if AI helped.
 - **Name the checker, and protect their hours.** Nothing reaches them half done. Every draft arrives with its sources and with the unsure parts marked.
 - **Don't outrun them.** If they can check eight, don't make twenty.
 - **Decide what a mistake would cost.** Only you know which ones lose a client.
 
 ## Get help when
 
+- **More than one person depends on it.** One person's AI is a helper. When ten people's AI touches the same files, someone has to set the rules.
+- **The work sits in different places.** Email, files, chat and your server don't talk to each other. Joining them up around the way your team already works is a proper build.
 - **The rules are stuck in one person's head.** They know a wrong fee when they see it, but nobody has turned that into checks.
-- **The checks have to run inside your own systems.** Past jobs, rates and approvals sit in different places, and someone has to join them up.
-- **The same mistakes come back.** Rules need upkeep as your jobs, prices and tools change.
-- **The pile moves and nobody's job is to notice.** Fix one slow step and the next one shows up. Someone has to look every month.
+- **Nobody has time to look after it.** AI, prices and your jobs all change. Someone has to fix what breaks, and look every month at where the pile has moved.
+
+When you compare prices, count your own hours too. Doing it yourself costs the time to build it and the time to learn how.
 
 If you send a few proposals a week and the director copes, you don't need help with this. Time the job, and leave the money in the bank.
 
@@ -128,7 +131,7 @@ If you send a few proposals a week and the director copes, you don't need help w
 
 - **The one gap:** a real job, timed before and after AI. It would replace the made-up hours. Any job works, as long as nothing points to the client.
 - **Your words behind it:** "when the deliverables have 10x, the checking also 10x as well" (call, 17 Dec 2026). Checking as "calibration work" that can later run by itself (same call). "Everyone has way more work to do and no work is being done" (call, 14 Jul 2026). The hard last 20% being senior judgement (workshop, 18 Sep 2026).
-- **The close is a trial of your point about Connective's service:** the left list is what a firm can do alone, and the right list is the work Connective is paid for. It names no company, so an advisor can still forward it. The line saying Connective sells AI services stays in, because a chapter may travel without the rest of the report. Leon asked for positions that benefit the service on 22 Dec 2026. He hasn't agreed this close, and the other chapters don't have it.
+- **The close is a trial of your point about Connective's service:** the first list is trying things out, which a firm can do alone. The second is joining systems up, sharing it across a team and looking after it, which is what Connective is paid for. It names no company, so an advisor can still forward it. The line saying Connective sells AI services stays in, because a chapter may travel without the rest of the report. Leon asked for positions that benefit the service on 22 Dec 2026. He hasn't agreed this close, and the other chapters don't have it.
 - **My additions, for you to keep or cut:** the "one in five" sample, the 15-minute routine check, what goes in each checking level, the look-again trigger, and the four reasons to get help.
 - **Not read in full:** the patent study. The figures come from its abstract and the authors' own summary.
 - **Takes used:** 5, 7, 8 and 23 from the skeleton. None is quoted word for word.
