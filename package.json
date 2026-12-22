@@ -19,7 +19,8 @@
     "grade:mcp:stdio": "tsx mcp/grade-content/stdio.ts",
     "grade:mcp:http": "tsx mcp/grade-content/http.ts",
     "opinions:import": "tsx scripts/opinions/import.ts",
-    "opinions:export": "tsx scripts/opinions/export.ts"
+    "opinions:export": "tsx scripts/opinions/export.ts",
+    "opinions:search": "tsx scripts/opinions/search.ts"
   },
   "dependencies": {
     "@huggingface/transformers": "^4.3.2",
