@@ -21,6 +21,15 @@ Use the MCP tool first:
 
 If the MCP tool is not available, use the CLI instead: write the drafts to `draft.json` as an array or `{ "items": [...] }`, then run `npm run --silent grade:cli -- draft.json`.
 
+### TK Ong drafts
+
+Every `tk_ong` draft is a pilot draft. Set these fields on the draft itself, for MCP and CLI alike. The `--rubric` flag would put every other identity in the batch on the pilot rubric too.
+
+- `rubric`: `"tk-ong-pilot-1"`. The `default` rubric does not hold policy or divisive posts.
+- `bio`: the page bio the job gives. If it gives none, use the "Bio promise (draft)" in [bible.md](../../../skills/produce/tk-ong/bible.md) followed by `TK Ong is a fictional character.`
+- `isPolicyPost`: `true` when the post gives a view or a claim on a government or agency rule, scheme, tax, levy, grant or subsidy, or the job calls it a policy post. The grader knows only a few policy words, so do not wait for it to notice. Paying CPF on time, or a shop's own "no deposit, no order", is not policy.
+- `isDivisive`: `true` when the take is meant to split readers: the job calls it divisive, or it comes from the bible's "Blind spots" or [divisive-takes](../../../skills/judge/divisive-takes/SKILL.md). The grader cannot tell from the wording.
+
 ## 2. Read the exit code (CLI)
 
 - `0`: every draft passed Layer 1. The `/goal` check passes.
@@ -32,6 +41,11 @@ The MCP result carries the same JSON. Read `layer1.passed`, `layer1.score`, `lay
 ## 3. Treat hard fails as blocking
 
 A draft with any entry in `layer1.hardFails` has `layer1.score` 0 and `passed` false. It is blocking. Fix every hard fail before anything else. Never score it, rank it or ship it as a near-pass.
+
+Do not edit your way past these two TK Ong hard fails:
+
+- `blocked_category`: the pilot holds policy and divisive posts until Leon approves that category. If the job asked for that topic or take, fix the other hard fails, report the draft as held and leave it out of section 4. Its exit code stays `1`. Never drop a flag or swap words to get past the block. If the policy or divisive content was your own addition, take it out, set the flags to match the new text and grade again. A shop rule worded "my policy" is a false positive: call it "my rule".
+- `tk_ong_bio` on a bio the job gave: report it. Do not reword the page bio to pass.
 
 ## 4. Iterate on ranked fixes, deterministically
 
@@ -54,4 +68,4 @@ If the job names no threshold, a draft passes when `layer1.passed` is true and n
 
 ## Report
 
-Give the exit code or `layer1.passed`, the final `layer1.score`, and any hard fail that remains. Name the files graded.
+Give the exit code or `layer1.passed`, the final `layer1.score`, and any hard fail that remains. Name the files graded. For TK Ong drafts, also give the rubric, the flags set on each draft, and whether the bio came from the job or the bible. List held drafts apart from failed ones.
