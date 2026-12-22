@@ -214,6 +214,12 @@ describe("Granola source adapter (Wave 2 brief, W2-C)", () => {
     },
   );
 
+  it("reports a marked note that comes back without its transcript as unknown (Wave 2 brief: malformed vendor JSON)", async () => {
+    const serve = vendor([note("not_1d3tmYTlCICgjy", "2026-03-03T02:00:00Z")]);
+    const adapter = adapterOver((input, init) => serve(String(input).replace("?include=transcript", ""), init));
+    await expectFailure(() => adapter.get("not_1d3tmYTlCICgjy"), "unknown", "granola");
+  });
+
   it("reports a transcript page that carries no transcript list as unknown (Wave 2 brief: malformed vendor JSON)", async () => {
     const fetch = vi.fn<Fetch>(async (input) => {
       const url = String(input);
