@@ -14,9 +14,13 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "notion:dry-run": "node --experimental-strip-types scripts/notion-setup.ts --dry-run",
-    "render:carousel": "tsx scripts/render-carousel.ts"
+    "render:carousel": "tsx scripts/render-carousel.ts",
+    "grade:cli": "tsx mcp/grade-content/cli.ts",
+    "grade:mcp:stdio": "tsx mcp/grade-content/stdio.ts",
+    "grade:mcp:http": "tsx mcp/grade-content/http.ts"
   },
   "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
     "next": "^16.5.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
