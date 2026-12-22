@@ -6,7 +6,7 @@ Checked piece by piece against the code on 22 December 2026, and again at `ca417
 
 | | Pieces |
 | --- | --- |
-| **Done** | 15 |
+| **Done** | 16 |
 | **Half done** | 8 |
 | **Missing** | 12 |
 
@@ -31,6 +31,7 @@ Checked piece by piece against the code on 22 December 2026, and again at `ca417
 | Read-only status for other agents | `tests/status-api.test.ts` | [T21](tickets/T21-status-api.md) |
 | Opinion library, on made-up data | `npm run eval:opinions` scores 83.1 of 100; the line is 80 | [T31](tickets/T31-opinion-map.md) |
 | Everyday and judging models behind one call | `tests/adapters/llm-providers.test.ts` | [Wave 3A brief](docs/handoff/WAVE-3A-BRIEF.md) |
+| Reading news and writers' feeds, public and private | `tests/adapters/rss.test.ts` | [T33](tickets/T33-rss-reader.md) |
 
 ## Half done
 
@@ -55,7 +56,7 @@ Checked piece by piece against the code on 22 December 2026, and again at `ca417
 | Posting by hand, and marking it | The system can't learn what went out | [T29](tickets/T29-post-by-hand.md) |
 | Results | Nothing to learn from | [T16](tickets/T16-stats-pull-job.md) |
 | Joining the opinion library up | His opinions sit in calls | [T32](tickets/T32-join-the-opinion-library.md) |
-| News, and his answers to it | No outside prompts for opinions | [T33](tickets/T33-rss-reader.md), [T05](tickets/T05-news-sweep-job.md), [T20](tickets/T20-news-interview.md) |
+| News questions, and his answers to them | No outside prompts for opinions | [T05](tickets/T05-news-sweep-job.md), [T20](tickets/T20-news-interview.md) |
 | Voice notes to text | Only a stand-in writes them down | [T34](tickets/T34-voice-notes-to-text.md) |
 | Rehearsal and go-live checks | No proof the line joins up | [T30](tickets/T30-rehearse-a-week.md), [T38](tickets/T38-go-live.md) |
 | A place for pictures and files | Needed before a scheduler can post pictures | [T37](tickets/T37-keep-pictures-and-video.md) |

@@ -1,0 +1,42 @@
+[
+  {
+    "label": "CNA Business",
+    "url": "https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml&category=6936",
+    "kind": "news"
+  },
+  {
+    "label": "Straits Times Business",
+    "url": "https://www.straitstimes.com/news/business/rss.xml",
+    "kind": "news"
+  },
+  {
+    "label": "Business Times Singapore",
+    "url": "https://www.businesstimes.com.sg/rss/singapore",
+    "kind": "news"
+  },
+  {
+    "label": "Business Times Technology",
+    "url": "https://www.businesstimes.com.sg/rss/technology",
+    "kind": "news"
+  },
+  {
+    "label": "Singapore Business Review",
+    "url": "https://sbr.com.sg/rss.xml",
+    "kind": "news"
+  },
+  {
+    "label": "Vulcan Post",
+    "url": "https://vulcanpost.com/feed/",
+    "kind": "news"
+  },
+  {
+    "label": "Techgoondu",
+    "url": "https://www.techgoondu.com/feed/",
+    "kind": "news"
+  },
+  {
+    "label": "Nate B. Jones",
+    "url": "https://natesnewsletter.substack.com/feed",
+    "kind": "writer"
+  }
+]

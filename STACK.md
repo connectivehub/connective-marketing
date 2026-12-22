@@ -21,8 +21,8 @@ The jobs stay the same for years. The tools doing them will change, so each job 
 | Job | Tool today | State | Setting | Why | Switch when |
 | --- | --- | --- | --- | --- | --- |
 | Read Leon's calls | Granola | built | `SOURCE_PROVIDER=granola`, `GRANOLA_API_KEY` | He already records calls there, on a plan with API access until June 2027 | The plan loses API access, or he changes note taker. Notion notes are already built as the spare |
-| Read news and writers Leon rates | RSS feeds | stub | `RESEARCH_PROVIDER=rss` | Free, and the reading list is ours. T33 | Feeds miss stories that matter. Next choices: Perplexity's search, then Exa, Firecrawl or Apify |
-| Read newsletters Leon rates | His Gmail, read by Claude Duet when researching the note | by hand | | Nate B. Jones's already arrives there. Stratechery isn't set up yet. **Only Leon's take and a link are kept here, never the article:** Stratechery's terms don't allow sharing its emails or feeds | There are too many to read by hand |
+| Read news and writers Leon rates | RSS feeds | built | `RESEARCH_PROVIDER=rss`, `PRIVATE_FEEDS` | Free, and the reading list is ours: [config/feeds.json](config/feeds.json). T33 | Feeds miss stories that matter. Next choices: Perplexity's search, then Exa, Firecrawl or Apify |
+| Read newsletters Leon rates | His Gmail, read by Claude Duet when researching the note | by hand | | Nate B. Jones's already arrives there, and its public feed is on the list above. Stratechery isn't set up yet. **Only Leon's take and a link are kept here, never the article:** Stratechery's terms don't allow sharing its emails or feeds | There are too many to read by hand |
 | Turn voice notes into text | ElevenLabs | stub | `STT_PROVIDER=elevenlabs`, `SPEECH_TO_TEXT_API_KEY` | One account covers voice and text. T34 | It mishears Singlish or Mandarin. Next choice: Fish Audio |
 
 ## Thinking and writing

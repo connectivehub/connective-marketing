@@ -1,6 +1,6 @@
 # T33: Read news and newsletters from their feeds
 
-**Status:** open
+**Status:** done (#64)
 **Needs:** nothing
 **Who:** Capy or Infinitary (`capy-safe`)
 
@@ -23,5 +23,7 @@ Start the list with public Singapore business and technology feeds, and the publ
 
 - `runResearchContract` passes with stubbed `fetch`.
 - Tests cover both formats, bad XML, a too-large file, a redirect to a private address, a private feed that saves no text, and a private feed's address that appears in no output.
+
+As written, `runResearchContract` refused a blank query and expected results in the order given, which point 3 contradicts. It now takes two named choices, `newestFirst` and `blankQueryReturnsAll`. Its defaults keep the stand-in's behaviour.
 
 Rules for every item: [TODO.md](../TODO.md#rules-for-every-item).
