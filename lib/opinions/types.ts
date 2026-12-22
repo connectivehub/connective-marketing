@@ -61,8 +61,11 @@ export interface OpinionStore {
   getTake(id: string): Promise<TakeBankEntry | null>;
   allTakes(): Promise<TakeBankEntry[]>;
   countTakes(): Promise<number>;
-  /** A new position is always `proposed`; promoting it is Leon's step. */
-  savePosition(position: OpinionPosition): Promise<void>;
+  /**
+   * A new position is always `proposed`; promoting it is Leon's step. `restore` is
+   * for putting an exported position back exactly as it was, never for the library.
+   */
+  savePosition(position: OpinionPosition, options?: { restore?: boolean }): Promise<void>;
   getPosition(id: string): Promise<OpinionPosition | null>;
   allPositions(): Promise<OpinionPosition[]>;
   /** Puts a take under a position, or moves it there with a new closeness. */

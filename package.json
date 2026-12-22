@@ -17,7 +17,9 @@
     "render:carousel": "tsx scripts/render-carousel.ts",
     "grade:cli": "tsx mcp/grade-content/cli.ts",
     "grade:mcp:stdio": "tsx mcp/grade-content/stdio.ts",
-    "grade:mcp:http": "tsx mcp/grade-content/http.ts"
+    "grade:mcp:http": "tsx mcp/grade-content/http.ts",
+    "opinions:import": "tsx scripts/opinions/import.ts",
+    "opinions:export": "tsx scripts/opinions/export.ts"
   },
   "dependencies": {
     "@libsql/client": "^0.18.0",
