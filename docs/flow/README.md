@@ -2,32 +2,50 @@
 
 **Status: draft for Leon's review, 22 December 2026.** Nothing here is in force. Until Leon accepts it, [ARCHITECTURE.md](../../ARCHITECTURE.md) and [SPEC.md](../../SPEC.md) stand, and no agent should build from this page.
 
-The picture: [content-flow.html](content-flow.html) (open it in a browser). The same line as a diagram GitHub can draw:
+Everything flows from one **house note**: what Connective thinks about AI for SMEs, dated and signed off by Leon. The picture is in [content-flow.html](content-flow.html) (open it in a browser). The same line, drawn by GitHub:
 
 ```mermaid
 flowchart LR
-  calls([Leon's calls]) --> listen
-  news([Daily news, answered by Leon]) --> listen
-  writers([Nate B. Jones, Stratechery, X bookmarks, answered by Leon]) --> listen
-  listen[1 Listen] --> bank[(2 Take Bank)]
-  bank --> anchor{{3 Anchor: quarterly report}}
-  anchor --> gl[GroundLevel, monthly]
-  anchor --> pick{{4 Pick, weekly}}
-  bank -. hottest takes .-> pick
-  pick --> make[5 Make] --> check[6 Check] --> approve{{7 Approve}} --> post[8 Post] --> learn[9 Learn]
-  learn -- right and wrong --> anchor
-  anchor -. private, one way .-> client[/Client versions/]
+  research[1 Research] --> note{{2 House note}}
+  note --> pillars[3 Pillars]
+  pillars --> gl[GroundLevel]
+  pillars --> li[LinkedIn]
+  pillars --> x[X]
+  pillars --> sb[Storyboard] --> ig[Instagram]
+  gl & li & x & ig --> approve{{4 Leon approves, weekly}} --> post[Post]
+  note -.-> client[/Client versions, private/]
   classDef leon fill:#ff6b35,stroke:#ff6b35,color:#0b1626
-  class anchor,pick,approve leon
+  class note,approve leon
 ```
 
-Orange stops are the ones where Leon decides.
+Leon decides twice: on the note, and on each week's batch.
+
+## Order of work
+
+1. **Now, research:** finish the list of Leon's opinions and an outline of the note.
+2. **Next, the house note:** Leon keeps, cuts or sharpens the opinions, then the first full draft is written.
+3. **Then, two weeks of posts:** pillars, posts and storyboards. Leon approves them and posts by hand.
+4. **Last, automation and tactics.**
+
+The first note does not wait for any tool. Capy can build the opinion database in the background.
+
+## Core and edges
+
+**The core is strategy:** research, house note, pillars. **The edges are tactics.** Any tactic can be swapped without touching the core, and none of them decides what Connective thinks.
+
+| Tactic | When (proposed) |
+| --- | --- |
+| SEO and GEO | First, by putting the house note on the website |
+| TK Ong and other personas, more accounts, AI UGC, video | After two weeks of Leon's own posts |
+| Ads | Last, and only behind posts that already did well |
+
+None of these is being built now. The rest of this page is detail for later.
 
 ## The rules that make it one line
 
 1. **One door in.** Calls, news answers, profile answers and Leon's replies to writers he rates all enter the Take Bank. News has no track of its own; an urgent news take jumps the queue at Pick, not around it.
 2. **One pillar per post.** Every take, position, draft and stat carries a pillar.
-3. **One lead position a week.** The quarterly report holds 12 positions, so it leads 12 weeks. The rest of the week comes from the Take Bank.
+3. **One lead position a week.** The house note holds about 12 positions, so it leads 12 weeks. The rest of the week comes from the Take Bank.
 4. **One door out.** Nothing is drafted before Leon picks, and nothing is queued before he approves.
 5. **Client versions never flow back.** A version made for a client comes off the finished report and stays private.
 
@@ -35,9 +53,9 @@ Orange stops are the ones where Leon decides.
 
 | Layer | How often | What it is |
 | --- | --- | --- |
-| Report | Each quarter | The Connective Take: AI for Singapore SMEs. The official, dated position |
+| House note | Each quarter | The Connective Take: AI for Singapore SMEs. The official, dated position |
 | GroundLevel | Each month | One Singapore business story, then Connective's position on it (suggested) |
-| Posts | Each week | Leon argues the week's position. TK Ong tells it as a shop story, mostly without saying AI |
+| Posts | Each week | Leon argues the week's position. Later, TK Ong tells it as a shop story, mostly without saying AI |
 
 A quarter has 13 weeks: 12 lead with one position each, and week 13 shows what we got right and wrong. If a position changes between editions, it is updated at once and the next GroundLevel issue says so.
 
@@ -60,7 +78,7 @@ Until the daily job is live, a sweep of his calls every two weeks fills it, as h
 
 **The build** of the database, grouping and search is written up for Capy in [CAPY-OPINION-MAP.md](../handoff/CAPY-OPINION-MAP.md), on made-up data in a local file.
 
-**Model scores** already on the website stay there. The report links to them instead of repeating them.
+**Model scores** already on the website stay there. The house note links to them instead of repeating them.
 
 ## Pillars
 
@@ -73,27 +91,15 @@ Draft wording. An anchor is the one big piece kept up to date behind a pillar.
 | The real cost is upkeep (`upkeep`) | Building is cheap now. Ask who picks up the phone. | The month-six checklist, now a sample carousel in [demo-week.md](../../demo/demo-week.md) | Connective Labs |
 | Running the shop (`shop`) | Cash, staff, customers and handing over matter before any tool. | TK Ong's lessons, from [his bible](../../skills/produce/tk-ong/bible.md) | TK Ong |
 
-TK Ong's six topics stay as they are. Staff, cashflow, rent and suppliers, customers and succession (about 85%) sit under `shop`. Tools and systems (about 15%) sits under `upkeep` or `market`, told as a shop story, with AI in at most 1 post in 5. So the report never becomes his main subject.
+TK Ong's six topics stay as they are. Staff, cashflow, rent and suppliers, customers and succession (about 85%) sit under `shop`. Tools and systems (about 15%) sits under `upkeep` or `market`, told as a shop story, with AI in at most 1 post in 5. So the house note never becomes his main subject.
 
-## The report as an anchor
+## The house note as an anchor
 
 - **What it is:** Connective Labs' own view of where AI is and where it is going, for SMEs. Opinionated, general, and safe to share with any client.
-- **Shape:** 12 positions. Each has a pillar, a dated source for every fact, Leon's view, the owner's version, and a prediction with a date to check it.
+- **Shape:** about 12 positions. Each has a pillar, a dated source for every fact, Leon's view, the owner's version, and a prediction with a date to check it.
+- **Checked first:** every factual claim is checked against a public source before the note goes out. A view that doesn't hold up as worded is reworded or dropped.
 - **Score:** each prediction is later marked held, missed or too early. Being open about the misses makes good posts too.
 - **Limits:** public sources and Leon's opinion only. No client, project or person, and nothing learned under an NDA.
-
-## One position, in each reader's language
-
-The view is Leon's, from 22 December 2026. The lines are first drafts for him to keep or kill.
-
-> **Leon's view:** Copilot exists to protect Microsoft's office business. It will trail the best AI by several months.
-
-| Voice | Draft line |
-| --- | --- |
-| Leon | Microsoft won't overspend to lead in AI. It only has to stop you leaving. |
-| GroundLevel | You already pay for Copilot. Here's what to expect from it this year. |
-| Connective Labs | Copilot is fine for everyday office work. Just don't wait for it to be the best. |
-| TK Ong | My supplier gives me free delivery. It is not to be faster. It is so that I do not change supplier. Good or not? |
 
 ## Where each stop stands
 
@@ -103,7 +109,7 @@ Checked against `main` at `29de1d4` on 22 December 2026. "Works in tests" means 
 | --- | --- | --- |
 | 1 Listen | Granola and Notion readers; off-the-record filter | Daily job, news sweep |
 | 2 Take Bank | Mining of exact quotes | A store that lasts. `lib/store` is held in memory, so a restart clears it |
-| 3 Anchor | Nothing, new here | Position records, report template, first edition |
+| 3 Anchor | Nothing, new here | Position records, note template, first edition |
 | 4 Pick | Keep and Kill from Telegram | Weekly ranking (T08), pillar on each take, edit |
 | 5 Make | Text drafts, carousel slides, ElevenLabs voice | Photos, avatar video, GroundLevel issue |
 | 6 Check | Draft grader, guardrails, repeat check | Real client blocklist |
@@ -125,18 +131,20 @@ Not started. Listed so they can become tickets once Leon accepts the draft.
 6. The store stays behind `RecordStore`, with Turso behind it. It gains search by meaning over takes and positions.
 7. The weekly report counts by pillar as well as by account.
 
-## Setup, in order
+## Automation, in order
+
+This starts after the first two weeks of posts, apart from the database library.
 
 | # | Step | Who |
 | --- | --- | --- |
-| 1 | Open the opinion database on Turso (Leon signs in once; no database or key exists yet). Do not create the Notion databases in T02 | Leon, then agents |
-| 2 | Fill in [positioning.md](../../positioning.md) and [profile/leon.md](../../profile/leon.md) | Leon |
+| 1 | Fill in [positioning.md](../../positioning.md) and [profile/leon.md](../../profile/leon.md), with help from the house note | Leon |
+| 2 | Open the opinion database on Turso. Leon signs in once; no database or key exists yet. Do not create the Notion databases in T02 | Leon, then agents |
 | 3 | Load `GUARDRAIL_CLIENT_BLOCKLIST` and switch capture to marked calls, before `GRANOLA_API_KEY` is set | Leon, then agents |
-| 4 | Create the Vercel project and add keys: `CRON_SECRET`, `APPROVALS_SECRET`, Granola, the cheap model, Anthropic, Telegram | Leon, then agents |
-| 5 | Join the steps into one run: capture, mine, weekly pick, draft | Agents |
+| 4 | Join the steps into one run: capture, mine, weekly pick, draft | Agents |
+| 5 | Create the Vercel project and add keys: `CRON_SECRET`, `APPROVALS_SECRET`, Granola, the cheap model, Anthropic, Telegram | Leon, then agents |
 | 6 | Export past posts from LinkedIn, X and Meta, then import them | Leon, then agents |
-| 7 | Two weeks of Leon's LinkedIn and X, posted by hand | Leon |
-| 8 | Scheduler and TK Ong's accounts, then voice and video | Leon, then agents |
+| 7 | Scheduler | Agents |
+| 8 | TK Ong's accounts, then voice, video and the other tactics | Leon, then agents |
 
 ## Decided
 
@@ -144,7 +152,7 @@ Not started. Listed so they can become tickets once Leon accepts the draft.
 
 ## Open choices
 
-- **Is the report public?** Suggested: yes, free to download like the 200+ owners report. Client versions stay private.
+- **Is the house note public?** Suggested: yes, free to download like the 200+ owners report. Client versions stay private.
 - **Is the rhythm right?** Quarterly report, monthly GroundLevel issue, weekly posts.
 
 ## What would change in the architecture Doc
@@ -152,9 +160,10 @@ Not started. Listed so they can become tickets once Leon accepts the draft.
 The Doc has not been touched. If Leon accepts this draft:
 
 - **Section 1, meta layer:** add the four pillars.
-- **Section 2, pipeline:** add the report, and bring news in through the same door as calls.
+- **Section 2, pipeline:** add the house note, and bring news in through the same door as calls.
+- **Section 3 and phases 2 and 3, tactics:** move personas, voice, video and extra accounts to the edges, after the core works.
 - **Section 4, storage:** one opinion database on Turso, in place of Notion.
 - **Section 5, learning loop:** score predictions, and count results by pillar.
-- **Section 7, running at scale:** add the quarterly report and monthly issue above the weekly cycle.
+- **Section 7, running at scale:** add the quarterly house note and monthly issue above the weekly cycle.
 - **GroundLevel:** a monthly issue, one story and one position, in place of the weekly round-up.
 - **Catching up with this repo:** the Doc still says Uncle Raymond, and has no sections on positioning, Leon's inputs, content history, the status API or Telegram approvals (15 to 19 here).
