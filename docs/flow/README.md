@@ -2,11 +2,11 @@
 
 **Status: draft for Leon's review, 22 December 2026.** Nothing here is in force. Until Leon accepts it, [ARCHITECTURE.md](../../ARCHITECTURE.md) and [SPEC.md](../../SPEC.md) stand, and no agent should build from this page.
 
-Everything flows from one **house note**: what Connective thinks about AI for SMEs, dated and signed off by Leon. The picture is in [content-flow.html](content-flow.html) (open it in a browser). The same line, drawn by GitHub:
+Everything flows from one **house note**: what Connective thinks about AI for SMEs, dated and signed off by Leon. Above it sits [positioning.md](../../positioning.md): who we're for, what marketing should achieve and what we count. Every step answers to it. The picture is in [content-flow.html](content-flow.html) (open it in a browser). The same line, drawn by GitHub:
 
 ```mermaid
 flowchart LR
-  research[1 Research] --> note{{2 House note}}
+  aim[Positioning and marketing goal] --> research[1 Research] --> note{{2 House note}}
   note --> pillars[3 Pillars]
   pillars --> gl[GroundLevel]
   pillars --> li[LinkedIn]
@@ -137,7 +137,7 @@ This starts after the first two weeks of posts, apart from the database library.
 
 | # | Step | Who |
 | --- | --- | --- |
-| 1 | Fill in [positioning.md](../../positioning.md) and [profile/leon.md](../../profile/leon.md), with help from the house note | Leon |
+| 1 | Correct the first drafts of [positioning.md](../../positioning.md) and [profile/leon.md](../../profile/leon.md) | Leon |
 | 2 | Open the opinion database on Turso. Leon signs in once; no database or key exists yet. Do not create the Notion databases in T02 | Leon, then agents |
 | 3 | Load `GUARDRAIL_CLIENT_BLOCKLIST` and switch capture to marked calls, before `GRANOLA_API_KEY` is set | Leon, then agents |
 | 4 | Join the steps into one run: capture, mine, weekly pick, draft | Agents |
