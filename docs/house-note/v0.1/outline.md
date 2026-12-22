@@ -1,6 +1,6 @@
 # The Connective Take: AI for Singapore SMEs, Q1 2027
 
-**v0.1, draft, 2026-12-22.** Leon hasn't approved it. The layout rules are in [FORMAT.md](../FORMAT.md).
+**v0.1, draft, 2026-12-22.** Leon hasn't approved it. The layout rules are in [FORMAT.md](../FORMAT.md). A newer proposal, with ten fixed chapters, is in [state-of-ai.md](state-of-ai.md). Leon hasn’t chosen between them.
 
 Draft outline. This is Connective’s house note on AI, dated like a bank’s research, so an owner can act on it or take it upstairs as backing. Every channel draws from it. Beside this page: the 38 [positions](positions.md) behind it, the [outside views](outside-views.md), the [fact checks](fact-checks.md) and the [sample pages](sample-pages.md).
 
