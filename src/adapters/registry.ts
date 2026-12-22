@@ -45,6 +45,8 @@ export interface Adapters {
   source: SourceAdapter;
   research: ResearchAdapter;
   llm: LlmAdapter;
+  /** For drafting-quality work. Same as `llm` unless SONNET_MODEL_NAME puts Sonnet on the cheap tier. */
+  draftingLlm: LlmAdapter;
   image: ImageAdapter;
   voice: VoiceAdapter;
   stt: TranscriptionAdapter;
@@ -114,6 +116,19 @@ function llmFrom(provider: string, env: Env): LlmAdapter {
   return unsupportedLlm(provider);
 }
 
+// Sonnet drafts only where the configuration already calls Anthropic: LLM_PROVIDER=groq keeps
+// every call on Groq. Judging stays on OPUS_MODEL_NAME.
+function draftingFrom(llm: LlmAdapter, env: Env): LlmAdapter {
+  const provider = providerFor(env, "LLM_PROVIDER");
+  const model = env.SONNET_MODEL_NAME?.trim();
+  if (!model || (provider !== "routed" && provider !== "anthropic")) return llm;
+  const apiKey = env.ANTHROPIC_API_KEY;
+  return new RoutedLlmAdapter({
+    cheap: new AnthropicLlmAdapter({ apiKey, model }),
+    judge: new AnthropicLlmAdapter({ apiKey, model: env.OPUS_MODEL_NAME }),
+  });
+}
+
 function sourceFrom(provider: string, env: Env): SourceAdapter {
   if (provider === "granola") return new GranolaSourceAdapter({ apiKey: env.GRANOLA_API_KEY });
   if (provider === "notion_notes") return new NotionSourceAdapter({ token: env.NOTION_TOKEN });
@@ -121,6 +136,11 @@ function sourceFrom(provider: string, env: Env): SourceAdapter {
 }
 
 export function getAdapters(env: Env = process.env): Adapters {
+  const llm = pick<LlmAdapter>(
+    providerFor(env, "LLM_PROVIDER"),
+    () => new FakeLlmAdapter(),
+    (provider) => llmFrom(provider, env),
+  );
   return {
     source: pick<SourceAdapter>(
       providerFor(env, "SOURCE_PROVIDER"),
@@ -132,11 +152,8 @@ export function getAdapters(env: Env = process.env): Adapters {
       () => new FakeResearchAdapter(),
       unsupportedResearch,
     ),
-    llm: pick<LlmAdapter>(
-      providerFor(env, "LLM_PROVIDER"),
-      () => new FakeLlmAdapter(),
-      (provider) => llmFrom(provider, env),
-    ),
+    llm,
+    draftingLlm: draftingFrom(llm, env),
     image: pick<ImageAdapter>(
       providerFor(env, "IMAGE_PROVIDER"),
       () => new FakeImageAdapter(),

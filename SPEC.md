@@ -6,7 +6,7 @@ This is the SPEC.md for the marketing repo. An AI agent should be able to build 
 
 - TypeScript, one Next.js app on Vercel: API routes for jobs, a small approvals page, Vercel Cron for schedules.
 - Notion for the Take Bank, drafts, approvals and stats. Google Drive for media. GitHub for code and skill files.
-- All model calls go through one wrapper, `lib/llm.ts`, with two settings: a cheap model by default, and Opus only for the weekly judge and video scripts. `LLM_PROVIDER=routed` does that split: Groq for cheap calls, Anthropic for judge calls.
+- All model calls go through one wrapper, `lib/llm.ts`, with a cheap model by default, and Opus only for the weekly judge and video scripts. `LLM_PROVIDER=routed` does that split: Groq for cheap calls, Anthropic for judge calls. Drafting-quality work can call `completeDraft`, which sends its cheap-tier calls to the Anthropic model `SONNET_MODEL_NAME` names, when one is set. A vendor's JSON reply is checked against the requested schema before a caller sees it.
 - Every job is a plain function in `jobs/` that a route and a test can both call.
 
 ## Repo layout
@@ -98,7 +98,7 @@ Names only. Values live in Vercel’s environment settings, never in the repo.
 | Notion | NOTION\_TOKEN, NOTION\_TAKE\_BANK\_DB, NOTION\_SOURCES\_DB, NOTION\_DRAFTS\_DB, NOTION\_STATS\_DB | Databases created by ticket T2 |
 | Meeting notes | GRANOLA\_API\_KEY | Confirm Granola API access; fallback is Notion meeting notes. SOURCE\_PROVIDER is granola or notion\_notes (which reads NOTION\_TOKEN) |
 | News | PERPLEXITY\_API\_KEY | Same service csocial used |
-| Models | CHEAP\_MODEL\_NAME, CHEAP\_MODEL\_API\_KEY, ANTHROPIC\_API\_KEY, OPUS\_MODEL\_NAME | Cheap model is swappable |
+| Models | CHEAP\_MODEL\_NAME, CHEAP\_MODEL\_API\_KEY, ANTHROPIC\_API\_KEY, OPUS\_MODEL\_NAME, SONNET\_MODEL\_NAME (optional) | Cheap model is swappable |
 | ElevenLabs | ELEVENLABS\_API\_KEY, ELEVENLABS\_VOICE\_LEON, ELEVENLABS\_VOICE\_TKONG | TK Ong’s voice is designed, not cloned |
 | HeyGen | HEYGEN\_API\_KEY, HEYGEN\_AVATAR\_LEON | Leon’s own pages only |
 | Scheduler | SCHEDULER\_API\_TOKEN, SCHEDULER\_PROFILE\_IDS | Buffer by default; confirm API access before T14 |

@@ -1,6 +1,7 @@
 // Intent: the Wave 2 brief, W2-D: lib/llm.ts hands each call to the registry's adapter.
+// And the Wave 3A brief, W3A-1: drafting can be sent to the model SONNET_MODEL_NAME names.
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { complete } from "../lib/llm";
+import { complete, completeDraft } from "../lib/llm";
 
 describe("lib/llm complete", () => {
   afterEach(() => {
@@ -19,6 +20,27 @@ describe("lib/llm complete", () => {
       provider: "fake",
       model: "fake-cheap",
     });
+  });
+
+  it("sends a draft to the model SONNET_MODEL_NAME names", async () => {
+    vi.stubEnv("LLM_PROVIDER", "routed");
+    vi.stubEnv("ANTHROPIC_API_KEY", "anthropic-test-key");
+    vi.stubEnv("SONNET_MODEL_NAME", "claude-sonnet-5-6");
+    let asked: unknown;
+    vi.stubGlobal("fetch", async (_url: string, init: RequestInit) => {
+      asked = JSON.parse(String(init.body)).model;
+      return Response.json({
+        content: [{ type: "text", text: "A draft." }],
+        stop_reason: "end_turn",
+        usage: { input_tokens: 5, output_tokens: 2 },
+      });
+    });
+
+    await expect(completeDraft({ tier: "cheap", prompt: "Draft it." })).resolves.toMatchObject({
+      text: "A draft.",
+      provider: "anthropic",
+    });
+    expect(asked).toBe("claude-sonnet-5-6");
   });
 
   it("calls the provider LLM_PROVIDER names", async () => {

@@ -55,7 +55,7 @@ Taste and heat only: keep or kill the week's spiciest takes, and pick or edit ne
 - No fake people passed off as real. TK Ong is a fictional character, labelled as one in his bio; he never claims real qualifications, clients or results.
 - Realistic AI voice or video carries the platform's AI label.
 - No secrets in the repo.
-- Opus only for the weekly heat check and final scripts; cheap models for everything else.
+- Opus only for the weekly heat check and final scripts; cheap models for everything else, apart from drafting when `SONNET_MODEL_NAME` names a model for it.
 
 ## Not built yet
 
