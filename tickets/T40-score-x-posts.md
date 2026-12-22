@@ -1,6 +1,6 @@
 # T40: Score X posts with X's own published weights
 
-**Status:** with Capy, sent on 22 December. Its own brief from that day comes first where the two differ
+**Status:** done (#52, #53, #61)
 **Needs:** nothing
 **Who:** Capy only
 

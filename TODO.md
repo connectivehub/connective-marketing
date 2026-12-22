@@ -69,7 +69,6 @@ Start at the top. Each ticket holds the full spec; the last column is only the m
 
 | # | Ticket | Build | Needs | Who | Finished when |
 | --- | --- | --- | --- | --- | --- |
-| 17 | [T40](tickets/T40-score-x-posts.md) | Score X posts with X's own published weights |  | Capy | Same post, same score, on every way in |
 | 18 | [T33](tickets/T33-rss-reader.md) | Read news from feeds |  | Capy or Infinitary | A private feed's address appears nowhere |
 | 19 | [T34](tickets/T34-voice-notes-to-text.md) | Voice notes to text |  | Capy or Infinitary | The transcription contract passes |
 | 20 | [T18](tickets/T18-history-import.md) | Read LinkedIn, X and Meta exports | T23 | Capy or Infinitary | Importing twice adds nothing |

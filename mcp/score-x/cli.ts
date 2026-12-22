@@ -49,5 +49,6 @@ async function main(): Promise<ToolOutcome> {
 }
 
 const outcome = await main();
-console.log(JSON.stringify(outcome.payload, null, 2));
-process.exit(outcome.isError ? 2 : 0);
+process.stdout.write(`${JSON.stringify(outcome.payload, null, 2)}\n`);
+// process.exit would drop whatever of a long answer a pipe has not yet taken.
+process.exitCode = outcome.isError ? 2 : 0;
