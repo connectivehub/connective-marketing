@@ -25,7 +25,6 @@ export interface RssOptions {
   fetch?: Fetch;
   /** The IP addresses a host name stands for. */
   resolve?: (hostname: string) => Promise<string[]>;
-  timeoutMs?: number;
 }
 
 interface Feed {
@@ -75,7 +74,7 @@ export class RssResearchAdapter implements ResearchAdapter {
 
   // Undefined for a broken feed, so the others are still read.
   private async read(feed: Feed): Promise<ResearchItem[] | undefined> {
-    const signal = AbortSignal.timeout(this.options.timeoutMs ?? TIMEOUT_MS);
+    const signal = AbortSignal.timeout(TIMEOUT_MS);
     try {
       if (!feed.url) throw new FeedProblem("is not a label|https address pair");
       const { xml, address } = await Promise.race([aborted(signal), this.download(feed.url, signal)]);
