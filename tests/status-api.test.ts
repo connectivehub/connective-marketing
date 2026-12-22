@@ -49,10 +49,10 @@ function call(route: RouteModule, path: string, authorization?: string): Promise
 }
 
 const TAKES: TakeBankEntry[] = [
-  { id: "take-fresh", words: "Words never returned by the status API.", speaker: "Leon", date: utcDay(0), source_ref: "meeting-secret-01", source_type: "call", topic: "agency pricing", stance: "Hourly hides the value.", heat: 8, status: "fresh", identities: ["leon"] },
-  { id: "take-kept", words: "Kept words.", speaker: "Leon", date: utcDay(-2), source_ref: "meeting-secret-02", source_type: "call", topic: "hiring", stance: "Portfolio beats CV.", heat: 6, status: "kept", identities: ["leon", "connective_labs"] },
-  { id: "take-killed-recent", words: "Killed words.", speaker: "Leon", date: utcDay(-3), source_ref: "meeting-secret-03", source_type: "call", topic: "branding", stance: "Guidelines are wallpaper.", heat: 4, status: "killed", kill_reason: "A kill reason the status API must never return.", identities: ["leon"] },
-  { id: "take-killed-old", words: "Older killed words.", speaker: "Leon", date: utcDay(-30), source_ref: "meeting-secret-04", source_type: "profile", topic: "outbound", stance: "The first line works.", heat: 5, status: "killed", kill_reason: "Old kill reason.", identities: ["leon"] },
+  { id: "take-fresh", words: "Words never returned by the status API.", speaker: "Leon", date: utcDay(0), source_ref: "meeting-secret-01", source_type: "call", topic: "agency pricing", stance: "Hourly hides the value.", heat: 8, status: "fresh", identities: ["leon"], categories: [] },
+  { id: "take-kept", words: "Kept words.", speaker: "Leon", date: utcDay(-2), source_ref: "meeting-secret-02", source_type: "call", topic: "hiring", stance: "Portfolio beats CV.", heat: 6, status: "kept", identities: ["leon", "connective_labs"], categories: [] },
+  { id: "take-killed-recent", words: "Killed words.", speaker: "Leon", date: utcDay(-3), source_ref: "meeting-secret-03", source_type: "call", topic: "branding", stance: "Guidelines are wallpaper.", heat: 4, status: "killed", kill_reason: "A kill reason the status API must never return.", identities: ["leon"], categories: [] },
+  { id: "take-killed-old", words: "Older killed words.", speaker: "Leon", date: utcDay(-30), source_ref: "meeting-secret-04", source_type: "profile", topic: "outbound", stance: "The first line works.", heat: 5, status: "killed", kill_reason: "Old kill reason.", identities: ["leon"], categories: [] },
 ];
 
 const DRAFTS: Draft[] = [

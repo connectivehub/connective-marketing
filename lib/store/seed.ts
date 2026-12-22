@@ -35,6 +35,7 @@ export function seedRecords(now: Date = new Date()): RecordStore {
       heat: 8,
       status: "fresh",
       identities: ["leon", "connective_labs"],
+      categories: [],
     },
     {
       id: "take-002",
@@ -48,6 +49,7 @@ export function seedRecords(now: Date = new Date()): RecordStore {
       heat: 6,
       status: "fresh",
       identities: ["leon"],
+      categories: [],
     },
     {
       id: "take-003",
@@ -61,6 +63,7 @@ export function seedRecords(now: Date = new Date()): RecordStore {
       heat: 7,
       status: "kept",
       identities: ["leon", "connective_labs"],
+      categories: [],
     },
     {
       id: "take-004",
@@ -75,6 +78,7 @@ export function seedRecords(now: Date = new Date()): RecordStore {
       status: "killed",
       kill_reason: "Says nothing new about the work.",
       identities: ["leon"],
+      categories: [],
     },
     {
       id: "take-005",
@@ -88,6 +92,7 @@ export function seedRecords(now: Date = new Date()): RecordStore {
       heat: 9,
       status: "used",
       identities: ["leon", "connective_labs"],
+      categories: [],
     },
     {
       id: "take-006",
@@ -101,6 +106,7 @@ export function seedRecords(now: Date = new Date()): RecordStore {
       heat: 5,
       status: "retired",
       identities: ["leon"],
+      categories: [],
     },
     {
       id: "take-007",
@@ -115,6 +121,7 @@ export function seedRecords(now: Date = new Date()): RecordStore {
       status: "killed",
       kill_reason: "Already covered by an earlier post.",
       identities: ["leon", "tk_ong"],
+      categories: [],
     },
   ];
 

@@ -12,6 +12,7 @@ import type { SourceAdapter, SourceDoc } from "../../src/adapters/source.ts";
 import { AdapterException } from "../../src/adapters/types.ts";
 import { gradeContent, type HardFail } from "../grade/index.ts";
 import type { Complete } from "../grade/layer2.ts";
+import { TK_ONG_PILOT_1 } from "../grade/rubrics/index.ts";
 import { loadGuardrailConfig, type GuardrailConfig } from "../guardrails/index.ts";
 import { checkForRepeat } from "../history/repeat-check.ts";
 import { complete as completeCheap, completeDraft as completeDrafting } from "../llm.ts";
@@ -37,7 +38,7 @@ export interface TextPipelineOptions {
   complete?: Complete;
   /** The drafting model. */
   completeDraft?: Complete;
-  /** TK Ong's page bio, checked for the fictional disclosure. */
+  /** TK Ong's page bio. Without one that says he is fictional, every TK Ong draft is held. */
   tkOngBio?: string;
 }
 
@@ -131,7 +132,14 @@ export async function runTextPipeline(options: TextPipelineOptions): Promise<Tex
         identity,
         topic: take.topic,
         history: store.history,
-        ...(identity === "tk_ong" && options.tkOngBio !== undefined ? { bio: options.tkOngBio } : {}),
+        ...(identity === "tk_ong"
+          ? {
+              rubric: TK_ONG_PILOT_1.name,
+              bio: options.tkOngBio,
+              isPolicyPost: take.categories.includes("policy"),
+              isDivisive: take.categories.includes("divisive"),
+            }
+          : {}),
       },
       { guardrails },
     );

@@ -1,7 +1,8 @@
 // Intent: docs/handoff/WAVE-3A-BRIEF.md, W3A-3 (the whole text loop on fakes; off record
 // calls excluded; hard failed drafts never queued; the approval prompt goes only through the
 // fake or stubbed Telegram adapter; nothing marked approved), tickets T06 (words as Leon
-// said them), T19 (repeats) and SPEC.md "Error handling" (a rerun never duplicates).
+// said them), T19 (repeats) and SPEC.md "Error handling" (a rerun never duplicates). The
+// same brief, W3A-4: TK Ong's policy and divisive posts stay blocked from the approval queue.
 // Every call, post and name here is invented.
 
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -36,6 +37,7 @@ const SINCE = "2026-12-14T00:00:00.000Z";
 
 const QUOTE = "Chasing invoices on day 8 instead of day 60 is the cheapest cashflow fix an SME has.";
 const SECRET_LINE = "My private view on their payroll is not for posting.";
+const BIO = "Kopi and Cashflow. TK Ong is a fictional character, not a real person.";
 
 const CALL: SourceDoc = {
   id: "meeting-101",
@@ -67,11 +69,12 @@ const reply = (json: unknown): LlmResponse => ({
   model: "fake-cheap",
 });
 
-const proposal = (words: string, identities: string[]) => ({
+const proposal = (words: string, identities: string[], categories: string[] = []) => ({
   words,
   topic: "late payment",
   stance: "Chase early.",
   identities,
+  categories,
 });
 
 const takesReply = (...takes: ReturnType<typeof proposal>[]) => reply({ takes });
@@ -108,6 +111,7 @@ function loop(replies: LlmResponse[], docs: SourceDoc[] = [CALL], over: Partial<
       guardrails: CONFIG,
       complete,
       completeDraft: complete,
+      tkOngBio: BIO,
       ...over,
     },
   };
@@ -216,6 +220,7 @@ describe("the whole text loop on fakes (W3A-3)", () => {
         heat: 0,
         status: "fresh",
         identities: ["leon", "tk_ong"],
+        categories: [],
       },
     ]);
   });
@@ -263,6 +268,69 @@ describe("the whole text loop on fakes (W3A-3)", () => {
       "failed",
     ]);
     expect(store.drafts[2]!.error).toContain("tk_ong_bio");
+  });
+});
+
+describe("TK Ong's policy and divisive posts stay out of the approval queue (W3A-4)", () => {
+  // No word or number here makes a post policy or divisive, so only the take's mark can.
+  const PLAIN = "Hi friends,\nChase the invoice early, not late.\nGood or not?";
+  const GRANT = "Hi friends,\nMake the grant form one page.\nGood or not?";
+  const LEON_GRANT = "Chase the grant claim early, not late. Which of yours is still waiting?";
+
+  // Leon's two channels are drafted first, then TK Ong's instagram, threads, facebook and x.
+  const replies = (categories: string[], leon: string, tkOng: string[]) => [
+    takesReply(proposal(QUOTE, ["leon", "tk_ong"], categories)),
+    post(leon),
+    post(leon),
+    ...tkOng.map(post),
+  ];
+
+  it.each(["policy", "divisive"])("holds every TK Ong draft of a %s take and queues Leon's", async (category) => {
+    const { store, approval, options } = loop(replies([category], X_POST, [PLAIN, PLAIN, PLAIN, PLAIN]));
+
+    const report = await runTextPipeline(options);
+
+    expect(store.drafts.map(where)).toEqual([
+      "leon linkedin draft",
+      "leon x draft",
+      "tk_ong instagram failed",
+      "tk_ong threads failed",
+      "tk_ong facebook failed",
+      "tk_ong x failed",
+    ]);
+    expect(report.failed.map(({ hardFails }) => hardFails.map((fail) => fail.check))).toEqual(
+      Array(4).fill(["blocked_category"]),
+    );
+    expect(sentPrompts(approval)[0]!.options.map((option) => option.id)).toEqual(
+      store.drafts.slice(0, 2).map((draft) => draft.id),
+    );
+  });
+
+  it("holds a TK Ong draft that turns to a grant though its take was not marked", async () => {
+    const { store, options } = loop(replies([], LEON_GRANT, [GRANT, PLAIN, PLAIN, PLAIN]));
+
+    await runTextPipeline(options);
+
+    expect(store.drafts.map(where)).toEqual([
+      "leon linkedin draft",
+      "leon x draft",
+      "tk_ong instagram failed",
+      "tk_ong threads draft",
+      "tk_ong facebook draft",
+      "tk_ong x draft",
+    ]);
+    expect(store.drafts[2]!.error).toMatch(/^blocked_category:/);
+  });
+
+  it("holds every TK Ong draft when no page bio is given", async () => {
+    const { options } = loop(replies([], X_POST, [PLAIN, PLAIN, PLAIN, PLAIN]), [CALL], { tkOngBio: undefined });
+
+    const report = await runTextPipeline(options);
+
+    expect(report.queued.map(({ draft }) => draft.identity)).toEqual(["leon", "leon"]);
+    expect(report.failed.map(({ hardFails }) => hardFails.map((fail) => fail.check))).toEqual(
+      Array(4).fill(["tk_ong_bio"]),
+    );
   });
 });
 
@@ -387,6 +455,25 @@ describe("mined takes are Leon's own words (T06, prompts/mine-takes.md)", () => 
     const notes: SourceDoc = { id: "note-7", startedAt: CALL.startedAt, transcript: "We chase on day 8.\nNot day 60." };
 
     expect(await mine("We chase on day 8. Not day 60.", notes)).toEqual(["We chase on day 8. Not day 60."]);
+  });
+
+  it("mines nothing from a reply that does not say whether a take is policy or divisive", async () => {
+    const { categories: _, ...unmarked } = proposal(QUOTE, ["tk_ong"]);
+    const llm = new FakeLlmAdapter([reply({ takes: [unmarked] })]);
+
+    const mined = await mineTakes(CALL, { complete: llm.complete.bind(llm), prompt: "mine", blocklist: [] });
+
+    expect(mined).toEqual({ takes: [], dropped: ["fake returned takes in the wrong shape."] });
+  });
+
+  it("keeps every mark when one quote is proposed twice", async () => {
+    const llm = new FakeLlmAdapter([
+      takesReply(proposal(QUOTE, ["tk_ong"], ["divisive"]), proposal(QUOTE, ["tk_ong"], ["policy"]), proposal(QUOTE, ["tk_ong"])),
+    ]);
+
+    const mined = await mineTakes(CALL, { complete: llm.complete.bind(llm), prompt: "mine", blocklist: [] });
+
+    expect(mined.takes.map((take) => take.categories)).toEqual([["divisive", "policy"]]);
   });
 
   it("drops a take that names a blocklisted client", async () => {

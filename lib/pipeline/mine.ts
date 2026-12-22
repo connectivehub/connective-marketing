@@ -7,7 +7,13 @@ import type { SourceDoc } from "../../src/adapters/source.ts";
 import { checkClientName } from "../guardrails/checks.ts";
 import { containsPhrase, tokenize } from "../guardrails/text.ts";
 import type { Complete } from "../grade/layer2.ts";
-import { IDENTITIES, type Identity, type TakeBankEntry } from "../schemas/types.ts";
+import {
+  IDENTITIES,
+  TAKE_CATEGORIES,
+  type Identity,
+  type TakeBankEntry,
+  type TakeCategory,
+} from "../schemas/types.ts";
 import { singaporeDay } from "../status/queries.ts";
 
 // An object at the top, because Groq's JSON mode cannot answer with a bare array.
@@ -23,8 +29,10 @@ const SCHEMA: Schema = {
           topic: { type: "string" },
           stance: { type: "string" },
           identities: { type: "array", items: { type: "string", enum: [...IDENTITIES] } },
+          categories: { type: "array", items: { type: "string", enum: [...TAKE_CATEGORIES] } },
         },
-        required: ["words", "topic", "stance", "identities"],
+        // Required, so a reply that does not say is refused rather than read as "neither".
+        required: ["words", "topic", "stance", "identities", "categories"],
       },
     },
   },
@@ -32,8 +40,9 @@ const SCHEMA: Schema = {
 };
 
 const REPLY_SHAPE = [
-  'Reply with a JSON object whose "takes" field is that array. Give each take words, topic, stance',
-  `and identities: which of ${IDENTITIES.join(", ")} it fits.`,
+  'Reply with a JSON object whose "takes" field is that array. Give each take words, topic, stance,',
+  `identities: which of ${IDENTITIES.join(", ")} it fits,`,
+  `and categories: which of ${TAKE_CATEGORIES.join(", ")} apply, or [] for neither.`,
 ].join(" ");
 
 interface Proposed {
@@ -41,6 +50,7 @@ interface Proposed {
   topic: string;
   stance: string;
   identities: Identity[];
+  categories: TakeCategory[];
 }
 
 const LEON = /^leon\b/i;
@@ -92,7 +102,7 @@ export async function mineTakes(
 
   const takes = new Map<string, TakeBankEntry>();
   const dropped: string[] = [];
-  for (const { words, topic, stance, identities } of (reply.json as { takes: Proposed[] }).takes) {
+  for (const { words, topic, stance, identities, categories } of (reply.json as { takes: Proposed[] }).takes) {
     if (!checkClientName([words, topic, stance], deps.blocklist).pass) {
       dropped.push("A proposed take named a client.");
       continue;
@@ -103,6 +113,8 @@ export async function mineTakes(
     }
     const key = `${doc.id}\n${tokenize(words).join(" ")}`;
     const id = `take-${createHash("sha256").update(key).digest("hex").slice(0, 12)}`;
+    // A quote proposed twice keeps every mark either proposal gave it.
+    const marked = [...(takes.get(id)?.categories ?? []), ...categories];
     takes.set(id, {
       id,
       words,
@@ -116,6 +128,7 @@ export async function mineTakes(
       heat: 0,
       status: "fresh",
       identities: [...new Set(identities)],
+      categories: [...new Set(marked)],
     });
   }
   return { takes: [...takes.values()], dropped };

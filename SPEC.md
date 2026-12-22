@@ -60,7 +60,8 @@ TakeBankEntry {
   id, words (exact quote), speaker: "Leon", date,
   source_type: call | news_answer | profile, source_ref (meeting id; never a client name),
   topic, stance, heat: 0-10, status: fresh | kept | killed | used | retired,
-  kill_reason?, replaces? (TakeBankEntry id), identities: leon | connective_labs | tk_ong []
+  kill_reason?, replaces? (TakeBankEntry id), identities: leon | connective_labs | tk_ong [],
+  categories: policy | divisive [] (empty for an ordinary take)
 }
 Draft {
   id, take_id, identity, platform: linkedin | x | instagram | threads | facebook | youtube_shorts | substack | substack_notes,
