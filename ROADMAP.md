@@ -6,7 +6,7 @@ Checked piece by piece against the code on 22 December 2026, and again at `ca417
 
 | | Pieces |
 | --- | --- |
-| **Done** | 15 |
+| **Done** | 16 |
 | **Half done** | 8 |
 | **Missing** | 12 |
 
