@@ -11,6 +11,7 @@ import {
   TK_ONG_FICTION_NEGATION,
   TK_ONG_FICTION_STATEMENT,
   TK_ONG_REAL_CLAIM_PATTERNS,
+  TK_ONG_SHOP_RULE,
   type GuardrailConfig,
 } from "./config.ts";
 import { containsName, containsPhrase, tokenize } from "./text.ts";
@@ -182,7 +183,11 @@ const SOURCE_PRESENT = /https?:\/\/|\bsource\s*:/i;
 
 export function isPolicyPost(draft: GuardrailDraft, declared: boolean | undefined): boolean {
   if (declared === true) return true;
-  const tokens = tokenize(publishedTexts(draft).join(" "));
+  const texts = publishedTexts(draft);
+  // Only the shop rule's own words are cut, so any other policy or government word still counts.
+  const read =
+    draft.identity === "tk_ong" ? texts.map((text) => text.replace(TK_ONG_SHOP_RULE, " ")) : texts;
+  const tokens = tokenize(read.join(" "));
   return POLICY_KEYWORDS.some((keyword) => containsPhrase(tokens, keyword));
 }
 

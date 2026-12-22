@@ -6,6 +6,7 @@ import {
   type GuardrailDraft,
   type GuardrailInput,
 } from "../lib/guardrails/index.ts";
+import { isPolicyPost } from "../lib/guardrails/checks.ts";
 import { PLATFORM_CHAR_LIMITS } from "../lib/guardrails/config.ts";
 
 // Client names here are invented placeholders. Never put a real client in a fixture.
@@ -239,6 +240,46 @@ describe("guardrails: TK Ong", () => {
       periodConfig,
     );
     expect(resultFor(report, "election_period").pass).toBe(true);
+  });
+});
+
+// Ask: a TK Ong post stating a shop rule as "My policy is ..." passes the policy source
+// check, while government policy claims are still flagged. The wording is the one
+// skills/produce/tk-ong/language.md tells writers to use.
+describe("guardrails: TK Ong's own shop rule", () => {
+  const tkOng = { identity: "tk_ong" as const, platform: "x" as const };
+  const rule = "My policy is to pay every supplier in 30 days.";
+  const periodConfig: GuardrailConfig = {
+    clientBlocklist: [],
+    electionPeriod: { start: "2026-12-01", end: "2026-12-31" },
+  };
+
+  it.each([
+    rule,
+    "For a new customer, my policy is 50% deposit before we order.",
+  ])("reads it as no policy post: %s", (body) => {
+    const report = check({ draft: draft({ ...tkOng, body }) }, periodConfig);
+    expect(resultFor(report, "policy_source").pass).toBe(true);
+    expect(resultFor(report, "election_period").pass).toBe(true);
+  });
+
+  it.each([
+    ["a government claim beside it", `${rule} The government raised the levy by 20% this year.`],
+    ["another policy claim beside it", `${rule} The new levy policy takes 20% more from my shop.`],
+    ["a policy that can be the country's", "Our policy is to raise the levy by 20% this year."],
+  ])("still flags %s", (_, body) => {
+    const report = check({ draft: draft({ ...tkOng, body }) });
+    expect(resultFor(report, "policy_source").pass).toBe(false);
+  });
+
+  it("still flags the rule when the caller declares a policy post", () => {
+    const report = check({ draft: draft({ ...tkOng, body: rule }), isPolicyPost: true });
+    expect(resultFor(report, "policy_source").pass).toBe(false);
+  });
+
+  // The publishing guardrails run this check for TK Ong alone; the grader asks every identity.
+  it("sets the wording aside for no other identity", () => {
+    expect(isPolicyPost(draft({ identity: "connective_labs", body: rule }), undefined)).toBe(true);
   });
 });
 
