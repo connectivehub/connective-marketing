@@ -1,5 +1,7 @@
 # House note format
 
+**v0.1, draft, 2026-12-22.**
+
 **Status: agreed as a document by Leon on 22 December 2026.** He asked for a very clear reader, a professional look, plenty of charts, and one compilation of many research notes. Later that day he set the readers: people who study AI properly for SME change, not most traditional owners. Items marked *proposed* are suggestions he hasn't settled.
 
 The house note is **The Connective Take: AI for Singapore SMEs** (working title), once a quarter. It says what Connective thinks, dated, so a reader can act on it, check it, or take it upstairs as backing. If this page and [positioning.md](../../positioning.md) ever differ on who we're for, positioning.md wins.

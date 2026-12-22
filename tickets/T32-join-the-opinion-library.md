@@ -13,7 +13,7 @@ New `lib/pipeline/positions.ts`, `jobs/mine-takes.ts`, `lib/pipeline/judge.ts`, 
 1. **One home for takes:** the `records` table holds them. The library's own copy is an index, rebuilt from it at any time with `npm run opinions:sync`.
 2. After new takes are saved, add them to the library, group them, and save new groups as `Position` records marked `proposed`.
 3. On the page, Leon keeps a proposed position (it becomes `current`), edits its wording, or drops it. Only he can. Changing a current one marks the old `changed` and links the new one to it.
-4. When a new take seems to contradict a current position, show the two side by side and ask. Never change it alone.
+4. The library misses some contradictions today (7.5 of 15 points in its own score), so also show Leon the closest older takes beside each new position. When a new take seems to contradict a current position, show the two side by side and ask. Never change it alone.
 5. The weekly judge sees the current positions. A take gets its `position_id` when it backs one.
 6. `npm run opinions:import -- <file>` loads the opinions Leon has already marked, from `/private/`.
 

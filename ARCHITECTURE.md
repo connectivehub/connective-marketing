@@ -1,5 +1,7 @@
 # Connective Labs Marketing Architecture
 
+**v0.1, draft, 2026-12-22.**
+
 Everything flows in one line: positioning, research, one house note, four pillars, then the channels. Leon decides twice, on the note and on each week's batch. The picture is in [content-flow.html](docs/flow/content-flow.html). What's built is in [ROADMAP.md](ROADMAP.md) and the tools are in [STACK.md](STACK.md).
 
 ## Rules that apply to every identity

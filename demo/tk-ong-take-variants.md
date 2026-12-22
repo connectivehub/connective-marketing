@@ -1,5 +1,7 @@
 # TK Ong: today's take, rewritten (21 Dec 2026)
 
+**v0.1, draft, 2026-12-22.**
+
 Variant 4 matches the approved target voice and is the current pick. Variants 1 to 3 were the first pass.
 
 ## Variant 4: target voice

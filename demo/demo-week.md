@@ -1,5 +1,7 @@
 # Demo week: six accounts from one call
 
+**v0.1, draft, 2026-12-22.**
+
 _Copied from the claude.ai Doc of the same name (rev 5, 21 Dec 2026). The sample anonymous-page posts predate the TK Ong decision; the carousel at the end is the current direction. Nothing here has been posted._
 
 
