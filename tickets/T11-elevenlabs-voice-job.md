@@ -1,17 +1,21 @@
-# T11: ElevenLabs voice job
+# T11: Voice clips
 
-**Needs:** T1
-**Done when:** Makes an MP3 from a sample script for each voice
+**Status:** later: a tactic. Half built: the ElevenLabs adapter works in tests, nothing uses it
+**Needs:** T35, T37
+**Who:** Infinitary
 
-## Read first
+## Files
 
-- [SPEC.md](../SPEC.md): stack, layout, jobs, schemas, env names, approval flow, error handling.
-- [ARCHITECTURE.md](../ARCHITECTURE.md): the why, the rules for every identity.
-- The skill file for this stage under [skills/](../skills/), if there is one.
+New `lib/pipeline/voice.ts`, new `prompts/clip-script.md`, tests.
 
-## Rules
+## Build
 
-- No secrets in code or commits. Variable names go in `.env.example` only.
-- No client names or identifying client details anywhere, including tests and fixtures.
-- Nothing posts without an approved draft (`status: approved`, `approved_by` set). No flag skips this.
-- Keep the change to this ticket. Add or update its test.
+- From an approved `clip` or `reel` draft with a `script`, make one MP3, save it as an `Asset` with `ai_generated: true`, and set `ai_label_required` on the draft.
+- Leon's cloned voice is only for Leon's and Connective Labs' pages. TK Ong has his own designed voice. Refuse any other pairing.
+- Refuse scripts over 60 seconds, at 150 words a minute. Count characters used, and stop the job at a monthly limit set in one place.
+
+## Done when
+
+- A sample script gives an MP3 for each voice on the stand-in, and a wrong pairing is refused.
+
+Rules for every item: [TODO.md](../TODO.md#rules-for-every-item).

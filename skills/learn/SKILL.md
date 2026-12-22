@@ -3,7 +3,7 @@
 Feeds results back into the system. Jobs: `stats-pull` (daily 06:00 SGT), `weekly-report` (Monday 08:00 SGT); peer study and Opus review monthly.
 
 **Inputs:** scheduler and platform stats; the scheduled queue; peer accounts.
-**Outputs:** StatsRecord rows; a weekly report page in Notion; suggested updates to voice rules and topic weights (Leon confirms).
+**Outputs:** StatsRecord rows; a weekly report page; suggested updates to voice rules and topic weights (Leon confirms).
 **Model:** none for stats; cheap for the report; Opus for the monthly review.
 
 ## Weekly report

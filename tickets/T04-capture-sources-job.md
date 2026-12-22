@@ -1,21 +1,24 @@
-# T4: capture-sources job
+# T04: Nightly job, find new calls
 
-**Needs:** T2
-**Done when:** Its acceptance test passes
+**Status:** open
+**Needs:** T27
+**Who:** Infinitary
 
-## Acceptance test
+`captureCalls` from T25, on a timer. Already on the schedule: daily, 11 PM Singapore time.
 
-capture-sources: Two runs on the same notes create each source once
+## Files
 
-## Read first
+`jobs/capture-sources.ts`, `jobs/index.ts`, `tests/jobs/`.
 
-- [SPEC.md](../SPEC.md): stack, layout, jobs, schemas, env names, approval flow, error handling.
-- [ARCHITECTURE.md](../ARCHITECTURE.md): the why, the rules for every identity.
-- The skill file for this stage under [skills/](../skills/), if there is one.
+## Build
 
-## Rules
+- `since` is two days before the last good run, or seven days back on the first run. The overlap catches calls whose notes came late.
+- Save who, when and the cleaned title. Never save the transcript: T06 asks for it again when it needs it.
+- Counts: `found`, `saved`, `left_out`.
 
-- No secrets in code or commits. Variable names go in `.env.example` only.
-- No client names or identifying client details anywhere, including tests and fixtures.
-- Nothing posts without an approved draft (`status: approved`, `approved_by` set). No flag skips this.
-- Keep the change to this ticket. Add or update its test.
+## Done when
+
+- Two runs over the same notes save each call once.
+- A call that finished processing a day late is still caught.
+
+Rules for every item: [TODO.md](../TODO.md#rules-for-every-item).

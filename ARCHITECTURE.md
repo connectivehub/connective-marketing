@@ -1,8 +1,6 @@
 # Connective Labs Marketing Architecture
 
-Dec 21, 2026 · @Leon
-
-One pipeline turns Leon’s own words from calls into posts for several identities. Cheap models do the repeated work, Opus judges once a week, and Leon approves every batch before anything goes out. TK Ong is one instance of the system. Any new identity plugs into the same steps.
+Everything flows in one line: positioning, research, one house note, four pillars, then the channels. Leon decides twice, on the note and on each week's batch. The picture is in [content-flow.html](docs/flow/content-flow.html). What's built is in [ROADMAP.md](ROADMAP.md) and the tools are in [STACK.md](STACK.md).
 
 ## Rules that apply to every identity
 
@@ -13,16 +11,17 @@ One pipeline turns Leon’s own words from calls into posts for several identiti
 - Replies on X are AI-drafted and sent by Leon himself. No bot-posted replies.
 - TK Ong has his own designed voice, never Leon’s clone or anyone else’s.
 
-## 1. Meta layer
+## 1. Core and edges
 
-**Positioning:** practical, opinionated AI for traditional Singapore SMEs. Services is hospitality, not software. The build is cheap; staying with the owner is the value.
+**The core is strategy:** [positioning](positioning.md), research, the house note, the pillars. **The edges are tactics:** personas, AI video, SEO and GEO, ads, extra accounts. Any tactic can be swapped without touching the core, and none of them decides what Connective thinks.
 
-**Audiences:**
+| Tactic | When (proposed) |
+| --- | --- |
+| SEO and GEO | First, by putting the house note on the website |
+| TK Ong and other personas, more accounts, AI video | After two weeks of Leon's own posts |
+| Ads | Last, and only behind posts that already did well |
 
-- **SME owners (towkays):** stretched by operations, not tech people. They reach Leon through word of mouth, trade and clan associations, and SME Centres, not tech fairs.
-- **Referrers:** consultants, advisors, SME Centre staff and lecturers who take a reputational risk when they introduce Leon. LinkedIn is their channel.
-
-**Identities (instances):**
+**Identities:**
 
 | Identity | Accounts | Format | Audience | Voice |
 | --- | --- | --- | --- | --- |
@@ -30,43 +29,98 @@ One pipeline turns Leon’s own words from calls into posts for several identiti
 | Connective Labs | Instagram, Facebook, YouTube Shorts | Talking-head clips, talk footage | Owners | Leon’s voice clone (labelled) |
 | TK Ong (Kopi and Cashflow, working name) | Instagram, Threads, Facebook, X | Carousels, short Reels, text tips | Owners | Cartoon towkay, designed voice; Chinese posts signed 王叔 |
 
-**GroundLevel:** stops running as its own brand and becomes a weekly round-up of the best Leon and TK Ong takes on the existing Substack. The Substack stays because each article carries the backlink to connective-labs.com that helps AI search.
+Leon's accounts start first. The others are turned on one at a time.
 
-## 2. Pipeline
+## 2. The line
 
-| Step | Input | Output | Owner | Tool |
-| --- | --- | --- | --- | --- |
-| 1. Capture | Client and partner calls | Transcripts and notes | Automatic | Granola, Notion meeting notes |
-| 2. Mine | Last week’s transcripts | Candidate quotes in Leon’s words, tagged by topic | Repo script on a free model | GitHub repo, Notion API |
-| 3. Heat check | Candidate quotes | Takes that pass: a real Singapore detail plus a stance someone could disagree with | Claude Duet (Opus), once a week | Take Bank in Notion |
-| 4. Approve | Shortlist of takes | Kept or killed, on his phone | Leon | Notion approvals view |
-| 5. Produce | Approved takes | Posts, carousel slide text, video scripts per identity | Opus for scripts; template filling by repo | HTML slide template, stock photos (Unsplash, Pexels), HeyGen, ElevenLabs |
-| 6. Publish | Approved batch | Scheduled posts on all accounts | Scheduler | Buffer (Instagram, Facebook, LinkedIn, X, Shorts) |
-| 7. Learn | Post stats, peer study | Updated voice rules and topic weights | Repo script pulls stats; Opus reviews monthly | Scheduler analytics, Notion |
+```mermaid
+flowchart LR
+  aim[Positioning and marketing goal] --> research[1 Research] --> note{{2 House note}}
+  note --> pillars[3 Pillars]
+  pillars --> gl[GroundLevel]
+  pillars --> li[LinkedIn]
+  pillars --> x[X]
+  pillars --> sb[Storyboard] --> ig[Instagram]
+  gl & li & x & ig --> approve{{4 Leon approves, weekly}} --> post[Post]
+  note -.-> client[/Client versions, private/]
+  classDef leon fill:#ff6b35,stroke:#ff6b35,color:#0b1626
+  class note,approve leon
+```
 
-**Who builds the repo:** Capy (Particle-1, free) for small one-file tasks, Infinitary and Grok for mid-size work, Claude Code on Sonnet for multi-file changes. Claude Duet acts as product manager and writes the specs.
+**Rules that keep it one line**
 
-## 3. Model routing and cost
+1. **One door in.** Calls, news answers, profile answers and Leon's replies to writers he rates all become takes. An urgent news take jumps the queue; it doesn't go round it.
+2. **One pillar per post.** Every take, position, draft and result carries a pillar.
+3. **One lead position a week.** The house note holds about 12 positions, so it leads 12 weeks. The rest of the week comes from other takes.
+4. **One door out.** Nothing is drafted before Leon picks, and nothing is posted before he approves.
+5. **Client versions never flow back.** A version made for a client comes off the finished note and stays private.
 
-- **Free or cheap models in the repo:** pulling notes, cutting quotes, formatting per platform, filling slide templates, rendering images, scheduling, pulling stats.
-- **Opus, once a week:** the heat check and final scripts in one session, plus a monthly review of what worked. That’s a small slice of one day’s US$75 Claude Duet credit. The first run will give a real token count.
-- **Rule:** anything that repeats unchanged goes to the repo. Anything that needs taste or judgement goes to Opus.
+**Rhythm**
 
-**Monthly tools (lean, USD):** HeyGen Pro $49, Buffer about $36 for 6 channels, X Premium $8, so about $93. ElevenLabs Creator $22 only if HeyGen’s voices fall short. Meta’s paid tiers are optional, from S$17.99 per account.
+| Layer | How often | What it is |
+| --- | --- | --- |
+| House note | Each quarter | The Connective Take: AI for Singapore SMEs. The dated position every channel draws from |
+| GroundLevel | Each month | One Singapore business story, then Connective's position on it (suggested) |
+| Posts | Each week | Leon argues the week's position |
 
-## 4. Technical requirements
+A quarter has 13 weeks: 12 lead with one position each, and week 13 shows what we got right and wrong. If a position changes between notes, it is updated at once and the next GroundLevel issue says so.
 
-- **Accounts (Leon creates them):** a separate Instagram business account for Kopi and Cashflow, plus its Threads and Facebook page; X Premium on his own account; HeyGen; ElevenLabs if needed; Buffer.
-- **Free trials first:** HeyGen free (1 avatar, 1 voice clone), Buffer free (3 channels), ElevenLabs free (no cloning; Starter $6 adds it).
-- **Storage:** Notion for the Take Bank, content calendar and approvals; Google Drive for images and video, including the Events & PR talk footage; GitHub for a new marketing repo beside TowkayAI (templates, scripts, prompts).
-- **Connectors:** Granola, Notion, Google Drive and GitHub are connected now. HeyGen, ElevenLabs and the scheduler come next.
-- **Instagram Reels and carousels by API** need business or creator accounts.
+**One week inside the line**
+
+| When | What happens | Leon |
+| --- | --- | --- |
+| Each night | New marked calls are found and his exact quotes cut out | |
+| Each morning | News worth an opinion becomes a question | Answers if he likes |
+| Sunday evening | Takes are ranked and the best are sent to him | Keeps, kills or edits |
+| Straight after | Drafts are written and scored | Approves the batch |
+| Through the week | Posts go out | Posts by hand for the first two weeks |
+| Monday | Results, by pillar | Reads three lines |
+
+### Pillars
+
+Draft wording. An anchor is the one big piece kept up to date behind a pillar.
+
+| Pillar | Belief | Anchor | Leads |
+| --- | --- | --- | --- |
+| What to buy, what to skip (`market`) | Most AI on sale isn't sized for a small business. Right-size it first. | The Connective Take, a new edition each quarter | Leon |
+| Busier is not faster (`organisation`) | One person quick with AI doesn't make the whole company quick. | The 200+ owners report, already launched, and Leon's talk | Leon |
+| The real cost is upkeep (`upkeep`) | Building is cheap now. Ask who picks up the phone. | The month-six checklist, now a sample carousel in [demo-week.md](demo/demo-week.md) | Connective Labs |
+| Running the shop (`shop`) | Cash, staff, customers and handing over matter before any tool. | TK Ong's lessons, from [his bible](skills/produce/tk-ong/bible.md) | TK Ong |
+
+TK Ong's staff, cashflow, rent and suppliers, customers and succession topics (about 85%) sit under `shop`. Tools and systems (about 15%) sit under `upkeep` or `market`, told as a shop story, with AI in at most 1 post in 5.
+
+### Takes and positions
+
+- **Takes** are his exact words, each with a date and a source.
+- **Positions** are what Connective thinks now. Each one gathers the takes behind it and holds one current view, public sources with dates, a prediction, and a date to check it again.
+
+Search by meaning finds the same opinion said in other words, and catches a new take that contradicts an old position. Those go to Leon, who decides whether the position changes.
+
+**Writers he rates** (Nate B. Jones, and Ben Thompson's Stratechery) work like the news: a piece becomes a question to Leon, and only his answer and a link are kept. Their words are never copied or lightly reworded, and an idea that is theirs is credited. **X bookmarks** only suggest a subject to ask about.
+
+### The house note
+
+Its layout has [its own page](docs/house-note/FORMAT.md). Public sources and Leon's opinion only: no client, project or person, and nothing learned under an NDA. Each prediction is later marked held, missed or too early.
+
+## 3. Which model does what
+
+- **Free or cheap models:** cutting quotes, sorting news, filling templates. Fixed rules need no model at all.
+- **Opus, once a week:** judging the takes, and final video scripts.
+- **Rule:** anything that repeats unchanged goes to the repo. Anything that needs taste goes to Opus.
+
+The tools behind each are in [STACK.md](STACK.md).
+
+## 4. Accounts
+
+Leon creates accounts and holds the keys. What's needed now, and what can wait, is in [TODO.md](TODO.md#only-leon). Instagram Reels and carousels can only be posted by a scheduler to a business or creator account.
 
 ## 5. Learning loop
 
-- **Take Bank (Notion database):** Leon’s exact words, date, source call, topic, stance, heat (pass or fail), and status (fresh, used or retired). A new take that changes his view links to the one it replaces, which is retired, so old views stop being used.
+- **By pillar:** results are counted by pillar as well as by account, and first calls with owners come first, because that is the goal.
+- **Predictions:** each one in the house note is marked held, missed or too early when its date comes.
+- **Changed minds:** a new take that changes his view links to the one it replaces, which is retired, so old views stop being used.
 - **Stats:** each post’s reach and engagement come back weekly. Engagement is measured against follower count, not raw likes.
-- **Peer study:** a recurring look at Singapore and Southeast Asian SME advice accounts and adjacent niches, scoring top posts by engagement against followers and checking Meta’s Ad Library for boosted posts. First results are being folded in here.
+- **Peer study:** a recurring look at Singapore and Southeast Asian SME advice accounts and adjacent niches, scoring top posts by engagement against followers and checking Meta’s Ad Library for boosted posts.
 - **What already worked:** LinkedIn posts of Leon on stage with owners (SCCCI talk, 2,569 impressions) and news plus opinion published first (GroundLevel’s AI rulebook post, 4,500 impressions). Reposts and short philosophy lines did worst.
 
 **Peer study (21 Dec):** no one makes plain-language carousels for Singapore business owners. [The Woke Salaryman](https://www.marketing-interactive.com/interview-woke-salaryman-content360-personal-finance) shows the format works here, with 941K followers, about 2.5% engagement and no ads, but it talks to employees, not owners. Followers are from Meta’s Ad Library; engagement is average per post over followers, from [HypeAuditor](https://hypeauditor.com/top-instagram-finance-economics-singapore/) and [CreatorDB](https://creatordb.app/creatorstats/chatgptricks/), Nov to Dec 2026. Instagram and Threads posts weren’t read directly, so hooks are unchecked.
@@ -113,10 +167,10 @@ One pipeline turns Leon’s own words from calls into posts for several identiti
 
 The system runs on a fixed weekly rhythm so it stays consistent for years, not weeks.
 
-- **Scheduled jobs:** weekly jobs (pull call notes, mine quotes, render slides, pull stats) run in the marketing repo on Vercel, set up like TowkayAI.
-- **Two-week buffer:** the scheduler always holds two weeks of approved posts, so a busy week doesn’t stop posting.
+- **Timed jobs** run on Vercel. Their times are in [SPEC.md](SPEC.md#jobs).
+- **Two-week buffer:** once there is a scheduler, it always holds two weeks of approved posts, so a busy week doesn’t stop posting.
 - **One approval sitting a week:** Leon keeps or kills the week’s takes and approves the batch in one session.
-- **Weekly stats report:** posts per account, reach and shares by DM, with a flag when an account falls behind its schedule or the buffer drops below two weeks.
+- **Monday report:** results by pillar and account, with a flag when an account falls behind or the buffer drops below two weeks.
 
 **Voice clone (decided 21 Dec):** Leon clones his own voice for his own pages only. A few minutes of clean solo audio usually suffices, and ElevenLabs may ask him to verify. Old clips can serve if only Leon is speaking. Client call recordings don’t qualify, because other people’s voices are on them. Candidates in Drive to check by ear:
 
@@ -128,14 +182,14 @@ The system runs on a fixed weekly rhythm so it stays consistent for years, not w
 
 Each morning a job reads the latest Singapore business and AI news, sorts out what matters for SME owners, and turns it into 3 to 5 take prompts for Leon.
 
-- **Input:** news sources and searches (the old csocial tool used Perplexity’s sonar-pro for this).
-- **Output:** a short digest in Notion, with each item as a question for Leon, such as “Your take on the new grant cap?”
-- **Leon’s part:** answer one prompt by voice note or a line of text. His answer goes into the Take Bank like any quote from a call.
+- **Input:** news and newsletter feeds.
+- **Output:** each item as a question for Leon, such as “Your take on the new grant cap?”
+- **Leon’s part:** answer one by a tap, a voice note or a line of text. His answer becomes a take, like any quote from a call.
 - **Threads speed:** a strong item can become a Threads take within hours, as the peer study advises.
 
 ## 9. Leon profile
 
-Every take is checked against a written profile of Leon before it reaches him. The profile comes from Leon’s own written answers to five themed question sets (section 13), which he pastes back. Until then it is an empty slot:
+Every take is checked against a written profile of Leon before it reaches him. The profile comes from Leon’s own written answers to five themed question sets (section 13), which he pastes back. [profile/leon.md](profile/leon.md) is part filled from his calls until then:
 
 1. Values: what he will and won’t do in business.
 2. AI philosophy: where AI helps SMEs and where it doesn’t.
@@ -151,7 +205,7 @@ The system is written as nested skills: one router skill sends each job to a sta
 
 - `skills/router.md`: reads the job and picks the stage.
   - `skills/capture/`: pull call notes, the news sweep, interview transcripts.
-  - `skills/mine/`: extract quotes, write Take Bank entries.
+  - `skills/mine/`: extract quotes, write takes.
   - `skills/judge/`: heat check, profile check (Opus, weekly).
   - `skills/produce/`: one sub-skill per identity.
     - `leon/`: character bible, voice guide, LinkedIn and X formats.
@@ -208,18 +262,18 @@ Short answers with one example each work best. Anything Leon marks off the recor
 
 ## 14. Build spec
 
-The full spec is in [SPEC.md](SPEC.md), with one file per ticket in [tickets/](tickets/).
+How it behaves is in [SPEC.md](SPEC.md), with one full spec per piece in [tickets/](tickets/).
 
 ## 15. Positioning first
 
-Leon is drafting a mini positioning doc before any content work. It lives at [positioning.md](positioning.md) and outranks the bibles: the judge stage checks every take against it once it's filled. Until then, section 1 is the working positioning.
+[positioning.md](positioning.md) outranks the bibles and this page on who we're for and what we want them to do. Only its lines marked Agreed or Said can fail a take. The rest are flags for Leon.
 
 ## 16. Leon's inputs: taste and heat only
 
 Leon's time goes only to the highest-taste, highest-heat decisions. Everything else is the system's job.
 
-- **Weekly takes:** the system brings his spiciest takes from the last week of calls, ranked by heat. He keeps or kills each. If too few pass, the system fills the gap from other sources (older Take Bank entries not yet used, his past posts, interview answers, the news sweep) and marks where each came from. He still approves every one.
-- **News:** for each strong news item, the system runs a tiny interview: it offers the most likely provocative takes Leon could hold, as short options. He picks one, edits it in his own words, or writes his own. Only his edited version enters the Take Bank.
+- **Weekly takes:** the system brings his spiciest takes from the last week of calls, ranked by heat. He keeps or kills each. If too few pass, the system fills the gap from other sources (older takes not yet used, his past posts, interview answers, the news sweep) and marks where each came from. He still approves every one.
+- **News:** for each strong news item, the system runs a tiny interview: it offers the most likely provocative takes Leon could hold, as short options. He picks one, edits it in his own words, or writes his own. Only his chosen or edited version becomes a take.
 - **Propagation:** once a take is approved, the produce stage turns it into a version for every identity and channel it fits, following each bible, with no further input from him beyond the weekly batch approval.
 
 ## 17. Content history
@@ -232,11 +286,11 @@ Every past post is kept in a history archive, so material is never repeated.
 
 ## 18. Status API
 
-The dashboard exposes a read-only API so other AI agents (Grok, Capy, Cursor, Claude) can see pipeline progress without Notion access: takes waiting, drafts by status, the scheduled queue and its days of buffer, recent stats, and job runs with errors. It's authenticated by API key, returns no secrets, transcripts or client details, and can't change anything. Details are in SPEC.md.
+The dashboard exposes a read-only API so other AI agents (Grok, Capy, Cursor, Claude) can see progress without a login to anything: takes waiting, drafts by status, the scheduled queue and its days of buffer, recent stats, and job runs with errors. It's authenticated by API key, returns no secrets, transcripts or client details, and can't change anything. Details are in SPEC.md.
 
 ## 19. Telegram approvals
 
-Leon approves from his phone through a dedicated Telegram bot, Nova. Notion stays the record; the bot is only the surface.
+Leon approves from his phone through a dedicated Telegram bot, Nova. The bot is only the surface; the store keeps the record, and the approvals page does the same job.
 
 - **Weekly takes:** one message per take with Keep, Kill and Edit buttons. Kill asks for a one-line reason.
 - **News mini-interview:** the item plus 3 to 4 take options as buttons. He taps one, edits it, or replies with his own text or a voice note, which is transcribed and saved in his words.

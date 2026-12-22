@@ -1,15 +1,52 @@
-# Agent instructions
+# Start here
 
-This repository is the Connective Labs marketing pipeline. Start every job at [skills/router.md](skills/router.md) and open only the stage it names.
+Every agent reads this page first. It says where each fact lives and how work gets picked up. The repo is the one home: Claude Docs, Notion pages and chats link here and don't repeat what is here. What is on `main` is current.
+
+## Asked to "read the to-dos" or to build
+
+Open [TODO.md](TODO.md) and follow it. It has the order, the rules for building, and a full spec for each item.
+
+## Asked to write, judge or grade content
+
+Open [skills/router.md](skills/router.md) and open only the stage it names.
+
+## Where things live
+
+| Question | Home |
+| --- | --- |
+| Who we're for and what marketing must achieve | [positioning.md](positioning.md) |
+| What Leon believes, and how he talks | [profile/leon.md](profile/leon.md) |
+| How content flows, the rhythm and the pillars | [ARCHITECTURE.md](ARCHITECTURE.md) |
+| Which tool does which job today, and what would make us switch | [STACK.md](STACK.md) |
+| What was chosen, when, and what replaced it | [DECISIONS.md](DECISIONS.md) |
+| What is built, half built or missing | [ROADMAP.md](ROADMAP.md) |
+| What to build next, and what waits on Leon | [TODO.md](TODO.md) |
+| The full spec of one piece | its file in [tickets/](tickets/) |
+| Jobs, record shapes, approval rules, error rules | [SPEC.md](SPEC.md) |
+| Setting names (never values) | [.env.example](.env.example) |
+| How the quarterly house note is laid out | [docs/house-note/FORMAT.md](docs/house-note/FORMAT.md) |
+| How to write for each identity | [skills/](skills/) |
+| How a draft is scored | [docs/GRADE-CONTENT.md](docs/GRADE-CONTENT.md) |
+
+## Keeping it one home
+
+- **A fact has one file.** Anywhere else, link to it. If you find a copy, replace the copy with a link.
+- **A tool changed?** Edit its row in STACK.md and add a line to DECISIONS.md.
+- **Two pages disagree?** The home in the table above wins. Fix the other page in the same pull request.
+- **You disagree with a choice?** Propose it as a pull request to the page that holds it. Don't start a second page.
+- **Keepers:** Kenji keeps STACK.md. Leon settles positioning.md and profile/leon.md, so never edit those two unless he asks.
+
+## Limits for every agent
+
+- Draft only. Never publish, schedule, post, send, or reply to anyone. A ticket may build code that can do these, tested on stand-ins.
+- Zero live vendor calls. Do not call a model provider, a social platform, Notion, Drive or any other service from a job or a test. Going live is its own ticket and waits for Leon.
+- Spend nothing. No paid model, service or compute without Leon's word.
+- Leon approves every post. No setting or flag skips that.
+- No client names or details that point to one, in code, tests, samples, pull requests or logs. No secrets either: names go in `.env.example`, values never.
+- TK Ong is fictional, and his bio says so.
 
 ## Drafts are graded before they are handed back
 
 Every draft a worker writes is graded with grade-content before it is reported done. The procedure, the tool calls and the exit codes are in [.agents/skills/grade-content/SKILL.md](.agents/skills/grade-content/SKILL.md). Follow it for `/goal` and `/swarm` jobs alike.
 
-## Hard limits for every worker
-
-- Draft-only. Never publish, schedule, post, send, or reply to anyone.
-- Zero live vendor calls. Do not call a model provider, a social platform, Notion, Drive or any other service from a job.
-- Layer 2 stays off, and `LLM_PROVIDER` stays unset, unless the owner asks for it in the job's own words.
-- Never edit `positioning.md` or `profile/leon.md`.
-- Do not change code under `lib/` or `mcp/` for a grading job. Documentation and skill files only, unless the job says otherwise.
+For a grading job, Layer 2 stays off and `LLM_PROVIDER` stays unset unless the owner asks for it in the job's own words. Do not change code under `lib/` or `mcp/` for one: documentation and skill files only, unless the job says otherwise.

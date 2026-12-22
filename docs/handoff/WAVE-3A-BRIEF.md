@@ -1,5 +1,7 @@
 # Wave 3A build brief: Claude 5.6 LLM hardening, \`grade-content\` MCP grader, text pipeline, TK Ong Pilot #1
 
+> **Finished.** This is the record of the third build wave, kept for its reasons. Work now comes from [TODO.md](../../TODO.md), and tools from [STACK.md](../../STACK.md).
+
 **Owner:** Camille (CMO). **For:** Infinitary First Mate on project \`COM\` (connective-marketing), with Capy AI for the \`[capy-safe]\` slice. **Repo:** \`connectivehub/connective-marketing\`, base \`main\` (Wave 1 and Wave 2 fully merged). **Date:** 22 Dec 2026, 12:00 PM SGT.
 
 Leon gave the green light to start Wave 3A. Goal: a systemized, deterministic content grader that cheap Capy \`/goal\` and \`/swarm\` workers (\`particle-1\`) can call directly to hillclimb drafts, with an optional Opus 5.6 taste gate on the survivors, all still **draft-only**. GitHub stays the shared bus: one clean, CI-green PR per slice against \`main\`, status in the PR description.

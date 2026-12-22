@@ -1,21 +1,25 @@
-# T6: mine-takes job
+# T06: Nightly job, cut the quotes
 
-**Needs:** T4
-**Done when:** Its acceptance test passes
+**Status:** open
+**Needs:** T04
+**Who:** Infinitary
 
-## Acceptance test
+`mineCalls` from T25, on a timer. Already on the schedule: daily, 11:30 PM Singapore time.
 
-mine-takes: Every entry’s words appear word for word in its source, spoken by Leon
+## Files
 
-## Read first
+`jobs/mine-takes.ts`, `jobs/index.ts`, `prompts/mine-takes.md`, `tests/jobs/`.
 
-- [SPEC.md](../SPEC.md): stack, layout, jobs, schemas, env names, approval flow, error handling.
-- [ARCHITECTURE.md](../ARCHITECTURE.md): the why, the rules for every identity.
-- The skill file for this stage under [skills/](../skills/), if there is one.
+## Build
 
-## Rules
+- At most 10 calls a run, oldest first.
+- Ask the model for a `pillar` with each quote, using the four in `PILLARS`. Leave it unset when unsure.
+- A quote matching one already saved, word for word, is not saved again even from another call.
+- Counts: `calls_read`, `takes_saved`, `dropped`, `failed`.
 
-- No secrets in code or commits. Variable names go in `.env.example` only.
-- No client names or identifying client details anywhere, including tests and fixtures.
-- Nothing posts without an approved draft (`status: approved`, `approved_by` set). No flag skips this.
-- Keep the change to this ticket. Add or update its test.
+## Done when
+
+- Every saved take's words appear word for word in its call, spoken by Leon.
+- A model failure on one call doesn't stop the others, and that call is tried the next night.
+
+Rules for every item: [TODO.md](../TODO.md#rules-for-every-item).

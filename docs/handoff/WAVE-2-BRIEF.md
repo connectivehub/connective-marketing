@@ -1,5 +1,7 @@
 # Wave 2 overnight build brief: real provider adapters + Capy slices
 
+> **Finished.** This is the record of the second build wave, kept for its reasons. Work now comes from [TODO.md](../../TODO.md), and tools from [STACK.md](../../STACK.md).
+
 **Owner:** Camille (CMO). **For:** Infinitary First Mate on project `COM` (connective-marketing), with Capy AI for the `[capy-safe]` slices. **Repo:** `connectivehub/connective-marketing`, base `main` @ `e13277a` (Wave 1 fully merged: PRs #10 to #18). **Date:** 21 Dec 2026, 10:40 PM SGT.
 
 Leon asked to keep Infinitary going overnight. Wave 2 adds the **real provider adapters behind the Wave 1 adapter boundary**, now that the stack is confirmed. GitHub stays the shared bus: one PR per task against `main`, status in the PR description.

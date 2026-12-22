@@ -1,21 +1,32 @@
-# T8: judge-week job, loading profile and bibles
+# T08: Weekly job, find the week's best takes
 
-**Needs:** T3, T6, T7
-**Done when:** Its acceptance test passes
+**Status:** open
+**Needs:** T06
+**Who:** Infinitary
 
-## Acceptance test
+Ranks the week's quotes and sends Leon a short list. Already on the schedule: Sunday, 8 PM Singapore time. The rules are in [skills/judge/SKILL.md](../skills/judge/SKILL.md).
 
-judge-week: A take containing a never\_says phrase fails with that reason
+## Files
 
-## Read first
+New `lib/pipeline/judge.ts`, `jobs/judge-week.ts`, `jobs/index.ts`, `prompts/heat-check.md`, tests.
 
-- [SPEC.md](../SPEC.md): stack, layout, jobs, schemas, env names, approval flow, error handling.
-- [ARCHITECTURE.md](../ARCHITECTURE.md): the why, the rules for every identity.
-- The skill file for this stage under [skills/](../skills/), if there is one.
+## Build
 
-## Rules
+1. **Gather** `fresh` takes with no `judged_on`, newest first, at most 40.
+2. **Free checks first**, no model: client names, guardrails, each identity's "never says" list, the repeat check. A take that fails gets `judge_pass: false` with the reason and never reaches the model.
+3. **One model call** with `tier: "judge"`, holding the takes, positioning.md, the profile and the active identities' bibles. The reply gives `id`, `heat` 0 to 10, `pass`, `reason`, `identities` and `pillar` for each. Check it: every id must be one that was sent, once. Anything else is thrown away and noted.
+4. **Positioning:** only lines marked Agreed or Said in positioning.md can fail a take. A clash with a Notes or Guess line is written in the reason and doesn't fail it.
+5. **Short list:** the hottest passes, `SHORTLIST_SIZE = 8`. If there are fewer, fill up with older passes Leon hasn't answered, then past top posts as planned re-runs. Say where each came from.
+6. **Send** one Keep, Kill, Edit message per take, and set `shortlisted_on`.
+7. At most two model calls a week, counting the retry.
 
-- No secrets in code or commits. Variable names go in `.env.example` only.
-- No client names or identifying client details anywhere, including tests and fixtures.
-- Nothing posts without an approved draft (`status: approved`, `approved_by` set). No flag skips this.
-- Keep the change to this ticket. Add or update its test.
+Whether the judging model is the Anthropic API or Claude Duet is still Leon's choice (STACK.md). The adapter hides it, so build and test on the stand-in.
+
+## Done when
+
+- A take holding a "never says" phrase fails with that reason, and no model saw it.
+- A made-up id in the model's reply changes nothing.
+- A week with three good takes still sends eight, each labelled with its source.
+- Running it twice on one Sunday sends nothing twice.
+
+Rules for every item: [TODO.md](../TODO.md#rules-for-every-item).

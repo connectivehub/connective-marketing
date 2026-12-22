@@ -1,21 +1,28 @@
-# T17: weekly-report job
+# T17: Monday report
 
-**Needs:** T16
-**Done when:** Its acceptance test passes
+**Status:** half: the report is worked out and laid out in `lib/analytics/weekly-report.ts`; no job makes it and it doesn't count by pillar
+**Needs:** T16 step 1
+**Who:** Infinitary
 
-## Acceptance test
+Already on the schedule: Monday, 8 AM Singapore time.
 
-weekly-report: A queue under 14 days shows a flag
+## Files
 
-## Read first
+`lib/analytics/weekly-report.ts`, `jobs/weekly-report.ts`, `jobs/index.ts`, new `app/approvals/report/page.tsx`, `src/adapters/approval.ts` and its adapters, tests.
 
-- [SPEC.md](../SPEC.md): stack, layout, jobs, schemas, env names, approval flow, error handling.
-- [ARCHITECTURE.md](../ARCHITECTURE.md): the why, the rules for every identity.
-- The skill file for this stage under [skills/](../skills/), if there is one.
+## Build
 
-## Rules
+1. Turn stored `StatsRecord` rows into the report's input. Group by pillar as well as by account.
+2. Open with three lines: first calls with owners this week, the best post, and what needs Leon.
+3. List positions whose `recheck_on` has passed, and house note predictions due to be marked held, missed or too early.
+4. Save it in `reports` and show it on a page behind the same key as approvals.
+5. Give the approval adapter an optional `notify(text)`. Telegram sends the three lines and no more.
+6. The "less than 14 days queued" flag only shows once a scheduler is in use.
 
-- No secrets in code or commits. Variable names go in `.env.example` only.
-- No client names or identifying client details anywhere, including tests and fixtures.
-- Nothing posts without an approved draft (`status: approved`, `approved_by` set). No flag skips this.
-- Keep the change to this ticket. Add or update its test.
+## Done when
+
+- A made-up week gives the right totals by pillar and by account.
+- A week with no numbers says so, and doesn't report zeros.
+- Running it twice on one Monday sends one message.
+
+Rules for every item: [TODO.md](../TODO.md#rules-for-every-item).

@@ -4,7 +4,7 @@ Every job enters the marketing system through this file. Read the job, pick one 
 
 | If the job is… | Go to | Model |
 | --- | --- | --- |
-| Pull call notes, news, interview answers, past posts into Notion; run the news mini-interview | [capture/SKILL.md](capture/SKILL.md) | None or cheap |
+| Pull in call notes, news, interview answers and past posts; run the news mini-interview | [capture/SKILL.md](capture/SKILL.md) | None or cheap |
 | Cut Leon's exact quotes out of sources into the Take Bank | [mine/SKILL.md](mine/SKILL.md) | Cheap |
 | Heat check, profile and positioning check, bible check, repeat check against history | [judge/SKILL.md](judge/SKILL.md) | Opus, weekly |
 | Turn an approved take into a version for every identity and channel it fits | [produce/SKILL.md](produce/SKILL.md) | Cheap; Opus for video scripts |
@@ -23,12 +23,8 @@ Every job enters the marketing system through this file. Read the job, pick one 
 
 ## Leon's role
 
-Leon gives taste and heat only: he keeps or kills the week's spiciest takes, and picks or edits takes in the news mini-interview. Don't ask him for anything a stage can do itself. Read [positioning.md](../positioning.md) once he has filled it.
+Leon gives taste and heat only: he keeps or kills the week's spiciest takes, and picks or edits takes in the news mini-interview. Don't ask him for anything a stage can do itself. Read [positioning.md](../positioning.md) for who we're for.
 
 ## Where things live
 
-- Notion: Take Bank, sources, drafts, approvals, stats (the brain).
-- Google Drive: images, audio, video.
-- GitHub (this repo): skills, templates, prompts, jobs.
-
-Background: [ARCHITECTURE.md](../ARCHITECTURE.md). Build details: [SPEC.md](../SPEC.md).
+The full map is in [AGENTS.md](../AGENTS.md), and the tool behind each job is in [STACK.md](../STACK.md).

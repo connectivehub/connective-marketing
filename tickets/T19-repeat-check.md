@@ -1,17 +1,15 @@
-# T19: Repeat check in judge-week and produce-drafts
+# T19: Repeat check
 
-**Needs:** T8, T18
-**Done when:** A repeat take fails with a link to the past post unless Leon marks it a re-run
+**Status:** done as a library (#16)
+**Needs:** nothing
+**Who:** closed
 
-## Read first
+## Proof
 
-- [SPEC.md](../SPEC.md): stack, layout, jobs, schemas, env names, approval flow, error handling.
-- [ARCHITECTURE.md](../ARCHITECTURE.md): the why, the rules for every identity.
-- The skill file for this stage under [skills/](../skills/), if there is one.
+`tests/history/repeat-check.test.ts`: a repeat fails with the past post's link, unless marked as a planned re-run.
 
-## Rules
+## Left
 
-- No secrets in code or commits. Variable names go in `.env.example` only.
-- No client names or identifying client details anywhere, including tests and fixtures.
-- Nothing posts without an approved draft (`status: approved`, `approved_by` set). No flag skips this.
-- Keep the change to this ticket. Add or update its test.
+T08 uses it when judging and T13 when drafting.
+
+Rules for every item: [TODO.md](../TODO.md#rules-for-every-item).

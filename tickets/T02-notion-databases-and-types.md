@@ -1,17 +1,15 @@
-# T2: Notion databases and TypeScript types for the five schemas
+# T02: Record shapes
 
-**Needs:** T1
-**Done when:** Script creates the databases; types compile
+**Status:** done (#12), Notion part dropped
+**Needs:** nothing
+**Who:** closed
 
-## Read first
+## Proof
 
-- [SPEC.md](../SPEC.md): stack, layout, jobs, schemas, env names, approval flow, error handling.
-- [ARCHITECTURE.md](../ARCHITECTURE.md): the why, the rules for every identity.
-- The skill file for this stage under [skills/](../skills/), if there is one.
+`tests/schemas.test.ts`. The shapes live in `lib/schemas/types.ts`.
 
-## Rules
+## Left
 
-- No secrets in code or commits. Variable names go in `.env.example` only.
-- No client names or identifying client details anywhere, including tests and fixtures.
-- Nothing posts without an approved draft (`status: approved`, `approved_by` set). No flag skips this.
-- Keep the change to this ticket. Add or update its test.
+The Notion databases won't be made ([DECISIONS.md](../DECISIONS.md)). T24 removes the unused script.
+
+Rules for every item: [TODO.md](../TODO.md#rules-for-every-item).

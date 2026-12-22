@@ -3,7 +3,7 @@
 Puts approved posts in the scheduler. Jobs: `render-assets` (on approval), `publish-queue` (after render).
 
 **Inputs:** approved Draft plus its assets.
-**Outputs:** scheduled post with `scheduler_post_id`; assets saved to Drive.
+**Outputs:** scheduled post with `scheduler_post_id`; assets saved in the file store.
 **Model:** none.
 
 Batch approval can come from Telegram (Approve all, per-draft Reject) or the approvals page.
