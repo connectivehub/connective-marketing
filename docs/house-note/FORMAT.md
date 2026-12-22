@@ -8,15 +8,16 @@ The house note is **The Connective Take: AI for Singapore SMEs** (working title)
 
 | | |
 | --- | --- |
-| **The reader** | The owner of a traditional Singapore business: trading, manufacturing, distribution, professional services and the like |
-| **Size** | 10 to 200 staff, S$2 million to S$100 million yearly turnover |
+| **The reader** | The owner of an established Singapore small business, usually a family one. Wholesale, trading and manufacturing first |
+| **Why they read** | A manual job is holding back growth, and they have already tried AI or been let down by a tech vendor |
+| **Size** | The problem comes first. After that, 20 to 250 staff and at least five years in business |
 | **How they work** | Excel and WhatsApp run the day. The boss still approves every purchase order. One or two people know how everything works |
 | **Where they are with AI** | Curious, maybe burnt once, and no tech team. Fewer than 1 in 3 have moved past exploring |
 | **What they ask** | Is this worth my money, will my people use it, and who fixes it when it breaks? |
-| **Second reader** | The son, daughter or manager who has to convince the owner. Page 2 is written so they can forward it |
+| **Second reader** | The son or daughter taking over, and the consultant or association that introduces us. Page 2 is written so they can forward it |
 | **Not for** | Tech start-ups, large companies with their own AI team, or anyone who wants model rankings |
 
-Source: Connective's 200+ owners report, 2026.
+Sources: positioning.md for who they are and their size, and the 200+ owners report (2026) for how they work. That report covered 10 to 200 staff and S$2 million to S$100 million turnover, so its figures describe a slightly smaller group.
 
 **The test for every page:** could this owner say what to do on Monday after reading it?
 
