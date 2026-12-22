@@ -51,7 +51,7 @@ The jobs stay the same for years. The tools doing them will change, so each job 
 | Job | Tool today | State | Setting | Switch when |
 | --- | --- | --- | --- | --- |
 | Carousel slides | Our own template, drawn by a headless browser | built, run locally | `IMAGE_PROVIDER=html_chromium` (stub) | We need drawn pictures. Next choice: fal.ai |
-| Stock photos | Unsplash, then Pexels | stub | `UNSPLASH_ACCESS_KEY`, `PEXELS_API_KEY` | |
+| Stock photos | Unsplash, then Pexels | built | `IMAGE_PROVIDER=unsplash` or `pexels`, `UNSPLASH_ACCESS_KEY`, `PEXELS_API_KEY` | Unsplash gets in the way: it starts at 50 requests an hour (a photo takes two) and asks for use that is not automated. Next choice: Pexels |
 | Voice | ElevenLabs | built | `VOICE_PROVIDER=elevenlabs`, `ELEVENLABS_*` | Price per character starts to matter for TK Ong. Next choices for him: Fish Audio or Cartesia |
 | Leon talking on video | HeyGen, paid by use | stub | `VIDEO_PROVIDER=heygen`, `HEYGEN_*` | We make enough clips that a monthly plan is cheaper |
 | TK Ong's cartoon Reels | Remotion | stub | `VIDEO_PROVIDER=remotion` | The team grows past its free licence |

@@ -14,6 +14,8 @@ export interface ImageRequest {
 export interface ImageResult {
   media: MediaRef;
   credit?: string;
+  /** The link the credit needs. A picture cannot carry one, so it travels beside it. */
+  creditUrl?: string;
   aiGenerated: boolean;
   provider: string;
 }

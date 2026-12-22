@@ -110,7 +110,7 @@ describe("carousel render refusals (T09: refuse rather than render something wro
       slides: [slide({ text: "First slide." }), slide({ text: "Second.", photo_url: "https://images.example.test/x.jpg" })],
     };
     await expect(renderCarousel(draft, { store: fake.store })).rejects.toThrow(
-      "slide 2: photo_url must be an inline \"data:image/…\" URL until the stock photo picker lands (T10)",
+      "slide 2: photo_url must be an inline \"data:image/…\" URL",
     );
     expect(fake.put.mock.calls.map(([assetPath]) => assetPath)).toEqual(["slide-01.png"]);
   }, TEST_TIMEOUT);
