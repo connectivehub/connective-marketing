@@ -52,6 +52,10 @@ Every note has the same seven parts, so all the notes read as one report and eac
 6. **How we know:** what is fact, what is our view, the limits, and the best evidence against us.
 7. **What would change our view,** and when we look again.
 
+## Voice
+
+Leon chose the 200+ owners report as the model on 22 December 2026. The rules are in the report column of [Leon's language profile](../../skills/produce/leon/language.md).
+
 ## Look
 
 - **Brand:** navy, cream and orange, with the original logo file. Never redraw the logo. Headings in Instrument Sans, text in Inter Tight.

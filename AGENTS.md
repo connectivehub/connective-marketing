@@ -28,6 +28,7 @@ Open [skills/router.md](skills/router.md) and open only the stage it names.
 | The house note's outline, opinions and fact checks (v0.1) | [docs/house-note/v0.1/](docs/house-note/v0.1/) |
 | One topic worked from start to end | [docs/samples/end-to-end/](docs/samples/end-to-end/) |
 | How to write for each identity | [skills/](skills/) |
+| How Leon sounds in the report, the blog, LinkedIn and X | [skills/produce/leon/language.md](skills/produce/leon/language.md) |
 | How a draft is scored | [docs/GRADE-CONTENT.md](docs/GRADE-CONTENT.md) |
 | How X's ranking would weigh a post | [docs/SCORE-X.md](docs/SCORE-X.md) |
 

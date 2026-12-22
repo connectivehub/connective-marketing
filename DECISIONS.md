@@ -20,6 +20,7 @@ Newest first. Lines are never deleted. When a choice changes, add a new line and
 | 22 Dec 2026 | Two weeks of posts by hand before a scheduler | Learn what lands first | Proposed | |
 | 22 Dec 2026 | Quarterly note, monthly GroundLevel, weekly posts | "I guess so" | Leon, loosely | |
 | 22 Dec 2026 | Four pillars: market, organisation, upkeep, shop | Drawn from his opinions | Proposed | |
+| 22 Dec 2026 | A separate voice for each place, with the 200+ owners report as the model for the house note | Leon writes differently in each. See [language.md](skills/produce/leon/language.md) | Leon | |
 | 22 Dec 2026 | The marketing goal is more first calls with owners who already trust us | See [positioning.md](positioning.md) | Leon | |
 | 21 Dec 2026 | Pull requests merge without asking once checks pass | "merge ofc always" | Leon | |
 | 21 Dec 2026 | Vercel Pro, Granola Business, ElevenLabs active, a separate Telegram bot called Nova | Recorded in the [Wave 2 brief](docs/handoff/WAVE-2-BRIEF.md) as confirmed by Leon | Leon, through Camille | |

@@ -1,6 +1,6 @@
 # Leon: voice and formats
 
-Full language profile: [language.md](language.md).
+How he sounds in each place (report, blog, LinkedIn, X): [language.md](language.md). It wins over this page on wording. This page covers formats and approval.
 
 From the "Skill: Leon's LinkedIn" voice guide and his own direction (21 Dec).
 
