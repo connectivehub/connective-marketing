@@ -8,6 +8,8 @@ Run the checks with `npm run typecheck`, `npm test` and `npm run build`. Node 22
 
 To score a draft before anyone reads it, use [grade-content](docs/GRADE-CONTENT.md): a command line tool and MCP server that runs on your own computer.
 
+`runTextPipeline` in `lib/pipeline/text-drafts.ts` takes call notes to takes, drafts and grades, queues what passes as drafts and sends Leon a batch approval prompt. It never approves or publishes, and every provider left unset is a fake. `npx vitest run tests/pipeline` runs the whole loop on invented calls. No job runs it on a schedule yet.
+
 Copied from the claude.ai Doc "Connective Labs Marketing Architecture" on 21 Dec 2026 (Architecture tab rev 10, Build spec tab rev 1) and "Demo week: six accounts from one call" (rev 5). If those Docs change later, this repo is the copy coding agents should work from; update both together.
 
 ## If you're an AI agent, start here
@@ -38,6 +40,7 @@ skills/produce/<identity>/   bible.md plus voice, look and format files
 profile/leon.md      empty slot: Leon's interview answers go here
 templates/carousel/  HTML slide template and a sample draft
 lib/grade/           draft grader: hard fails, score, fixes
+lib/pipeline/        text loop: call notes to takes, drafts and the approval queue
 mcp/grade-content/   the grader as MCP server (stdio, HTTP) and CLI
 prompts/             cheap-model and Opus prompts
 demo/                demo week of drafts from one call

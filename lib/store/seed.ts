@@ -382,5 +382,5 @@ export function seedRecords(now: Date = new Date()): RecordStore {
     },
   ];
 
-  return { takes, drafts, stats, history, jobRuns };
+  return { sources: [], takes, drafts, stats, history, jobRuns };
 }

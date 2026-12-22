@@ -22,7 +22,7 @@ skills/                  the skill tree (architecture section 10)
 profile/leon.md          empty slot until Leon pastes his answers
 templates/carousel/      HTML slide template + slots
 jobs/                    one file per job below
-lib/                     llm, notion, sources, news, elevenlabs, heygen, drive, stock, scheduler, guardrails, grade
+lib/                     llm, notion, sources, news, elevenlabs, heygen, drive, stock, scheduler, guardrails, grade, pipeline
 mcp/grade-content/       draft grader as MCP server and CLI, run locally (docs/GRADE-CONTENT.md)
 app/approvals/           approvals page
 app/api/status/          read-only status API (T21)
