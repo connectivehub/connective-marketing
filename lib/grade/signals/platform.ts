@@ -3,7 +3,27 @@
 
 import { isScannable, type Evaluation, type SignalContext } from "./shared.ts";
 
-export function platformSignals({ text, lines, paragraphs, hashtags, platform, input }: SignalContext): Evaluation[] {
+// A short line that greets the reader, so a format that bans greetings can see one whatever
+// the wording; the persona dictating the actual words is the rubric's business.
+const GREETING = /^(?:hi|hello|dear)\b[^.!?]{0,40}$/i;
+
+/** The greeting the format asks for, or one it refuses, or undefined when it has none. */
+function greetingProblem({ platform, lines }: SignalContext): { reason: string; fix: string } | undefined {
+  const { greeting } = platform;
+  if (greeting === undefined) return undefined;
+  const first = lines[0] ?? "";
+  const opens = first.toLowerCase().startsWith(greeting.line.toLowerCase());
+  if (greeting.mode === "required") {
+    return opens
+      ? undefined
+      : { reason: `Does not open with "${greeting.line}".`, fix: `Open with "${greeting.line}" on its own line.` };
+  }
+  if (!opens && !GREETING.test(first)) return undefined;
+  return { reason: "Opens with a greeting.", fix: `Start with the line itself; this format takes no greeting.` };
+}
+
+export function platformSignals(context: SignalContext): Evaluation[] {
+  const { text, lines, paragraphs, hashtags, platform, input } = context;
   const length = [...text].length;
   const { min, max } = platform.idealChars;
   const fit = length < min ? length / min : length > max ? Math.max(0, 1 - (length - max) / max) : 1;
@@ -15,6 +35,17 @@ export function platformSignals({ text, lines, paragraphs, hashtags, platform, i
   const blocks = caption ? lines : paragraphs;
   const short = blocks.filter(isScannable).length / Math.max(1, blocks.length);
   const captionFits = !caption || (lines.length >= caption.min && lines.length <= caption.max);
+  const greetingIssue = greetingProblem(context);
+  const layoutScore = captionFits ? short : short / 2;
+
+  const layout = !captionFits
+    ? `${lines.length} line(s); a ${input.platform} caption runs ${caption!.min} to ${caption!.max}.`
+    : short === 1
+      ? "Short paragraphs."
+      : "Some paragraphs are too long to scan.";
+  const layoutFix = !captionFits
+    ? `Lay the caption out in ${caption!.min} to ${caption!.max} short lines.`
+    : "Break the text into paragraphs of 1 to 3 sentences with a blank line between.";
 
   return [
     {
@@ -34,15 +65,9 @@ export function platformSignals({ text, lines, paragraphs, hashtags, platform, i
     {
       id: "platform.structure",
       group: "platform",
-      value: captionFits ? short : short / 2,
-      reason: !captionFits
-        ? `${lines.length} line(s); a ${input.platform} caption runs ${caption!.min} to ${caption!.max}.`
-        : short === 1
-          ? "Short paragraphs."
-          : "Some paragraphs are too long to scan.",
-      fix: !captionFits
-        ? `Lay the caption out in ${caption!.min} to ${caption!.max} short lines.`
-        : "Break the text into paragraphs of 1 to 3 sentences with a blank line between.",
+      value: greetingIssue === undefined ? layoutScore : layoutScore / 2,
+      reason: greetingIssue ? `${greetingIssue.reason} ${layout}` : layout,
+      fix: greetingIssue ? `${greetingIssue.fix} ${layoutFix}` : layoutFix,
     },
   ];
 }

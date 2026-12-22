@@ -8,7 +8,6 @@ import type { BlockedCategory } from "../rubrics/index.ts";
 import { violationsFrom } from "./guardrails.ts";
 import { phraseHits, type Evaluation, type SignalContext, type Violation } from "./shared.ts";
 
-// How a blocked category reads in the reason and the fix.
 const BLOCKED: Record<BlockedCategory, { phrase: string; fix: string }> = {
   policy: {
     phrase: "a policy post",

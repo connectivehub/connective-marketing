@@ -30,6 +30,8 @@ export interface PlatformRules {
   penalisesLinks: boolean;
   /** For a short caption under media: how many lines it should run to. */
   captionLines?: { min: number; max: number };
+  /** The opening line this format asks for, or refuses. Absent scores nothing either way. */
+  greeting?: { line: string; mode: "required" | "banned" };
 }
 
 export interface PersonaRules {
