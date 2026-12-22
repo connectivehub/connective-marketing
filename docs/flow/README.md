@@ -25,7 +25,7 @@ Orange stops are the ones where Leon decides.
 ## The rules that make it one line
 
 1. **One door in.** Calls, news answers, profile answers and Leon's replies to writers he rates all enter the Take Bank. News has no track of its own; an urgent news take jumps the queue at Pick, not around it.
-2. **One pillar per post.** Every take, claim, draft and stat carries a pillar.
+2. **One pillar per post.** Every take, position, draft and stat carries a pillar.
 3. **One lead position a week.** The quarterly report holds 12 positions, so it leads 12 weeks. The rest of the week comes from the Take Bank.
 4. **One door out.** Nothing is drafted before Leon picks, and nothing is queued before he approves.
 5. **Client versions never flow back.** A version made for a client comes off the finished report and stays private.
