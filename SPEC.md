@@ -25,6 +25,7 @@ skills/                  the skill tree
     character-bible.md   template
     leon/ connective-labs/ tk-ong/   each with bible.md
 profile/leon.md          what Leon believes and how he talks
+config/feeds.json        the public feeds the news reader reads
 templates/carousel/      HTML slide template + slots
 jobs/                    one file per job below
 lib/                     store, sources, pipeline, approvals, guardrails, grade, score-x, history, analytics, status, carousel, skills

@@ -22,6 +22,7 @@ import { GroqLlmAdapter } from "./providers/groq/llm";
 import { RoutedLlmAdapter } from "./providers/routed/llm";
 import { FakePublisherAdapter } from "./providers/fake/publisher";
 import { FakeResearchAdapter } from "./providers/fake/research";
+import { RssResearchAdapter } from "./providers/rss/research";
 import { FakeSourceAdapter } from "./providers/fake/source";
 import { GranolaSourceAdapter } from "./providers/granola/source";
 import { NotionSourceAdapter } from "./providers/notion/source";
@@ -158,7 +159,10 @@ export function getAdapters(env: Env = process.env): Adapters {
     research: pick<ResearchAdapter>(
       providerFor(env, "RESEARCH_PROVIDER"),
       () => new FakeResearchAdapter(),
-      unsupportedResearch,
+      (provider) =>
+        provider === "rss"
+          ? new RssResearchAdapter({ privateFeeds: env.PRIVATE_FEEDS })
+          : unsupportedResearch(provider),
     ),
     llm,
     draftingLlm: draftingFrom(llm, env),

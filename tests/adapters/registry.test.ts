@@ -50,7 +50,7 @@ const SLOT_CALLS: { envVar: string; call: (adapters: Adapters) => Promise<unknow
 ];
 
 const UNBUILT: { envVar: string; provider: string; call: (adapters: Adapters) => Promise<unknown> }[] = [
-  { envVar: "RESEARCH_PROVIDER", provider: "rss", call: (a) => a.research.search({ query: "anything" }) },
+  { envVar: "RESEARCH_PROVIDER", provider: "exa", call: (a) => a.research.search({ query: "anything" }) },
   { envVar: "LLM_PROVIDER", provider: "openrouter", call: (a) => a.llm.complete({ tier: "cheap", prompt: "hi" }) },
   {
     envVar: "IMAGE_PROVIDER",

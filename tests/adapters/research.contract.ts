@@ -30,7 +30,19 @@ export type ResearchFactory = (
   texts?: Record<string, string>,
 ) => ResearchAdapter;
 
-export function runResearchContract(makeAdapter: ResearchFactory): void {
+// Where ResearchAdapter leaves the choice to a provider. The defaults are the fake's.
+export interface ResearchContractChoices {
+  /** Results come newest first. Otherwise in the order the provider holds them. */
+  newestFirst?: boolean;
+  /** A blank query asks for everything. Otherwise it is invalid input. */
+  blankQueryReturnsAll?: boolean;
+}
+
+export function runResearchContract(makeAdapter: ResearchFactory, choices: ResearchContractChoices = {}): void {
+  const matching = choices.newestFirst
+    ? ["https://example.test/b", "https://example.test/a"]
+    : ["https://example.test/a", "https://example.test/b"];
+
   describe("ResearchAdapter contract", () => {
     useNoNetwork();
 
@@ -40,7 +52,7 @@ export function runResearchContract(makeAdapter: ResearchFactory): void {
 
     it("search returns matching items in the documented shape (T01b: happy path returns the documented shape)", async () => {
       const items = await makeAdapter(ITEMS).search({ query: "hiring policy" });
-      expect(items.map((item) => item.url)).toEqual(["https://example.test/a", "https://example.test/b"]);
+      expect(items.map((item) => item.url)).toEqual(matching);
       for (const item of items) {
         expect(typeof item.url).toBe("string");
         expect(typeof item.title).toBe("string");
@@ -50,7 +62,7 @@ export function runResearchContract(makeAdapter: ResearchFactory): void {
 
     it("search honours maxResults (T01b: ResearchQuery.maxResults)", async () => {
       const items = await makeAdapter(ITEMS).search({ query: "hiring policy", maxResults: 1 });
-      expect(items.map((item) => item.url)).toEqual(["https://example.test/a"]);
+      expect(items.map((item) => item.url)).toEqual([matching[0]]);
     });
 
     it("search filters on sinceIso (T01b: ResearchQuery.sinceIso)", async () => {
@@ -61,15 +73,28 @@ export function runResearchContract(makeAdapter: ResearchFactory): void {
       expect(items.map((item) => item.url)).toEqual(["https://example.test/b"]);
     });
 
-    it("rejects an empty query with invalid_input (T01b: invalid input yields AdapterError)", async () => {
-      const adapter = makeAdapter(ITEMS);
-      await expectInvalidInput(adapter, () => adapter.search({ query: "  " }));
-    });
+    if (choices.blankQueryReturnsAll) {
+      it("reads a blank query as everything (T33: a blank query returns all)", async () => {
+        const items = await makeAdapter(ITEMS).search({ query: "  " });
+        expect(items.map((item) => item.url).sort()).toEqual([
+          "https://example.test/a",
+          "https://example.test/b",
+          "https://example.test/c",
+        ]);
+      });
+    } else {
+      it("rejects an empty query with invalid_input (T01b: invalid input yields AdapterError)", async () => {
+        const adapter = makeAdapter(ITEMS);
+        await expectInvalidInput(adapter, () => adapter.search({ query: "  " }));
+      });
+    }
 
-    it("fetchText, when implemented, rejects an empty url with invalid_input (T01b: invalid input yields AdapterError)", async () => {
-      const adapter = makeAdapter(ITEMS);
-      if (adapter.fetchText === undefined) return;
-      await expectInvalidInput(adapter, () => adapter.fetchText!("#"));
-    });
+    it.skipIf(makeAdapter().fetchText === undefined)(
+      "fetchText, when implemented, rejects an empty url with invalid_input (T01b: invalid input yields AdapterError)",
+      async () => {
+        const adapter = makeAdapter(ITEMS);
+        await expectInvalidInput(adapter, () => adapter.fetchText!("#"));
+      },
+    );
   });
 }
