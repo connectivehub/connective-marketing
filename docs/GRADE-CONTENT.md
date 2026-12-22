@@ -111,4 +111,4 @@ Set `layer2: true`, or pass `--layer2`. A judge-tier model (through `lib/llm.ts`
 | `skipped` | Layer 1 failed or scored too low (`provider: "none"`), or `LLM_PROVIDER` is unset (`provider: "fake"`). |
 | `unavailable` | The call failed or the answer had the wrong shape. The Layer 1 result still stands. |
 
-With a real provider, each graded draft is a paid model call. A batch makes them one at a time.
+With a real provider, each judged draft is a paid model call, and a second one if the first answer does not match the expected shape. A batch judges one draft at a time.
