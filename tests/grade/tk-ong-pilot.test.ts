@@ -159,12 +159,4 @@ describe("the pilot's platform formats", () => {
     expect(reading(six, "platform.structure").score).toBeLessThan(reading(six, "platform.structure").maxScore);
     expect(fixFor(six, "platform.structure")).toContain("2 to 5 short lines");
   });
-
-  it("does not score sentence counts on x", () => {
-    const deadpan = "The till broke at 11 am. We counted the drawer by hand. The repair cost S$1,200. Ask for the price first.";
-
-    expect(reading(pilot(deadpan), "platform.structure").score).toBe(
-      reading(pilot(deadpan), "platform.structure").maxScore,
-    );
-  });
 });

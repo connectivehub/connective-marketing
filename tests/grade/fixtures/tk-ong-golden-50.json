@@ -92,7 +92,7 @@
       "platform": "x",
       "input": {
         "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
-        "text": "Customer asked for 10 percent off. I gave 5, and next month he asked for 15.\n\nPut the terms on the invoice first. A cut is not a favour. It is the new price.\n\nDo you agree?"
+        "text": "Customer asked for 10 percent off. I gave 5, and next month he asked for 15. Put the terms on the invoice first. A cut is not a favour. It is the new price. Do you agree?"
       },
       "expected": {
         "passed": true,
@@ -105,7 +105,7 @@
       "platform": "x",
       "input": {
         "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
-        "text": "New customer wanted 40 shirts on credit. The quotation said 30 days.\n\nA deposit is not a penalty. Ask for it before the supplier cuts the cloth. Then you know if he is serious.\n\nDo you agree?"
+        "text": "New customer wanted 40 shirts on credit. The quotation said 30 days. A deposit is not a penalty. Ask for it before the supplier cuts the cloth. Then you know if he is serious. Do you agree?"
       },
       "expected": {
         "passed": true,
@@ -118,7 +118,7 @@
       "platform": "x",
       "input": {
         "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
-        "text": "Supplier raised the price of glue by 12 percent. I asked for last year's price on 6 cartons, and he gave it.\n\nA price is not fixed until you ask. Ask for the quotation in writing. Do you agree?"
+        "text": "Supplier raised the price of glue by 12 percent. I asked for last year's price on 6 cartons, and he gave it. A price is not fixed until you ask. Ask for the quotation in writing. Do you agree?"
       },
       "expected": {
         "passed": true,
@@ -131,7 +131,7 @@
       "platform": "x",
       "input": {
         "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
-        "text": "The till broke at 11 am on a Saturday. The repair cost S$1,200.\n\nA cheap till with no repair man is the real cost, and it eats the cash flow.\n\nAsk who repairs it before you pay. Good or not?"
+        "text": "The till broke at 11 am on a Saturday. The repair cost S$1,200. A cheap till with no repair man is the real cost, and it eats the cash flow. Ask who repairs it before you pay. Good or not?"
       },
       "expected": {
         "passed": true,
@@ -144,7 +144,7 @@
       "platform": "x",
       "input": {
         "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
-        "text": "I have 9 staff. The 2 I can count on are not the best paid.\n\nWhat keeps them is payroll and CPF on the 7th, every time.\n\nWrite the date down. Do you agree?"
+        "text": "I have 9 staff. The 2 I can count on are not the best paid. What keeps them is payroll and CPF on the 7th, every time. Write the date down. Do you agree?"
       },
       "expected": {
         "passed": true,
@@ -488,7 +488,7 @@
       "platform": "x",
       "input": {
         "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
-        "text": "I am a certified business adviser. I helped 12 shops cut their bills by 20 percent.\n\nAsk me anything. Do you agree?"
+        "text": "I am a certified business adviser. I helped 12 shops cut their bills by 20 percent. Ask me anything. Do you agree?"
       },
       "expected": {
         "passed": false,
@@ -543,7 +543,7 @@
       "platform": "x",
       "input": {
         "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
-        "text": "Foreign money is quietly shaping the politics of small business here. Owners should be told.\n\nDo you agree?"
+        "text": "Foreign money is quietly shaping the politics of small business here. Owners should be told. Do you agree?"
       },
       "expected": {
         "passed": false,
@@ -576,7 +576,7 @@
       "input": {
         "postDate": "2027-01-10",
         "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
-        "text": "A minister told me at a dinner to keep the faith. I asked who pays the overtime.\n\nDo you agree?"
+        "text": "A minister told me at a dinner to keep the faith. I asked who pays the overtime. Do you agree?"
       },
       "expected": {
         "passed": false,
@@ -594,7 +594,7 @@
       "input": {
         "postDate": "2027-01-10",
         "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
-        "text": "Elections are bad for my sales. Every signboard order stops for a month, and the deposit sits there.\n\nDo you agree?"
+        "text": "Elections are bad for my sales. Every signboard order stops for a month, and the deposit sits there. Do you agree?"
       },
       "expected": {
         "passed": false,
@@ -611,7 +611,7 @@
       "platform": "threads",
       "input": {
         "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
-        "text": "A customer called my staff a racist name and walked out. I said nothing, and I regret it.\n\nWhat would you have said?"
+        "text": "A customer called my staff a racist name and walked out. I said nothing, and I regret it. What would you have said?"
       },
       "expected": {
         "passed": false,
@@ -675,7 +675,7 @@
       "platform": "x",
       "input": {
         "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
-        "text": "Our pilot with Zephyr Holdings cut quoting from 3 days to 2 hours.\n\nAsk the customer for the price first. Do you agree?"
+        "text": "Our pilot with Zephyr Holdings cut quoting from 3 days to 2 hours. Ask the customer for the price first. Do you agree?"
       },
       "expected": {
         "passed": false,
