@@ -94,7 +94,8 @@ h2+.q,h2+.ch,h2+.steps{margin-top:20px}
 .two2{border-top:1px solid var(--line)}
 @media(max-width:1020px){.map{grid-template-columns:1fr}.cn{display:none}.dn{display:grid}.hub{min-height:0}.src .grp{grid-template-columns:1fr 1fr}.grp>b{grid-column:1/-1}.ret{margin:14px 0 0;border:2px solid var(--orange);border-radius:14px;padding:12px 14px;justify-content:flex-start}.ret::before{display:none}}
 
-.line{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1.15fr) 40px minmax(0,1fr) 36px minmax(0,1.6fr) 36px minmax(0,1fr);align-items:center;margin-top:38px}
+.aim{margin-top:34px;border-radius:18px;background:oklch(91% .035 265);color:var(--ink);padding:18px 22px;display:flex;gap:16px;align-items:center}.night .aim h2{color:var(--ink);font-size:1.35rem}.aim p{font-size:15px;line-height:1.4;margin-top:3px}.aim svg.i{width:34px;height:34px}.down{display:grid;justify-items:center;color:var(--orange);padding-top:10px}.down svg{width:28px;height:28px}
+.line{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1.15fr) 40px minmax(0,1fr) 36px minmax(0,1.6fr) 36px minmax(0,1fr);align-items:center;margin-top:12px}
 .line>.ar{justify-self:center;color:var(--orange)}.ar svg{width:28px;height:28px}
 .st1{display:grid;gap:9px;align-content:center}.st1>h2{font-size:1.35rem;margin-bottom:4px}
 .big1{background:var(--orange);color:var(--ink);border-radius:20px;padding:26px 22px;min-height:290px;display:grid;gap:10px;align-content:center}.night .big1 h2{color:var(--ink);font-size:1.75rem}.big1 p{font-size:16px;line-height:1.4}.big1 svg.i{width:38px;height:38px}
@@ -116,6 +117,8 @@ details{border-top:1px solid var(--rule)}details:last-of-type{border-bottom:1px 
 <header class="band night"><div class="in">
  <span class="draft">Draft for Leon's review, 22 December 2026</span>
  <h1>Everything flows from one house note</h1>
+ <div class="aim"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z" /> <circle cx="12" cy="12" r="10" /></svg><div><h2>Positioning and marketing goal</h2><p>Who we're for, what we want them to do, and what we count. Every step below answers to this.</p></div></div>
+ <div class="down"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14" /> <path d="m19 12-7 7-7-7" /></svg></div>
  <div class="line">
   <div class="st1"><h2>1. Research</h2>
    <div class="bx"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10v3" /> <path d="M6 6v11" /> <path d="M10 3v18" /> <path d="M14 8v7" /> <path d="M18 5v13" /> <path d="M22 10v3" /></svg><span>Leon's opinions, from calls</span></div><div class="bx"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2" /> <path d="M18 14h-8" /> <path d="M15 18h-5" /> <path d="M10 6h8v4h-8V6Z" /></svg><span>News</span></div><div class="bx"><svg class="b" viewBox="0 0 24 24" role="img" aria-label="Substack"><title>Substack</title><path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg><span>Nate B. Jones, Stratechery</span></div></div>
@@ -183,7 +186,7 @@ details{border-top:1px solid var(--rule)}details:last-of-type{border-bottom:1px 
  <div class="back"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /> <path d="M21 3v5h-5" /> <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /> <path d="M8 16H3v5" /></svg><span>What we got right and wrong goes into the next house note</span></div></div>
 </div></div></details>
  <details><summary>The automation steps, in order</summary><div class="in2"><ol class="steps">
-  <li><b>1</b><div><strong>Fill in the positioning and profile files</strong>Both are empty. The house note will help fill them.</div><span class="tag l">Leon</span></li>
+  <li><b>1</b><div><strong>Correct the positioning and profile files</strong>First drafts are being written now.</div><span class="tag l">Leon</span></li>
   <li><b>2</b><div><strong>Open the opinion database on Turso</strong>Chosen while it stays free. Leon signs in once.</div><span class="tag l">Leon, then agents</span></li>
   <li><b>3</b><div><strong>Keep client and NDA calls out</strong>Block client names and read only calls Leon marks as usable, before the call recorder is connected.</div><span class="tag l">Leon, then agents</span></li>
   <li><b>4</b><div><strong>Join the steps into one run</strong>Today the code drafts before Leon has picked. Picking has to come first.</div><span class="tag">Agents</span></li>
