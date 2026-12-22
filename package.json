@@ -23,7 +23,8 @@
     "opinions:search": "tsx scripts/opinions/search.ts",
     "opinions:embed-fixtures": "tsx scripts/opinions/embed-fixtures.ts",
     "opinions:map": "tsx scripts/opinions/map.ts",
-    "eval:opinions": "tsx scripts/opinions/eval.ts"
+    "eval:opinions": "tsx scripts/opinions/eval.ts",
+    "score:sync-weights": "tsx scripts/score-x/sync-weights.ts"
   },
   "dependencies": {
     "@huggingface/transformers": "^4.3.2",
