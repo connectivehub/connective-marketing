@@ -1,13 +1,13 @@
 # Roadmap: what's built and what isn't
 
-Checked piece by piece against the code on 22 December 2026, at `d2bafe4`. What to build next is in [TODO.md](TODO.md).
+Checked piece by piece against the code on 22 December 2026, at `d2bafe4`, plus Capy's first piece (#41). What to build next is in [TODO.md](TODO.md).
 
 **In one line:** the parts work on their own, in tests, with made-up data. Nothing joins them into a week, nothing is saved, and no real account is connected.
 
 | | Pieces |
 | --- | --- |
 | **Done** | 11 |
-| **Half done** | 8 |
+| **Half done** | 9 |
 | **Missing** | 13 |
 
 **Proof:** `npm test` ran 970 tests: 959 passed, 5 were skipped, and 6 carousel tests couldn't run on that computer because it has no Chromium. They pass in the checks on GitHub, which install it. No test has ever called a real service.
@@ -40,6 +40,7 @@ Checked piece by piece against the code on 22 December 2026, at `d2bafe4`. What 
 | Monday report | The sums and the layout | The job, and results by pillar | [T17](tickets/T17-weekly-report-job.md) |
 | Carousels | Drawing slides | Writing them, and drawing on Vercel | [T35](tickets/T35-storyboards.md) |
 | Voice | ElevenLabs adapter | Anything that uses it | [T11](tickets/T11-elevenlabs-voice-job.md) |
+| Opinion library | Made-up sample set and answer key, piece 1 of 7 | The library itself. Capy is on it | [T31](tickets/T31-opinion-map.md) |
 
 ## Missing
 
@@ -51,7 +52,7 @@ Checked piece by piece against the code on 22 December 2026, at `d2bafe4`. What 
 | Weekly judging | Nobody ranks the takes | [T08](tickets/T08-judge-week-job.md) |
 | Posting by hand, and marking it | The system can't learn what went out | [T29](tickets/T29-post-by-hand.md) |
 | Results | Nothing to learn from | [T16](tickets/T16-stats-pull-job.md) |
-| Opinion library, and joining it up | His opinions sit in calls | [T31](tickets/T31-opinion-map.md), [T32](tickets/T32-join-the-opinion-library.md) |
+| Joining the opinion library up | His opinions sit in calls | [T32](tickets/T32-join-the-opinion-library.md) |
 | News, and his answers to it | No outside prompts for opinions | [T33](tickets/T33-rss-reader.md), [T05](tickets/T05-news-sweep-job.md), [T20](tickets/T20-news-interview.md) |
 | Voice notes to text | Only a stand-in writes them down | [T34](tickets/T34-voice-notes-to-text.md) |
 | Rehearsal and go-live checks | No proof the line joins up | [T30](tickets/T30-rehearse-a-week.md), [T38](tickets/T38-go-live.md) |
