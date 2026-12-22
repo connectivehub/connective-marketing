@@ -94,7 +94,9 @@ Differences from the publishing guardrails, all stricter:
 - A statement of what an official body did or will do needs a source in `links`.
 - A policy post with no `postDate` fails while an election period is set.
 
-These are flags for a person to review, not legal advice. The policy check works on keywords, so a shop's own "my policy" next to a figure is flagged too; reword it.
+These are flags for a person to review, not legal advice.
+
+The policy check works on keywords, with one exception for TK Ong's own shop rules. In a `tk_ong` draft the words "My policy is" do not make a post a policy post. Every other policy or government word in the draft still does, as do `isPolicyPost: true` and a statement about an official body. So "our policy", "the new policy" and "My policy: ..." are still flagged, and so is "My policy is" from another identity. A view on government policy worded "My policy is ..." with no other such word needs `isPolicyPost: true`.
 
 Scored signals cover X ranking traits, Singapore SME grounding, platform habits, TK Ong's written register, AI-sounding wording and closeness to past posts. Every weight and word list is this team's heuristic. `lib/grade/rubrics/x-weights.ts` records the figures X has published beside each X signal, with their source. X publishes them as weights on predicted actions, not as points for wording; its current file has no bookmark weight and no penalty for links.
 

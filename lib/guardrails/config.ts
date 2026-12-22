@@ -64,6 +64,11 @@ export const POLICY_KEYWORDS: readonly string[] = [
   "pofma",
 ];
 
+// How TK Ong states a rule of his own shop (skills/produce/tk-ong/language.md), so
+// the "policy" in it is not a government one. Only this wording is set aside: "our
+// policy" or "the policy" can mean the country's.
+export const TK_ONG_SHOP_RULE = /\bmy\s+policy\s+is\b/gi;
+
 // Phrases that claim real qualifications, clients or results. A TK Ong post
 // must never contain them, because he is an openly fictional character. A
 // review flag is cheaper than a claim slipping through.
