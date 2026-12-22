@@ -179,7 +179,8 @@ describe("CLI", () => {
   });
 
   it("grades a blocked category with --rubric and exits 1", async () => {
-    const draft = { ...PILOT, isDivisive: true };
+    // The draft names no rubric, so only the flag can select the pilot's.
+    const draft = { ...PILOT, rubric: undefined, isDivisive: true };
     const result = await run(["--rubric", "tk-ong-pilot-1"], JSON.stringify(draft));
 
     expect(result.code).toBe(1);
