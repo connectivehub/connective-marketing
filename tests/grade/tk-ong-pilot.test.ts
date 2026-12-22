@@ -117,7 +117,9 @@ describe("the pilot's platform formats", () => {
   });
 
   it("gives facebook a band that stands in for 40 to 120 words", () => {
-    const short = "Hi friends,\n\nWe opened a second shop in Tampines.";
+    // 32 words: short of the pilot's 40, though long enough for the default rubric's band.
+    const short =
+      "Hi friends,\n\nWe opened a second shop in Tampines last month. The rent is S$6,400 and the lease runs 3 years.\n\nMy suggestion: read the renewal page before you sign. Good or not?";
     const full = [
       "Hi friends,",
       "A supplier sent a quotation of S$3,200 for 40 cartons. I asked for the price in year two and he said S$3,600, which is 12 percent more than today.",
