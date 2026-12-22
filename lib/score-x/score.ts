@@ -182,6 +182,35 @@ interface Candidate {
   after: DraftInput;
 }
 
+// A stand-in is the same part of speech as the insult it replaces, or the sentence around it
+// stops reading as one. Each starts with a consonant, so an "an" in front has to become "a".
+const CALMER_WORDS: Record<string, string> = {
+  idiot: "beginner",
+  moron: "beginner",
+  clown: "beginner",
+  loser: "beginner",
+  losers: "beginners",
+  stupid: "wrong",
+  scum: "wrong",
+  pathetic: "weak",
+  trash: "noise",
+  garbage: "noise",
+};
+const SWAPPABLE_INSULT = new RegExp(String.raw`\b(?:(an)(\s+["'“‘]?))?(${Object.keys(CALMER_WORDS).join("|")})\b`, "gi");
+
+/** `word` in the capitals of `original`, so a sentence still opens with one. */
+function inCaseOf(original: string, word: string): string {
+  if (original === original.toUpperCase()) return word.toUpperCase();
+  return original.charAt(0) === original.charAt(0).toUpperCase() ? word.charAt(0).toUpperCase() + word.slice(1) : word;
+}
+
+function withoutInsults(text: string): string {
+  return text.replace(SWAPPABLE_INSULT, (_, article: string | undefined, gap: string | undefined, insult: string) => {
+    const calmer = inCaseOf(insult, CALMER_WORDS[insult.toLowerCase()]!);
+    return article === undefined ? calmer : `${inCaseOf(article, "a")}${gap}${calmer}`;
+  });
+}
+
 /** Deterministic ways to improve a draft, each measured by scoring it again. */
 function candidateFixes(draft: DraftInput, features: DraftFeatures): Candidate[] {
   const candidates: Candidate[] = [];
@@ -220,8 +249,7 @@ function candidateFixes(draft: DraftInput, features: DraftFeatures): Candidate[]
     offer("shorter_first_line", { posts: [`${shorter.trim()}\n${first.slice(shorter.length).trim()}`, ...posts.slice(1)] });
   }
   if (features.insults === 1) {
-    const calmer = first.replace(/\b(idiot|stupid|moron|scum|trash|garbage|patheti?c|clown|losers?)\b/gi, "wrong");
-    offer("no_insult", { posts: [calmer, ...posts.slice(1)] });
+    offer("no_insult", { posts: [withoutInsults(first), ...posts.slice(1)] });
   }
   if (features.shouting > 0) {
     offer("no_shouting", {
