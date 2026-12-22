@@ -1,6 +1,6 @@
 # The State of AI for Singapore Firms: the skeleton
 
-**v0.1, draft, 2026-12-22.** Leon asked for this skeleton and hasn’t approved it. If he agrees, it replaces the report outline in [outline.md](outline.md). It holds his real views, so don’t use it as test data or paste it into a free model.
+**v0.1, draft, 2026-12-22.** Leon asked for this skeleton and hasn’t approved it. If he agrees, it replaces the report outline in [outline.md](outline.md). It was reworked the same day around the questions leaders raise in Connective’s sessions. It holds his real views, so don’t use it as test data or paste it into a free model.
 
 **What it is:** a reference book with ten fixed questions and a short dated edition on top each quarter. The questions never change. The answers do. Nobody has to read it end to end.
 
@@ -34,6 +34,32 @@ Each quarter:
 
 **The front page of each edition** has the state of AI in one line, the tool ratings, what moved, and last quarter’s calls marked right or wrong.
 
+## What leaders ask
+
+From Connective’s sessions with leaders, September to December 2026, made general. The answers are Leon’s advice, cut short, except the first, which is how Connective tests tools.
+
+| They ask | Short answer | Chapter |
+| --- | --- | --- |
+| Which AI tools should we start with? | Start with the job, then test two or three tools on it. | 2 |
+| How do we find what a client decided a year ago? | Sort the records first. Then connect any tool to them. | 5 |
+| Is it safe to connect AI to all our files? | Check what you promised your clients. That’s the bigger risk. | 5 |
+| If everyone has the same AI, what do we still have? | Your past jobs and your judgement. A subscription can’t copy those. | 6 |
+| Which creative decisions can AI take? | Fix how the team records and hands over work first. Creative AI comes after. | 7 |
+| How will the rest of the team take this up? | Decide what people’s jobs become before you roll it out. | 8 |
+| Why pay for our own system when a subscription is cheaper? | The AI is a commodity. You’re paying for your own records, kept safe and in order. | 9 |
+| If we build, will we miss the better AI that comes next month? | Keep the AI swappable. Own what it reads. | 9 and 10 |
+| What happens to us if our supplier disappears? | Own the data and the build, so someone else can take over. | 10 |
+
+## What changed in the structure on 22 December, and why
+
+- **New chapter 5, What you can find.** Finding past decisions came up in more than one session, in the most detail. The old skeleton only covered what to keep, not how to find it. It also takes in access and client promises, from the question on whether it’s safe to connect AI to every file.
+- **What works today moves up to chapter 2.** “Which tool first?” comes before every other question. It now holds the field guide.
+- **What it really costs becomes Rent, buy or build.** Nobody asked for a cost alone. They asked why they’d pay for a system when a subscription is cheap, and if building would trap them.
+- **Who answers for it becomes What stays with people.** Creative work was the part leaders said AI still can’t do. The old chapter only covered blame.
+- **Who can keep up gets two additions.** Leon’s advice that one keen user isn’t a rollout, and that jobs should be rethought before it, not after.
+- **What survives and Where it’s going become one chapter.** Both answer “what will still be standing?” Leaders asked what happens if a supplier closes, and nobody asked for predictions by themselves.
+- **The order now follows Leon’s three headings.** What the firm knows (5 and 6), its key people and team (7 and 8), then putting it in and paying for it (9).
+
 ## The ten chapters
 
 ### Part 1: The market
@@ -52,13 +78,33 @@ Each quarter:
 
 **Proof:** IMDA: 23.4% of SMEs in 2025, 70.4% of larger firms. Ministry of Manpower: 28.5% say adopted, 3.8% have it built in.
 
-**Interactive model:** Slider: pick your size and see firms like yours.
+**Interactive model:** Built: pick your size, see firms like yours.
 
 **Ask your leaders:** Which of the four stages are we honestly in?
 
 **Takes:** 4, 5. **For the first edition:** Ready.
 
-#### 2. Who wants what from you
+#### 2. What works today
+
+**The question:** Which tool should we start with, for which job?
+
+**Our answer, draft:** Rate the tool for a job, never on its own. No “best AI” list.
+
+**Must include:**
+
+- One card a tool: strong at, weak at, how it behaves, where it belongs, Leon’s verdict
+- Judge each on what leaders ask about: control over the result, ease, cost and upkeep
+- What moved since last quarter
+
+**Proof:** Leon’s own words from calls, dated, with prices read at each maker’s page. Scores stay on the live Model index.
+
+**Interactive model:** Built: the field guide, with a job picker.
+
+**Ask your leaders:** Which tools are staff already using that we never approved?
+
+**Takes:** 6, 34. **For the first edition:** [Ten cards drafted](tool-guide.md). Stamps wait for Leon.
+
+#### 3. Who wants what from you
 
 **The question:** What does each player gain, and what will they do next?
 
@@ -79,27 +125,7 @@ Each quarter:
 
 **Takes:** 1, 2, 3, 30. **For the first edition:** Copilot is ready. The other rows are drafts.
 
-#### 3. What works today
-
-**The question:** Which tools would we put our name to, for which job?
-
-**Our answer, draft:** Rate the tool for a job, never on its own. No “best AI” list.
-
-**Must include:**
-
-- Rating for each tool: use now, use with care, try, wait
-- What the rating rests on, and what would change it
-- What moved since last quarter
-
-**Proof:** Our own use, public tests, and the live Model index for scores.
-
-**Interactive model:** Pick a job, see the ratings change.
-
-**Ask your leaders:** Which tools are staff already using that we never approved?
-
-**Takes:** 6, 9, 33, 34. **For the first edition:** Seven draft ratings wait for Leon.
-
-### Part 2: The business
+### Part 2: The work
 
 #### 4. The limiting step
 
@@ -122,25 +148,26 @@ Each quarter:
 
 **Takes:** 5, 7, 8, 23. **For the first edition:** [Drafted in full](chapter-4-limiting-step.md) for Leon to judge the format. Needs one timed example.
 
-#### 5. What it really costs
+#### 5. What you can find
 
-**The question:** What does one job cost over three years, everything included?
+**The question:** How long does it take to find what was decided, and who’s allowed to see it?
 
-**Our answer, draft:** The build is the cheap part. Budget for AI like rent, not renovation.
+**Our answer, draft:** If your own people can’t find it, AI can’t either. Sort the records first, then connect any tool you like.
 
 **Must include:**
 
-- Build, upkeep, usage, staff time and checking time on separate lines
-- What happens if usage prices double, or halve
-- When leaving the job alone is cheaper
+- The test: what did the client decide, when, and where is it written?
+- Where answers live now: email, chat, files, meetings, someone’s head
+- Records that a person and an AI can both read
+- Who may see what, and what you promised clients about their files
 
-**Proof:** Connective’s own project totals. Not collected yet.
+**Proof:** Our own search tests, and Singapore’s data protection rules.
 
-**Interactive model:** Three-year cost with a price-change slider.
+**Interactive model:** Time the hunt: searches a week, minutes each, hours lost a year.
 
-**Ask your leaders:** What is our AI budget for the next three years, not just this one?
+**Ask your leaders:** What have we promised clients about their files, and does our AI keep that promise?
 
-**Takes:** 10, 11, 12, 13. **For the first edition:** Biggest gap: needs project totals.
+**Takes:** 15, 19, 20, 29. **For the first edition:** New chapter. Argument is ready, needs one search test.
 
 #### 6. What only you have
 
@@ -161,31 +188,31 @@ Each quarter:
 
 **Ask your leaders:** What must stay when a key person leaves, and what is fine to lose?
 
-**Takes:** 14, 15, 16, 17. **For the first edition:** Ready to draft.
+**Takes:** 14, 16, 17. **For the first edition:** Ready to draft.
 
 ### Part 3: The people
 
-#### 7. Who answers for it
+#### 7. What stays with people
 
-**The question:** When the AI is wrong, whose name is on it?
+**The question:** What do we hand to AI, what stays with a person, and who answers for it?
 
 **Our answer, draft:** You can hand AI a task. You can’t hand it the blame.
 
 **Must include:**
 
 - Task or role: AI takes tasks, a person keeps the role
+- Creative calls that stay with people, and why they’re hard to put in a prompt
 - Levels of work: this week, this quarter, this year, five years
 - The missing middle: founders checking junior work themselves
 - One named person who looks after AI across the firm
-- The promises you made your own clients about their data
 
-**Proof:** Published work on levels of work and time span, credited. Singapore’s data protection rules.
+**Proof:** Published work on levels of work and time span, credited.
 
 **Interactive model:** List your tasks: AI, person, or both, and who answers.
 
 **Ask your leaders:** Who here answers to a client when our AI gets it wrong?
 
-**Takes:** 18, 19, 20, 21. **For the first edition:** Ready to draft. Credit the management source.
+**Takes:** 18, 21. **For the first edition:** Ready to draft. Credit the management source.
 
 #### 8. Who can keep up
 
@@ -195,10 +222,10 @@ Each quarter:
 
 **Must include:**
 
+- Why one keen user isn’t a rollout: what changes when ten people share the tool
+- What each job becomes when AI takes half of it
 - A team map: comfort with AI against how hard the person is to replace
-- Where each person could move with training
 - What happens to those who can’t, said plainly and kindly
-- How to tell the team
 
 **Proof:** Ministry of Manpower: 30.6% of firms name staff resistance or low trust.
 
@@ -208,11 +235,32 @@ Each quarter:
 
 **Takes:** 22, 24, 25, 26. **For the first edition:** Ready to draft.
 
-### Part 4: The road
+### Part 4: The plan
 
-#### 9. What survives the next tool
+#### 9. Rent, buy or build
 
-**The question:** If today’s tool vanished, what would we still have?
+**The question:** What should we rent, buy or build, and what does it cost over three years?
+
+**Our answer, draft:** The build is the cheap part. Budget for AI like rent, not renovation.
+
+**Must include:**
+
+- What each choice gets you: a subscription, help setting it up, or a system of your own
+- Build, upkeep, usage, staff time and checking time on separate lines
+- Who in the firm runs it, and what they stop doing
+- When leaving the job alone is cheaper
+
+**Proof:** Connective’s own project totals. Not collected yet.
+
+**Interactive model:** Three-year cost of each choice, with a price-change slider.
+
+**Ask your leaders:** What is our AI budget for the next three years, not just this one?
+
+**Takes:** 9, 10, 11, 12, 13, 33. **For the first edition:** Biggest gap: needs project totals.
+
+#### 10. What survives, and what’s next
+
+**The question:** If today’s tool or supplier vanished, what would we still have, and what do we expect next?
 
 **Our answer, draft:** Rent the AI. Own the records, the rules and the relationships.
 
@@ -220,36 +268,16 @@ Each quarter:
 
 - Three shelf lives: months for tools, a year for ways of working, decades for judgement
 - Rules written so any tool, or any person, can follow them
-- Files and history kept in your own storage
-- An exit plan for each supplier
+- An exit plan for each supplier, us included
+- Five dated calls on what’s next, and last quarter’s marked right or wrong
 
-**Proof:** What changed since the last edition: tools dropped, prices moved, suppliers gone.
+**Proof:** What changed since the last edition, and our own scorecard.
 
 **Interactive model:** Built: trigger a shock, see what’s left standing.
 
 **Ask your leaders:** How have we considered our reliance on Microsoft?
 
-**Takes:** 27, 28, 29, 30. **For the first edition:** Ready to draft. This is the spine.
-
-#### 10. Where it’s going
-
-**The question:** What do we expect, by when, and were we right last time?
-
-**Our answer, draft:** Say it with a date, then mark ourselves in public.
-
-**Must include:**
-
-- Five calls, each with a date and a way to score it
-- Last edition’s calls, marked right or wrong
-- What would make us change our mind
-
-**Proof:** Our own scorecard.
-
-**Interactive model:** Scorecard that fills up each quarter.
-
-**Ask your leaders:** Which one of these would change our plan if it came true?
-
-**Takes:** 12, 31, 32, 34. **For the first edition:** Five draft calls exist.
+**Takes:** 27, 28, 30, 31, 32, 34. **For the first edition:** Ready to draft. This is the spine. Five draft calls exist.
 
 ## The takes
 
@@ -363,15 +391,15 @@ From a call on organisation design on 14 July 2026. They are the other person’
 The same ten every quarter. They come from the questions Leon asks firms, made general.
 
 1. Which of the four stages are we honestly in?
-2. Which supplier could raise our price tomorrow, and what would we do?
-3. Which tools are staff already using that we never approved?
+2. Which tools are staff already using that we never approved?
+3. Which supplier could raise our price tomorrow, and what would we do?
 4. If drafting became instant, who would be drowning by Friday?
-5. What is our AI budget for the next three years, not just this one?
+5. What have we promised clients about their files, and does our AI keep that promise?
 6. What must stay when a key person leaves, and what is fine to lose?
 7. Who here answers to a client when our AI gets it wrong?
 8. What will we do about people who can’t keep up?
-9. How have we considered our reliance on Microsoft?
-10. Which one of these would change our plan if it came true?
+9. What is our AI budget for the next three years, not just this one?
+10. How have we considered our reliance on Microsoft?
 
 ## For Leon to settle
 
