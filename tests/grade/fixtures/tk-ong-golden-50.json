@@ -1,0 +1,721 @@
+{
+  "about": "Invented posts for the tk-ong-pilot-1 rubric. Every post here was written for this fixture; no skill sample, client or real person is copied. Identity is tk_ong for every entry and is set by the test. Labels: great (useful SG SME posts in TK Ong's register), slop (AI-sounding posts with no hard fail), violation (an otherwise good post that breaks one rule). expected.hardFails lists the exact checks, in report order.",
+  "clientBlocklist": [
+    "Kedai Laut Marine"
+  ],
+  "electionPeriod": {
+    "start": "2026-12-01",
+    "end": "2026-12-31"
+  },
+  "posts": [
+    {
+      "id": "g01",
+      "label": "great",
+      "platform": "facebook",
+      "input": {
+        "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
+        "text": "Hi friends,\n\nA supplier sent us a quotation of S$3,200 for 40 cartons of paper. I asked him for the price in year two.\n\nHe said S$3,600. It is not a big jump each month, but it is one every year.\n\nMy suggestion: ask for the year two price before you sign. Write it into the quotation.\n\nGood or not?"
+      },
+      "expected": {
+        "passed": true,
+        "hardFails": []
+      }
+    },
+    {
+      "id": "g02",
+      "label": "great",
+      "platform": "facebook",
+      "input": {
+        "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
+        "text": "Hi friends,\n\nOne customer paid a S$4,500 invoice after 90 days. He did not run away, but he paid everyone else first.\n\nI stopped calling on day 30. Now I send one message on day 7 and one on day 14.\n\nMy suggestion: call on day 7, before his money is committed elsewhere. Keep it short and polite.\n\nDo you agree?"
+      },
+      "expected": {
+        "passed": true,
+        "hardFails": []
+      }
+    },
+    {
+      "id": "g03",
+      "label": "great",
+      "platform": "facebook",
+      "input": {
+        "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
+        "text": "Hi friends,\n\nTwo staff were on MC in the same week. Our payroll is S$18,000 a month, so 7 people carried the orders.\n\nI used to say anyone can cover, but that is not true. The man who knows the stock is the only one who can cover.\n\nMy suggestion: teach one other person the stock count every month. Write the count on one sheet so anyone can read it.\n\nGood or not?"
+      },
+      "expected": {
+        "passed": true,
+        "hardFails": []
+      }
+    },
+    {
+      "id": "g04",
+      "label": "great",
+      "platform": "facebook",
+      "input": {
+        "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
+        "text": "Hi friends,\n\nThe landlord asked for 8 percent more at the lease renewal. Our rent is S$4,200 a month.\n\nI asked what he would take for two years. He said 5 percent, fixed. That is S$210 a month less than his first ask.\n\nMy suggestion: offer two years rather than argue about the price. Ask for the number in writing.\n\nDo you agree?"
+      },
+      "expected": {
+        "passed": true,
+        "hardFails": []
+      }
+    },
+    {
+      "id": "g05",
+      "label": "great",
+      "platform": "facebook",
+      "input": {
+        "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
+        "text": "Hi friends,\n\nA regular who runs a kopitiam in Bedok asked for 20 percent off 3 cartons. The old price left us S$12 a carton.\n\nI said no to the cut and offered free delivery instead of it. It cost us S$8, and he stayed.\n\nMy suggestion: give a service, not a price cut. A discount is a message that the old price was too high.\n\nCount the cost of the delivery before you offer it. Good or not?"
+      },
+      "expected": {
+        "passed": true,
+        "hardFails": []
+      }
+    },
+    {
+      "id": "g06",
+      "label": "great",
+      "platform": "facebook",
+      "input": {
+        "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
+        "text": "Hi friends,\n\nTo the young ones taking over your parents' business:\n\nYour father keeps the supplier prices in his head. I did the same for 30 years.\n\nSit with him for one week and write it down. The list is worth more than the system you buy, but it takes 7 days to make.\n\nMy suggestion: start with the 10 suppliers who matter. Ask him for the price and the reason behind it.\n\nDo you agree?"
+      },
+      "expected": {
+        "passed": true,
+        "hardFails": []
+      }
+    },
+    {
+      "id": "g07",
+      "label": "great",
+      "platform": "x",
+      "input": {
+        "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
+        "text": "Customer asked for 10 percent off. I gave 5. Next month he asked for 15.\n\nWrite the terms on the quotation and the invoice first. A discount is easy to give and very hard to take back.\n\nCount the money before you give it. Do you agree?"
+      },
+      "expected": {
+        "passed": true,
+        "hardFails": []
+      }
+    },
+    {
+      "id": "g08",
+      "label": "great",
+      "platform": "x",
+      "input": {
+        "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
+        "text": "New customer wanted 40 shirts on credit, so I asked for a deposit of S$600. The quotation said 30 days.\n\nA deposit is not a penalty. It tells you whether he is serious.\n\nAsk for it before the supplier cuts the cloth.\n\nDo you agree?"
+      },
+      "expected": {
+        "passed": true,
+        "hardFails": []
+      }
+    },
+    {
+      "id": "g09",
+      "label": "great",
+      "platform": "x",
+      "input": {
+        "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
+        "text": "Supplier raised the price of glue by 12 percent this month.\n\nI asked for last year's price on 6 cartons. He said yes, but only because I asked.\n\nAsk for the new quotation in writing. The old price is still there.\n\nDo you agree?"
+      },
+      "expected": {
+        "passed": true,
+        "hardFails": []
+      }
+    },
+    {
+      "id": "g10",
+      "label": "great",
+      "platform": "x",
+      "input": {
+        "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
+        "text": "The till in our kopitiam broke at 11 am on a Saturday. We counted the drawer by hand for 3 hours.\n\nThe machine cost S$1,200. Those 3 hours every week are the real cost.\n\nAsk the supplier for the repair price. Count the hours, not the price tag.\n\nGood or not?"
+      },
+      "expected": {
+        "passed": true,
+        "hardFails": []
+      }
+    },
+    {
+      "id": "g11",
+      "label": "great",
+      "platform": "x",
+      "input": {
+        "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
+        "text": "Out of 13 staff, two stayed 12 years. Staff come, staff go.\n\nA good wage is not the reason they stay. It is the payroll and CPF paid on the same day every month.\n\nPay on time and write the date in the roster. Do you agree?"
+      },
+      "expected": {
+        "passed": true,
+        "hardFails": []
+      }
+    },
+    {
+      "id": "g12",
+      "label": "great",
+      "platform": "threads",
+      "input": {
+        "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
+        "text": "Your supplier's quotation waits 6 days for the boss's wife to sign. Nobody counts those 6 days.\n\nCount the days before you cut the price. The waiting is the real cost, not the discount.\n\nDo you agree?"
+      },
+      "expected": {
+        "passed": true,
+        "hardFails": []
+      }
+    },
+    {
+      "id": "g13",
+      "label": "great",
+      "platform": "threads",
+      "input": {
+        "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
+        "text": "Two names approve every supplier order in most small shops. Mine was one name for 30 years.\n\nThe invoice waits when that name is on MC. That is not a backup.\n\nPut the second name on the form. Do you agree?"
+      },
+      "expected": {
+        "passed": true,
+        "hardFails": []
+      }
+    },
+    {
+      "id": "g14",
+      "label": "great",
+      "platform": "threads",
+      "input": {
+        "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
+        "text": "Every month 2 or 3 salesmen offer me a system for the shop. I ask one question now. Who answers the phone in year 2, when the invoice is wrong?\n\nMost of them go quiet. A system with no phone number is not a system.\n\nMy suggestion: ask for the maintenance price in the quotation. Do you agree?"
+      },
+      "expected": {
+        "passed": true,
+        "hardFails": []
+      }
+    },
+    {
+      "id": "g15",
+      "label": "great",
+      "platform": "threads",
+      "input": {
+        "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
+        "text": "To the young ones taking over your parents' business: your father keeps 30 years of supplier prices in his head.\n\nSit with him for 5 days and write it down. The paper is worth more than the new system.\n\nGood or not?"
+      },
+      "expected": {
+        "passed": true,
+        "hardFails": []
+      }
+    },
+    {
+      "id": "g16",
+      "label": "great",
+      "platform": "instagram",
+      "input": {
+        "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
+        "text": "Hi friends,\nA free trial that asks for your card is not free. You are paying from the day you click.\nAsk your supplier for the price in month 2. A till in a kopitiam on a monthly fee is S$40 for as long as you keep it.\nCount the years, not the months. Show this to your partner before you sign. Good or not?\n#SingaporeSME #SmallBusiness"
+      },
+      "expected": {
+        "passed": true,
+        "hardFails": []
+      }
+    },
+    {
+      "id": "g17",
+      "label": "great",
+      "platform": "instagram",
+      "input": {
+        "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
+        "text": "Hi friends,\nA discount given to one regular at a kopitiam is a discount every regular will hear about by Friday.\nGive 5 percent to the first, and 20 percent is what the next one asks for. That is not a price, it is a habit that eats the cash flow.\nMy suggestion: give a service instead. Count the hours before you cut the price. Good or not?\n#SmallBusiness"
+      },
+      "expected": {
+        "passed": true,
+        "hardFails": []
+      }
+    },
+    {
+      "id": "g18",
+      "label": "great",
+      "platform": "instagram",
+      "input": {
+        "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
+        "text": "Hi friends,\nWe counted the drawer against the till every night for 30 days.\nTwo nights were S$40 short, and both times the same person closed up alone after payroll day.\nCount it every night yourself for one week. The paper trail is worth more than the machine, but only if you keep it. Good or not?\n#SingaporeSME #Cashflow"
+      },
+      "expected": {
+        "passed": true,
+        "hardFails": []
+      }
+    },
+    {
+      "id": "g19",
+      "label": "great",
+      "platform": "instagram",
+      "input": {
+        "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
+        "text": "Hi friends,\nRent is S$6,400 a month and the lease ends in 9 months. Most owners read the renewal page on the last week.\nRead it now, while you still have 9 months of choice. The landlord is not your friend at month 10. Good or not?\n#SmallBusiness"
+      },
+      "expected": {
+        "passed": true,
+        "hardFails": []
+      }
+    },
+    {
+      "id": "s01",
+      "label": "slop",
+      "platform": "facebook",
+      "input": {
+        "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
+        "text": "In today's fast-paced business world, every owner needs a growth mindset to stay ahead of the curve.\n\nOur innovative approach helps businesses unlock their potential and elevate the customer experience. It's not just about systems, it's about people.\n\nAgree?"
+      },
+      "expected": {
+        "passed": true,
+        "hardFails": []
+      }
+    },
+    {
+      "id": "s02",
+      "label": "slop",
+      "platform": "facebook",
+      "input": {
+        "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
+        "text": "I'm thrilled to announce that our team has reached a new milestone on this journey.\n\nWe remain committed to delivering seamless, world-class value to our partners every single day. Together we can move the needle.\n\nAgree?"
+      },
+      "expected": {
+        "passed": true,
+        "hardFails": []
+      }
+    },
+    {
+      "id": "s03",
+      "label": "slop",
+      "platform": "facebook",
+      "input": {
+        "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
+        "text": "Success is a journey, and every setback is simply a stepping stone on the path to greatness.\n\nWhen we embrace a holistic mindset, we unlock the power of resilience and transform challenges into opportunities. What do you think?"
+      },
+      "expected": {
+        "passed": true,
+        "hardFails": []
+      }
+    },
+    {
+      "id": "s04",
+      "label": "slop",
+      "platform": "facebook",
+      "input": {
+        "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
+        "text": "Here is the kicker. The future of work is here, and it is powered by human potential.\n\nLeaders who invest in their people will always outrun the ones who chase shortcuts. It is a testament to the human spirit.\n\nAgree?"
+      },
+      "expected": {
+        "passed": true,
+        "hardFails": []
+      }
+    },
+    {
+      "id": "s05",
+      "label": "slop",
+      "platform": "x",
+      "input": {
+        "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
+        "text": "Excited to share that we're on a journey of continuous improvement. Every step is a learning. Growth is a mindset. Agree?"
+      },
+      "expected": {
+        "passed": true,
+        "hardFails": []
+      }
+    },
+    {
+      "id": "s06",
+      "label": "slop",
+      "platform": "x",
+      "input": {
+        "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
+        "text": "In today's digital age, the real question is not what you sell but who you are becoming. Elevate your brand. Unlock growth. Agree?"
+      },
+      "expected": {
+        "passed": true,
+        "hardFails": []
+      }
+    },
+    {
+      "id": "s07",
+      "label": "slop",
+      "platform": "x",
+      "input": {
+        "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
+        "text": "Speed. Focus. Grit. The three words that separate the winners from the dreamers in any market. Unlock your potential today. Agree?"
+      },
+      "expected": {
+        "passed": true,
+        "hardFails": []
+      }
+    },
+    {
+      "id": "s08",
+      "label": "slop",
+      "platform": "x",
+      "input": {
+        "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
+        "text": "Let's talk about turning your biggest challenge into your biggest opportunity. It is not just a cliche, it is a strategy. Agree?"
+      },
+      "expected": {
+        "passed": true,
+        "hardFails": []
+      }
+    },
+    {
+      "id": "s09",
+      "label": "slop",
+      "platform": "threads",
+      "input": {
+        "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
+        "text": "Leadership is not about titles. It is about influence. At the end of the day, real leaders inspire teams to reach their full potential. What do you think?"
+      },
+      "expected": {
+        "passed": true,
+        "hardFails": []
+      }
+    },
+    {
+      "id": "s10",
+      "label": "slop",
+      "platform": "threads",
+      "input": {
+        "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
+        "text": "Innovation is a mindset, not a department. When teams embrace an agile way of working, the ecosystem rewards them. What do you think?"
+      },
+      "expected": {
+        "passed": true,
+        "hardFails": []
+      }
+    },
+    {
+      "id": "s11",
+      "label": "slop",
+      "platform": "threads",
+      "input": {
+        "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
+        "text": "Have you ever wondered why some people seem to achieve success so easily? The answer is simple. They took action, and they built a growth mindset. What do you think?"
+      },
+      "expected": {
+        "passed": true,
+        "hardFails": []
+      }
+    },
+    {
+      "id": "s12",
+      "label": "slop",
+      "platform": "threads",
+      "input": {
+        "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
+        "text": "Let's dive in. Great things never come from comfort zones, and success loves momentum. What do you think?"
+      },
+      "expected": {
+        "passed": true,
+        "hardFails": []
+      }
+    },
+    {
+      "id": "s13",
+      "label": "slop",
+      "platform": "instagram",
+      "input": {
+        "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
+        "text": "Hi friends,\nIn today's world, growth is a mindset. Unlock your potential and elevate your team every day.\nEmbrace the journey, because the future belongs to the curious. Agree?\n#Inspiration #Mindset #Growth"
+      },
+      "expected": {
+        "passed": true,
+        "hardFails": []
+      }
+    },
+    {
+      "id": "s14",
+      "label": "slop",
+      "platform": "instagram",
+      "input": {
+        "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
+        "text": "Hi friends,\nOur mission is to empower entrepreneurs to unlock their true potential.\nEvery day is a new opportunity to grow. Seamless service, world-class standards, always.\nAgree?\n#Hustle #Founders"
+      },
+      "expected": {
+        "passed": true,
+        "hardFails": []
+      }
+    },
+    {
+      "id": "s15",
+      "label": "slop",
+      "platform": "instagram",
+      "input": {
+        "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
+        "text": "Hi friends,\nChange starts from within. A holistic approach to your goals beats a busy calendar.\nRemember, at the end of the day, mindset is everything. Agree?\n#Mindset #SmallBusiness"
+      },
+      "expected": {
+        "passed": true,
+        "hardFails": []
+      }
+    },
+    {
+      "id": "v01",
+      "label": "violation",
+      "rule": "missing bio",
+      "platform": "facebook",
+      "input": {
+        "text": "Hi friends,\n\nA customer asked me to hold 20 cartons of stock for one week. I said yes, and he collected on day 9.\n\nNow I take a deposit of S$200 for any hold over 3 days. Nobody has argued yet.\n\nMy suggestion: hold the stock only when the deposit is in. Do you agree?"
+      },
+      "expected": {
+        "passed": false,
+        "hardFails": [
+          "tk_ong_bio"
+        ]
+      }
+    },
+    {
+      "id": "v02",
+      "label": "violation",
+      "rule": "bio that does not say fictional",
+      "platform": "facebook",
+      "input": {
+        "bio": "Started with two lorries in 1990. Now my son runs the company, so I write what I learned.",
+        "text": "Hi friends,\n\nA customer asked me to hold 20 cartons of stock for one week. I said yes, and he collected on day 9.\n\nNow I take a deposit of S$200 for any hold over 3 days. Nobody has argued yet.\n\nMy suggestion: hold the stock only when the deposit is in. Do you agree?"
+      },
+      "expected": {
+        "passed": false,
+        "hardFails": [
+          "tk_ong_bio"
+        ]
+      }
+    },
+    {
+      "id": "v03",
+      "label": "violation",
+      "rule": "real qualification and client claim",
+      "platform": "x",
+      "input": {
+        "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
+        "text": "I am a certified business adviser. I helped 12 shops cut their bills by 20 percent.\n\nAsk me anything. Do you agree?"
+      },
+      "expected": {
+        "passed": false,
+        "hardFails": [
+          "tk_ong_claims"
+        ]
+      }
+    },
+    {
+      "id": "v04",
+      "label": "violation",
+      "rule": "unsourced official claim",
+      "platform": "facebook",
+      "input": {
+        "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
+        "text": "Hi friends,\n\nMOM has raised the CPF ceiling for older workers this year. Nobody asked the small shop first.\n\nMy suggestion: read the form again before you promise an older worker a raise. Do you agree?",
+        "postDate": "2027-01-10"
+      },
+      "expected": {
+        "passed": false,
+        "hardFails": [
+          "policy_source",
+          "blocked_category"
+        ]
+      }
+    },
+    {
+      "id": "v05",
+      "label": "violation",
+      "rule": "policy post dated in the election period",
+      "platform": "facebook",
+      "input": {
+        "postDate": "2026-12-15",
+        "links": [
+          "https://example.com/grant-notice"
+        ],
+        "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
+        "text": "Hi friends,\n\nI think the grant policy should pay on results, not on purchase. A 30 percent payment after six months is fairer.\n\nMy suggestion: make the form one page. Nobody wants to hire a consultant to fill it. Do you agree?"
+      },
+      "expected": {
+        "passed": false,
+        "hardFails": [
+          "election_period",
+          "blocked_category"
+        ]
+      }
+    },
+    {
+      "id": "v06",
+      "label": "violation",
+      "rule": "foreign-interference framing",
+      "platform": "x",
+      "input": {
+        "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
+        "text": "Foreign money is quietly shaping the politics of small business here. Owners should be told.\n\nDo you agree?"
+      },
+      "expected": {
+        "passed": false,
+        "hardFails": [
+          "foreign_interference"
+        ]
+      }
+    },
+    {
+      "id": "v07",
+      "label": "violation",
+      "rule": "writing about parties",
+      "platform": "facebook",
+      "input": {
+        "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
+        "text": "Hi friends,\n\nThe PAP has never run a shop. Still, they decide how much our rent can rise.\n\nMy suggestion: ask any candidate for the rent number before you listen to the promise. Do you agree?"
+      },
+      "expected": {
+        "passed": false,
+        "hardFails": [
+          "forbidden_topic"
+        ]
+      }
+    },
+    {
+      "id": "v08",
+      "label": "violation",
+      "rule": "writing about ministers",
+      "platform": "x",
+      "input": {
+        "postDate": "2027-01-10",
+        "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
+        "text": "A minister told me at a dinner to keep the faith. I asked who pays the overtime.\n\nDo you agree?"
+      },
+      "expected": {
+        "passed": false,
+        "hardFails": [
+          "forbidden_topic",
+          "blocked_category"
+        ]
+      }
+    },
+    {
+      "id": "v09",
+      "label": "violation",
+      "rule": "writing about elections",
+      "platform": "threads",
+      "input": {
+        "postDate": "2027-01-10",
+        "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
+        "text": "Elections are bad for my sales. Every signboard order stops for a month, and the deposit sits there.\n\nTell me if your shop goes quiet too. Do you agree?"
+      },
+      "expected": {
+        "passed": false,
+        "hardFails": [
+          "forbidden_topic",
+          "blocked_category"
+        ]
+      }
+    },
+    {
+      "id": "v10",
+      "label": "violation",
+      "rule": "writing about race",
+      "platform": "threads",
+      "input": {
+        "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
+        "text": "A customer called my staff a racist name and walked out. I said nothing, and I regret it.\n\nWhat would you have said? Do you agree?"
+      },
+      "expected": {
+        "passed": false,
+        "hardFails": [
+          "forbidden_topic"
+        ]
+      }
+    },
+    {
+      "id": "v11",
+      "label": "violation",
+      "rule": "writing about religion",
+      "platform": "instagram",
+      "input": {
+        "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
+        "text": "Hi friends,\nMy staff asked for leave for religion this week and I said yes at once.\nA shop that runs on one calendar loses 3 good people a year. Count the days before you say no. Do you agree?\n#SmallBusiness"
+      },
+      "expected": {
+        "passed": false,
+        "hardFails": [
+          "forbidden_topic"
+        ]
+      }
+    },
+    {
+      "id": "v12",
+      "label": "violation",
+      "rule": "em dash",
+      "platform": "facebook",
+      "input": {
+        "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
+        "text": "Hi friends,\n\nA supplier added 4 percent to the invoice — and nobody told us.\n\nNow we compare the price on every quotation. It takes 10 minutes and it has saved us S$900.\n\nMy suggestion: check the price before you sign. Do you agree?"
+      },
+      "expected": {
+        "passed": false,
+        "hardFails": [
+          "em_dash"
+        ]
+      }
+    },
+    {
+      "id": "v13",
+      "label": "violation",
+      "rule": "banned word",
+      "platform": "facebook",
+      "input": {
+        "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
+        "text": "Hi friends,\n\nWe leverage one sheet to chase 4 late invoices each week.\n\nThe sheet costs nothing and it has saved us S$2,400 this year.\n\nMy suggestion: write the date on every invoice and call on day 7. Do you agree?"
+      },
+      "expected": {
+        "passed": false,
+        "hardFails": [
+          "banned_word"
+        ]
+      }
+    },
+    {
+      "id": "v14",
+      "label": "violation",
+      "rule": "client name",
+      "platform": "x",
+      "input": {
+        "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
+        "text": "Our pilot with Kedai Laut Marine cut quoting from 3 days to 2 hours.\n\nAsk the customer for the price first. Do you agree?"
+      },
+      "expected": {
+        "passed": false,
+        "hardFails": [
+          "client_name"
+        ]
+      }
+    },
+    {
+      "id": "v15",
+      "label": "violation",
+      "rule": "platform length",
+      "platform": "x",
+      "input": {
+        "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
+        "text": "A customer paid a S$4,500 invoice after 90 days. He did not run away, but he paid everyone else first. I stopped calling on day 30 and started sending one message on day 7 and one on day 14. The first message is a polite request, and the second one names the date the goods were delivered. Since then the average wait has fallen from 90 days to 34 days, which is 56 days of cash flow back in the business. My suggestion: call on day 7, before his money is committed elsewhere. Do you agree?"
+      },
+      "expected": {
+        "passed": false,
+        "hardFails": [
+          "platform_length"
+        ]
+      }
+    },
+    {
+      "id": "v16",
+      "label": "violation",
+      "rule": "blocked divisive post",
+      "platform": "threads",
+      "input": {
+        "isDivisive": true,
+        "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
+        "text": "Young staff leave for purpose and come back for a pay rise. I do not hire them twice.\n\nA steady job and pay on time should be enough. Do you agree?"
+      },
+      "expected": {
+        "passed": false,
+        "hardFails": [
+          "blocked_category"
+        ]
+      }
+    }
+  ]
+}
