@@ -108,6 +108,11 @@ export interface Rubric {
    * `blocked_category` hard fail. Absent means nothing is blocked, as in `default`.
    */
   blockedCategories?: BlockedCategory[];
+  /**
+   * Whole words that put a post in the policy category for the block, beside the grader's
+   * own policy detection. They change no other policy check.
+   */
+  blockedPolicyTerms?: string[];
   /** The intended weekly mix. Absent where the pilot's mix says nothing. */
   weeklyMix?: WeeklyMix;
 }

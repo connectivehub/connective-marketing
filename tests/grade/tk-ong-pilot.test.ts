@@ -30,6 +30,14 @@ describe("the blocked categories", () => {
     expect(result.layer1.fixes[0]!.instruction).toContain("until Leon approves the policy category");
   });
 
+  // The two examples of policy advice in skills/produce/tk-ong/bible.md, undeclared.
+  it.each(["Make the grant form one page.", "Pay the subsidy on results, not on purchase."])(
+    "hard-fails the bible's policy advice: %s",
+    (advice) => {
+      expect(failedChecks(pilot(`My suggestion: ${advice}`))).toEqual(["blocked_category"]);
+    },
+  );
+
   it("hard-fails a declared divisive post", () => {
     const result = pilot(CLEAN, { isDivisive: true });
 

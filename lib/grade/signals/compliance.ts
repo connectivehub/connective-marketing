@@ -59,10 +59,11 @@ function policyViolations(context: SignalContext, config: GuardrailConfig): Viol
  * readers.
  */
 function blockedCategory(context: SignalContext): Violation[] {
-  const { rubric, input, policy } = context;
+  const { rubric, input, policy, tokens } = context;
   const blocked = rubric.blockedCategories ?? [];
+  const isPolicy = policy || phraseHits(tokens, rubric.blockedPolicyTerms ?? []).length > 0;
   const hits = [
-    ...(policy && blocked.includes("policy") ? (["policy"] as const) : []),
+    ...(isPolicy && blocked.includes("policy") ? (["policy"] as const) : []),
     ...(input.isDivisive === true && blocked.includes("divisive") ? (["divisive"] as const) : []),
   ];
   if (hits.length === 0) return [];

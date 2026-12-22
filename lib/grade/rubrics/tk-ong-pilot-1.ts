@@ -67,5 +67,8 @@ export const TK_ONG_PILOT_1: Rubric = {
     },
   },
   blockedCategories: ["policy", "divisive"],
+  // bible.md gives "Make the grant form one page." and "Pay the subsidy on results" as
+  // policy advice, and neither uses a word the grader reads as policy.
+  blockedPolicyTerms: ["grant", "grants", "subsidy", "subsidies"],
   weeklyMix: { useful: 5, divisive: 1, ai: 1 },
 };
