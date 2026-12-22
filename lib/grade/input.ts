@@ -65,6 +65,7 @@ export const GRADE_INPUT_SCHEMA = {
       description: "Source URLs behind the post's factual claims (the draft notes), not links shown in the post.",
     },
     isPolicyPost: { type: "boolean", description: "Marks the draft as policy content whatever its wording." },
+    isDivisive: { type: "boolean", description: "Marks the draft as a divisive take, which no wording reveals." },
     layer2: { type: "boolean", description: "Ask the judge model for a taste verdict after Layer 1 passes." },
   },
   required: ["text", "platform", "identity"],
@@ -163,6 +164,7 @@ export function parseGradeInput(value: unknown): GradeInput {
   if (value.bio !== undefined) input.bio = readString(value.bio, "bio", INPUT_LIMITS.bio);
   if (value.links !== undefined) input.links = readList(value.links, "links", INPUT_LIMITS.links, readLink);
   if (value.isPolicyPost !== undefined) input.isPolicyPost = readBoolean(value.isPolicyPost, "isPolicyPost");
+  if (value.isDivisive !== undefined) input.isDivisive = readBoolean(value.isDivisive, "isDivisive");
   if (value.layer2 !== undefined) input.layer2 = readBoolean(value.layer2, "layer2");
   return input;
 }

@@ -29,11 +29,21 @@ export interface GradeInput {
   /** Source URLs behind the post's claims. They stand in for the draft notes. */
   links?: string[];
   isPolicyPost?: boolean;
+  /**
+   * Marks the draft as a divisive take. A divisive post cannot be read off its wording, so it
+   * has to be declared. Only a rubric that blocks the divisive category acts on it.
+   */
+  isDivisive?: boolean;
   /** Ask for the model taste gate. It only runs on a draft that passes Layer 1. */
   layer2?: boolean;
 }
 
-export type HardFailCheck = CheckName | "repeat" | "foreign_interference" | "forbidden_topic";
+export type HardFailCheck =
+  | CheckName
+  | "repeat"
+  | "foreign_interference"
+  | "forbidden_topic"
+  | "blocked_category";
 
 export interface HardFail {
   check: HardFailCheck;

@@ -49,6 +49,20 @@ export interface PersonaRules {
   requireDisclosureBio: boolean;
 }
 
+/** A kind of post a rubric holds out of every approval queue until its owner approves it. */
+export type BlockedCategory = "policy" | "divisive";
+
+/**
+ * The intended mix for one week. It is data for the person planning the week, not a rule a
+ * grader can enforce: a single post cannot be counted against a weekly total.
+ */
+export interface WeeklyMix {
+  useful: number;
+  divisive: number;
+  /** At most this many posts a week may touch tools or AI. */
+  ai: number;
+}
+
 export interface Rubric {
   name: string;
   /** Bump on any change to weights, lists or rules, so two scores can be compared. */
@@ -87,4 +101,11 @@ export interface Rubric {
     officialClaims: RegExp[];
   };
   personas: Partial<Record<Identity, PersonaRules>>;
+  /**
+   * Categories this rubric blocks from any approval queue. A post in one is a
+   * `blocked_category` hard fail. Absent means nothing is blocked, as in `default`.
+   */
+  blockedCategories?: BlockedCategory[];
+  /** The intended weekly mix. Absent where the pilot's mix says nothing. */
+  weeklyMix?: WeeklyMix;
 }
