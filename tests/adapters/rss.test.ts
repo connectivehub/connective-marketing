@@ -420,24 +420,28 @@ describe("rss: private feeds (T33: a private address is a password)", () => {
     expect(await adapter.search({ query: "aggregators" })).toEqual([]);
   });
 
-  it("takes a reader's key out of links and leaves out what carries the feed's (T33: never return it)", async () => {
-    const page = rss(
-      item({ title: "Relative", link: "weekly-9" }),
-      item({ title: "Reader key", link: "https://letters.example.test/?p=123&amp;access_token=abc.def#top" }),
-      item({ title: "Echoes the feed", link: PAID_BY_PATH }),
-      item({ title: `Your key is ${PATH_KEY}`, link: "https://letters.example.test/key" }),
-      item({ title: "No link of its own", link: "" }),
-    );
-    const { adapter } = paid(PAID_BY_PATH, { [PAID_BY_PATH]: served(page) });
+  it.each([PAID_BY_PATH, `https://letters.example.test/private/${PATH_KEY}.rss`])(
+    "takes a reader's key out of links and leaves out what carries the key of %s (T33: never return it)",
+    async (url) => {
+      const page = rss(
+        item({ title: "Relative", link: "weekly-9" }),
+        item({ title: "Reader key", link: "https://letters.example.test/?p=123&amp;access_token=abc.def#top" }),
+        item({ title: "Echoes the feed", link: url }),
+        item({ title: "Key in its link", link: `https://letters.example.test/read/${PATH_KEY}` }),
+        item({ title: `Your key is ${PATH_KEY}`, link: "https://letters.example.test/key" }),
+        item({ title: "No link of its own", link: "" }),
+      );
+      const { adapter } = paid(url, { [url]: served(page) });
 
-    const found = await adapter.search({ query: "" });
+      const found = await adapter.search({ query: "" });
 
-    expect(found.map((one) => [one.title, one.url]).sort()).toEqual([
-      ["Reader key", "https://letters.example.test/?p=123"],
-      ["Relative", "https://letters.example.test/weekly-9"],
-    ]);
-    expect(logged).toEqual(['rss: feed "Paid letters" had 2 items left out for carrying its key']);
-  });
+      expect(found.map((one) => [one.title, one.url]).sort()).toEqual([
+        ["Reader key", "https://letters.example.test/?p=123"],
+        ["Relative", "https://letters.example.test/weekly-9"],
+      ]);
+      expect(logged).toEqual(['rss: feed "Paid letters" had 3 items left out for carrying its key']);
+    },
+  );
 
   const leaky = (url: string) =>
     atom(

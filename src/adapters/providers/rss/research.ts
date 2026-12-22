@@ -313,7 +313,8 @@ function keysIn(address: URL): string[] {
   const values = [...address.searchParams]
     .filter(([name, value]) => SIGN_IN_PARAMETER.test(name) || looksLikeKey(value))
     .map(([, value]) => encodeURIComponent(value));
-  return [...values, ...address.pathname.split("/").filter(looksLikeKey)].filter(Boolean);
+  // Dots part a path too, so a key written as a file name, KEY.rss, is still found on its own.
+  return [...values, ...address.pathname.split(/[/.]/).filter(looksLikeKey)].filter(Boolean);
 }
 
 const NAMED_ENTITIES = new Map([
