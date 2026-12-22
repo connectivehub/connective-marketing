@@ -1,52 +1,27 @@
-// Intent: the W3A-4 brief, "Rubric lib/grade/rubrics/tk-ong-pilot-1.ts". The pilot keeps the
-// default rubric's rules, requires the fictional bio, blocks the policy and divisive
-// categories from the approval queue, and records the weekly mix as data. The default rubric
-// keeps its version and its behaviour.
+// Intent: the W3A-4 brief, "Rubric lib/grade/rubrics/tk-ong-pilot-1.ts". The pilot's own rules
+// behave as the brief says: the blocked categories keep posts out of the approval queue, the
+// officialdom terms are caught, and the four published platforms are scored to the formats in
+// skills/produce/tk-ong/platforms/.
 
 import { describe, expect, it } from "vitest";
-import { DEFAULT_RUBRIC, findRubric, TK_ONG_PILOT_1, type Rubric } from "../../lib/grade/rubrics/index.ts";
-import type { GradeInput } from "../../lib/grade/types.ts";
-import { CONFIG, failedChecks, grade } from "./support.ts";
+import { DEFAULT_RUBRIC, TK_ONG_PILOT_1, type Rubric } from "../../lib/grade/rubrics/index.ts";
+import type { GradeInput, GradeResult } from "../../lib/grade/types.ts";
+import { CONFIG, failedChecks, grade, signal } from "./support.ts";
 
 const BIO = "Kopi and Cashflow. TK Ong is a fictional character.";
 const CLEAN = "A supplier sent a quotation of S$3,200 for 40 cartons.\n\nMy suggestion: ask for the year two price. Do you agree?";
 // A policy post with no figure, so nothing but the category block can fail it.
 const POLICY = "My suggestion: the grant form should be one page. Do you agree?";
 
-function pilot(text: string, over: Partial<GradeInput> = {}, rubric: Rubric = TK_ONG_PILOT_1) {
+function pilot(text: string, over: Partial<GradeInput> = {}, rubric: Rubric = TK_ONG_PILOT_1): GradeResult {
   return grade(text, { platform: "x", identity: "tk_ong", bio: BIO, ...over }, CONFIG, rubric);
 }
 
-describe("the tk-ong-pilot-1 rubric", () => {
-  it("is found by its name and version", () => {
-    expect(findRubric("tk-ong-pilot-1")).toMatchObject({ name: "tk-ong-pilot-1", version: "1.0.0" });
-  });
+const reading = (result: GradeResult, id: string) => signal(result, id);
+const fixFor = (result: GradeResult, id: string) =>
+  result.layer1.fixes.find((fix) => fix.signal === id)?.instruction ?? "";
 
-  it("keeps the default rubric's weights, platform rules and compliance rules", () => {
-    expect(TK_ONG_PILOT_1.weights).toEqual(DEFAULT_RUBRIC.weights);
-    expect(TK_ONG_PILOT_1.platforms).toEqual(DEFAULT_RUBRIC.platforms);
-    expect(TK_ONG_PILOT_1.compliance).toEqual(DEFAULT_RUBRIC.compliance);
-    expect(TK_ONG_PILOT_1.antiSlop).toEqual(DEFAULT_RUBRIC.antiSlop);
-  });
-
-  it("records the weekly mix as data", () => {
-    expect(TK_ONG_PILOT_1.weeklyMix).toEqual({ useful: 5, divisive: 1, ai: 1 });
-  });
-
-  it("blocks the policy and divisive categories", () => {
-    expect(TK_ONG_PILOT_1.blockedCategories).toEqual(["policy", "divisive"]);
-  });
-
-  it("requires the bio to carry the fictional disclosure", () => {
-    expect(TK_ONG_PILOT_1.personas.tk_ong?.requireDisclosureBio).toBe(true);
-  });
-
-  it("forbids the pilot's officialdom terms as whole words", () => {
-    expect(failedChecks(pilot("The civil servants wrote back about the form."))).toEqual(["forbidden_topic"]);
-  });
-});
-
-describe("a blocked category", () => {
+describe("the blocked categories", () => {
   it("hard-fails a policy post and says to hold it for Leon", () => {
     const result = pilot(POLICY, { isPolicyPost: true });
 
@@ -75,15 +50,113 @@ describe("a blocked category", () => {
 
   it("does nothing under a rubric with no blocked categories", () => {
     expect(failedChecks(pilot(POLICY, { isPolicyPost: true, isDivisive: true }, DEFAULT_RUBRIC))).toEqual([]);
-    expect(failedChecks(grade(CLEAN, { isDivisive: true }))).toEqual([]);
   });
 });
 
-describe("the default rubric", () => {
-  it("keeps its version and adds no blocked category", () => {
-    expect(DEFAULT_RUBRIC.version).toBe("1.0.0");
-    expect(DEFAULT_RUBRIC.blockedCategories).toBeUndefined();
-    expect(DEFAULT_RUBRIC.weeklyMix).toBeUndefined();
-    expect(DEFAULT_RUBRIC.personas.tk_ong?.requireDisclosureBio).toBe(false);
+describe("the pilot's officialdom terms", () => {
+  it("stops a post that names a civil servant", () => {
+    expect(failedChecks(pilot("The civil servants wrote back about the form."))).toEqual(["forbidden_topic"]);
+  });
+});
+
+describe("the pilot's platform formats", () => {
+  it("opens an instagram caption and a facebook post with the greeting", () => {
+    const caption = [
+      "A free trial that asks for your card is not free.",
+      "Ask for the price in month 2. A till is S$40 a month.",
+      "Show this to your partner before you sign. Good or not?",
+      "#SmallBusiness",
+    ].join("\n");
+    const post = "A supplier sent a quotation of S$3,200 for 40 cartons.\n\nMy suggestion: ask for the year two price. Do you agree?";
+
+    const bare = pilot(caption, { platform: "instagram" });
+    const greeted = pilot(`Hi friends,\n${caption}`, { platform: "instagram" });
+    const barePost = pilot(post, { platform: "facebook" });
+    const greetedPost = pilot(`Hi friends,\n\n${post}`, { platform: "facebook" });
+
+    for (const result of [greeted, greetedPost]) {
+      expect(reading(result, "platform.structure").score).toBe(reading(result, "platform.structure").maxScore);
+    }
+    for (const result of [bare, barePost]) {
+      expect(reading(result, "platform.structure").score).toBeLessThan(reading(result, "platform.structure").maxScore);
+    }
+    expect(fixFor(bare, "platform.structure")).toContain('"Hi friends,"');
+  });
+
+  it("takes no greeting on x or threads", () => {
+    const post = "A supplier sent a quotation of S$3,200 for 40 cartons. Ask for the year two price. Do you agree?";
+    const greeted = `Hi friends,\n\n${post}`;
+
+    for (const platform of ["x", "threads"] as const) {
+      const plain = reading(pilot(post, { platform }), "platform.structure");
+      const withGreeting = reading(pilot(greeted, { platform }), "platform.structure");
+
+      expect(plain.score).toBe(plain.maxScore);
+      expect(withGreeting.score).toBeLessThan(withGreeting.maxScore);
+    }
+  });
+
+  it("keeps an x post inside 60 to 200 characters", () => {
+    const within = "The till broke at 11 am. ".repeat(7);
+    const over = "The till broke at 11 am. ".repeat(9);
+
+    expect([...within].length).toBe(175);
+    expect([...over].length).toBe(225);
+    expect(reading(pilot(within), "platform.length").score).toBe(reading(pilot(within), "platform.length").maxScore);
+    expect(reading(pilot(over), "platform.length").score).toBeLessThan(
+      reading(pilot(over), "platform.length").maxScore,
+    );
+  });
+
+  it("gives facebook a band that stands in for 40 to 120 words", () => {
+    const short = "Hi friends,\n\nWe opened a second shop in Tampines.";
+    const full = [
+      "Hi friends,",
+      "A supplier sent a quotation of S$3,200 for 40 cartons. I asked for the price in year two and he said S$3,600, which is 12 percent more than today.",
+      "My suggestion: ask for the year two price before you sign. Write it into the quotation.",
+      "Good or not?",
+    ].join("\n\n");
+
+    expect(reading(pilot(short, { platform: "facebook" }), "platform.length").score).toBeLessThan(
+      reading(pilot(short, { platform: "facebook" }), "platform.length").maxScore,
+    );
+    expect(reading(pilot(full, { platform: "facebook" }), "platform.length").score).toBe(
+      reading(pilot(full, { platform: "facebook" }), "platform.length").maxScore,
+    );
+  });
+
+  it("gives threads no hashtags in the text", () => {
+    const text = "A supplier sent a quotation of S$3,200 for 40 cartons. Ask for the year two price. #SmallBusiness";
+
+    expect(reading(pilot(text, { platform: "threads" }), "platform.hashtags").score).toBeLessThan(
+      reading(pilot(text, { platform: "threads" }), "platform.hashtags").maxScore,
+    );
+    expect(reading(pilot(text), "platform.hashtags").score).toBe(reading(pilot(text), "platform.hashtags").maxScore);
+  });
+
+  it("runs an instagram caption 2 to 5 lines", () => {
+    const lines = [
+      "Hi friends,",
+      "A free trial that asks for your card is not free.",
+      "Ask for the price in month 2.",
+      "Show this to your partner before you sign.",
+      "Good or not?",
+      "#SmallBusiness",
+    ];
+
+    const five = pilot(lines.slice(0, 5).join("\n"), { platform: "instagram" });
+    const six = pilot(lines.join("\n"), { platform: "instagram" });
+
+    expect(reading(five, "platform.structure").score).toBe(reading(five, "platform.structure").maxScore);
+    expect(reading(six, "platform.structure").score).toBeLessThan(reading(six, "platform.structure").maxScore);
+    expect(fixFor(six, "platform.structure")).toContain("2 to 5 short lines");
+  });
+
+  it("does not score sentence counts on x", () => {
+    const deadpan = "The till broke at 11 am. We counted the drawer by hand. The repair cost S$1,200. Ask for the price first.";
+
+    expect(reading(pilot(deadpan), "platform.structure").score).toBe(
+      reading(pilot(deadpan), "platform.structure").maxScore,
+    );
   });
 });

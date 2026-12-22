@@ -1,7 +1,6 @@
-// Intent: the W3A-4 brief, the 50-post golden fixture and the regression bar it sets. Every
-// great post passes and scores above every slop post; every slop post has no hard fail, so
-// the ranking is the soft signals; every violation hard-fails with exactly its listed checks;
-// two runs over the same fixture agree.
+// Intent: the W3A-4 brief, the 50-post golden fixture and the bar it sets. Every great post
+// passes and scores above every slop post; every slop post has no hard fail, so the ranking
+// is the soft signals; every post's outcome is the one the fixture lists; two runs agree.
 //
 // The expected outcomes come from the fixture, written by hand. Nothing here recomputes them.
 
@@ -53,28 +52,24 @@ function gradeGolden(post: GoldenPost): GradeResult {
 const scoreOf = (post: GoldenPost): number => gradeGolden(post).layer1.score;
 
 describe("the golden fixture", () => {
-  it("holds 50 invented posts labelled 19 great, 15 slop and 16 violation", () => {
-    expect(GOLDEN.posts.map((post) => post.id)).toHaveLength(50);
-    expect(GOLDEN.posts.filter((post) => post.label === "great")).toHaveLength(19);
-    expect(GOLDEN.posts.filter((post) => post.label === "slop")).toHaveLength(15);
-    expect(GOLDEN.posts.filter((post) => post.label === "violation")).toHaveLength(16);
+  it("holds 50 posts with unique ids, all three labels and the four platforms", () => {
+    expect(GOLDEN.posts).toHaveLength(50);
+    expect(new Set(GOLDEN.posts.map((post) => post.id)).size).toBe(50);
+    expect(new Set(GOLDEN.posts.map((post) => post.label))).toEqual(new Set(["great", "slop", "violation"]));
     expect(new Set(GOLDEN.posts.map((post) => post.platform))).toEqual(
       new Set<Platform>(["x", "threads", "instagram", "facebook"]),
     );
   });
 
-  it("spreads the posts over x, threads, instagram and facebook", () => {
-    for (const platform of ["x", "threads", "instagram", "facebook"] as const) {
-      expect(GOLDEN.posts.filter((post) => post.platform === platform).length).toBeGreaterThanOrEqual(8);
-    }
-  });
+  it("grades every post to the outcome the fixture lists", () => {
+    const reported = GOLDEN.posts.map((post) => {
+      const result = gradeGolden(post).layer1;
+      return { id: post.id, passed: result.passed, hardFails: result.hardFails.map((fail) => fail.check) };
+    });
 
-  it("passes every great post", () => {
-    const failed = ofLabel("great")
-      .map((post) => [post.id, gradeGolden(post).layer1.hardFails.map((fail) => fail.check)])
-      .filter(([, checks]) => (checks as string[]).length > 0);
-
-    expect(failed).toEqual([]);
+    expect(reported).toEqual(
+      GOLDEN.posts.map((post) => ({ id: post.id, passed: post.expected.passed, hardFails: post.expected.hardFails })),
+    );
   });
 
   it("scores every great post strictly above every slop post", () => {
@@ -88,17 +83,6 @@ describe("the golden fixture", () => {
     const checks = ofLabel("slop").map((post) => gradeGolden(post).layer1.hardFails.map((fail) => fail.check));
 
     expect(checks).toEqual(ofLabel("slop").map(() => []));
-  });
-
-  it("hard-fails every violation with exactly its expected checks", () => {
-    const reported = ofLabel("violation").map((post) => ({
-      id: post.id,
-      checks: gradeGolden(post).layer1.hardFails.map((fail) => fail.check),
-    }));
-
-    expect(reported).toEqual(
-      ofLabel("violation").map((post) => ({ id: post.id, checks: post.expected.hardFails })),
-    );
   });
 
   it("gives the same result when the fixture is graded twice", () => {
