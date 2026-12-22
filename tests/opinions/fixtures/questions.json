@@ -1,0 +1,242 @@
+[
+  {
+    "id": "q-01-1",
+    "position": "pos-01",
+    "words": "Is this software worth the monthly bill?"
+  },
+  {
+    "id": "q-01-2",
+    "position": "pos-01",
+    "words": "Should I keep paying for tools that save no time?"
+  },
+  {
+    "id": "q-02-1",
+    "position": "pos-02",
+    "words": "Which subscriptions should I cancel this month?"
+  },
+  {
+    "id": "q-02-2",
+    "position": "pos-02",
+    "words": "How do I deal with tools nobody opens any more?"
+  },
+  {
+    "id": "q-03-1",
+    "position": "pos-03",
+    "words": "What should I look for when hiring someone?"
+  },
+  {
+    "id": "q-03-2",
+    "position": "pos-03",
+    "words": "Is experience or attitude more important in a hire?"
+  },
+  {
+    "id": "q-04-1",
+    "position": "pos-04",
+    "words": "Should I grow the team or use freelancers?"
+  },
+  {
+    "id": "q-04-2",
+    "position": "pos-04",
+    "words": "How big should the core team be?"
+  },
+  {
+    "id": "q-05-1",
+    "position": "pos-05",
+    "words": "How should I charge for our work?"
+  },
+  {
+    "id": "q-05-2",
+    "position": "pos-05",
+    "words": "Should I bill hours or the outcome?"
+  },
+  {
+    "id": "q-06-1",
+    "position": "pos-06",
+    "words": "Should I turn down customers who haggle?"
+  },
+  {
+    "id": "q-06-2",
+    "position": "pos-06",
+    "words": "When is a customer not worth taking?"
+  },
+  {
+    "id": "q-07-1",
+    "position": "pos-07",
+    "words": "Where should we talk to customers?"
+  },
+  {
+    "id": "q-07-2",
+    "position": "pos-07",
+    "words": "Should we build an app or just use chat?"
+  },
+  {
+    "id": "q-08-1",
+    "position": "pos-08",
+    "words": "Can AI write this for clients?"
+  },
+  {
+    "id": "q-08-2",
+    "position": "pos-08",
+    "words": "Where is it safe to let a machine do the work?"
+  },
+  {
+    "id": "q-09-1",
+    "position": "pos-09",
+    "words": "When should I send the invoice?"
+  },
+  {
+    "id": "q-09-2",
+    "position": "pos-09",
+    "words": "Why is our money always late?"
+  },
+  {
+    "id": "q-10-1",
+    "position": "pos-10",
+    "words": "Do we need this meeting?"
+  },
+  {
+    "id": "q-10-2",
+    "position": "pos-10",
+    "words": "How do I make meetings shorter?"
+  },
+  {
+    "id": "q-11-1",
+    "position": "pos-11",
+    "words": "Should we write this down or just talk about it?"
+  },
+  {
+    "id": "q-11-2",
+    "position": "pos-11",
+    "words": "Where do we keep what we decided?"
+  },
+  {
+    "id": "q-12-1",
+    "position": "pos-12",
+    "words": "Is it worth automating this task yet?"
+  },
+  {
+    "id": "q-12-2",
+    "position": "pos-12",
+    "words": "When should I build a script for this?"
+  },
+  {
+    "id": "q-13-1",
+    "position": "pos-13",
+    "words": "Can we put client data in this online tool?"
+  },
+  {
+    "id": "q-13-2",
+    "position": "pos-13",
+    "words": "Is it all right to use cloud apps for customer lists?"
+  },
+  {
+    "id": "q-14-1",
+    "position": "pos-14",
+    "words": "What should the owner dashboard show?"
+  },
+  {
+    "id": "q-14-2",
+    "position": "pos-14",
+    "words": "How many numbers belong on the screen?"
+  },
+  {
+    "id": "q-15-1",
+    "position": "pos-15",
+    "words": "Should we launch before it is polished?"
+  },
+  {
+    "id": "q-15-2",
+    "position": "pos-15",
+    "words": "Is this ready to show a customer?"
+  },
+  {
+    "id": "q-16-1",
+    "position": "pos-16",
+    "words": "Which complaints do we act on?"
+  },
+  {
+    "id": "q-16-2",
+    "position": "pos-16",
+    "words": "Should we fix everything customers mention?"
+  },
+  {
+    "id": "q-17-1",
+    "position": "pos-17",
+    "words": "Do we need a second supplier?"
+  },
+  {
+    "id": "q-17-2",
+    "position": "pos-17",
+    "words": "What happens if our only supplier stops?"
+  },
+  {
+    "id": "q-18-1",
+    "position": "pos-18",
+    "words": "Where should the marketing budget go?"
+  },
+  {
+    "id": "q-18-2",
+    "position": "pos-18",
+    "words": "Should we spend on new or existing customers?"
+  },
+  {
+    "id": "q-19-1",
+    "position": "pos-19",
+    "words": "Should we pay for staff courses?"
+  },
+  {
+    "id": "q-19-2",
+    "position": "pos-19",
+    "words": "How should the training budget be spent?"
+  },
+  {
+    "id": "q-20-1",
+    "position": "pos-20",
+    "words": "How often should the team be in the office?"
+  },
+  {
+    "id": "q-20-2",
+    "position": "pos-20",
+    "words": "Is fully remote fine for us?"
+  },
+  {
+    "id": "q-21-1",
+    "position": "pos-21",
+    "words": "Should I do the bookkeeping myself?"
+  },
+  {
+    "id": "q-21-2",
+    "position": "pos-21",
+    "words": "Who should handle tax and payroll?"
+  },
+  {
+    "id": "q-22-1",
+    "position": "pos-22",
+    "words": "Do we need a contract for this small job?"
+  },
+  {
+    "id": "q-22-2",
+    "position": "pos-22",
+    "words": "Can we start before the scope is written?"
+  },
+  {
+    "id": "q-23-1",
+    "position": "pos-23",
+    "words": "Should I hire before we win more customers?"
+  },
+  {
+    "id": "q-23-2",
+    "position": "pos-23",
+    "words": "What comes first, revenue or headcount?"
+  },
+  {
+    "id": "q-24-1",
+    "position": "pos-24",
+    "words": "When should we ask for a testimonial?"
+  },
+  {
+    "id": "q-24-2",
+    "position": "pos-24",
+    "words": "How do I get more reviews from customers?"
+  }
+]

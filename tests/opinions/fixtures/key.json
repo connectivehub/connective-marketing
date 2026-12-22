@@ -1,0 +1,371 @@
+{
+  "version": 1,
+  "positions": [
+    {
+      "id": "pos-01",
+      "pillar": "market",
+      "topic": "software cost",
+      "view": "Software earns its place only when it gives measurable hours back.",
+      "takes": [
+        "take-s001",
+        "take-s002",
+        "take-s003",
+        "take-s004",
+        "take-s005"
+      ]
+    },
+    {
+      "id": "pos-02",
+      "pillar": "upkeep",
+      "topic": "unused software",
+      "view": "Anything the team has not opened in a month gets cancelled.",
+      "takes": [
+        "take-s006",
+        "take-s007",
+        "take-s008",
+        "take-s009"
+      ]
+    },
+    {
+      "id": "pos-03",
+      "pillar": "organisation",
+      "topic": "hiring",
+      "view": "Hire for attitude; the skill can be taught.",
+      "takes": [
+        "take-s010",
+        "take-s011",
+        "take-s012",
+        "take-s013",
+        "take-s014",
+        "take-s015"
+      ]
+    },
+    {
+      "id": "pos-04",
+      "pillar": "organisation",
+      "topic": "team size",
+      "view": "Keep the team small and rent specialists when the job appears.",
+      "takes": [
+        "take-s016",
+        "take-s017",
+        "take-s018"
+      ]
+    },
+    {
+      "id": "pos-05",
+      "pillar": "market",
+      "topic": "pricing",
+      "view": "Price on the result delivered, not the hours logged.",
+      "takes": [
+        "take-s019",
+        "take-s020",
+        "take-s021",
+        "take-s022",
+        "take-s023"
+      ]
+    },
+    {
+      "id": "pos-06",
+      "pillar": "market",
+      "topic": "choosing customers",
+      "view": "Walk away from customers who fight over the fee.",
+      "takes": [
+        "take-s024",
+        "take-s025",
+        "take-s026",
+        "take-s027"
+      ]
+    },
+    {
+      "id": "pos-07",
+      "pillar": "shop",
+      "topic": "where customers talk",
+      "view": "Meet customers in the chat app they already use.",
+      "takes": [
+        "take-s028",
+        "take-s029",
+        "take-s030",
+        "take-s031",
+        "take-s032"
+      ]
+    },
+    {
+      "id": "pos-08",
+      "pillar": "market",
+      "topic": "using AI",
+      "view": "Let the machine draft only where a person can check it cheaply.",
+      "takes": [
+        "take-s033",
+        "take-s034",
+        "take-s035",
+        "take-s036",
+        "take-s037",
+        "take-s038"
+      ]
+    },
+    {
+      "id": "pos-09",
+      "pillar": "upkeep",
+      "topic": "getting paid",
+      "view": "Invoice the day the work ships.",
+      "takes": [
+        "take-s039",
+        "take-s040",
+        "take-s041"
+      ]
+    },
+    {
+      "id": "pos-10",
+      "pillar": "organisation",
+      "topic": "meetings",
+      "view": "No meeting without a written agenda and one owner.",
+      "takes": [
+        "take-s042",
+        "take-s043",
+        "take-s044",
+        "take-s045"
+      ]
+    },
+    {
+      "id": "pos-11",
+      "pillar": "organisation",
+      "topic": "written records",
+      "view": "Write it once and link it forever.",
+      "takes": [
+        "take-s046",
+        "take-s047",
+        "take-s048",
+        "take-s049",
+        "take-s050"
+      ]
+    },
+    {
+      "id": "pos-12",
+      "pillar": "shop",
+      "topic": "automation timing",
+      "view": "Automate only after doing it by hand three times.",
+      "takes": [
+        "take-s051",
+        "take-s052",
+        "take-s053",
+        "take-s054",
+        "take-s055",
+        "take-s056",
+        "take-s057"
+      ]
+    },
+    {
+      "id": "pos-13",
+      "pillar": "shop",
+      "topic": "client data",
+      "view": "Client data stays in our own store or nowhere.",
+      "takes": [
+        "take-s058",
+        "take-s059",
+        "take-s060",
+        "take-s061"
+      ]
+    },
+    {
+      "id": "pos-14",
+      "pillar": "shop",
+      "topic": "dashboards",
+      "view": "One screen, three numbers, refreshed daily.",
+      "takes": [
+        "take-s062",
+        "take-s063",
+        "take-s064",
+        "take-s065",
+        "take-s066"
+      ]
+    },
+    {
+      "id": "pos-15",
+      "pillar": "market",
+      "topic": "shipping speed",
+      "view": "Get a rough version in front of a customer this week.",
+      "takes": [
+        "take-s067",
+        "take-s068",
+        "take-s069"
+      ]
+    },
+    {
+      "id": "pos-16",
+      "pillar": "shop",
+      "topic": "quality bar",
+      "view": "Fix what customers complain about twice and ignore the rest.",
+      "takes": [
+        "take-s070",
+        "take-s071",
+        "take-s072",
+        "take-s073",
+        "take-s074",
+        "take-s075"
+      ]
+    },
+    {
+      "id": "pos-17",
+      "pillar": "upkeep",
+      "topic": "suppliers",
+      "view": "Keep a second supplier for anything we cannot wait on.",
+      "takes": [
+        "take-s076",
+        "take-s077",
+        "take-s078",
+        "take-s079",
+        "take-s080"
+      ]
+    },
+    {
+      "id": "pos-18",
+      "pillar": "market",
+      "topic": "marketing money",
+      "view": "Spend on keeping customers before buying new ones.",
+      "takes": [
+        "take-s081",
+        "take-s082",
+        "take-s083",
+        "take-s084"
+      ]
+    },
+    {
+      "id": "pos-19",
+      "pillar": "organisation",
+      "topic": "training budget",
+      "view": "Pay for the course the team member chooses.",
+      "takes": [
+        "take-s085",
+        "take-s086",
+        "take-s087",
+        "take-s088",
+        "take-s089"
+      ]
+    },
+    {
+      "id": "pos-20",
+      "pillar": "organisation",
+      "topic": "remote work",
+      "view": "Work from anywhere, meet in person once a month.",
+      "takes": [
+        "take-s090",
+        "take-s091",
+        "take-s092",
+        "take-s093"
+      ]
+    },
+    {
+      "id": "pos-21",
+      "pillar": "upkeep",
+      "topic": "accounting",
+      "view": "Pay a professional for the books.",
+      "takes": [
+        "take-s094",
+        "take-s095",
+        "take-s096",
+        "take-s097"
+      ]
+    },
+    {
+      "id": "pos-22",
+      "pillar": "market",
+      "topic": "contracts",
+      "view": "Nothing starts before the scope is written down.",
+      "takes": [
+        "take-s098",
+        "take-s099",
+        "take-s100",
+        "take-s101"
+      ]
+    },
+    {
+      "id": "pos-23",
+      "pillar": "market",
+      "topic": "growth order",
+      "view": "Add customers before adding people.",
+      "takes": [
+        "take-s102",
+        "take-s103",
+        "take-s104",
+        "take-s105"
+      ]
+    },
+    {
+      "id": "pos-24",
+      "pillar": "shop",
+      "topic": "asking for reviews",
+      "view": "Ask for the review the day the work lands.",
+      "takes": [
+        "take-s106",
+        "take-s107",
+        "take-s108",
+        "take-s109",
+        "take-s110"
+      ]
+    }
+  ],
+  "unassigned": [
+    "take-s111",
+    "take-s112",
+    "take-s113",
+    "take-s114",
+    "take-s115",
+    "take-s116",
+    "take-s117",
+    "take-s118",
+    "take-s119",
+    "take-s120"
+  ],
+  "contradictingPairs": [
+    {
+      "position": "pos-01",
+      "earlier": "take-s003",
+      "later": "take-s001"
+    },
+    {
+      "position": "pos-05",
+      "earlier": "take-s021",
+      "later": "take-s019"
+    },
+    {
+      "position": "pos-06",
+      "earlier": "take-s026",
+      "later": "take-s025"
+    },
+    {
+      "position": "pos-08",
+      "earlier": "take-s036",
+      "later": "take-s033"
+    },
+    {
+      "position": "pos-11",
+      "earlier": "take-s047",
+      "later": "take-s046"
+    },
+    {
+      "position": "pos-13",
+      "earlier": "take-s059",
+      "later": "take-s058"
+    },
+    {
+      "position": "pos-16",
+      "earlier": "take-s072",
+      "later": "take-s070"
+    },
+    {
+      "position": "pos-17",
+      "earlier": "take-s077",
+      "later": "take-s076"
+    },
+    {
+      "position": "pos-19",
+      "earlier": "take-s086",
+      "later": "take-s085"
+    },
+    {
+      "position": "pos-22",
+      "earlier": "take-s099",
+      "later": "take-s098"
+    }
+  ]
+}
