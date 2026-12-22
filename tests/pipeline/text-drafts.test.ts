@@ -3,13 +3,15 @@
 // fake or stubbed Telegram adapter; nothing marked approved), tickets T06 (words as Leon
 // said them), T19 (repeats) and SPEC.md "Error handling" (a rerun never duplicates). The
 // same brief, W3A-4: TK Ong's policy and divisive posts stay blocked from the approval queue,
-// and ticket T26 (only calls Leon marks are read, and no real source without a blocklist).
-// Every call, post and name here is invented.
+// ticket T26 (only calls Leon marks are read, and no real source without a blocklist), and
+// docs/GRADE-CONTENT.md, the TK Ong pilot rubric: held drafts are queued once Leon approves their
+// category. Every call, post and name here is invented.
 
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { decideDraft } from "../../lib/approvals/decide";
 import { handleTelegramUpdate } from "../../lib/approvals/telegram-webhook";
 import { batchPrompts, type Graded } from "../../lib/pipeline/approval-prompts";
+import { TK_ONG_PILOT_1, type BlockedCategory } from "../../lib/grade/rubrics";
 import { mineTakes } from "../../lib/pipeline/mine";
 import { runTextPipeline, type TextPipelineOptions } from "../../lib/pipeline/text-drafts";
 import type { Draft, HistoryPost } from "../../lib/schemas/types";
@@ -372,6 +374,115 @@ describe("TK Ong's policy and divisive posts stay out of the approval queue (W3A
     expect(report.failed.map(({ hardFails }) => hardFails.map((fail) => fail.check))).toEqual(
       Array(4).fill(["tk_ong_bio"]),
     );
+  });
+
+  describe("until Leon approves their category", () => {
+    const FORM = "Make the grant form one page.";
+    const EXPAND = "A boss who cannot read the accounts should not expand.";
+    const HELD_CALL: FakeNote = { ...CALL, transcript: `Leon: ${FORM}\nLeon: ${EXPAND}` };
+    // Four drafts of the policy take, then four of the divisive one.
+    const heldReplies = (policyDraft = PLAIN) => [
+      takesReply(proposal(FORM, ["tk_ong"], ["policy"]), proposal(EXPAND, ["tk_ong"], ["divisive"])),
+      ...Array.from({ length: 4 }, () => post(policyDraft)),
+      ...Array.from({ length: 4 }, () => post(PLAIN)),
+    ];
+
+    // Leon approves a category by taking it out of the pilot rubric, so the test does the same.
+    const blocked = TK_ONG_PILOT_1.blockedCategories!;
+    const approve = (category: BlockedCategory) => {
+      TK_ONG_PILOT_1.blockedCategories = blocked.filter((name) => name !== category);
+    };
+    afterEach(() => {
+      TK_ONG_PILOT_1.blockedCategories = blocked;
+    });
+
+    it("queues that category's drafts once, unrewritten, from a call the run no longer reads", async () => {
+      const { store, llm, approval, options } = loop(heldReplies(), [HELD_CALL]);
+      await runTextPipeline(options);
+      const divisive = structuredClone(store.drafts.slice(4));
+      const modelCalls = llm.calls.length;
+
+      approve("policy");
+      const report = await runTextPipeline({ ...options, since: "2026-12-21T00:00:00.000Z" });
+      const again = await runTextPipeline(options);
+
+      const released = store.drafts.slice(0, 4);
+      expect(released.map(where)).toEqual([
+        "tk_ong instagram draft",
+        "tk_ong threads draft",
+        "tk_ong facebook draft",
+        "tk_ong x draft",
+      ]);
+      for (const draft of released) expect(draft).not.toHaveProperty("error");
+      expect(store.drafts.slice(4)).toEqual(divisive);
+      expect(report.queued.map(({ draft }) => draft)).toEqual(released);
+      expect(sentPrompts(approval).map((prompt) => prompt.options.map((option) => option.id))).toEqual([
+        released.map((draft) => draft.id),
+      ]);
+      expect(llm.calls).toHaveLength(modelCalls);
+      expect(again.queued).toEqual([]);
+    });
+
+    it("holds a draft that still fails another check, says why, and queues it once it passes", async () => {
+      const { store, options } = loop(heldReplies(), [HELD_CALL]);
+      await runTextPipeline(options);
+      const before = structuredClone(store.drafts);
+      const policyIds = before.slice(0, 4).map(({ id }) => id);
+      approve("policy");
+
+      const withoutBio = await runTextPipeline({ ...options, tkOngBio: undefined });
+
+      expect(store.drafts).toEqual(before);
+      expect(withoutBio.skipped).toEqual(
+        policyIds.map((ref) => ({ ref, reason: expect.stringMatching(/^Still held\. tk_ong_bio: /) })),
+      );
+
+      const withBio = await runTextPipeline(options);
+
+      expect(withBio.queued.map(({ draft }) => draft.id)).toEqual(policyIds);
+    });
+
+    const PAST: HistoryPost = {
+      id: "history-2",
+      identity: "leon",
+      platform: "linkedin",
+      posted_at: "2026-12-19T02:00:00.000Z",
+      url: "https://example.com/posts/grant-form",
+      text: FORM,
+      summary: FORM,
+      topic: "late payment",
+      source: "published",
+    };
+
+    it.each<[string, (store: RecordStore) => void]>([
+      ["Leon has since killed", (store) => void (store.takes[0]!.status = "killed")],
+      ["now repeats a past post", (store) => void store.history.push(PAST)],
+    ])("still holds the drafts of a take that %s", async (_, change) => {
+      const { store, options } = loop(heldReplies(), [HELD_CALL]);
+      await runTextPipeline(options);
+      change(store);
+      approve("policy");
+
+      const report = await runTextPipeline(options);
+
+      expect(report.queued).toEqual([]);
+      expect(store.drafts.map((draft) => draft.status)).toEqual(Array(8).fill("failed"));
+    });
+
+    it("never queues a draft whose words were withheld for naming a client", async () => {
+      const { store, options } = loop(heldReplies("Hi friends,\nZephyr Holdings paid late.\nGood or not?"), [
+        HELD_CALL,
+      ]);
+      await runTextPipeline(options);
+      approve("policy");
+
+      const report = await runTextPipeline(options);
+
+      expect(report.queued).toEqual([]);
+      expect(store.drafts.slice(0, 4).map((draft) => [draft.status, draft.body])).toEqual(
+        Array(4).fill(["failed", "[withheld]"]),
+      );
+    });
   });
 });
 

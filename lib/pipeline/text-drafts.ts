@@ -3,6 +3,7 @@
 //
 // Running it again over the same calls adds nothing twice: a call with takes is not mined
 // again, and a draft that exists is not written again. A call that failed part way is finished.
+// A draft held for a category is graded again, and queued once it passes.
 
 import { readFileSync } from "node:fs";
 import path from "node:path";
@@ -20,7 +21,7 @@ import type { Draft, Identity, Platform, TakeBankEntry } from "../schemas/types.
 import { createSkillLoader, type SkillLoader } from "../skills/loader.ts";
 import { captureSources, listCalls } from "../sources/capture.ts";
 import { onlyUsable } from "../sources/only-usable.ts";
-import { withClientNamesWithheld } from "../status/withheld.ts";
+import { WITHHELD, withClientNamesWithheld } from "../status/withheld.ts";
 import { getStore, type RecordStore } from "../store/index.ts";
 import { batchPrompts, type Graded } from "./approval-prompts.ts";
 import { TEXT_PLATFORMS, writeDraft } from "./draft.ts";
@@ -51,7 +52,7 @@ export interface Note {
 export interface TextPipelineReport {
   /** Takes mined in this run. */
   takes: TakeBankEntry[];
-  /** New drafts waiting for Leon. */
+  /** Drafts that started waiting for Leon in this run: new ones, and held ones now released. */
   queued: Graded[];
   /** New drafts the grader hard failed, saved as "failed" and never sent. */
   failed: { draft: Draft; hardFails: HardFail[] }[];
@@ -70,6 +71,12 @@ function adapterReason(error: unknown): string {
   if (!(error instanceof AdapterException)) throw error;
   return `${error.error.provider} ${error.error.code}: ${error.message}`;
 }
+
+const failureReason = (hardFails: readonly HardFail[]): string =>
+  hardFails.map(({ check, reason }) => `${check}: ${reason}`).join("; ");
+
+// Leon may have killed or used a take since an earlier run.
+const isOpen = (take: TakeBankEntry): boolean => take.status === "fresh" || take.status === "kept";
 
 export async function runTextPipeline(options: TextPipelineOptions): Promise<TextPipelineReport> {
   const adapters = getAdapters();
@@ -109,6 +116,50 @@ export async function runTextPipeline(options: TextPipelineOptions): Promise<Tex
     }
   }
 
+  function grade(take: TakeBankEntry, identity: Identity, platform: Platform, text: string) {
+    return gradeContent(
+      {
+        text,
+        platform,
+        identity,
+        topic: take.topic,
+        history: store.history,
+        ...(identity === "tk_ong"
+          ? {
+              rubric: TK_ONG_PILOT_1.name,
+              bio: options.tkOngBio,
+              isPolicyPost: take.categories.includes("policy"),
+              isDivisive: take.categories.includes("divisive"),
+            }
+          : {}),
+      },
+      { guardrails },
+    ).layer1;
+  }
+
+  // Taking a category out of the pilot rubric is how it is approved. The record of a draft that
+  // still fails is left alone, because its blocked_category reason is what marks it as held.
+  function releaseHeld(): void {
+    for (const held of store.drafts) {
+      if (held.status !== "failed" || !held.error?.includes("blocked_category: ")) continue;
+      // A draft that named a client kept none of its words, so there is nothing left to grade.
+      if (held.body === WITHHELD) continue;
+      const take = store.takes.find((candidate) => candidate.id === held.take_id);
+      if (take === undefined || !isOpen(take)) continue;
+      const { passed, score, hardFails } = grade(take, held.identity, held.platform, held.body);
+      if (hardFails.some(({ check }) => check === "blocked_category")) continue;
+      const repeat = checkForRepeat({ text: take.words, topic: take.topic }, store.history);
+      if (passed && repeat.pass) {
+        held.status = "draft";
+        delete held.error;
+        report.queued.push({ draft: held, score });
+      } else {
+        const why = repeat.pass ? failureReason(hardFails) : repeat.reason;
+        report.skipped.push({ ref: held.id, reason: `Still held. ${why}` });
+      }
+    }
+  }
+
   async function draft(take: TakeBankEntry, identity: Identity, platform: Platform): Promise<void> {
     const id = `${take.id.replace(/^take-/, "draft-")}-${identity}-${platform}`;
     if (store.drafts.some((existing) => existing.id === id)) return;
@@ -125,24 +176,7 @@ export async function runTextPipeline(options: TextPipelineOptions): Promise<Tex
       return;
     }
 
-    const { layer1 } = gradeContent(
-      {
-        text: body,
-        platform,
-        identity,
-        topic: take.topic,
-        history: store.history,
-        ...(identity === "tk_ong"
-          ? {
-              rubric: TK_ONG_PILOT_1.name,
-              bio: options.tkOngBio,
-              isPolicyPost: take.categories.includes("policy"),
-              isDivisive: take.categories.includes("divisive"),
-            }
-          : {}),
-      },
-      { guardrails },
-    );
+    const layer1 = grade(take, identity, platform, body);
     const record: Draft = {
       id,
       take_id: take.id,
@@ -158,7 +192,7 @@ export async function runTextPipeline(options: TextPipelineOptions): Promise<Tex
     } else {
       record.status = "failed";
       record.body = withClientNamesWithheld(body, blocklist);
-      record.error = layer1.hardFails.map(({ check, reason }) => `${check}: ${reason}`).join("; ");
+      record.error = failureReason(layer1.hardFails);
       report.failed.push({ draft: record, hardFails: layer1.hardFails });
     }
     store.drafts.push(record);
@@ -171,10 +205,12 @@ export async function runTextPipeline(options: TextPipelineOptions): Promise<Tex
     store.sources.push({ ...record, title: withClientNamesWithheld(record.title, blocklist) });
   }
 
+  // Every held draft in the store, however old its call: `since` only bounds the reading.
+  releaseHeld();
+
   for (const doc of onlyUsable(docs)) {
     for (const take of await takesFrom(doc)) {
-      // Leon may have killed or used it since an earlier run.
-      if (take.status !== "fresh" && take.status !== "kept") continue;
+      if (!isOpen(take)) continue;
       const repeat = checkForRepeat({ text: take.words, topic: take.topic }, store.history);
       if (!repeat.pass) {
         report.skipped.push({ ref: take.id, reason: repeat.reason });
