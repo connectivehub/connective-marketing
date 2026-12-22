@@ -54,8 +54,8 @@ const UNBUILT: { envVar: string; provider: string; call: (adapters: Adapters) =>
   { envVar: "LLM_PROVIDER", provider: "openrouter", call: (a) => a.llm.complete({ tier: "cheap", prompt: "hi" }) },
   {
     envVar: "IMAGE_PROVIDER",
-    provider: "unsplash",
-    call: (a) => a.image.render({ kind: "stock", query: "sky", width: 10, height: 10 }),
+    provider: "fal",
+    call: (a) => a.image.render({ kind: "generated", prompt: "a shape", width: 10, height: 10 }),
   },
   {
     envVar: "VOICE_PROVIDER",

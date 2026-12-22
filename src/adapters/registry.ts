@@ -14,6 +14,8 @@ import { FakeApprovalAdapter } from "./providers/fake/approval";
 import { TelegramApprovalAdapter } from "./providers/telegram/approval";
 import { FakeAssetStoreAdapter } from "./providers/fake/asset-store";
 import { FakeImageAdapter } from "./providers/fake/image";
+import { UnsplashImageAdapter } from "./providers/unsplash/image";
+import { PexelsImageAdapter } from "./providers/pexels/image";
 import { FakeLlmAdapter } from "./providers/fake/llm";
 import { AnthropicLlmAdapter } from "./providers/anthropic/llm";
 import { GroqLlmAdapter } from "./providers/groq/llm";
@@ -68,7 +70,7 @@ const ACCEPTED = {
   SOURCE_PROVIDER: ["granola", "notion_notes"],
   RESEARCH_PROVIDER: ["perplexity_search", "rss", "exa", "apify"],
   LLM_PROVIDER: ["routed", "anthropic", "groq", "openrouter"],
-  IMAGE_PROVIDER: ["html_chromium", "unsplash", "fal"],
+  IMAGE_PROVIDER: ["html_chromium", "unsplash", "pexels", "fal"],
   VOICE_PROVIDER: ["elevenlabs", "fish", "cartesia"],
   STT_PROVIDER: ["elevenlabs", "fish"],
   VIDEO_PROVIDER: ["heygen", "remotion", "fal"],
@@ -129,6 +131,12 @@ function draftingFrom(llm: LlmAdapter, env: Env): LlmAdapter {
   });
 }
 
+function imageFrom(provider: string, env: Env): ImageAdapter {
+  if (provider === "unsplash") return new UnsplashImageAdapter({ accessKey: env.UNSPLASH_ACCESS_KEY });
+  if (provider === "pexels") return new PexelsImageAdapter({ apiKey: env.PEXELS_API_KEY });
+  return unsupportedImage(provider);
+}
+
 function sourceFrom(provider: string, env: Env): SourceAdapter {
   if (provider === "granola") return new GranolaSourceAdapter({ apiKey: env.GRANOLA_API_KEY });
   if (provider === "notion_notes") return new NotionSourceAdapter({ token: env.NOTION_TOKEN });
@@ -157,7 +165,7 @@ export function getAdapters(env: Env = process.env): Adapters {
     image: pick<ImageAdapter>(
       providerFor(env, "IMAGE_PROVIDER"),
       () => new FakeImageAdapter(),
-      unsupportedImage,
+      (provider) => imageFrom(provider, env),
     ),
     voice: pick<VoiceAdapter>(
       providerFor(env, "VOICE_PROVIDER"),

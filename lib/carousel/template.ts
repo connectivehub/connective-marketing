@@ -38,8 +38,8 @@ export function escapeHtml(value: string): string {
 const URL_CHARS = /^[A-Za-z0-9!#$%&'*+,\-./:;=?@_~]+$/;
 
 // The photo URL sits inside a <style> block, so HTML escaping does not protect
-// it: a quote or paren would close url("…"). Only inline images get through,
-// and remote photos wait for the stock picker (T10) rather than rendering an
+// it: a quote or paren would close url("…"). Only inline images get through:
+// the renderer makes no network request, so a remote photo would render as an
 // empty grey box.
 export function photoUrl(slide: CarouselSlide, slideNumber: number): string {
   const url = (slide.photo_url ?? "").trim();
@@ -47,7 +47,7 @@ export function photoUrl(slide: CarouselSlide, slideNumber: number): string {
   if (!url.startsWith("data:image/") || !URL_CHARS.test(url)) {
     const shown = url.length > 60 ? `${url.slice(0, 60)}…` : url;
     throw new Error(
-      `slide ${slideNumber}: photo_url must be an inline "data:image/…" URL until the stock photo picker lands (T10), got "${shown}"`,
+      `slide ${slideNumber}: photo_url must be an inline "data:image/…" URL, got "${shown}"`,
     );
   }
   return url;

@@ -67,7 +67,7 @@ describe("carousel slot escaping (T09: HTML-escape slot values)", () => {
   });
 });
 
-describe("carousel photo URL rule (T09: no network until the stock picker lands)", () => {
+describe("carousel photo URL rule (T09: the renderer makes no network request)", () => {
   it("keeps an inline data:image URL so the photo block can paint", () => {
     const url = "data:image/png;base64,iVBORw0KGgo=";
     expect(photoUrl(slide({ text: "Body", photo_url: url }), 1)).toBe(url);
@@ -77,7 +77,7 @@ describe("carousel photo URL rule (T09: no network until the stock picker lands)
   it("refuses a remote photo URL and names the slide", () => {
     const remote = slide({ text: "Body", photo_url: "https://images.example.test/shop.jpg" });
     expect(() => photoUrl(remote, 3)).toThrow(
-      'slide 3: photo_url must be an inline "data:image/…" URL until the stock photo picker lands (T10)',
+      'slide 3: photo_url must be an inline "data:image/…" URL, got "https://images.example.test/shop.jpg"',
     );
   });
 

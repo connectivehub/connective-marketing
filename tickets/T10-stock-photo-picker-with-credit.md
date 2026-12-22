@@ -1,6 +1,6 @@
 # T10: Stock photos with credit
 
-**Status:** open
+**Status:** done (#60)
 **Needs:** nothing
 **Who:** Capy or Infinitary (`capy-safe`)
 
