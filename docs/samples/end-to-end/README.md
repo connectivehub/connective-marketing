@@ -1,5 +1,7 @@
 # One topic, end to end
 
+**v0.1, draft, 2026-12-22.**
+
 One real example of the whole flow, made by hand: research, then the research note, the GroundLevel article, and the posts. Copy the shape of it, not the wording. Nothing here has been published.
 
 **Topic:** Microsoft Copilot. Claude picked it because the evidence was already gathered, and Leon can swap it.

@@ -1,5 +1,7 @@
 # Leon profile
 
+**v0.1, draft, 2026-12-22.**
+
 **What this is for:** what Leon believes and how he talks, so that a draft in his name never says something he wouldn't. The judge stage checks every take against it.
 
 **Status:** part filled, 22 December 2026, from what Leon has already said on calls, in posts and in Connective's notes. He is answering the questions himself, and **his own answers replace anything here**. Anything he marks off the record stays out.

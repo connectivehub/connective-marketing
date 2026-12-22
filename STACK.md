@@ -12,8 +12,8 @@ The jobs stay the same for years. The tools doing them will change, so each job 
 | --- | --- | --- | --- | --- | --- |
 | Hold code, rules and plans | GitHub, this repo | live | | Every agent can already read and write it | No reason in sight |
 | Run the app and the timed jobs | Next.js on Vercel (Pro) | built | `CRON_SECRET` | TowkayAI runs the same way; Pro allows the job schedule | Drawing pictures or video runs past its time limit. Move that part off Vercel first |
-| Keep records: calls, takes, drafts, results | Turso, one database named `connective-opinions` | none. Asked Infinitary on 22 December to create it empty; not confirmed | `TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN` | Free, plain SQL, one database for everything. T23 | The free plan ends or a limit blocks us. The export makes leaving easy |
-| Find opinions by meaning | Turso vectors, with a small language model run by us | none | same | No outside service sees the words. T31, T32 | Search quality drops below its test score |
+| Keep records: calls, takes, drafts, results | Turso, one database named `connective-opinions` | none. Infinitary creates it once Leon signs in on the PC | `TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN` | Free, plain SQL, one database for everything. T23 | The free plan ends or a limit blocks us. The export makes leaving easy |
+| Find opinions by meaning | Our own library, with a small language model run by us | built (T31), not joined up (T32) | same | No outside service sees the words | Search quality drops below its test score |
 | Keep pictures, audio and video | Not settled: Vercel Blob or Google Drive | stub (`drive`) | `ASSET_PROVIDER` | See "Conflicts to settle" | |
 
 ## Getting material in

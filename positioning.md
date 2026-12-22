@@ -1,5 +1,7 @@
 # Positioning and marketing goal
 
+**v0.1, draft, 2026-12-22.**
+
 **What this is for:** the one page that says who Connective Labs is for, what it wants to be known for, and what marketing has to achieve. Everything else starts here: this page, then the house note (the quarterly report), then pillars, channels and tactics.
 
 **Status:** first draft, 22 December 2026. Leon has agreed the goal. The rest is his to correct.

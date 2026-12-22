@@ -1,5 +1,7 @@
 # Stage 1: research, Microsoft Copilot
 
+**v0.1, draft, 2026-12-22.**
+
 **Status:** waiting for Leon to approve or change the take. 22 December 2026.
 
 Two minutes to read. Everything below the line is for whoever checks it.

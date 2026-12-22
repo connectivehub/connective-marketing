@@ -25,6 +25,8 @@ Open [skills/router.md](skills/router.md) and open only the stage it names.
 | Jobs, record shapes, approval rules, error rules | [SPEC.md](SPEC.md) |
 | Setting names (never values) | [.env.example](.env.example) |
 | How the quarterly house note is laid out | [docs/house-note/FORMAT.md](docs/house-note/FORMAT.md) |
+| The house note's outline, opinions and fact checks (v0.1) | [docs/house-note/v0.1/](docs/house-note/v0.1/) |
+| One topic worked from start to end | [docs/samples/end-to-end/](docs/samples/end-to-end/) |
 | How to write for each identity | [skills/](skills/) |
 | How a draft is scored | [docs/GRADE-CONTENT.md](docs/GRADE-CONTENT.md) |
 

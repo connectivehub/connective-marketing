@@ -1,14 +1,14 @@
 # Roadmap: what's built and what isn't
 
-Checked piece by piece against the code on 22 December 2026, at `d2bafe4`, plus Capy's first piece (#41). What to build next is in [TODO.md](TODO.md).
+Checked piece by piece against the code on 22 December 2026, and again at `ca41798` for the opinion library. What to build next is in [TODO.md](TODO.md).
 
 **In one line:** the parts work on their own, in tests, with made-up data. Nothing joins them into a week, nothing is saved, and no real account is connected.
 
 | | Pieces |
 | --- | --- |
-| **Done** | 11 |
-| **Half done** | 9 |
-| **Missing** | 13 |
+| **Done** | 12 |
+| **Half done** | 8 |
+| **Missing** | 14 |
 
 **Proof:** `npm test` ran 970 tests: 959 passed, 5 were skipped, and 6 carousel tests couldn't run on that computer because it has no Chromium. They pass in the checks on GitHub, which install it. No test has ever called a real service.
 
@@ -26,6 +26,7 @@ Checked piece by piece against the code on 22 December 2026, at `d2bafe4`, plus 
 | Approvals page for drafts | `tests/approvals-api.test.ts`, `tests/approvals-page.test.ts` | [T14](tickets/T14-approvals-page-and-approval-api.md) |
 | Repeat check against past posts | `tests/history/repeat-check.test.ts` | [T19](tickets/T19-repeat-check.md) |
 | Read-only status for other agents | `tests/status-api.test.ts` | [T21](tickets/T21-status-api.md) |
+| Opinion library, on made-up data | `npm run eval:opinions` scores 83.1 of 100; the line is 80 | [T31](tickets/T31-opinion-map.md) |
 | Everyday and judging models behind one call | `tests/adapters/llm-providers.test.ts` | [Wave 3A brief](docs/handoff/WAVE-3A-BRIEF.md) |
 
 ## Half done
@@ -40,7 +41,6 @@ Checked piece by piece against the code on 22 December 2026, at `d2bafe4`, plus 
 | Monday report | The sums and the layout | The job, and results by pillar | [T17](tickets/T17-weekly-report-job.md) |
 | Carousels | Drawing slides | Writing them, and drawing on Vercel | [T35](tickets/T35-storyboards.md) |
 | Voice | ElevenLabs adapter | Anything that uses it | [T11](tickets/T11-elevenlabs-voice-job.md) |
-| Opinion library | Made-up sample set and answer key, piece 1 of 7 | The library itself. Capy is on it | [T31](tickets/T31-opinion-map.md) |
 
 ## Missing
 
@@ -57,17 +57,17 @@ Checked piece by piece against the code on 22 December 2026, at `d2bafe4`, plus 
 | Voice notes to text | Only a stand-in writes them down | [T34](tickets/T34-voice-notes-to-text.md) |
 | Rehearsal and go-live checks | No proof the line joins up | [T30](tickets/T30-rehearse-a-week.md), [T38](tickets/T38-go-live.md) |
 | Photos and a place for files | Needed before a scheduler can post pictures | [T10](tickets/T10-stock-photo-picker-with-credit.md), [T37](tickets/T37-keep-pictures-and-video.md) |
+| A scorer for X posts | Drafts aren't checked against X's own ranking | [T40](tickets/T40-score-x-posts.md) |
 | Scheduler and GroundLevel issue | After two weeks by hand | [T15](tickets/T15-publish-queue-job.md), [T36](tickets/T36-groundlevel-issue.md) |
 | Video, and turning on the other identities | Tactics, for later | [T12](tickets/T12-heygen-avatar-job.md), [T39](tickets/T39-turn-on-an-identity.md) |
 
-## The order, and when each part is over
+## When each stage is over
 
-| Part | Over when |
+| Stage | Over when |
 | --- | --- |
-| 1. Make it remember and run | A record saved today is there tomorrow, and a job run is logged |
-| 2. Join the weekly line | `npm run rehearse:week` passes, then two real weeks of Leon's LinkedIn and X posts go out by hand with no repeats |
-| 3. Opinions and news | Leon has kept or dropped every proposed position, and one news answer a week becomes a post |
-| 4. After two weeks by hand | The Monday report arrives with real numbers, and 14 days of approved posts are waiting |
-| 5. Tactics at the edges | Each one is judged after eight weeks and dropped if it stays flat |
+| Now: items 1 to 16 in TODO.md | `npm run rehearse:week` passes |
+| Switched on, with Leon | Two real weeks of LinkedIn and X posts go out by hand, with no repeats |
+| Next | The Monday report has real numbers, and 14 days of approved posts are waiting |
+| Tactics | Each is judged after eight weeks, and dropped if it stays flat |
 
-The first house note waits for none of this. Leon and Claude Duet can finish it by hand.
+The first house note waits for none of this. Its v0.1 is in [docs/house-note/v0.1](docs/house-note/v0.1/).
