@@ -6,6 +6,7 @@ import {
   NEWS_PROMPT_STATUSES,
   PLATFORMS,
   STATS_SOURCES,
+  TAKE_CATEGORIES,
   TAKE_SOURCE_TYPES,
   TAKE_STATUSES,
   type Draft,
@@ -89,6 +90,7 @@ const takeBank: NotionDatabase<TakeBankEntry> = {
     kill_reason: text,
     replaces: { type: "rich_text", note: "TakeBankEntry id" },
     identities: multiSelect(IDENTITIES),
+    categories: multiSelect(TAKE_CATEGORIES),
   },
 };
 

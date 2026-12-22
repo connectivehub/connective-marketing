@@ -128,6 +128,7 @@ async function saveVoiceNote(
     heat: 0,
     status: "fresh",
     identities: ["leon"],
+    categories: [],
   });
   return "Saved to the Take Bank.";
 }

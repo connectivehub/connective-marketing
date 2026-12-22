@@ -26,6 +26,7 @@ const take = (id: string, status: TakeBankEntry["status"] = "fresh"): TakeBankEn
   heat: 6,
   status,
   identities: ["leon"],
+  categories: [],
 });
 
 const draft = (id: string): Draft => ({
