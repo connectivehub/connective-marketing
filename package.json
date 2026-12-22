@@ -20,7 +20,10 @@
     "grade:mcp:http": "tsx mcp/grade-content/http.ts",
     "opinions:import": "tsx scripts/opinions/import.ts",
     "opinions:export": "tsx scripts/opinions/export.ts",
-    "opinions:search": "tsx scripts/opinions/search.ts"
+    "opinions:search": "tsx scripts/opinions/search.ts",
+    "opinions:embed-fixtures": "tsx scripts/opinions/embed-fixtures.ts",
+    "opinions:map": "tsx scripts/opinions/map.ts",
+    "eval:opinions": "tsx scripts/opinions/eval.ts"
   },
   "dependencies": {
     "@huggingface/transformers": "^4.3.2",
