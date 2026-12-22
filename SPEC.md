@@ -27,9 +27,10 @@ skills/                  the skill tree
 profile/leon.md          what Leon believes and how he talks
 templates/carousel/      HTML slide template + slots
 jobs/                    one file per job below
-lib/                     store, sources, pipeline, approvals, guardrails, grade, history, analytics, status, carousel, skills
+lib/                     store, sources, pipeline, approvals, guardrails, grade, score-x, history, analytics, status, carousel, skills
 src/adapters/            one socket per outside tool; providers/ holds each tool
 mcp/grade-content/       draft grader as MCP server and CLI, run locally (docs/GRADE-CONTENT.md)
+mcp/score-x/             X post scorer as MCP server and CLI, run locally (docs/SCORE-X.md)
 app/approvals/           approvals page
 app/api/status/          read-only status API (T21)
 app/api/telegram/        Telegram webhook for approvals (T22)

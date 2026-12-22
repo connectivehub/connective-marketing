@@ -6,9 +6,9 @@ Checked piece by piece against the code on 22 December 2026, and again at `ca417
 
 | | Pieces |
 | --- | --- |
-| **Done** | 14 |
+| **Done** | 15 |
 | **Half done** | 8 |
-| **Missing** | 13 |
+| **Missing** | 12 |
 
 **Proof:** `npm test` ran 970 tests: 959 passed, 5 were skipped, and 6 carousel tests couldn't run on that computer because it has no Chromium. They pass in the checks on GitHub, which install it. No test has ever called a real service.
 
@@ -23,6 +23,7 @@ Checked piece by piece against the code on 22 December 2026, and again at `ca417
 | Skill files, character bibles and their loader | `tests/skills/loader.test.ts` | [T03](tickets/T03-skill-files.md) |
 | Guardrails: client names, banned words, lengths, TK Ong's limits | `tests/guardrails.test.ts`, `tests/guardrails/` | [T07](tickets/T07-guardrails-library.md) |
 | Draft grader, as a command and for agents | `tests/grade/`, 50 scored sample posts | [guide](docs/GRADE-CONTENT.md) |
+| X post scorer on X's published weights, as a command and for agents | `tests/score-x/` | [T40](tickets/T40-score-x-posts.md), [guide](docs/SCORE-X.md) |
 | Carousel slides as pictures, on a computer | `tests/carousel/` | [T09](tickets/T09-carousel-html-template-and-render-script.md) |
 | Stock photos that always carry a credit, on stand-ins | `tests/adapters/stock-image.test.ts` | [T10](tickets/T10-stock-photo-picker-with-credit.md) |
 | Approvals page for drafts | `tests/approvals-api.test.ts`, `tests/approvals-page.test.ts` | [T14](tickets/T14-approvals-page-and-approval-api.md) |
@@ -58,7 +59,6 @@ Checked piece by piece against the code on 22 December 2026, and again at `ca417
 | Voice notes to text | Only a stand-in writes them down | [T34](tickets/T34-voice-notes-to-text.md) |
 | Rehearsal and go-live checks | No proof the line joins up | [T30](tickets/T30-rehearse-a-week.md), [T38](tickets/T38-go-live.md) |
 | A place for pictures and files | Needed before a scheduler can post pictures | [T37](tickets/T37-keep-pictures-and-video.md) |
-| A scorer for X posts | Drafts aren't checked against X's own ranking | [T40](tickets/T40-score-x-posts.md) |
 | Scheduler and GroundLevel issue | After two weeks by hand | [T15](tickets/T15-publish-queue-job.md), [T36](tickets/T36-groundlevel-issue.md) |
 | Video, and turning on the other identities | Tactics, for later | [T12](tickets/T12-heygen-avatar-job.md), [T39](tickets/T39-turn-on-an-identity.md) |
 

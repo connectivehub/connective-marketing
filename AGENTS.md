@@ -29,6 +29,7 @@ Open [skills/router.md](skills/router.md) and open only the stage it names.
 | One topic worked from start to end | [docs/samples/end-to-end/](docs/samples/end-to-end/) |
 | How to write for each identity | [skills/](skills/) |
 | How a draft is scored | [docs/GRADE-CONTENT.md](docs/GRADE-CONTENT.md) |
+| How X's ranking would weigh a post | [docs/SCORE-X.md](docs/SCORE-X.md) |
 
 ## Keeping it one home
 

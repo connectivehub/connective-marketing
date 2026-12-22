@@ -33,6 +33,7 @@ The jobs stay the same for years. The tools doing them will change, so each job 
 | Drafting posts | Same as everyday, or a Claude Sonnet model when named | built | `SONNET_MODEL_NAME` | Better writing only where it shows | Drafts from the cheap model grade as well |
 | Weekly judging and scripts | Claude Opus through the Anthropic API | built, not agreed | `ANTHROPIC_API_KEY`, `OPUS_MODEL_NAME` | Taste is the one place the best model pays off | See "Conflicts to settle" |
 | Scoring a draft | `grade-content`, our own code | live, run locally | `GRADE_MCP_TOKEN` (optional) | Free, and gives the same score every time | It keeps missing a wrong voice. Turn on its second layer, which asks a model |
+| Seeing how X would weigh a post | `score-x`, our own code on X's published weights | live, run locally | `SCORE_MCP_TOKEN` (optional) | Free, and uses X's own weights. The chances are our guesses. T40 | X changes its weights: run `npm run score:sync-weights`. Or it stops publishing them |
 
 ## Approving, posting, learning
 

@@ -1,7 +1,7 @@
-// The two tools. stdio and the CLI both answer through callTool, which is what
+// The two tools. stdio, HTTP and the CLI all answer through callTool, which is what
 // keeps their results identical.
 
-import { scoreDraft, ScoreXInputError } from "../../lib/score-x/score.ts";
+import { CHANCE_MODEL, scoreDraft, ScoreXInputError } from "../../lib/score-x/score.ts";
 import { ACTION_WEIGHTS, WEIGHTS_SOURCE } from "../../lib/score-x/weights.ts";
 
 const DRAFT_SCHEMA = {
@@ -36,7 +36,11 @@ export interface ToolOutcome {
 export function callTool(name: string, args: Record<string, unknown>): ToolOutcome {
   if (name === "score_weights") {
     return {
-      payload: { weights: ACTION_WEIGHTS, source: WEIGHTS_SOURCE },
+      payload: {
+        weights: ACTION_WEIGHTS,
+        source: WEIGHTS_SOURCE,
+        chances: { estimate: true, note: "Our guesses at each action's chance, not figures from X.", model: CHANCE_MODEL },
+      },
       isError: false,
     };
   }

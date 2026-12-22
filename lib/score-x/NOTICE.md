@@ -23,7 +23,7 @@ Upstream licence, Apache License 2.0:
 > specific language governing permissions and limitations under the License.
 
 The chances in `lib/score-x/score.ts` are ours, not X's: see
-`mcp/score-x/README.md` for what the scorer cannot know.
+`docs/SCORE-X.md` for what the scorer cannot know.
 
 ## Reference only
 

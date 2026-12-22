@@ -5,6 +5,7 @@
 // X will do with it.
 
 import {
+  asksForLike,
   extractFeatures,
   hookStrength,
   irritation,
@@ -17,7 +18,7 @@ import { ACTION_WEIGHTS, ACTION_WEIGHT_BY_KEY, WEIGHTS_SOURCE } from "./weights.
 
 /** Our guesses, per action, in one place. Nothing here is X's. */
 export const CHANCE_MODEL = {
-  favorite: { base: 0.012, quality: 0.06 },
+  favorite: { base: 0.012, quality: 0.06, asks: 0.01 },
   reply: { base: 0.002, quality: 0.012, asks: 0.022 },
   retweet: { base: 0.002, quality: 0.012 },
   quote: { base: 0.001, quality: 0.006 },
@@ -99,19 +100,18 @@ function dial(weightedSum: number): number {
 }
 
 export function parseDraft(value: unknown): DraftInput {
-  if (typeof value === "string") {
-    if (value.trim() === "") throw new ScoreXInputError("empty_draft", "the draft is empty");
-    return { posts: [value] };
-  }
-  if (typeof value !== "object" || value === null) throw new ScoreXInputError("invalid_draft", "the draft must be text or an object");
-  const record = value as Record<string, unknown>;
+  // Bare text goes through the same cleaning and limits as { text }.
+  const draft = typeof value === "string" ? { text: value } : value;
+  if (typeof draft !== "object" || draft === null) throw new ScoreXInputError("invalid_draft", "the draft must be text or an object");
+  const record = draft as Record<string, unknown>;
   const posts = Array.isArray(record.posts)
     ? record.posts
     : typeof record.text === "string"
       ? [record.text]
       : undefined;
   if (posts === undefined) throw new ScoreXInputError("invalid_draft", "the draft needs text or posts");
-  const cleaned = posts.map((post) => (typeof post === "string" ? post.trim() : ""));
+  // A Windows caller's line endings are the same post, and must score and count the same.
+  const cleaned = posts.map((post) => (typeof post === "string" ? post.replace(/\r\n?/g, "\n").trim() : ""));
   if (cleaned.length === 0 || cleaned.every((post) => post === "")) {
     throw new ScoreXInputError("empty_draft", "the draft is empty");
   }
@@ -128,7 +128,7 @@ function weightedSumOf(features: DraftFeatures): { actions: ActionEstimate[]; su
   const model = CHANCE_MODEL;
 
   const chanceOf: Record<string, number> = {
-    favorite: model.favorite.base + model.favorite.quality * q,
+    favorite: model.favorite.base + model.favorite.quality * q + model.favorite.asks * features.asksForLike,
     reply: model.reply.base + model.reply.quality * q + model.reply.asks * features.asksForReply,
     retweet: model.retweet.base + model.retweet.quality * q,
     quote: model.quote.base + model.quote.quality * q,
@@ -165,37 +165,66 @@ function weightedSumOf(features: DraftFeatures): { actions: ActionEstimate[]; su
   return { actions, sum: actions.reduce((total, action) => total + action.contribution, 0) };
 }
 
+const FIX_LABELS = {
+  hashtags_down: "Cut the post down to one hashtag.",
+  hashtags_up: "Add one hashtag a builder would follow.",
+  ask_reply: "End with a question that invites a reply.",
+  no_like_ask: "Stop asking for likes: X weighs a like lightly and a complaint far more heavily.",
+  shorter_first_line: "Put the point in a first line short enough to read at a glance.",
+  no_insult: "Drop the insult: it costs report and mute weight.",
+  no_shouting: "Stop shouting in capitals.",
+  thread: "Break the long post into a thread.",
+  media: "Add an image or video; the text cannot stand in for one.",
+} as const;
+
+interface Candidate {
+  suggestion: string;
+  after: DraftInput;
+}
+
 /** Deterministic ways to improve a draft, each measured by scoring it again. */
-function candidateFixes(draft: DraftInput, features: DraftFeatures): DraftInput[] {
-  const candidates: DraftInput[] = [];
+function candidateFixes(draft: DraftInput, features: DraftFeatures): Candidate[] {
+  const candidates: Candidate[] = [];
   const posts = [...draft.posts];
   const first = posts[0] ?? "";
+  const offer = (label: keyof typeof FIX_LABELS, change: Partial<DraftInput>) =>
+    candidates.push({ suggestion: FIX_LABELS[label], after: { ...draft, ...change } });
 
   if (features.hashtags > 1) {
-    candidates.push({ ...draft, posts: [first.replace(/(^|\s)#\w+/g, "").replace(/[ \t]{2,}/g, " ").trim(), ...posts.slice(1)] });
+    let seen = 0;
+    const trimmed = posts.map((post) =>
+      post
+        .replace(/(^|\s)#\w+/g, (tag) => (seen++ === 0 ? tag : ""))
+        .replace(/[ \t]{2,}/g, " ")
+        .trim(),
+    );
+    offer("hashtags_down", { posts: trimmed.filter((post) => post !== "") });
   }
   if (features.hashtags === 0 && /\b(tools?|tips?|notes?|guide)\b/i.test(first)) {
-    candidates.push({ ...draft, posts: [`${first.replace(/\s+$/, "")}\n\n#buildinpublic`, ...posts.slice(1)] });
+    offer("hashtags_up", { posts: [`${first.replace(/\s+$/, "")}\n\n#buildinpublic`, ...posts.slice(1)] });
   }
   if (features.asksForReply === 0) {
-    candidates.push({ ...draft, posts: [first.replace(/\s+$/, "") + "\n\nWhat would you add?", ...posts.slice(1)] });
+    offer("ask_reply", { posts: [first.replace(/\s+$/, "") + "\n\nWhat would you add?", ...posts.slice(1)] });
+  }
+  if (features.asksForLike === 1) {
+    // Sentence by sentence, so the rest of the post stays as written.
+    const without = posts
+      .map((post) => post.split(/(?<=[.!?\n])/).filter((part) => !asksForLike(part)).join("").trim())
+      .filter((post) => post !== "");
+    if (without.length > 0) offer("no_like_ask", { posts: without });
   }
   if (features.firstLineCharacters > 100) {
     const cut = first.slice(0, 100);
     const boundary = cut.lastIndexOf(" ");
     const shorter = boundary > 40 ? cut.slice(0, boundary) : cut;
-    candidates.push({ ...draft, posts: [`${shorter.trim()}\n${first.slice(shorter.length).trim()}`, ...posts.slice(1)] });
-  }
-  if (features.linkInFirstPost === 1) {
-    const withoutLink = first.replace(/https?:\/\/\S+/g, "").replace(/[ \t]{2,}/g, " ").trim();
-    candidates.push({ ...draft, posts: [withoutLink, ...posts.slice(1), "Link in the next post."] });
+    offer("shorter_first_line", { posts: [`${shorter.trim()}\n${first.slice(shorter.length).trim()}`, ...posts.slice(1)] });
   }
   if (features.insults === 1) {
-    candidates.push({ ...draft, posts: [first.replace(new RegExp(/\b(idiot|stupid|moron|scum|trash|garbage|patheti?c|clown|losers?)\b/gi), "wrong") , ...posts.slice(1)] });
+    const calmer = first.replace(/\b(idiot|stupid|moron|scum|trash|garbage|patheti?c|clown|losers?)\b/gi, "wrong");
+    offer("no_insult", { posts: [calmer, ...posts.slice(1)] });
   }
   if (features.shouting > 0) {
-    candidates.push({
-      ...draft,
+    offer("no_shouting", {
       posts: posts.map((post) => post.replace(/\b[A-Z]{3,}\b/g, (word) => word[0] + word.slice(1).toLowerCase())),
     });
   }
@@ -209,38 +238,12 @@ function candidateFixes(draft: DraftInput, features: DraftFeatures): DraftInput[
       rest = rest.slice(at).trim();
     }
     if (rest !== "") chunks.push(rest);
-    if (chunks.length > 1) candidates.push({ ...draft, posts: chunks });
+    if (chunks.length > 1) offer("thread", { posts: chunks });
   }
   if (features.hasMedia === 0) {
-    candidates.push({ ...draft, hasMedia: true });
+    offer("media", { hasMedia: true });
   }
   return candidates;
-}
-
-const FIX_LABELS: Record<string, string> = {
-  hashtags_down: "Cut the post down to one hashtag.",
-  hashtags_up: "Add one hashtag a builder would follow.",
-  ask_reply: "End with a question that invites a reply.",
-  shorter_first_line: "Put the point in a first line short enough to read at a glance.",
-  link_out: "Move the link out of the first post.",
-  no_insult: "Drop the insult: it costs report and mute weight.",
-  no_shouting: "Stop shouting in capitals.",
-  thread: "Break the long post into a thread.",
-  media: "Add an image or video; the text cannot stand in for one.",
-};
-
-function labelFor(before: DraftInput, after: DraftInput): string {
-  if ((before.hasMedia ?? false) !== (after.hasMedia ?? false)) return FIX_LABELS.media;
-  if (before.posts.length !== after.posts.length) return FIX_LABELS.thread;
-  const firstBefore = before.posts[0] ?? "";
-  const firstAfter = after.posts[0] ?? "";
-  if (/\b(idiot|stupid|moron|scum|trash|garbage|patheti?c|clown|losers?)\b/i.test(firstBefore)) return FIX_LABELS.no_insult;
-  if (/\b[A-Z]{3,}\b/.test(firstBefore) && !/\b[A-Z]{3,}\b/.test(firstAfter)) return FIX_LABELS.no_shouting;
-  if (/https?:\/\//.test(firstBefore) && !/https?:\/\//.test(firstAfter)) return FIX_LABELS.link_out;
-  if ((firstBefore.match(/(^|\s)#\w+/g) ?? []).length > (firstAfter.match(/(^|\s)#\w+/g) ?? []).length) return FIX_LABELS.hashtags_down;
-  if ((firstAfter.match(/(^|\s)#\w+/g) ?? []).length > 0 && (firstBefore.match(/(^|\s)#\w+/g) ?? []).length === 0) return FIX_LABELS.hashtags_up;
-  if (firstAfter.length > firstBefore.length && /\?/.test(firstAfter) && !/\?/.test(firstBefore)) return FIX_LABELS.ask_reply;
-  return FIX_LABELS.shorter_first_line;
 }
 
 export function scoreDraft(value: unknown): ScoreResult {
@@ -251,15 +254,15 @@ export function scoreDraft(value: unknown): ScoreResult {
 
   const fixes: ScoreFix[] = [];
   for (const candidate of candidateFixes(draft, features)) {
-    const next = weightedSumOf(extractFeatures(candidate)).sum;
+    const next = weightedSumOf(extractFeatures(candidate.after)).sum;
     const sumGain = Math.round((next - sum) * 10000) / 10000;
     // Ranked on the sum, not the dial, so a draft pinned at 0 still gets its best move.
     if (sumGain <= 0) continue;
     fixes.push({
-      suggestion: labelFor(draft, candidate),
+      suggestion: candidate.suggestion,
       gain: Math.round((dial(next) - score) * 10) / 10,
       sumGain,
-      after: candidate,
+      after: candidate.after,
     });
   }
   fixes.sort((left, right) => right.sumGain - left.sumGain);
@@ -275,7 +278,7 @@ export function scoreDraft(value: unknown): ScoreResult {
     features,
     fixes: fixes.slice(0, 3),
     notes: [
-      "The chances are estimates we work out from the text, not figures X publishes for a draft.",
+      "The chances are estimates we work out from the text, not figures X publishes for a draft, so the score, contributions and gains built on them are estimates too.",
       `Weights: ${ACTION_WEIGHTS.length} actions from ${WEIGHTS_SOURCE.repository} at ${WEIGHTS_SOURCE.commit.slice(0, 7)}, ${WEIGHTS_SOURCE.licence}.`,
       "Not known here: who sees the post, the follower graph, reply and report history, video retention, timing, and the account's own standing.",
     ],

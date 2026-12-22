@@ -14,6 +14,7 @@ Node 22 or newer. `npm ci`, then `npm run dev`. The checks are `npm run typechec
 
 - `npx vitest run tests/pipeline` runs call notes through to drafts, on invented calls.
 - `npm run grade:cli` scores a draft: see [grade-content](docs/GRADE-CONTENT.md).
+- `npm run score:cli` shows how X's ranking would weigh a post: see [score-x](docs/SCORE-X.md).
 - `npm run render:carousel` draws the sample slides.
 
 ## Identities

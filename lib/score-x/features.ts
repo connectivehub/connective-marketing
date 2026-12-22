@@ -32,16 +32,35 @@ export interface DraftFeatures {
   shouting: number;
   asksForReply: number;
   asksForFollow: number;
+  asksForLike: number;
   utilityWords: number;
   insults: number;
   hasMedia: number;
 }
 
+const LINK = /https?:\/\/\S+/g;
 const CONTRAST = /\b(but|however|instead|most people|nobody|almost|actually|turns out|the thing is|n't)\b/i;
 const UTILITY = /\b(how to|steps?|checklist|template|guide|framework|save[sd]? you|takes? \d+|minutes?|before you|avoid|mistake)/i;
 const INSULT =
   /\b(idiot|stupid|moron|scum|trash|garbage|pathetic|clown|shut up|losers?|hate you|kill)\b/i;
-const ASK_REPLY = /\b(reply|comment|tell me|let me know|drop a|what do you think|your take|which one|agree\?)/i;
+const ASK_REPLY = /\b(reply|comment|tell me|let me know|drop a(?! like\b)|what do you think|your take|which one|agree\?)/i;
+// Asking for the like itself. "Like this:" and "like it or not" lead into a point and ask
+// for nothing, so a bare "like" is not enough.
+const ASK_LIKE = new RegExp(
+  [
+    // "Like if you agree", "like this post", "like and repost"
+    String.raw`(?:^|[.!?\n,:;(&+]|\band\b)\s*like\s+(?:(?:this|the)\s+(?:post|tweet|thread)\b|(?:(?:this|it)\s+)?if\s+(?:you|u|your|this|it|so)\b|(?:(?:this|it)\s+)?(?:and|&|\+)\s+(?:share|repost|retweet|rt|follow|comment|subscribe|bookmark)\b)`,
+    // "please like"
+    String.raw`\b(?:please|pls|plz)\s+like\b(?!-)`,
+    // "smash the like button", "hit like if ..."
+    String.raw`\b(?:smash|hit|tap|press)\s+(?:(?:that|the|a)\s+)?like(?:\s+button)?\b(?=[ \t]*(?:$|[.!?,\n]|if\b|and\b|below\b))`,
+    // "drop a like", "give it a like"
+    String.raw`\b(?:drop|leave|give)\s+(?:(?:this|it|us|me|the post)\s+)?(?:a|your)\s+like\b(?!-)`,
+    // "If this helped, like it."
+    String.raw`\bif\s+(?:you|this|that)\b[^.!?\n]{0,60},\s*like\s+(?:this|it)(?=\s*(?:$|[.!?\n]))`,
+  ].join("|"),
+  "i",
+);
 const ASK_FOLLOW = /\b(follow|subscribe|bookmark|save this)\b/i;
 const SPECIFIC = /\b(\d[\d,.]*(?:%|x|k|m|bn)?|monday|tuesday|wednesday|thursday|friday|saturday|sunday|singapore|july|august|september|october|november|december)\b/gi;
 const EMOJI = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu;
@@ -50,11 +69,18 @@ function clamp01(value: number): number {
   return value < 0 ? 0 : value > 1 ? 1 : value;
 }
 
+export function asksForLike(text: string): boolean {
+  return ASK_LIKE.test(text);
+}
+
 export function extractFeatures(draft: DraftInput): DraftFeatures {
   const posts = draft.posts.map((post) => post.trim()).filter((post) => post.length > 0);
-  const whole = posts.join("\n\n");
+  // A link's address is not something the post says: "/how-to-checklist-2026" must not read
+  // as a useful post with a number in it. Links are counted on their own.
+  const said = posts.map((post) => post.replace(LINK, "").trim());
+  const whole = said.filter((post) => post.length > 0).join("\n\n");
   const firstPost = posts[0] ?? "";
-  const firstLine = firstPost.split(/\n/)[0] ?? "";
+  const firstLine = (said[0] ?? "").split(/\n/)[0] ?? "";
   const words = whole.split(/\s+/).filter((word) => word.length > 0);
   const sentences = whole.split(/[.!?。！？]+\s*/).filter((sentence) => sentence.trim().length > 0);
   const allCaps = words.filter((word) => word.length > 2 && word === word.toUpperCase() && /[A-Z]/.test(word));
@@ -72,8 +98,8 @@ export function extractFeatures(draft: DraftInput): DraftFeatures {
     specificWords: clamp01((whole.match(SPECIFIC) ?? []).length / 3),
     lines: whole.split(/\n/).filter((line) => line.trim().length > 0).length,
     averageWordsPerSentence: sentences.length === 0 ? words.length : words.length / sentences.length,
-    links: (whole.match(/https?:\/\/\S+/g) ?? []).length,
-    linkInFirstPost: /https?:\/\/\S+/.test(firstPost) ? 1 : 0,
+    links: posts.flatMap((post) => post.match(LINK) ?? []).length,
+    linkInFirstPost: firstPost.match(LINK) ? 1 : 0,
     hashtags: (whole.match(/(^|\s)#\w+/g) ?? []).length,
     mentions: (whole.match(/(^|\s)@\w+/g) ?? []).length,
     emojis: (whole.match(EMOJI) ?? []).length,
@@ -82,6 +108,7 @@ export function extractFeatures(draft: DraftInput): DraftFeatures {
     shouting: clamp01(allCaps.length / 6),
     asksForReply: ASK_REPLY.test(whole) ? 1 : 0,
     asksForFollow: ASK_FOLLOW.test(whole) ? 1 : 0,
+    asksForLike: asksForLike(whole) ? 1 : 0,
     utilityWords: UTILITY.test(whole) ? 1 : 0,
     insults: INSULT.test(whole) ? 1 : 0,
     hasMedia: draft.hasMedia ? 1 : 0,
@@ -108,7 +135,8 @@ export function valueStrength(features: DraftFeatures): number {
 export function readability(features: DraftFeatures): number {
   const sentencePenalty = Math.min(Math.abs(features.averageWordsPerSentence - 12) / 24, 1);
   const lengthPenalty = features.characters > 900 ? 0.4 : features.characters > 600 ? 0.2 : 0;
-  const clutter = Math.min((Math.max(features.hashtags - 1, 0) * 0.12 + features.links * 0.1) , 0.6);
+  // No term for links: X weighs opening one and publishes no penalty for carrying one.
+  const clutter = Math.min(Math.max(features.hashtags - 1, 0) * 0.12, 0.6);
   return clamp01(1 - sentencePenalty - lengthPenalty - clutter - 0.3 * features.shouting);
 }
 
@@ -118,6 +146,9 @@ export function irritation(features: DraftFeatures): number {
     0.55 * features.insults +
       0.2 * features.shouting +
       0.15 * Math.min(Math.max(features.hashtags - 2, 0) / 4, 1) +
-      0.1 * Math.min(features.exclamations / 5, 1),
+      0.1 * Math.min(features.exclamations / 5, 1) +
+      // Small on purpose: X's negative weights are large enough that this already outweighs
+      // the like it asks for.
+      0.02 * features.asksForLike,
   );
 }
