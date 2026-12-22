@@ -1,6 +1,6 @@
 # T40: Score X posts with X's own published weights
 
-**Status:** done (#52, #53, #60)
+**Status:** done (#52, #53, #61)
 **Needs:** nothing
 **Who:** Capy only
 
