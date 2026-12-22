@@ -24,6 +24,10 @@ export type TakeSourceType = (typeof TAKE_SOURCE_TYPES)[number];
 export const TAKE_STATUSES = ["fresh", "kept", "killed", "used", "retired"] as const;
 export type TakeStatus = (typeof TAKE_STATUSES)[number];
 
+// The kinds of take a rubric can hold back from approval. Neither can be read off every post.
+export const TAKE_CATEGORIES = ["policy", "divisive"] as const;
+export type TakeCategory = (typeof TAKE_CATEGORIES)[number];
+
 export interface TakeBankEntry {
   id: string;
   /** Leon's exact words. */
@@ -42,6 +46,8 @@ export interface TakeBankEntry {
   /** TakeBankEntry id this take replaces. */
   replaces?: string;
   identities: Identity[];
+  /** Empty for an ordinary take. */
+  categories: TakeCategory[];
 }
 
 export const DRAFT_FORMATS = ["text", "carousel", "clip", "reel"] as const;
