@@ -9,6 +9,7 @@ Speaks as "we" to "you". The model is the 200+ owners report, which Leon says sh
 5. **Put two cases side by side** when you have two real ones. Evidence: the model. **Likely.**
 6. **Give advice as "we'd",** with its reason, not as an order. Evidence: pick 12B for "we'd", the model for the reason. **Likely.**
 7. **Source every figure.**
-8. **End flat.** A plain verdict or one real question.
+8. **One hot claim a chapter,** argued with its evidence and set against the best reply to it. **Firm**, his words.
+9. **End flat.** A plain verdict or one real question.
 
 Don't: jokes, emoji, slogans, paintings, myths, runs of questions, rows of short sentences for drama.

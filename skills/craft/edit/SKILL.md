@@ -9,7 +9,8 @@ Two halves. The first happens before Leon sees a draft. The second happens after
 3. **Read it aloud.** Would he say it to a friend? If not, say it aloud and write that down.
 4. **Cut what it makes sense without.** Then stop. If a paragraph works, leave it alone.
 5. **Run the last check** in [language.md](../../produce/leon/language.md).
-6. **Check for sameness.** If the last two pieces opened or ended the same way, change this one.
+6. **Check the heat** against [edge](../edge/SKILL.md). Don't sand a hot line down to make it safe. Either it passes, or it goes.
+7. **Check for sameness.** If the last two pieces opened or ended the same way, change this one.
 
 ## After he answers
 

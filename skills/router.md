@@ -11,7 +11,7 @@ Every job enters the marketing system through this file. Read the job, pick one 
 | Upload approved posts to the scheduler, set AI labels | [publish/SKILL.md](publish/SKILL.md) | None |
 | Stats, weekly report, peer study, the read-only status API | [learn/SKILL.md](learn/SKILL.md) | Cheap; Opus monthly review |
 
-**Writing as Leon,** in any stage: open [produce/leon/SKILL.md](produce/leon/SKILL.md). It starts with [craft/brief](craft/brief/SKILL.md) and ends with [craft/edit](craft/edit/SKILL.md), which also turns his weekly answers into rules.
+**Writing as Leon,** in any stage: open [produce/leon/SKILL.md](produce/leon/SKILL.md). It starts with [craft/brief](craft/brief/SKILL.md), sets the heat with [craft/edge](craft/edge/SKILL.md) and ends with [craft/edit](craft/edit/SKILL.md), which also turns his weekly answers into rules.
 
 ## Rules every stage keeps
 
