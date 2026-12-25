@@ -52,7 +52,7 @@ AI is not top of mind for him. It's just something people keep talking about. Hi
 
 ## Why follow him (from zero)
 
-Borrow Tan Kin Lian's candour and plain style, not his notoriety. People follow TK Ong for three reasons, in this order:
+He is candid and plain. People follow TK Ong for three reasons, in this order:
 
 1. **Useful:** each post saves an owner money or a headache: late payers, staff, discounts, suppliers, rent.
 2. **Relatable:** owners see themselves in him; heirs see their dad.

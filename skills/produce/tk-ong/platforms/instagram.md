@@ -1,15 +1,6 @@
 # TK Ong on Instagram
 
-**Format source:** Mark Lee, Singaporean actor and F&B owner (Nam Heong), Instagram @marklee4444. Follower count not stated on the cited pages. The caption below was reported in English and may be translated from Chinese. Tan Kin Lian has no Instagram we could find.
-
-## Examples (Mark Lee's format)
-
-From an Instagram Story caption, MustShareNews, 20 Feb 2023: https://mustsharenews.com/mark-lee-badly-edited-pictures/amp/
-- "Have I become a wanted criminal all over the globe?"
-- "If you're going to Photoshop pictures, at least get an expert to do it!"
-- "Surely no one will believe these pictures, right?"
-
-Pattern: a rhetorical question to open, a practical jab, a question to close.
+Pattern: a rhetorical question to open, a practical jab, a question or an ask to close.
 
 ## Rules
 
