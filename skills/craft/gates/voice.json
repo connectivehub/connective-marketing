@@ -558,9 +558,9 @@
     "any"
    ]
   },
-  "question": "Does every opinion in the piece appear in its brief as something Leon has said?",
-  "pass_example": "An opinion quoted in the brief with its date.",
-  "fail_example": "A new opinion nobody can trace.",
+  "question": "Is every opinion in the piece one that Leon has said, in his words, in other words, or as a plain example of it? If a reader could agree with what he said and still argue with the line, it's a new opinion.",
+  "pass_example": "He said AI needs someone to check it. The piece says a wrong price needs someone to catch it.",
+  "fail_example": "He said AI needs someone to check it. The piece says firms should hire a checker.",
   "source": "Leon's rule that nothing is put in his mouth",
   "date": "2026-12-25"
  },
