@@ -31,7 +31,7 @@ skills/
     rules/                      every rule with when, do, why, except, evidence
 ```
 
-Each place holds `voice.md` and `checks.md`. **Samples stay private:** Leon's voice samples, Nate's files and all evidence live in the private project folder, never in this repo. The writer is handed them with the brief. Without them it can still draft from the rules, and says so. `language.md` stays the live guide until these replace it, then it becomes a pointer.
+Each place holds `voice.md` and `checks.md`. **Samples stay private:** Leon's raw samples, Nate's files and all evidence live in the project folder, not in this repo. The writer is handed them with the brief. Without them it can still draft from the rules, and says so. `language.md` stays the live guide until these replace it, then it becomes a pointer.
 
 ## Nate's kit: adopt, adapt, leave
 
