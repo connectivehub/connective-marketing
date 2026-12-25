@@ -27,6 +27,7 @@ export type Check =
   | { type: "field_present"; field: string }
   | { type: "field_max_sentences"; field: string; max: number }
   | { type: "batch_max"; field: string; value: string; max: number }
+  | { type: "not_a_seed"; file: string; states: string[] }
   | { type: "function"; name: string };
 
 export interface Rule {
@@ -58,7 +59,7 @@ export interface Case {
 const PATTERN_TYPES = ["absent", "max_count"];
 const TYPES = [
   ...PATTERN_TYPES, "starts_lower", "short_run", "max_words", "max_sentence_words", "max_paragraph_sentences", "wordlist",
-  "guardrail", "field_in", "field_present", "field_max_sentences", "batch_max", "function",
+  "guardrail", "field_in", "field_present", "field_max_sentences", "batch_max", "not_a_seed", "function",
 ];
 
 const isFile = (folder: string, name: string): boolean => existsSync(path.join(folder, name));
@@ -85,7 +86,7 @@ export function loadRules(folders: string[], functions: ReadonlySet<string>): Ru
           used.add(check.name);
           if (!functions.has(check.name)) bad(`has no function called "${check.name}"`);
         }
-        if (check?.type === "wordlist" && !existsSync(check.file)) bad("has a word list that isn't there");
+        if ((check?.type === "wordlist" || check?.type === "not_a_seed") && !existsSync(check.file)) bad("has a list that isn't there");
         if (check?.type === "absent" || check?.type === "max_count") {
           try {
             new RegExp(check.pattern, check.flags ?? "");
@@ -159,6 +160,11 @@ export function checkProblems(check: Exclude<Check, { type: "guardrail" | "funct
       const names = readFileSync(check.file, "utf8").split("\n").map((line) => line.trim()).filter((line) => line && !line.startsWith("#"));
       const tokens = tokenize(text);
       return names.filter((name) => containsName(tokens, name)).map((name) => `it has "${name}"`);
+    }
+    case "not_a_seed": {
+      const plain = (line: string): string => line.toLowerCase().replace(/[^a-z0-9$]+/g, " ").trim();
+      const seeds = readFileSync(check.file, "utf8").split("\n").filter((line) => line.trim()).map((line) => JSON.parse(line) as { text: string; state: string });
+      return seeds.some((seed) => check.states.includes(seed.state) && plain(seed.text) === plain(text)) ? ["it's one saved line and nothing else"] : [];
     }
     case "field_in":
       return check.values.includes(String(field(fields, check.field))) ? [] : [`${check.field} is "${String(field(fields, check.field))}"`];

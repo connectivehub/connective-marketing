@@ -48,7 +48,10 @@ describe("loading rules", () => {
 describe("each kind of check", () => {
   const list = path.join(mkdtempSync(path.join(tmpdir(), "words-")), "words.txt");
   writeFileSync(list, "# a note\nAcme Trading\n");
+  const seeds = path.join(path.dirname(list), "seeds.jsonl");
+  writeFileSync(seeds, `${JSON.stringify({ text: "Ask who fixes it.", state: "seed" })}\n`);
   const cases: [Check, string, string][] = [
+    [{ type: "not_a_seed", file: seeds, states: ["seed"] }, "ask who fixes it. then write the name down", "ask who fixes it"],
     [{ type: "absent", pattern: "\\blah\\b", flags: "i" }, "it works", "it works Lah"],
     [{ type: "max_count", pattern: "!", max: 1 }, "hi!", "hi! there!"],
     [{ type: "starts_lower", max_words: 5 }, "I think so", "The model is fast"],
@@ -130,6 +133,9 @@ describe("the judge", () => {
     const brief = judgeBrief(folder, readWeek(folder), onlyX);
     for (const part of [words.second, "Fine to print?", "he said it on 25 December", "the proof", "Answer: J-1"]) expect(brief).toContain(part);
     expect(brief.match(/Answer: J-1/g)).toHaveLength(1);
+    const pieces = readWeek(folder).pieces;
+    writeFileSync(path.join(folder, "judge.json"), JSON.stringify({ [pieces[1]!.id]: { text_sha256: sha256(words.second), by: "j", answers: [] } }));
+    expect(judgeBrief(folder, readWeek(folder), onlyX)).not.toContain(words.second);
   });
 });
 
