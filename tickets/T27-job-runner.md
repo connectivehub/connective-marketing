@@ -25,4 +25,4 @@ Six timed jobs are scheduled and only a test job exists. Give them one wrapper, 
 - A test plants a secret-looking value in an error and finds it nowhere in the alert or the logs.
 - A job that isn't built still answers 501.
 
-Rules for every item: [TODO.md](../TODO.md#rules-for-every-item).
+Rules for every item: [TODO.md](../AGENTS.md).

@@ -26,4 +26,4 @@ Start the list with public Singapore business and technology feeds, and the publ
 
 As written, `runResearchContract` refused a blank query and expected results in the order given, which point 3 contradicts. It now takes two named choices, `newestFirst` and `blankQueryReturnsAll`. Its defaults keep the stand-in's behaviour.
 
-Rules for every item: [TODO.md](../TODO.md#rules-for-every-item).
+Rules for every item: [TODO.md](../AGENTS.md).

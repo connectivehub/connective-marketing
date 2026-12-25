@@ -12,4 +12,4 @@
 
 It runs on a computer, not yet on Vercel. T35 does that.
 
-Rules for every item: [TODO.md](../TODO.md#rules-for-every-item).
+Rules for every item: [TODO.md](../AGENTS.md).

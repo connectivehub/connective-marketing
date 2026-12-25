@@ -27,6 +27,7 @@ Open [skills/router.md](skills/router.md) and open only the stage it names.
 | What to build next, and what waits on Leon | [TODO.md](TODO.md) |
 | The files of a week, the commands, and how approval is enforced | [SPEC.md](SPEC.md) |
 | Posts Leon has approved | [posts/](posts/) |
+| What every post has to pass | [rules/README.md](rules/README.md) |
 | How to write a spec for Muse | [skills/produce/muse/SKILL.md](skills/produce/muse/SKILL.md) |
 | The first design, parked | [tickets/](tickets/) |
 | Setting names (never values) | [.env.example](.env.example) |

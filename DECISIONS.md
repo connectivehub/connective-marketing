@@ -15,6 +15,7 @@ Newest first. Lines are never deleted. When a choice changes, add a new line and
 | 25 Dec 2026 | Buffer channels: Leon's LinkedIn, Leon's X, then SG SME Stories on Instagram | His readers are on the first two. The third waits for a drama he likes | Proposed | |
 | 25 Dec 2026 | v2 and S3 wait until we edit real footage | Each clip is made once and is small, so git keeps the versions, and it's two fewer things to set up | Proposed | |
 | 25 Dec 2026 | Drafts stay in a private folder. Only posts Leon approved reach this repo | A draft in a public repo is published before he says yes | Leon for the limit, Claude for the shape | |
+| 25 Dec 2026 | Every post passes a checklist of eight gates, like code before it's merged. What Leon turns down becomes a rule with a test | A note is easy to forget, and a test isn't | Leon | |
 | 25 Dec 2026 | One file records every past post, and each new one is checked against it | So nothing repeats. A database service isn't needed for a few hundred rows | Leon for the idea, Claude for the shape | |
 | 25 Dec 2026 | This repo stays public | GitHub Actions is free for public repos | Leon | |
 | 25 Dec 2026 | Infographic videos use Remotion | Free while the whole company is three people or fewer | Leon | |
@@ -25,7 +26,7 @@ Newest first. Lines are never deleted. When a choice changes, add a new line and
 | 22 Dec 2026 | This repo is the one home. Docs, Notion and chats point to it | Copies drift apart | Leon | |
 | 22 Dec 2026 | Kenji keeps the stack page | One owner per page | Leon, agreeing to Claude's suggestion | |
 | 22 Dec 2026 | From writers Leon rates, keep only his take and a link | Their words are theirs, and Stratechery's terms don't allow sharing its emails or feeds | Proposed | |
-| 22 Dec 2026 | All records sit in the same Turso database as the opinions, not in Notion | One database to run, back up and leave. Kenji's notes still say Notion: see [STACK.md](STACK.md#conflicts-to-settle) | Proposed | No database, 25 Dec |
+| 22 Dec 2026 | All records sit in the same Turso database as the opinions, not in Notion | One database to run, back up and leave. | Proposed | No database, 25 Dec |
 | 22 Dec 2026 | No Notion databases for this system | Leon plans to leave Notion | Proposed | |
 | 22 Dec 2026 | The opinion database is on Turso, as long as it stays free | Search by meaning is built in. The free plan was checked that day; going over a limit blocks, it doesn't bill | Leon | A local file until it is needed, 25 Dec |
 | 22 Dec 2026 | Capy builds the opinion library on made-up data only | Made-up data proves the same thing | Leon, agreeing to Claude's suggestion | |

@@ -22,4 +22,4 @@ New `lib/pipeline/issue.ts`, new `prompts/groundlevel.md`, new `skills/produce/g
 - No issue is written without a story from Leon.
 - Every factual line has a source link, and the draft fails without one.
 
-Rules for every item: [TODO.md](../TODO.md#rules-for-every-item).
+Rules for every item: [TODO.md](../AGENTS.md).

@@ -24,4 +24,4 @@ New `lib/pipeline/storyboard.ts`, new `prompts/storyboard.md`, `lib/carousel/`, 
 - A slide naming a blocklisted client stops the draft.
 - The Vercel way gives pictures of the same size as the computer way.
 
-Rules for every item: [TODO.md](../TODO.md#rules-for-every-item).
+Rules for every item: [TODO.md](../AGENTS.md).

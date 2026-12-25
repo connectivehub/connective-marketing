@@ -46,4 +46,4 @@ Records sit in memory, so a restart clears them and the app shows made-up ones. 
 - Export, then import into an empty file, loses nothing.
 - Every existing approvals, Telegram, status and pipeline test passes.
 
-Rules for every item: [TODO.md](../TODO.md#rules-for-every-item).
+Rules for every item: [TODO.md](../AGENTS.md).

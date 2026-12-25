@@ -25,4 +25,4 @@ Already on the schedule: Monday, 8 AM Singapore time.
 - A week with no numbers says so, and doesn't report zeros.
 - Running it twice on one Monday sends one message.
 
-Rules for every item: [TODO.md](../TODO.md#rules-for-every-item).
+Rules for every item: [TODO.md](../AGENTS.md).

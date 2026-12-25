@@ -23,4 +23,4 @@
 - A second tap on the same prompt changes nothing.
 - An answer goes through the repeat and client-name checks before drafting.
 
-Rules for every item: [TODO.md](../TODO.md#rules-for-every-item).
+Rules for every item: [TODO.md](../AGENTS.md).

@@ -25,4 +25,4 @@ New `lib/pipeline/positions.ts`, `jobs/mine-takes.ts`, `lib/pipeline/judge.ts`, 
 - No code path makes a position `current` without Leon's action.
 - A contradiction in the sample data reaches the page.
 
-Rules for every item: [TODO.md](../TODO.md#rules-for-every-item).
+Rules for every item: [TODO.md](../AGENTS.md).

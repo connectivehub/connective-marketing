@@ -12,4 +12,4 @@
 
 It shows made-up records until T23 gives it a real store.
 
-Rules for every item: [TODO.md](../TODO.md#rules-for-every-item).
+Rules for every item: [TODO.md](../AGENTS.md).

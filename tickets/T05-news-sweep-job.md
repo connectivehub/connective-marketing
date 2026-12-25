@@ -23,4 +23,4 @@ New `jobs/news-sweep.ts`, new `lib/pipeline/news.ts`, new `prompts/news-sweep.md
 - Every prompt carries a link that was in the feed, and running twice adds nothing.
 - The planted instruction changes nothing.
 
-Rules for every item: [TODO.md](../TODO.md#rules-for-every-item).
+Rules for every item: [TODO.md](../AGENTS.md).

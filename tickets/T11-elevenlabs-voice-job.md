@@ -18,4 +18,4 @@ New `lib/pipeline/voice.ts`, new `prompts/clip-script.md`, tests.
 
 - A sample script gives an MP3 for each voice on the stand-in, and a wrong pairing is refused.
 
-Rules for every item: [TODO.md](../TODO.md#rules-for-every-item).
+Rules for every item: [TODO.md](../AGENTS.md).

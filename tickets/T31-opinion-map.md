@@ -16,4 +16,4 @@ The whole spec, limits and finish line are in [CAPY-OPINION-MAP.md](../docs/hand
 
 The weak part is changed minds, 7.5 of 15 points: some takes that contradict an old position never reach the review list. T32 connects the library to the system.
 
-Rules for every item: [TODO.md](../TODO.md#rules-for-every-item).
+Rules for every item: [TODO.md](../AGENTS.md).

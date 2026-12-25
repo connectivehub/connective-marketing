@@ -22,4 +22,4 @@
 - Every saved take's words appear word for word in its call, spoken by Leon.
 - A model failure on one call doesn't stop the others, and that call is tried the next night.
 
-Rules for every item: [TODO.md](../TODO.md#rules-for-every-item).
+Rules for every item: [TODO.md](../AGENTS.md).

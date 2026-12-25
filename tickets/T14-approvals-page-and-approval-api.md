@@ -12,4 +12,4 @@
 
 Takes on the page and editing are T28.
 
-Rules for every item: [TODO.md](../TODO.md#rules-for-every-item).
+Rules for every item: [TODO.md](../AGENTS.md).

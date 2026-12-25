@@ -26,4 +26,4 @@ Fixtures are made up, five posts each. Real exports stay in `/private/` and are 
 - An export with columns nobody expected stops with a message naming the missing column.
 - A draft repeating an imported post is refused with that post's link.
 
-Rules for every item: [TODO.md](../TODO.md#rules-for-every-item).
+Rules for every item: [TODO.md](../AGENTS.md).

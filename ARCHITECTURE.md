@@ -60,7 +60,7 @@ If he doesn't answer, nothing is posted and nothing nags. The posts go out in th
 | 3 | Open every source again. A source that won't open means the fact goes | Claude Duet |
 | 4 | Write the posts in [his voice](skills/produce/leon/SKILL.md), and the [Muse spec](skills/produce/muse/SKILL.md) for the drama | Claude Duet |
 | 5 | Make the clips, and post them back on Pachat | Muse |
-| 6 | Check everything, build the videos, freeze the batch, then watch and read all of it | Claude Duet |
+| 6 | Pass [eight gates](rules/README.md), build the videos, freeze the batch, then watch and read all of it | Claude Duet |
 | 7 | **Go** | **Leon** |
 | 8 | Release what he approved, and add it to the past posts | Claude Duet |
 | 9 | Schedule it | GitHub Actions |
@@ -73,6 +73,8 @@ If he doesn't answer, nothing is posted and nothing nags. The posts go out in th
 | Its strongest number, as a Remotion infographic | Leon LinkedIn and Leon X |
 | Two short takes. One of the week's posts may be [hot](skills/craft/edge/SKILL.md), and it's marked | Leon X |
 | One drama, about 30 seconds | SG SME Stories on Instagram, once that account exists |
+
+How each step talks to the next is in [STACK.md](STACK.md#how-the-parts-talk-to-each-other).
 
 The drama never holds up the rest. If a clip is late, or wrong after two tries, the batch goes without it.
 
@@ -87,6 +89,7 @@ One private file has a row for every post: what it said, the example it leaned o
 ## 5. Rules that never bend
 
 - Nothing is scheduled without Leon's go on that exact batch. No setting skips it.
+- Every post passes all [eight gates](rules/README.md), and there is a report to show it.
 - Every line passes [the reader test](skills/judge/SKILL.md#the-reader-test) before it goes anywhere public, and merging here counts.
 - Only Leon's own views, in his own words. No client or person is named or traceable.
 - **A scripted story never claims that it happened,** that a character is a real person, or that one is a client. The page says who makes it: "By Connective Labs". If someone sincerely asks, tell them the truth.

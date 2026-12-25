@@ -26,4 +26,4 @@ New `src/adapters/providers/buffer/publisher.ts`, new `jobs/publish-queue.ts`, `
 - With the pause on, nothing is sent.
 - A text changed after approval is refused.
 
-Rules for every item: [TODO.md](../TODO.md#rules-for-every-item).
+Rules for every item: [TODO.md](../AGENTS.md).

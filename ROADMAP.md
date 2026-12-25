@@ -8,7 +8,8 @@
 | --- | --- | --- |
 | Leon's voice, one file for each place | done, and it keeps learning from the weekly batch | `skills/produce/leon/` |
 | Guardrails, the draft grader, the X scorer | done | `tests/guardrails/`, `tests/grade/`, `tests/score-x/` |
-| A week's files, checks and frozen batch | done | `tests/week/check.test.ts` |
+| The checklist: eight gates, a judge, a report for each post | done. The voice and edge rules are being written | `tests/week/rules.test.ts` |
+| A week's files and frozen batch | done | `tests/week/check.test.ts` |
 | Past posts, and the check against them | done. It matches on words, and the writer reads the list for meaning | `tests/week/past.test.ts` |
 | Releasing and sending only what Leon approved | done, on a stand-in | `tests/week/send.test.ts` |
 | Infographic video | done, built once for the trial week | `video/src/Infographic.tsx` |

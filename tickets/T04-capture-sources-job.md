@@ -21,4 +21,4 @@
 - Two runs over the same notes save each call once.
 - A call that finished processing a day late is still caught.
 
-Rules for every item: [TODO.md](../TODO.md#rules-for-every-item).
+Rules for every item: [TODO.md](../AGENTS.md).

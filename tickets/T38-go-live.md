@@ -25,4 +25,4 @@ New `scripts/live-check.ts`, `npm run live:check`, tests on stand-ins.
 
 Stop at the first step that fails and tell Leon what it needs. No agent takes a step here without his word that day.
 
-Rules for every item: [TODO.md](../TODO.md#rules-for-every-item).
+Rules for every item: [TODO.md](../AGENTS.md).

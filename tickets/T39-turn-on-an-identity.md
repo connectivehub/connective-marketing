@@ -19,4 +19,4 @@
 
 - With the bio missing, no TK Ong draft reaches approval. With it, ordinary ones do and policy ones don't.
 
-Rules for every item: [TODO.md](../TODO.md#rules-for-every-item).
+Rules for every item: [TODO.md](../AGENTS.md).

@@ -31,4 +31,4 @@ Three functions in place of one, each returning a report like today's:
 - A call with no good quotes is read once, not every night.
 - Every existing pipeline test still holds, moved to the function it belongs to.
 
-Rules for every item: [TODO.md](../TODO.md#rules-for-every-item).
+Rules for every item: [TODO.md](../AGENTS.md).

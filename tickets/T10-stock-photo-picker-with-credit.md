@@ -20,4 +20,4 @@ New `src/adapters/providers/unsplash/image.ts` and `src/adapters/providers/pexel
 - `runImageContract` passes with stubbed `fetch` for both.
 - No result comes back without a credit.
 
-Rules for every item: [TODO.md](../TODO.md#rules-for-every-item).
+Rules for every item: [TODO.md](../AGENTS.md).

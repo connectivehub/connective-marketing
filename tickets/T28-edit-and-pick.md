@@ -22,4 +22,4 @@
 - Someone other than Leon can't approve, or edit a take.
 - An edited draft that names a blocklisted client can't be approved.
 
-Rules for every item: [TODO.md](../TODO.md#rules-for-every-item).
+Rules for every item: [TODO.md](../AGENTS.md).

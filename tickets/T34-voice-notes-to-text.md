@@ -22,4 +22,4 @@ New `src/adapters/providers/elevenlabs/transcription.ts`, `src/adapters/registry
 - `runTranscriptionContract` passes with stubbed `fetch`.
 - Tests cover a good reply, an empty one, a refused key, a rate limit and a time-out.
 
-Rules for every item: [TODO.md](../TODO.md#rules-for-every-item).
+Rules for every item: [TODO.md](../AGENTS.md).

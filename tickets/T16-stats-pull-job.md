@@ -21,4 +21,4 @@ Two steps. Merge the first by itself; the second waits for T15.
 - One record per post per day, and a second run or a second save that day updates it.
 - A blank box is reported as missing in the weekly report.
 
-Rules for every item: [TODO.md](../TODO.md#rules-for-every-item).
+Rules for every item: [TODO.md](../AGENTS.md).

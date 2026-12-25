@@ -12,4 +12,4 @@ Nothing to build here. What's left sits in T28 (editing), T20 (news answers), T3
 - A message from any other account changes nothing.
 - A voice note from Leon is saved as text.
 
-Rules for every item: [TODO.md](../TODO.md#rules-for-every-item).
+Rules for every item: [TODO.md](../AGENTS.md).

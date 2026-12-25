@@ -22,4 +22,4 @@ New `jobs/produce-drafts.ts`, `jobs/index.ts`, `vercel.json`, the approvals and 
 - No draft exists while a short list is half answered, until the morning run.
 - Two starts at once write each draft once.
 
-Rules for every item: [TODO.md](../TODO.md#rules-for-every-item).
+Rules for every item: [TODO.md](../AGENTS.md).

@@ -6,7 +6,7 @@
 
 | Place | Holds |
 | --- | --- |
-| The private folder, named in `PRIVATE_DIR` | `weeks/`, `past.jsonl`, and `words.txt`, the names and phrases that must never appear |
+| The private folder, named in `PRIVATE_DIR` | `weeks/`, `past.jsonl`, private `rules/`, and `words.txt`, the names and phrases that must never appear |
 | `posts/` in this repo | Only what Leon approved, one folder for each week |
 
 ## A week
@@ -20,6 +20,8 @@
 | `drama.md` | The writer | The Muse spec, if the week has a drama ([the format](skills/produce/muse/SKILL.md)) |
 | `clips/*.mp4` | Muse, saved by Claude Duet | The clips as they came |
 | `out/*.mp4` | `build` | The finished videos |
+| `judge.json` | A fresh session that didn't write the posts | Yes, no or unsure for each question, with the line that decided it |
+| `report.json` | `check` | Every rule's result for every post |
 | `batch.json` | `build` | The frozen batch, with a fingerprint |
 | `approval.json` | Claude Duet, after Leon's go | What he said, and which posts it covers |
 
@@ -74,7 +76,9 @@ It matches on words, not on meaning. The writer reads `week -- past` before writ
 | Command | Does | Refuses when |
 | --- | --- | --- |
 | `npm run week -- past` | Prints what was said in the last 90 days, every example used, and what Leon turned down | |
-| `npm run week -- check <week>` | Reads every post and prints the batch as Leon will see it | A guardrail or the grader fails, a figure has no source, a source was checked over 21 days ago, a post repeats, or a second one is hot |
+| `npm run week -- judge <week>` | Prints the questions for the judge | |
+| `npm run week -- check <week>` | Runs [the eight gates](rules/README.md), saves `report.json`, and prints the batch as Leon will see it | Any rule fails, or the judge hasn't answered |
+| `npm run week -- cases` | Tests the checklist on lines Leon approved and turned down | One comes out wrong |
 | `npm run week -- build <week>` | Makes the videos and writes `batch.json` | The check fails, or a clip is missing |
 | `npm run week -- show <week>` | Prints the message for Leon, and changes nothing | |
 | `npm run week -- release <week> posts/<edition>/w<NN>` | Copies what he approved to this repo | Anything in the next section |

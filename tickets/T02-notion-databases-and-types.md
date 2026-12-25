@@ -12,4 +12,4 @@
 
 The Notion databases won't be made ([DECISIONS.md](../DECISIONS.md)). T24 removed the unused script.
 
-Rules for every item: [TODO.md](../TODO.md#rules-for-every-item).
+Rules for every item: [TODO.md](../AGENTS.md).

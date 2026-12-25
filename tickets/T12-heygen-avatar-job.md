@@ -19,4 +19,4 @@ New `src/adapters/providers/heygen/video.ts`, `src/adapters/registry.ts`, new `l
 
 - `runVideoContract` passes with stubbed `fetch`, and a sample MP3 becomes a finished job on the stand-in.
 
-Rules for every item: [TODO.md](../TODO.md#rules-for-every-item).
+Rules for every item: [TODO.md](../AGENTS.md).
