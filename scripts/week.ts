@@ -1,12 +1,13 @@
-// npm run week -- <past|check|show|build|release|send> <folder>. SPEC.md explains each one.
+// npm run week -- <past|cases|check|judge|show|build|release|send> <folder>. SPEC.md explains each one.
 
 import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { loadGuardrailConfig } from "../lib/guardrails/index.ts";
 import { createBufferPublisher } from "../lib/week/buffer.ts";
-import { checkWeek, showWeek, type CheckOptions } from "../lib/week/check.ts";
+import { caseProblems, checkWeek, judgeBrief, problemsIn, RULE_FUNCTIONS, showWeek, type CheckOptions } from "../lib/week/check.ts";
 import { freeze, readApproval, readWeek, WeekError } from "../lib/week/files.ts";
 import { appendPast, pastBrief, readPast, rowsFromGo } from "../lib/week/past.ts";
+import { loadCases, loadRules } from "../lib/week/rules.ts";
 import { releaseWeek, sendRelease, type SendResult } from "../lib/week/send.ts";
 
 const save = (folder: string, name: string, value: unknown): void =>
@@ -39,17 +40,29 @@ async function main([command, folder, target]: string[]): Promise<void> {
   const now = new Date();
   const past = pastFile ? readPast(pastFile) : undefined;
   if (command === "past") return console.log(pastBrief(past ?? [], today(now)));
-  if (!command || !folder) throw new WeekError(["usage: npm run week -- <past|check|show|build|release|send> <folder>"]);
-  const options: CheckOptions = { today: today(now), guardrails: guardrails(), ...(past ? { past } : {}) };
+  const ruleFolders = ["rules", ...(PRIVATE_DIR ? [path.join(PRIVATE_DIR, "rules")] : [])];
+  const rules = loadRules(ruleFolders, RULE_FUNCTIONS);
+  const options: CheckOptions = { today: today(now), guardrails: guardrails(), rules, ...(past ? { past } : {}) };
+  if (command === "cases") {
+    const cases = loadCases(ruleFolders);
+    const problems = cases.flatMap((given) => caseProblems(given, rules, options.guardrails));
+    if (problems.length > 0) throw new WeekError(problems);
+    return console.log(`passed   ${cases.length} cases against ${rules.length} rules`);
+  }
+  if (!command || !folder) throw new WeekError(["usage: npm run week -- <past|cases|check|judge|show|build|release|send> <folder>"]);
 
   switch (command) {
     case "show":
       return console.log(showWeek(folder, readWeek(folder)));
+    case "judge":
+      return console.log(judgeBrief(folder, readWeek(folder), options));
     case "check":
     case "build": {
       const week = readWeek(folder);
-      const problems = checkWeek(folder, week, options);
-      if (problems.length > 0) throw new WeekError(problems.map(({ piece, problem }) => `${piece}: ${problem}`));
+      const reports = checkWeek(folder, week, options);
+      save(folder, "report.json", reports);
+      const problems = problemsIn(reports);
+      if (problems.length > 0) throw new WeekError(problems);
       if (options.guardrails.clientBlocklist.length === 0) {
         console.warn("note     PRIVATE_DIR isn't set, so private names and past posts weren't checked");
       }

@@ -43,7 +43,7 @@ A draft with any entry in `layer1.hardFails` has `layer1.score` 0 and `passed` f
 
 Do not edit your way past these two TK Ong hard fails:
 
-- `blocked_category`: the pilot holds policy and divisive posts until Leon approves that category. If the job asked for that topic or take, fix the other hard fails, report the draft as held and leave it out of section 4. Its exit code stays `1`. Never drop a flag or swap words to get past the block. If the policy or divisive content was your own addition, take it out, set the flags to match the new text and grade again. A shop rule flagged only for the word "policy" is a false positive: word it "My policy is ..." or "my rule" ([which wording passes](../../../docs/GRADE-CONTENT.md#layer-1)).
+- `blocked_category`: the pilot holds policy and divisive posts until Leon approves that category. If the job asked for that topic or take, fix the other hard fails, report the draft as held and leave it out of section 4. Its exit code stays `1`. Never drop a flag or swap words to get past the block. If the policy or divisive content was your own addition, take it out, set the flags to match the new text and grade again. A shop rule flagged only for the word "policy" is a false positive: word it "My policy is ..." or "my rule" ([which wording passes](../../../docs/GRADE-CONTENT.md#checks-and-signals)).
 - `tk_ong_bio` on a bio the job gave: report it. Do not reword the page bio to pass.
 
 ## 4. Iterate on ranked fixes, deterministically

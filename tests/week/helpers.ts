@@ -1,11 +1,20 @@
-import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { freeze, readWeek } from "../../lib/week/files.ts";
+import { RULE_FUNCTIONS } from "../../lib/week/check.ts";
+import { loadRules } from "../../lib/week/rules.ts";
 import type { NewPost, Publisher } from "../../lib/week/send.ts";
 import type { Approval, Channel, Week } from "../../lib/week/types.ts";
 
-export const options = { today: "2027-01-04", guardrails: { clientBlocklist: ["Acme Trading"] } };
+export const rules = loadRules(["rules"], RULE_FUNCTIONS);
+/** Only the code rules in core.json, so a new voice rule can't break a test about something else. */
+const core = new Set((JSON.parse(readFileSync("rules/core.json", "utf8")) as { id: string }[]).map(({ id }) => id));
+export const options = {
+  today: "2027-01-04",
+  guardrails: { clientBlocklist: ["Acme Trading"] },
+  rules: rules.filter((rule) => rule.kind === "code" && core.has(rule.id)),
+};
 
 export const words = {
   first: "One study of software teams found review time went up 91%.\n\nWho checks the work in your company?",

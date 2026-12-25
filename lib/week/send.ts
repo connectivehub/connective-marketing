@@ -4,7 +4,7 @@
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { runGuardrails, type GuardrailConfig } from "../guardrails/index.ts";
-import { checkWeek, type CheckOptions } from "./check.ts";
+import { checkWeek, problemsIn, type CheckOptions } from "./check.ts";
 import { freeze, inside, readApproval, readBatch, readRelease, readSent, readText, readWeek, sha256, WeekError } from "./files.ts";
 import { CHANNELS, DAYS, type Channel, type FrozenPiece, type Release, type ReleasedPost, type Sent } from "./types.ts";
 
@@ -59,7 +59,7 @@ export function releaseWeek(folder: string, target: string, options: CheckOption
     }
   }
   const pieces = week.pieces.filter(({ id }) => !approval.dropped.includes(id));
-  refusals.push(...checkWeek(folder, { ...week, pieces }, options).map(({ piece, problem }) => `${piece}: ${problem}`));
+  refusals.push(...problemsIn(checkWeek(folder, { ...week, pieces }, options)));
   if (refusals.length > 0) throw new WeekError(refusals);
 
   mkdirSync(target, { recursive: true });

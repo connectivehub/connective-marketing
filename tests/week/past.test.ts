@@ -4,8 +4,8 @@ import { appendFileSync, mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { readWeek } from "../../lib/week/files.ts";
-import { appendPast, pastBrief, readPast, repeatProblems, rowsFromGo, type PastRow } from "../../lib/week/past.ts";
+import { readText, readWeek } from "../../lib/week/files.ts";
+import { appendPast, exampleProblems, pastBrief, pointProblems, readPast, rejectedProblems, rowsFromGo, type PastRow } from "../../lib/week/past.ts";
 import { makeWeek } from "./helpers.ts";
 
 const today = "2027-01-04";
@@ -15,7 +15,9 @@ const row = (change: Partial<PastRow> = {}): PastRow => ({
 
 function problems(past: PastRow[], example?: string): string {
   const folder = makeWeek((week) => example && (week.pieces[1]!.example = example));
-  return repeatProblems(folder, readWeek(folder).pieces[1]!, past, today).join("\n");
+  const piece = readWeek(folder).pieces[1]!;
+  const text = readText(folder, piece.text);
+  return [...pointProblems(piece, text, past, today), ...exampleProblems(piece, past), ...rejectedProblems(piece, text, past)].join("\n");
 }
 
 describe("the check against past posts", () => {

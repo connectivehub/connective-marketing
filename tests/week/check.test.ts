@@ -1,13 +1,13 @@
 // What must be true of a week before Leon sees it.
 
 import { describe, expect, it } from "vitest";
-import { checkWeek, showWeek, shownText } from "../../lib/week/check.ts";
+import { checkWeek, problemsIn, showWeek, shownText } from "../../lib/week/check.ts";
 import { freeze, readWeek, WeekError } from "../../lib/week/files.ts";
 import { makeWeek, options, words } from "./helpers.ts";
 
 const problems = (folder: string): string => {
   const week = readWeek(folder);
-  return checkWeek(folder, week, options).map(({ piece, problem }) => `${piece}: ${problem}`).join("\n");
+  return problemsIn(checkWeek(folder, week, options)).join("\n");
 };
 
 describe("a week's check", () => {

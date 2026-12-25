@@ -57,23 +57,24 @@ export function appendPast(file: string, rows: PastRow[]): void {
 const same = (left: string | undefined, right: string | undefined, cutoff: number): boolean =>
   left !== undefined && right !== undefined && textSimilarity(left, right) >= cutoff;
 
-export function repeatProblems(folder: string, piece: Piece, past: readonly PastRow[], today: string): string[] {
-  const text = readText(folder, piece.text);
-  const problems: string[] = [];
-  for (const row of past) {
-    const alike = same(piece.point, row.point, SAME_POINT) || same(text, row.text, SAME_TEXT);
-    if (row.state === "rejected") {
-      if (alike) problems.push(`Leon turned this down before (${row.id})`);
-      continue;
-    }
-    if (same(piece.example, row.example, SAME_TEXT)) problems.push(`its example was already used (${row.id})`);
-    const age = (Date.parse(today) - Date.parse(row.date)) / DAY_MS;
-    if (alike && row.channel === piece.channel && age <= REST_DAYS && piece.example === undefined) {
-      problems.push(`it makes the same point as ${row.id}, ${Math.max(0, age)} days ago, with no new example`);
-    }
-  }
-  return problems;
+const alike = (piece: Piece, text: string, row: PastRow): boolean =>
+  same(piece.point, row.point, SAME_POINT) || same(text, row.text, SAME_TEXT);
+
+/** The same point rests on its channel, unless it comes back with a new example. */
+export function pointProblems(piece: Piece, text: string, past: readonly PastRow[], today: string): string[] {
+  if (piece.example !== undefined) return [];
+  return past.flatMap((row) => {
+    const age = Math.max(0, (Date.parse(today) - Date.parse(row.date)) / DAY_MS);
+    const repeats = row.state !== "rejected" && row.channel === piece.channel && age <= REST_DAYS && alike(piece, text, row);
+    return repeats ? [`it makes the same point as ${row.id}, ${age} days ago, with no new example`] : [];
+  });
 }
+
+export const exampleProblems = (piece: Piece, past: readonly PastRow[]): string[] =>
+  past.filter((row) => row.state !== "rejected" && same(piece.example, row.example, SAME_TEXT)).map((row) => `its example was already used (${row.id})`);
+
+export const rejectedProblems = (piece: Piece, text: string, past: readonly PastRow[]): string[] =>
+  past.filter((row) => row.state === "rejected" && alike(piece, text, row)).map((row) => `Leon turned this down before (${row.id})`);
 
 /** What the writer reads before writing a week. */
 export function pastBrief(past: readonly PastRow[], today: string): string {
