@@ -4,7 +4,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { loadGuardrailConfig } from "../lib/guardrails/index.ts";
 import { createBufferPublisher } from "../lib/week/buffer.ts";
-import { caseProblems, checkWeek, judgeBrief, problemsIn, RULE_FUNCTIONS, showWeek, type CheckOptions } from "../lib/week/check.ts";
+import { caseProblems, checkWeek, judgeBrief, problemsIn, RULE_FUNCTIONS, showWeek, warningsIn, type CheckOptions } from "../lib/week/check.ts";
 import { freeze, readApproval, readWeek, WeekError } from "../lib/week/files.ts";
 import { appendPast, pastBrief, readPast, rowsFromGo } from "../lib/week/past.ts";
 import { loadCases, loadRules } from "../lib/week/rules.ts";
@@ -40,7 +40,7 @@ async function main([command, folder, target]: string[]): Promise<void> {
   const now = new Date();
   const past = pastFile ? readPast(pastFile) : undefined;
   if (command === "past") return console.log(pastBrief(past ?? [], today(now)));
-  const ruleFolders = ["rules", ...(PRIVATE_DIR ? [path.join(PRIVATE_DIR, "rules")] : [])];
+  const ruleFolders = ["skills/craft/gates", ...(PRIVATE_DIR ? [path.join(PRIVATE_DIR, "gates")] : [])];
   const rules = loadRules(ruleFolders, RULE_FUNCTIONS);
   const options: CheckOptions = { today: today(now), guardrails: guardrails(), rules, ...(past ? { past } : {}) };
   if (command === "cases") {
@@ -61,6 +61,7 @@ async function main([command, folder, target]: string[]): Promise<void> {
       const week = readWeek(folder);
       const reports = checkWeek(folder, week, options);
       save(folder, "report.json", reports);
+      for (const line of warningsIn(reports)) console.warn(`warning  ${line}`);
       const problems = problemsIn(reports);
       if (problems.length > 0) throw new WeekError(problems);
       if (options.guardrails.clientBlocklist.length === 0) {

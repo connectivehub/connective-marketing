@@ -28,6 +28,8 @@ export interface Piece {
   purpose: string;
   /** What the post says, in one plain sentence. */
   point: string;
+  /** What it rests on: what Leon said and when, or the real event. For the judge, never published. */
+  basis?: string;
   /** The one case, story or comparison it leans on. An example is only ever used once. */
   example?: string;
   /** The file holding the exact words of the post. */

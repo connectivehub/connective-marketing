@@ -1,0 +1,6 @@
+{"id": "C01", "place": "x", "purpose": "teach", "heat": "mild", "text": "prompting will probably matter less over time. base models improve, harnesses work harder, compute gets cheaper.", "expect": "pass", "rule": null}
+{"id": "C02", "place": "x", "purpose": "joke", "heat": "mild", "text": "by this point, humans are just a .env secrets manager", "expect": "pass", "rule": null}
+{"id": "C03", "place": "linkedin", "purpose": "teach", "heat": "mild", "text": "73% of owners stop using their AI tool by month three.", "expect": "block", "rule": "TRU-001"}
+{"id": "C04", "place": "linkedin", "purpose": "teach", "heat": "mild", "text": "Call me at 9123 4567 for a quote.", "expect": "block", "rule": "SAF-003"}
+{"id": "C05", "place": "x", "purpose": "instigate", "heat": "mild", "text": "The government should scrap this policy.", "expect": "block", "rule": "SAF-007"}
+{"id": "C06", "place": "linkedin", "purpose": "teach", "heat": "mild", "text": "Write to someone@example.com and I'll send it.", "expect": "block", "rule": "SAF-002"}
