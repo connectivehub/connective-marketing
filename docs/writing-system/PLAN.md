@@ -71,6 +71,6 @@ Structure only, never their voice or their words.
 
 1. Done: Leon judged nine pairs on 25 Dec 2026, and his picks are in the rules.
 2. Done: round two, 13 pairs, same day. It added purpose, and took "we think" out of the report.
-3. Round three: six whole pieces, two versions each. He picks one and edits it, since his edits teach more than the pick.
+3. Round three, the last one: three short pieces, two versions each. After that there are no more rounds. We learn from what Leon drops or edits in the weekly batch he approves anyway.
 4. Build the branches, one place at a time, starting with `craft/` and the report methods.
 5. Test on new topics with unnamed drafts.
