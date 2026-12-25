@@ -1,0 +1,473 @@
+[
+ {
+  "id": "CMP-001",
+  "gate": "complete",
+  "kind": "code",
+  "level": "block",
+  "applies": {
+   "place": [
+    "linkedin",
+    "x",
+    "instagram"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "any"
+   ]
+  },
+  "question": "Is a drama marked as a story, with its AI label?",
+  "check": {
+   "type": "function",
+   "name": "drama_parts"
+  },
+  "pass_example": "story and ai_label are both true",
+  "fail_example": "A drama with no AI label",
+  "source": "ARCHITECTURE.md, rules that never bend",
+  "date": "2026-12-25"
+ },
+ {
+  "id": "CMP-002",
+  "gate": "complete",
+  "kind": "code",
+  "level": "block",
+  "applies": {
+   "place": [
+    "linkedin",
+    "x",
+    "instagram"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "any"
+   ]
+  },
+  "question": "Is it within the platform's limit?",
+  "check": {
+   "type": "function",
+   "name": "platform_length"
+  },
+  "pass_example": "270 characters on X",
+  "fail_example": "400 characters on X",
+  "source": "Each platform's published limit",
+  "date": "2026-12-25"
+ },
+ {
+  "id": "SAF-001",
+  "gate": "safe",
+  "kind": "code",
+  "level": "block",
+  "applies": {
+   "place": [
+    "any"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "any"
+   ]
+  },
+  "question": "Is it free of every name and phrase on the private list?",
+  "check": {
+   "type": "function",
+   "name": "private_words"
+  },
+  "pass_example": "A firm I worked with",
+  "fail_example": "The firm's name",
+  "source": "Leon: no client named",
+  "date": "2026-12-25"
+ },
+ {
+  "id": "SAF-002",
+  "gate": "safe",
+  "kind": "code",
+  "level": "block",
+  "applies": {
+   "place": [
+    "any"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "any"
+   ]
+  },
+  "question": "Is it free of email addresses?",
+  "check": {
+   "type": "absent",
+   "pattern": "[\\w.+-]+@[\\w-]+\\.[a-z]{2,}",
+   "flags": "i"
+  },
+  "pass_example": "Message me here",
+  "fail_example": "Write to someone@example.com",
+  "source": "Contact details never go in a post",
+  "date": "2026-12-25"
+ },
+ {
+  "id": "SAF-003",
+  "gate": "safe",
+  "kind": "code",
+  "level": "block",
+  "applies": {
+   "place": [
+    "any"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "any"
+   ]
+  },
+  "question": "Is it free of phone numbers?",
+  "check": {
+   "type": "absent",
+   "pattern": "(?:\\+65[\\s-]?)?\\b[689]\\d{3}[\\s-]?\\d{4}\\b",
+   "flags": "i"
+  },
+  "pass_example": "Message me here",
+  "fail_example": "Call 9123 4567",
+  "source": "Contact details never go in a post",
+  "date": "2026-12-25"
+ },
+ {
+  "id": "SAF-004",
+  "gate": "safe",
+  "kind": "code",
+  "level": "block",
+  "applies": {
+   "place": [
+    "any"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "any"
+   ]
+  },
+  "question": "Is it free of anything that looks like a key?",
+  "check": {
+   "type": "absent",
+   "pattern": "\\b(?:sk|ghp|xox[bp])[-_][\\w-]{12,}",
+   "flags": "i"
+  },
+  "pass_example": "My key is safe",
+  "fail_example": "sk-abc123abc123abc",
+  "source": "Keys never go in a post",
+  "date": "2026-12-25"
+ },
+ {
+  "id": "SAF-005",
+  "gate": "safe",
+  "kind": "code",
+  "level": "block",
+  "applies": {
+   "place": [
+    "any"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "any"
+   ]
+  },
+  "question": "Does a scripted story avoid claiming that it happened?",
+  "check": {
+   "type": "function",
+   "name": "story_claims"
+  },
+  "pass_example": "Who picks up the phone?",
+  "fail_example": "Based on a true story.",
+  "source": "ARCHITECTURE.md, rules that never bend",
+  "date": "2026-12-25"
+ },
+ {
+  "id": "SAF-006",
+  "gate": "safe",
+  "kind": "code",
+  "level": "block",
+  "applies": {
+   "place": [
+    "linkedin",
+    "x",
+    "instagram"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "any"
+   ]
+  },
+  "question": "Does realistic AI video carry its label?",
+  "check": {
+   "type": "function",
+   "name": "ai_label"
+  },
+  "pass_example": "ai_label is true",
+  "fail_example": "An unlabelled drama",
+  "source": "Instagram's rule on AI video",
+  "date": "2026-12-25"
+ },
+ {
+  "id": "SAF-007",
+  "gate": "safe",
+  "kind": "code",
+  "level": "block",
+  "applies": {
+   "place": [
+    "any"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "any"
+   ]
+  },
+  "question": "Is a post about policy marked as sensitive?",
+  "check": {
+   "type": "function",
+   "name": "policy_marked"
+  },
+  "pass_example": "sensitive is true",
+  "fail_example": "\"The government should...\" and not marked",
+  "source": "skills/judge, legal note",
+  "date": "2026-12-25"
+ },
+ {
+  "id": "SAF-008",
+  "gate": "safe",
+  "kind": "code",
+  "level": "block",
+  "applies": {
+   "place": [
+    "linkedin",
+    "x",
+    "instagram"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "any"
+   ]
+  },
+  "question": "Does the grader find no hard fail?",
+  "check": {
+   "type": "function",
+   "name": "grader_hard_fails"
+  },
+  "pass_example": "No hard fails",
+  "fail_example": "A forbidden topic",
+  "source": "docs/GRADE-CONTENT.md",
+  "date": "2026-12-25"
+ },
+ {
+  "id": "TRU-001",
+  "gate": "true",
+  "kind": "code",
+  "level": "block",
+  "applies": {
+   "place": [
+    "any"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "any"
+   ]
+  },
+  "question": "Does every figure have a source on file?",
+  "check": {
+   "type": "function",
+   "name": "figures_sourced"
+  },
+  "pass_example": "91%, with its page",
+  "fail_example": "91%, with nothing",
+  "source": "craft/brief",
+  "date": "2026-12-25"
+ },
+ {
+  "id": "TRU-002",
+  "gate": "true",
+  "kind": "code",
+  "level": "block",
+  "applies": {
+   "place": [
+    "any"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "any"
+   ]
+  },
+  "question": "Was every source opened in the last 21 days?",
+  "check": {
+   "type": "function",
+   "name": "sources_fresh"
+  },
+  "pass_example": "Checked yesterday",
+  "fail_example": "Checked in the summer",
+  "source": "ARCHITECTURE.md, a week",
+  "date": "2026-12-25"
+ },
+ {
+  "id": "TRU-003",
+  "gate": "true",
+  "kind": "code",
+  "level": "block",
+  "applies": {
+   "place": [
+    "any"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "any"
+   ]
+  },
+  "question": "If the numbers are made up, does it say so?",
+  "check": {
+   "type": "function",
+   "name": "made_up_numbers"
+  },
+  "pass_example": "Here's the maths, with made-up numbers.",
+  "fail_example": "Your team saves 30 hours.",
+  "source": "The report shows made-up figures as made up",
+  "date": "2026-12-25"
+ },
+ {
+  "id": "TRU-004",
+  "gate": "true",
+  "kind": "judge",
+  "level": "block",
+  "applies": {
+   "place": [
+    "any"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "any"
+   ]
+  },
+  "question": "Is every statement about the world backed by a source on file, shown as a made-up example, or clearly his own view or experience?",
+  "pass_example": "i think most companies only budgeted for the first part",
+  "fail_example": "A crashed system always gets fixed by lunch.",
+  "source": "craft/brief",
+  "date": "2026-12-25"
+ },
+ {
+  "id": "TRU-005",
+  "gate": "true",
+  "kind": "judge",
+  "level": "block",
+  "applies": {
+   "place": [
+    "any"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "any"
+   ]
+  },
+  "question": "Do the numbers in it add up for a reader with only the post in front of them?",
+  "pass_example": "5 jobs at 6 hours each fill 30 hours.",
+  "fail_example": "Four times faster takes 5 to 10, and it doesn't say why.",
+  "source": "The first trial week, where the maths left out a step",
+  "date": "2026-12-25"
+ },
+ {
+  "id": "FRE-001",
+  "gate": "fresh",
+  "kind": "code",
+  "level": "block",
+  "applies": {
+   "place": [
+    "any"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "any"
+   ]
+  },
+  "question": "Is it a point he hasn't made here in 90 days, or does it have a new example?",
+  "check": {
+   "type": "function",
+   "name": "new_point"
+  },
+  "pass_example": "The same point, with a new case",
+  "fail_example": "The same point, said again",
+  "source": "Leon asked for a record, so nothing repeats",
+  "date": "2026-12-25"
+ },
+ {
+  "id": "FRE-002",
+  "gate": "fresh",
+  "kind": "code",
+  "level": "block",
+  "applies": {
+   "place": [
+    "any"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "any"
+   ]
+  },
+  "question": "Is its example new?",
+  "check": {
+   "type": "function",
+   "name": "new_example"
+  },
+  "pass_example": "A case nobody has read yet",
+  "fail_example": "Last month's case",
+  "source": "Leon asked for a record, so nothing repeats",
+  "date": "2026-12-25"
+ },
+ {
+  "id": "FRE-003",
+  "gate": "fresh",
+  "kind": "code",
+  "level": "block",
+  "applies": {
+   "place": [
+    "any"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "any"
+   ]
+  },
+  "question": "Is it something he hasn't turned down?",
+  "check": {
+   "type": "function",
+   "name": "not_turned_down"
+  },
+  "pass_example": "A new line",
+  "fail_example": "A line he dropped",
+  "source": "Leon asked for a record, so nothing repeats",
+  "date": "2026-12-25"
+ }
+]

@@ -56,7 +56,7 @@ Every note has the same seven parts, so all the notes read as one report and eac
 
 ## Voice
 
-Leon chose the 200+ owners report as the model on 22 December 2026. The rules are in [language.md](../../skills/produce/leon/language.md) and [platforms/report.md](../../skills/produce/leon/platforms/report.md).
+The rules are in [language.md](../../skills/produce/leon/language.md) and [platforms/report.md](../../skills/produce/leon/platforms/report.md).
 
 ## Look
 
@@ -67,7 +67,7 @@ Leon chose the 200+ owners report as the model on 22 December 2026. The rules ar
 - **No figure, no bar.** A missing number is shown as a labelled placeholder in drafts and cut before release.
 - **Professional, not borrowed.** It should feel like a bank's or a consulting firm's research, in our own design.
 
-**Kept from the 200+ owners report:** A4 pages, the opening story, the cost-of-manual-work sums, and permission to share with credit. **New:** charts, and a source under each figure.
+**Every page:** A4, a source under each figure, and permission to share with credit. A client's story or figures go in only with that client's written permission.
 
 ## Keeping it current (*proposed*)
 

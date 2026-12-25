@@ -7,9 +7,12 @@ import { loadRules } from "../../lib/week/rules.ts";
 import type { NewPost, Publisher } from "../../lib/week/send.ts";
 import type { Approval, Channel, Week } from "../../lib/week/types.ts";
 
-export const rules = loadRules(["rules"], RULE_FUNCTIONS);
-/** Only the code rules in core.json, so a new voice rule can't break a test about something else. */
-const core = new Set((JSON.parse(readFileSync("rules/core.json", "utf8")) as { id: string }[]).map(({ id }) => id));
+export const rules = loadRules(["skills/craft/gates"], RULE_FUNCTIONS);
+/** core.json and the few voice and edge rules the tests name, so a new one can't break a test about something else. */
+const core = new Set([
+  ...(JSON.parse(readFileSync("skills/craft/gates/core.json", "utf8")) as { id: string }[]).map(({ id }) => id),
+  "VOI-001", "VOI-002", "EDG-002", "EDG-003", "EDG-004",
+]);
 export const options = {
   today: "2027-01-04",
   guardrails: { clientBlocklist: ["Acme Trading"] },

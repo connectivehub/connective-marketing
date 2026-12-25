@@ -8,13 +8,13 @@
 | --- | --- | --- |
 | Leon's voice, one file for each place | done, and it keeps learning from the weekly batch | `skills/produce/leon/` |
 | Guardrails, the draft grader, the X scorer | done | `tests/guardrails/`, `tests/grade/`, `tests/score-x/` |
-| The checklist: eight gates, a judge, a report for each post | done. The voice and edge rules are being written | `tests/week/rules.test.ts` |
+| The checklist: eight gates, a judge, a report for each post | done, and tested on lines Leon approved and turned down | [How it works](skills/craft/gates/README.md), `tests/week/rules.test.ts` |
 | A week's files and frozen batch | done | `tests/week/check.test.ts` |
 | Past posts, and the check against them | done. It matches on words, and the writer reads the list for meaning | `tests/week/past.test.ts` |
 | Releasing and sending only what Leon approved | done, on a stand-in | `tests/week/send.test.ts` |
 | Infographic video | done, built once for the trial week | `video/src/Infographic.tsx` |
-| Drama video: clips, captions, end card | done, tried on test clips | `video/src/Drama.tsx` |
-| Muse clips from a written spec | Muse says it can. No clip made yet | [The spec format](skills/produce/muse/SKILL.md) |
+| Drama video: clips, captions, end card | done, one drama built from Muse's clips | `video/src/Drama.tsx` |
+| Muse clips from a written spec | works, three clips made. A talking-to-camera clip hasn't been tried | [The spec format](skills/produce/muse/SKILL.md) |
 | Buffer, for real | waits on [Leon's ten minutes](TODO.md#only-leon) | |
 | The report | being written, and Leon hasn't approved it | [docs/house-note/v0.1](docs/house-note/v0.1/) |
 | Opinion library | done on made-up data, not in the line | `npm run eval:opinions` |
