@@ -6,6 +6,7 @@ Newest first. Lines are never deleted. When a choice changes, add a new line and
 
 | Date | Choice | Why | Who | Replaced by |
 | --- | --- | --- | --- | --- |
+| 25 Dec 2026 | The report runs three methods again every quarter: the AI performance review, the Friday test and the resignation test. No chapter is named after the limiting step | He wants something hooky that readers look forward to. See the [report outline](docs/house-note/v0.1/state-of-ai.md) | Leon agreed the names. The outline waits for his approval | |
 | 25 Dec 2026 | This repo stays public | GitHub Actions is free for public repos | Leon | |
 | 25 Dec 2026 | Infographic videos use Remotion | Free while the whole company is three people or fewer | Leon | |
 | 25 Dec 2026 | v2 keeps the versions of each video, with our own copy to S3 | v2 doesn't store to S3 by itself | Leon | |
