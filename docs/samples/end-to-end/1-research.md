@@ -14,16 +14,6 @@ Two minutes to read. Everything below the line is for whoever checks it.
 
 **Heat: 7 out of 10.** A Microsoft reseller would argue with it, and so would an owner who loves Copilot. Singapore detail: Microsoft's Singapore price, and cost is the top barrier firms here name.
 
-## What Leon has said
-
-| His words | When | What happens to it |
-| --- | --- | --- |
-| "Microsoft's Copilot is a defensible move to protect their enterprise margins from being churned." | 22 Dec, voice note | **Kept,** as his opinion |
-| "They will never overinvest to become Frontier." | 22 Dec, voice note | **Cut.** Microsoft is spending heavily on its own AI |
-| "And they will always be lagging behind by several months." | 22 Dec, voice note | **Sharpened** into "It's behind a meter". Copilot had GPT-5.6 by the day after launch, but the newest AI costs extra |
-| "The credits will also be played around with because they need to absorb more margin through that as well." | 22 Dec, voice note | **Kept.** The change is fact. The motive stays his opinion |
-| "We know Copilot can work and do those things. Most of the time it's because they don't have time to actually do it." | 6 Nov, intro call | **Kept** as the fair point for Copilot |
-
 ## The number that carries it
 
 | Copilot Business, per person each month | |
@@ -67,10 +57,10 @@ Every source was opened on 22 December 2026, some as saved copies up to eight we
 
 **The sums.** 4,000 credits × US$0.01 = US$40. US$40 ÷ US$21 = 1.9. Ten people: 10 × 21 = 210, and 10 × 40 = 400.
 
-**Checks against the judge stage.** Clashes with nothing in [profile/leon.md](../../../profile/leon.md) or [positioning.md](../../../positioning.md): big products can be criticised by name, local vendors can't. That line is still marked Guess, so approving this take supports it. No Copilot post was found in the past LinkedIn posts.
+**Checks against the judge stage.** Clashes with nothing in [profile/leon.md](../../../profile/leon.md) or [positioning.md](../../../positioning.md): big products can be criticised by name, other vendors can't.
 
 **Not proven, so left out:**
 
-- **Capital spending of US$115.95 billion.** Only a press report was opened, not Microsoft's accounts. It's the reason "never overinvest" was cut, and it isn't quoted in any piece.
+- **Capital spending of US$115.95 billion.** Only a press report was opened, not Microsoft's accounts. It isn't quoted in any piece.
 - **When direct buyers get the meter.** Only a [specialist blog](https://changepilot.cloud/blog/copilot-credits-usage-based-billing-mc1479276-what-admins-must-do) says mid-November 2026.
 - **Whether every kind of limit stops the spending.** Microsoft says so for a policy's monthly limit, and is less clear for one person's limit.

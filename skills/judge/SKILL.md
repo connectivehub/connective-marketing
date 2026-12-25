@@ -11,10 +11,32 @@ Decides which takes are worth Leon's time. Job: `judge-week` (Sunday 20:00 SGT).
 1. **Heat check:** passes only with a real Singapore detail plus a stance someone could disagree with.
 2. **Profile check:** fails anything that clashes with `profile/leon.md` (values, no-go topics, voice). While the profile is empty, use Leon's draft column in the bible and flag it.
 3. **Repeat check:** compare against the history archive and used takes. Same point as a past post → fail with a link to that post, unless Leon marks it a planned re-run with a new angle.
-4. **Positioning check:** fail takes that pull against a line marked Agreed or Said in positioning.md. A clash with a Notes or Guess line is a flag for Leon, not a fail.
+4. **Positioning check:** fail takes that pull against a line marked Agreed or Said in positioning.md. A clash with a Guess line is a flag for Leon, not a fail.
 5. **Follow check:** would a towkay follow him for this? Each take must be useful, relatable or divisive (the identity's "Why follow" section). If none, fail it.
 6. **Topic mix check (TK Ong):** the weekly mix is about 5 useful or relatable, 1 divisive, at most 1 on tools or AI. Flag any week where more than 1 in 5 of his posts mentions AI, or where a post names AI in its first line. He should talk about the thing without talking about the thing.
 7. **Bible check:** a draft that breaks a "never says" line or argues against a hard opinion of its identity is sent back.
+
+## The reader test
+
+Run it on every line before it goes anywhere public. This repo is public, so merging counts.
+
+**Ask three times:** would Leon be fine with a client reading it, a competitor reading it, and a journalist quoting it alone with his name on it? One no, or one "not sure", and it's private.
+
+| Group | What it means |
+| --- | --- |
+| **Public** | Useful to a reader and safe for the company |
+| **Reword** | Good point, risky words. Keep the bite and change only what exposes us |
+| **Private** | Never leaves the private folder: prices and margins, how work is won, people and companies we deal with, methods a rival could copy, plans, and doubts about our own work |
+
+Then give each public line a **heat level**:
+
+| Heat | Meaning | What to do |
+| --- | --- | --- |
+| **Mild** | Useful, and nobody argues | Use it to teach |
+| **Hot** | Annoys people who sell AI badly | Use it, with the proof, a public fact and the likeliest attack written beside it |
+| **Too hot** | Could reach a client, a partner, a public body or a court | Keep it private |
+
+**Safe isn't bland.** If a line has lost its bite, it needs a sharper target, not a softer word. The target is how AI is sold and then abandoned, never a person. Name only giant companies, from Leon's own use or a public fact.
 
 ## Legal note: policy posts from an anonymous account (Singapore)
 

@@ -9,7 +9,7 @@ Everything flows in one line: positioning, research, one house note, four pillar
 - No fake people passed off as real. A fictional character (TK Ong) may have a fictional backstory only if his bio says he is fictional; never real-sounding credentials, clients or results.
 - Turn on each platform’s AI label for realistic AI video or voice.
 - Leon approves each batch before it posts. Agents draft; a scheduler posts through official connections.
-- Only Leon’s own words from client calls. No client, fund or person is named or traceable.
+- Only Leon’s own views, in his own words. No client or person is named or traceable, and every line passes [the reader test](skills/judge/SKILL.md#the-reader-test).
 - Replies on X are AI-drafted and sent by Leon himself. No bot-posted replies.
 - TK Ong has his own designed voice, never Leon’s clone or anyone else’s.
 
@@ -102,7 +102,7 @@ Search by meaning finds the same opinion said in other words, and catches a new 
 
 ### The house note
 
-Its layout has [its own page](docs/house-note/FORMAT.md). Public sources and Leon's opinion only: no client, project or person, and nothing learned under an NDA. Each prediction is later marked held, missed or too early.
+Its layout has [its own page](docs/house-note/FORMAT.md). Public sources and Leon's opinion only: no client, project or person. Each prediction is later marked held, missed or too early.
 
 ## 3. Which model does what
 
@@ -174,11 +174,8 @@ The system runs on a fixed weekly rhythm so it stays consistent for years, not w
 - **One approval sitting a week:** Leon keeps or kills the week’s takes and approves the batch in one session.
 - **Monday report:** results by pillar and account, with a flag when an account falls behind or the buffer drops below two weeks.
 
-**Voice clone (decided 21 Dec):** Leon clones his own voice for his own pages only. A few minutes of clean solo audio usually suffices, and ElevenLabs may ask him to verify. Old clips can serve if only Leon is speaking. Client call recordings don’t qualify, because other people’s voices are on them. Candidates in Drive to check by ear:
+**Voice clone (decided 21 Dec):** Leon clones his own voice for his own pages only. A few minutes of clean solo audio usually suffices, and ElevenLabs may ask him to verify. Old clips can serve if only Leon is speaking. Recordings with other people on them don’t qualify.
 
-- The 15 short topic clips from Jul 2025 in Zenith’s Drive, such as “Creating Effective Prompt Contracts for AI”. These look like Nicholas’s Shorts cuts, but who is speaking is unconfirmed.
-- Event phone clips from 27 Apr 2026 (IMG\_7831 to IMG\_7874). Stage audio may be noisy.
-- YC\_App\_Vid and demo\_vid, if Leon narrates them.
 
 ## 8. News sweep
 
@@ -218,16 +215,9 @@ The system is written as nested skills: one router skill sends each job to a sta
 
 Each file states its inputs, outputs, model and the rules it must keep (no client names, Leon approves, AI labels).
 
-## 11. Existing tools on Vercel
+## 11. Earlier tools
 
-Four old projects already cover parts of this. All were last deployed in 2025, and none are live now. Their code wasn’t read because the repos aren’t open to this session; the notes below come from deployment history.
-
-| Project | What it does | Worth reusing |
-| --- | --- | --- |
-| NateBJones-Writer (Jul 2025, Zenith) | Call transcript to draft to redraft, with job history, Supabase storage and Claude | The transcript-to-draft pipeline: closest to capture and mine |
-| csocial (May 2025) | Tweet generator that researches current news with Perplexity, 70% news and 30% set themes | The news research step for the sweep |
-| cblog (May 2025) | Blog post generator with style, structure and SEO rules for Singapore SMEs | The writing rules, for GroundLevel round-ups |
-| tweeper (Apr 2025, two copies) | Tweets from a single prompt | Little beyond the prompt; superseded by csocial |
+Four older projects already cover parts of this, none of them live: a transcript-to-draft writer, a tweet generator with news research, and a blog generator with writing rules for Singapore SMEs. Reuse the ideas, not the code.
 
 ## 12. Character bibles
 
@@ -235,7 +225,7 @@ Each identity has a character bible, so every take sounds like one consistent vo
 
 The template lives at `skills/produce/character-bible.md`. Each identity’s folder holds its filled copy. The judge stage checks every draft against the right bible: a take that breaks a “never says” line or argues against a hard opinion is sent back.
 
-**Limits for TK Ong:** he is an openly fictional character, and his bio says so. His backstory (draft: storeman at 16, trading company at 28, later a few board seats, now retired) is fiction and surfaces only sideways; he never claims real qualifications, clients or results. His opinions come from the composite owner views in Leon’s calls, with no client named.
+**Limits for TK Ong:** he is an openly fictional character, and his bio says so. His backstory (draft: storeman at 16, trading company at 28, later a few board seats, now retired) is fiction and surfaces only sideways; he never claims real qualifications, clients or results. His opinions are Connective’s own positions.
 
 | Field | TK Ong (Kopi and Cashflow) | Leon (LinkedIn, X) | Connective Labs (Instagram, Facebook, clips) |
 | --- | --- | --- | --- |
@@ -274,7 +264,7 @@ How it behaves is in [SPEC.md](SPEC.md), with one full spec per piece in [ticket
 
 Leon's time goes only to the highest-taste, highest-heat decisions. Everything else is the system's job.
 
-- **Weekly takes:** the system brings his spiciest takes from the last week of calls, ranked by heat. He keeps or kills each. If too few pass, the system fills the gap from other sources (older takes not yet used, his past posts, interview answers, the news sweep) and marks where each came from. He still approves every one.
+- **Weekly takes:** the system brings his spiciest takes from the last week, ranked by heat. He keeps or kills each. If too few pass, the system fills the gap from other sources (older takes not yet used, his past posts, interview answers, the news sweep) and marks where each came from. He still approves every one.
 - **News:** for each strong news item, the system runs a tiny interview: it offers the most likely provocative takes Leon could hold, as short options. He picks one, edits it in his own words, or writes his own. Only his chosen or edited version becomes a take.
 - **Propagation:** once a take is approved, the produce stage turns it into a version for every identity and channel it fits, following each bible, with no further input from him beyond the weekly batch approval.
 
@@ -302,7 +292,5 @@ Leon approves from his phone through a dedicated Telegram bot, Nova. The bot is 
 ## Open questions
 
 - Exact handles for Leon’s X and Connective Labs’ Instagram, Facebook and TikTok.
-- Which old clips have clean solo audio of Leon for the voice clone.
 - English only, or Mandarin posts too, beyond TK Ong’s sign-off.
-- Hours a week Leon can give to approvals.
 - Where past posts can be exported from for the history archive (LinkedIn and Meta exports, X archive).

@@ -6,7 +6,7 @@ This page is everything the goal needs. It is separate from the other work in th
 
 ## What to build
 
-Leon says the same opinion many ways, on many calls. Build a small library that keeps each quote, groups quotes that mean the same thing into one **position**, and finds the right position when someone asks in different words.
+Leon says the same opinion many ways. Build a small library that keeps each quote, groups quotes that mean the same thing into one **position**, and finds the right position when someone asks in different words.
 
 - A **take** is one exact quote from Leon. The format exists: `TakeBankEntry` in [lib/schemas/types.ts](../../lib/schemas/types.ts).
 - A **position** is what he thinks now about one subject, with the takes behind it.
@@ -37,7 +37,7 @@ If the score stalls below 80 after three honest attempts, stop and report the be
 
 ## Hard limits
 
-- **Never use real data.** No real call, transcript, client, or quote of Leon's. Do not ask for any, and do not connect to Granola, Notion, Gmail, Drive or any other account. Real opinions are imported later, somewhere else.
+- **Never use real data.** Made-up samples prove the same thing. Do not connect to any account.
 - **$0.** If a step needs a paid model, paid compute or billed machine time, stop and raise it.
 - **No outside service at run time.** The language model that measures meaning runs on the machine itself.
 - **Stay in your lane.** New code goes in `lib/opinions/`, `scripts/opinions/` and `tests/opinions/`. The only shared files you may touch are `package.json`, `package-lock.json`, `.gitignore` and `docs/OPINIONS.md`. Do not edit `lib/schemas/`, `lib/pipeline/`, `lib/store/`, `positioning.md` or `profile/leon.md`.
@@ -143,11 +143,7 @@ Tune on the main split only. Look at the holdout once, at the end.
 
 ## After this goal
 
-Not for Capy. Infinitary connects the finished library to the main run and to the Turso database, once Leon has signed in there. The real opinions are then imported on Leon's side, and only Leon confirms a position.
-
-## Why real calls stay out
-
-Leon's calls hold client details, some under NDA. Capy lists `particle-1` as a model without zero data retention, so anything sent to it may be kept. Made-up samples prove the same thing without that risk.
+Not for Capy. Infinitary connects the finished library to the main run and to the Turso database, once Leon has signed in there. Only Leon confirms a position.
 
 ## Kickoff text for Leon
 

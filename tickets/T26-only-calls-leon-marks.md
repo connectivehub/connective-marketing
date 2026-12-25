@@ -4,7 +4,7 @@
 **Needs:** nothing
 **Who:** Infinitary
 
-Today every call is read unless its title says "off the record". Leon's calls hold client details, some under NDA, so the default has to flip: nothing is read unless he marks it.
+Today every call is read unless its title says "off the record". The default has to flip: nothing is read unless he marks it.
 
 ## Files
 

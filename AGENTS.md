@@ -25,7 +25,7 @@ Open [skills/router.md](skills/router.md) and open only the stage it names.
 | Jobs, record shapes, approval rules, error rules | [SPEC.md](SPEC.md) |
 | Setting names (never values) | [.env.example](.env.example) |
 | How the quarterly house note is laid out | [docs/house-note/FORMAT.md](docs/house-note/FORMAT.md) |
-| The house note's outline, opinions and fact checks (v0.1) | [docs/house-note/v0.1/](docs/house-note/v0.1/) |
+| The report's outline, positions and fact checks (v0.1) | [docs/house-note/v0.1/](docs/house-note/v0.1/) |
 | One topic worked from start to end | [docs/samples/end-to-end/](docs/samples/end-to-end/) |
 | How to write for each identity | [skills/](skills/) |
 | How Leon sounds in the report, the blog, LinkedIn and X | [skills/produce/leon/language.md](skills/produce/leon/language.md), then one file in `skills/produce/leon/platforms/` |
@@ -46,6 +46,7 @@ Open [skills/router.md](skills/router.md) and open only the stage it names.
 - Zero live vendor calls. Do not call a model provider, a social platform, Notion, Drive or any other service from a job or a test. Going live is its own ticket and waits for Leon.
 - Spend nothing. No paid model, service or compute without Leon's word.
 - Leon approves every post. No setting or flag skips that.
+- Every line passes [the reader test](skills/judge/SKILL.md#the-reader-test) before it goes in this repo, which is public. If you're not sure, leave it out and say so.
 - No client names or details that point to one, in code, tests, samples, pull requests or logs. No secrets either: names go in `.env.example`, values never.
 - TK Ong is fictional, and his bio says so.
 
