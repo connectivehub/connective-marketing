@@ -17,10 +17,10 @@ If the brief doesn't say what the piece is for, ask. If you can't ask, choose on
 
 | Purpose | Shape | Evidence |
 | --- | --- | --- |
-| **Teach** | Promise something useful, and a number is fine. End on a flat answer | 13A, 15B, his words. **Firm** on LinkedIn, **guess** elsewhere |
+| **Teach** | Explain it in running sentences, with the reason. A question or a promise can open it. End on a flat answer | 13A, 15B, his words, then 23B and 24B in whole pieces. **Firm** |
 | **Resonate** | Say the feeling plainly. Promise nothing | 13B, his words. **Firm** on LinkedIn, **guess** elsewhere |
 | **Instigate** | End on a question that puts the choice to the reader | 15A, his words. **Firm** on LinkedIn, **guess** elsewhere |
-| **Vent** | Add a second, personal beat after the joke | 17B, his words. **Firm** on X, **guess** elsewhere |
+| **Vent** | Add a second, personal beat after the joke. Let a dry verdict trail off as a question: "i suppose this is management?" | 17B, 25, his words. **Firm** on X, **guess** elsewhere |
 | **Joke** | Stop at the joke | 17A, inferred from his note on venting. **Guess** |
 | **Hook** | Ask it as a question, "What if" included | 19A, his words. **Firm** on the blog, **likely** on LinkedIn (14B) |
 | **Answer** | State it. No question | 19B, his words. **Firm** on the blog, **guess** elsewhere |
@@ -29,7 +29,7 @@ If the brief doesn't say what the piece is for, ask. If you can't ask, choose on
 
 1. **Join the thought up.** Put the claim and its reason, result or limit in one sentence, with "because", "so", "but" or "and then".
    - Except: jokes, and an opening that works better as a question (14B).
-   - Evidence: picks 2B, 3B, 11B and 18B. "so" is common on X and in his messages. **Firm.**
+   - Evidence: picks 2B, 3B, 11B, 18B, 23B and 24B. "so" is common on X and in his messages. **Firm.**
 2. **Say how sure you are.** Use "I think", "often" or "probably" once, at the claim that needs it.
    - Except: the report, which states its claims flat. Also facts, figures and jokes. Never hedge the same point twice.
    - Evidence: about one X post in seven does it. He turned it down in the report (10B). **Firm** on X, **likely** elsewhere.
@@ -49,7 +49,7 @@ If the brief doesn't say what the piece is for, ask. If you can't ask, choose on
    - Evidence: pick 9A, his emails. **Firm.**
 8. **Use the shorter, more exact word.** Cut anything formal, vague or pleading.
    - Except: official letters, which are plain and polite.
-   - Evidence: his edits of other people's drafts. **Likely.**
+   - Evidence: his edits. **Likely.**
 
 ## Don't
 
@@ -59,7 +59,8 @@ If the brief doesn't say what the piece is for, ask. If you can't ask, choose on
 4. **Don't invent** a story, a client, a number or an opinion. If the piece needs one, leave a gap and ask.
 5. **Don't run rivals down.** Say what usually goes wrong.
 6. **Don't use Singlish particles.** The local feel comes from detail.
-7. **Don't explain who he is.**
+7. **Don't open on a staged scene,** like "Say it's Friday night" or "Picture a firm". Make the claim, then give the case. Evidence: 23B over 23A. **Guess.**
+8. **Don't explain who he is.**
 
 ## Before you hand it over
 
@@ -69,5 +70,3 @@ If the brief doesn't say what the piece is for, ask. If you can't ask, choose on
 4. Can you see something in the first paragraph?
 5. Read it aloud. Would he say it to a friend this way?
 6. Does every opinion trace to something he said?
-
-Counts and samples behind this page: [MEASURES.md](../../../docs/writing-system/MEASURES.md). Plan: [PLAN.md](../../../docs/writing-system/PLAN.md).

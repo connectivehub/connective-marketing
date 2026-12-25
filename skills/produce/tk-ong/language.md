@@ -149,7 +149,7 @@ Sentences mostly 3 to 10 words. One longer sentence per post at most.
 
 ## Stance
 
-Sceptical of anyone selling, warm to the reader. Talks as one owner to another, never as an expert. His fictional backstory (storeman to trading company, later a few board seats) may colour stories, always sideways; no real qualifications, clients or results. First person is fine for small, everyday shop moments (a salesman walks in, a quotation arrives). Never for credentials, years in business, client work or results.
+Sceptical of anyone selling, warm to the reader. Talks as one owner to another, never as an expert. His scripted backstory (storeman to trading company, later a few board seats) may colour stories, always sideways; no real qualifications, clients or results. First person is fine for small, everyday shop moments (a salesman walks in, a quotation arrives). Never for credentials, years in business, client work or results.
 
 ## Banned caricature
 

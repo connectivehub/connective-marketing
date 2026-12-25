@@ -2,7 +2,7 @@
 
 **v0.1, draft, 2026-12-22.**
 
-**Status: agreed as a document by Leon on 22 December 2026.** He asked for a very clear reader, a professional look, plenty of charts, and one compilation of many research notes. Later that day he set the readers: people who study AI properly for SME change, not most traditional owners. Items marked *proposed* are suggestions he hasn't settled.
+**Status:** agreed by Leon. Its readers are people who study AI properly for SME change. Items marked *proposed* aren't settled.
 
 The house note is **The Connective Take: AI for Singapore SMEs** (working title), once a quarter. It says what Connective thinks, dated, so a reader can act on it, check it, or take it upstairs as backing. If this page and [positioning.md](../../positioning.md) ever differ on who we're for, positioning.md wins.
 
@@ -26,6 +26,8 @@ One page in plain words for traditional owners, drawn from each note. It has thr
 
 ## Pages, in order
 
+*The order of the pages is being reworked. The look, the sources and the rules below still hold.*
+
 About 20 A4 pages. A reader can stop after page 2 and still have the point.
 
 | # | Page | What it's for | Length | Chart | Numbers from |
@@ -35,7 +37,7 @@ About 20 A4 pages. A reader can stop after page 2 and still have the point.
 | 3 | What changed | Ratings that moved since last quarter, and why | 1 | Before and after ratings | Last edition and the live page |
 | 4 | Where firms stand | How many use AI, how deeply, and what stops them | 2 | SMEs against larger firms, then stage, industry and barriers | IMDA and the Ministry of Manpower, never mixed in one chart |
 | 5 | Research notes | The body. 12 notes, one position each | 11 to 12 | One chart in each note | Public source, named in the note |
-| 6 | The real cost | One job over 12 months: build, upkeep, usage, staff time | 1 | Cost bars | Connective project totals, **not collected yet** |
+| 6 | The real cost | One job over 12 months: build, upkeep, usage, staff time | 1 | Cost bars | To come |
 | 7 | Where it's going | Five dated calls we can be marked on | 1 | Timeline, then a scorecard from edition 2 | Our own calls |
 | 8 | This quarter | Five steps to print and pin up | 1 | None | The notes above |
 | 9 | How we know | Sources, credits, what we got wrong, and that Connective sells AI services | 1 | None | Source list |
@@ -65,7 +67,7 @@ Leon chose the 200+ owners report as the model on 22 December 2026. The rules ar
 - **No figure, no bar.** A missing number is shown as a labelled placeholder in drafts and cut before release.
 - **Professional, not borrowed.** It should feel like a bank's or a consulting firm's research, in our own design.
 
-**Kept from the 200+ owners report:** A4 pages, the opening story, the cost-of-manual-work sums, and permission to share with credit. **Changed:** it had tables and photos but no charts, no source under each figure, and it still names the EDG and PSG grants that EDGE replaced on 30 September 2026.
+**Kept from the 200+ owners report:** A4 pages, the opening story, the cost-of-manual-work sums, and permission to share with credit. **New:** charts, and a source under each figure.
 
 ## Keeping it current (*proposed*)
 
@@ -87,22 +89,17 @@ The live page adds an opinion beside the [Model index](https://www.connective-la
 
 ## Who gets what (*proposed*)
 
-How people get the full note is still open with Leon: free, for an email address, or paid. The table is the suggestion.
-
 | Piece | Price | Why |
 | --- | --- | --- |
 | One-page view and live page | Open on the website | Owners, Google and AI assistants can read and quote it |
 | Single research notes and the owner's page | Free to pass on | An advisor can forward the right one to each person |
-| Full PDF | An email address | Tells us who to follow up with. Joining GroundLevel is a separate, unticked box |
-| Paid edition | Not now | The goal is more first calls with owners who already trust us. Look again after two editions |
-
-The 200+ owners report was announced as free with no sign-up, and no download page for it was found on the website on 22 December 2026. Putting it back beside the house note would give both a home.
+| Full PDF | An email address | Joining GroundLevel is a separate, unticked box |
 
 ## Before it goes out
 
 1. Leon has marked every opinion used. Only kept or sharpened ones go in.
 2. Every fact has a public source, opened and dated in the week of release.
-3. No client, project, person or private figure, and nothing learned under an NDA.
+3. No client, project, person or private figure. Every line passes [the reader test](../../skills/judge/SKILL.md#the-reader-test).
 4. Ideas from other writers are credited by name.
 5. The page about Connective says plainly that we sell AI services.
 6. Leon signs off the whole note.

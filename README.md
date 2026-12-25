@@ -12,8 +12,7 @@ Nothing has been posted, and no account is connected yet.
 
 Node 22 or newer, then `npm ci`. The checks are `npm run typecheck` and `npm test`.
 
-- `npm run week -- check weeks/trial/w01` checks a week and shows its batch.
-- `npm run week -- build weeks/trial/w01` makes its videos. It needs a browser that Remotion can download.
+- `npm run week -- check <folder>` checks a week and shows its batch. All the commands are in [SPEC.md](SPEC.md#commands).
 - `npm run grade:cli` scores a draft: see [grade-content](docs/GRADE-CONTENT.md).
 - `npm run score:cli` shows how X's ranking would weigh a post: see [score-x](docs/SCORE-X.md).
 

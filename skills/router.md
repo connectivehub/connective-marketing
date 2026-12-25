@@ -6,17 +6,19 @@ Every job enters the marketing system through this file. Read the job, pick one 
 | --- | --- | --- |
 | Make this week's batch, start to finish | [ARCHITECTURE.md](../ARCHITECTURE.md#4-a-week), then the stages below as they come up | Claude Duet |
 | Write a video spec for Muse | [produce/muse/SKILL.md](produce/muse/SKILL.md) | Claude Duet |
-| Find a story in his calls, or the week's news | [capture/SKILL.md](capture/SKILL.md) | None or cheap |
+| Find the week's news, or a story of his own | [capture/SKILL.md](capture/SKILL.md) | None or cheap |
 | Cut Leon's exact quotes out of sources into the Take Bank | [mine/SKILL.md](mine/SKILL.md) | Cheap |
 | Heat check, profile and positioning check, bible check, repeat check against history | [judge/SKILL.md](judge/SKILL.md) | Opus |
 | Turn an approved take into a version for every identity and channel it fits | [produce/SKILL.md](produce/SKILL.md) | Opus |
 | Schedule the batch he said go to | [publish/SKILL.md](publish/SKILL.md) | None |
 | Results and peer study | [learn/SKILL.md](learn/SKILL.md) | Cheap |
 
+**Writing as Leon,** in any stage: open [produce/leon/SKILL.md](produce/leon/SKILL.md). It starts with [craft/brief](craft/brief/SKILL.md), sets the heat with [craft/edge](craft/edge/SKILL.md) and ends with [craft/edit](craft/edit/SKILL.md), which also turns his weekly answers into rules.
+
 ## Rules every stage keeps
 
 1. Only Leon's own words from calls. No client, fund or person named or traceable.
-2. Never say that a story or a character is fiction, unless Leon asks, and then keep it vague. Never say that it's real either: no real credentials, clients or results, and nobody in a story is a client. The page says "By Connective Labs".
+2. A scripted story or a character never claims to be real: no real credentials, clients or results, and nobody in it is a client. The page says "By Connective Labs".
 3. Realistic AI video or voice gets the platform's AI label.
 4. Leon approves every batch with one go. Only the posts in that exact batch are scheduled.
 5. Replies on X are drafted only. Leon sends them himself.

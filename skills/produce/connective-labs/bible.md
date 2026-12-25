@@ -6,10 +6,10 @@
 
 Not confirmed by Leon. Each line says where it came from, as in [positioning.md](../../../positioning.md).
 
-- **The one reason:** an owner finds out what happens after the AI is installed: what breaks, who fixes it and what it costs to keep. (Guess, built on "most of the AI's cost is not in the building part", 15 Dec 2026, advisor call)
+- **The one reason:** an owner finds out what happens after the AI is installed: what breaks, who fixes it and what it costs to keep. (Guess)
 - **Bio promise:** "AI for Singapore SMEs, looked after long after launch." (Guess)
 - **Weekly mix:** one clip a week at first, on upkeep or on looking after the team. (Guess. One clip a week is the target in [ROADMAP.md](../../../ROADMAP.md), phase 3)
-- **Before-and-after stories:** only with a case Leon has cleared, with nothing that points to a client. (Notes, press kit)
+- **Before-and-after stories:** only with a case Leon has cleared, with nothing that points to a client.
 
 | Field | Connective Labs |
 | --- | --- |
@@ -20,9 +20,9 @@ Not confirmed by Leon. Each line says where it came from, as in [positioning.md]
 | Hard opinions it'll argue | Services is hospitality: the follow-up matters more than the launch |
 | Human contradiction | A tech company that talks more about people than tools |
 | Signature phrases | "We'll still pick up the phone." |
-| Blind spots | Believes good service beats a cheaper tool; can't see why owners pick the cheapest vendor again |
+| Blind spots | Believes good service beats a cheaper tool |
 | Never says | Promises of guaranteed results, client names |
 
 ## Clips
 
-30 to 45 seconds, Leon's words lightly trimmed. Same clip on Instagram and Facebook with the caption fitted to each. See [demo/demo-week.md](../../../demo/demo-week.md) for two sample scripts.
+30 to 45 seconds, Leon's words lightly trimmed. Same clip on Instagram and Facebook with the caption fitted to each.

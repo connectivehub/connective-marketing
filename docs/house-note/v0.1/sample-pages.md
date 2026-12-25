@@ -4,7 +4,7 @@
 
 Six sample pages, written for people who study AI properly to help small firms change: design-led firms, SME advisors, AI leads in larger companies, and policy and research teams. Then how it stays current, and the shorter piece for traditional owners.
 
-Every figure is sourced on its page. The views and ratings are drafts that wait for Leon’s marks, and the wording isn’t final.
+Every figure is sourced on its page. The ratings are drafts, and the wording isn’t final.
 
 ## The Connective Take
 
@@ -55,7 +55,7 @@ Rests on: OpenAI, 23 September 2026: adverts on the Free and Go plans in Singapo
 #### Apps staff build with AI
 
 The demo takes a weekend. Month six is where it breaks.
-Rests on: Our own projects. No outside figure yet
+Rests on: Our view, from experience. No outside figure yet
 
 **Rating:** Try
 
@@ -278,7 +278,7 @@ Placeholder, no data yet
 
 - Staff time: to come
 
-The bars are the same length because the figures aren’t in yet. This chart needs totals from Connective’s own projects, with nothing that points to a client.
+The bars are the same length because the figures aren’t in yet. This chart has no data yet.
 
 ### What this means
 
@@ -390,7 +390,7 @@ An advisor or a friend sends it on WhatsApp, so it reaches the owner from someon
 
 ## Who gets what
 
-Proposed. How people get the full note is still open: free, for an email address, or paid. The goal is more first calls with owners who already trust Leon.
+Proposed.
 
 - Open to everyone
 
@@ -409,9 +409,3 @@ An advisor can send the Copilot note to a manager and the owner’s page to the 
 ### The full PDF
 
 For readers who want all the evidence. Joining GroundLevel is a separate, unticked box.
-
-- Not now
-
-### Anything paid
-
-Look again after two editions. A private version for one company is the likelier thing to charge for.

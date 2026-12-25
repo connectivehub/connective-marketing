@@ -7,7 +7,7 @@ Writes the week's posts, one for each place they go.
 
 ## Propagate
 
-One idea becomes a version for each place it fits, written to that identity's bible and platform. Never paste the same words in two places. Check each draft against past batches in `weeks/`.
+One idea becomes a version for each place it fits, written to that identity's bible and platform. Never paste the same words in two places. Read `npm run week -- past` first, so nothing repeats.
 
 ## Pick the identity, then open its folder
 

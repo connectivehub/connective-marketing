@@ -25,7 +25,7 @@ If the MCP tool is not available, use the CLI instead: write the drafts to `draf
 Every `tk_ong` draft is a pilot draft. Set these fields on the draft itself, for MCP and CLI alike. The `--rubric` flag would put every other identity in the batch on the pilot rubric too.
 
 - `rubric`: `"tk-ong-pilot-1"`. The `default` rubric does not hold policy or divisive posts.
-- `bio`: the page bio the job gives. If it gives none, use the "Bio promise (draft)" in [bible.md](../../../skills/produce/tk-ong/bible.md) unchanged. It says who makes the page. Never add that he is fictional, or real.
+- `bio`: the page bio the job gives. If it gives none, use the "Bio promise (draft)" in [bible.md](../../../skills/produce/tk-ong/bible.md) unchanged. It says who makes the page.
 - `isPolicyPost`: `true` when the post gives a view or a claim on a government or agency rule, scheme, tax, levy, grant or subsidy, or the job calls it a policy post. The grader knows only a few policy words, so do not wait for it to notice. Paying CPF on time, or a shop's own "no deposit, no order", is not policy.
 - `isDivisive`: `true` when the take is meant to split readers: the job calls it divisive, or it comes from the bible's "Blind spots" or [divisive-takes](../../../skills/judge/divisive-takes/SKILL.md). The grader cannot tell from the wording.
 

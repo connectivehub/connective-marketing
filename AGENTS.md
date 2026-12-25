@@ -26,12 +26,12 @@ Open [skills/router.md](skills/router.md) and open only the stage it names.
 | What is built, half built or missing | [ROADMAP.md](ROADMAP.md) |
 | What to build next, and what waits on Leon | [TODO.md](TODO.md) |
 | The files of a week, the commands, and how approval is enforced | [SPEC.md](SPEC.md) |
-| Each week of posts | [weeks/](weeks/) |
+| Posts Leon has approved | [posts/](posts/) |
 | How to write a spec for Muse | [skills/produce/muse/SKILL.md](skills/produce/muse/SKILL.md) |
 | The first design, parked | [tickets/](tickets/) |
 | Setting names (never values) | [.env.example](.env.example) |
 | How the quarterly house note is laid out | [docs/house-note/FORMAT.md](docs/house-note/FORMAT.md) |
-| The house note's outline, opinions and fact checks (v0.1) | [docs/house-note/v0.1/](docs/house-note/v0.1/) |
+| The report's outline, positions and fact checks (v0.1) | [docs/house-note/v0.1/](docs/house-note/v0.1/) |
 | One topic worked from start to end | [docs/samples/end-to-end/](docs/samples/end-to-end/) |
 | How to write for each identity | [skills/](skills/) |
 | How Leon sounds in the report, the blog, LinkedIn and X | [skills/produce/leon/language.md](skills/produce/leon/language.md), then one file in `skills/produce/leon/platforms/` |
@@ -48,11 +48,13 @@ Open [skills/router.md](skills/router.md) and open only the stage it names.
 
 ## Limits for every agent
 
-- Draft only. Nothing is scheduled without Leon's go on that exact batch, and only `week:schedule` does it. Never post, send, or reply to anyone.
-- No live calls from a test. Only the GitHub Action talks to Buffer.
+- Draft only. Nothing is scheduled without Leon's go on that exact batch. Only `week -- release` writes to `posts/`, and only the Post action sends it. Never post, send, or reply to anyone.
+- No live calls from a test. Only the Post action talks to Buffer.
 - Spend nothing. No paid model, service or compute without Leon's word.
+- Every line passes [the reader test](skills/judge/SKILL.md#the-reader-test) before it goes in this repo, which is public. If you're not sure, leave it out and say so.
+- Drafts, briefs, scripts and reasons never go in this repo. They live in the private folder.
 - No client names or details that point to one, in code, tests, samples, pull requests or logs. No secrets either: names go in `.env.example`, values never.
-- Never write that something is fiction unless Leon asks, and never claim that it is real. [The rule](ARCHITECTURE.md#5-rules-that-never-bend).
+- A scripted story or a character never claims to be real. [The rule](ARCHITECTURE.md#5-rules-that-never-bend).
 
 ## Drafts are graded before they are handed back
 

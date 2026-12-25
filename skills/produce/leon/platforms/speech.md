@@ -1,5 +1,5 @@
 # Leon: talks and voice clips
-Words someone will hear. Every rule here is **Likely**, from calls in Nov and Dec 2026. He hasn't picked any yet.
+Words someone will hear. Every rule here is **Likely**.
 1. **Start on the listener,** then where he's coming from, then the idea.
 2. **One picture for each idea,** from running people or premises: a new intern, a warehouse that needs cleaning, a car that needs servicing.
 3. **Grant the other side first.** "Go and try it yourself" comes before why it gets hard.

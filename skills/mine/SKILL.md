@@ -1,8 +1,8 @@
 # Mine
 
-Finds Leon's exact words in his calls, and keeps the good ones. The weekly batch needs one at most.
+Keeps Leon's exact words when they're good. The weekly batch needs one line at most.
 
-**Inputs:** his recorded calls since the last batch.
+**Inputs:** the private folder.
 **Outputs:** `TakeBankEntry` records, status `fresh` ([the shape](../../lib/schemas/types.ts)). They stay private, never in this repo.
 **Model:** cheap. Prompt: [prompts/mine-takes.md](../../prompts/mine-takes.md).
 

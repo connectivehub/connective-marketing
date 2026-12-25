@@ -6,18 +6,21 @@ Newest first. Lines are never deleted. When a choice changes, add a new line and
 
 | Date | Choice | Why | Who | Replaced by |
 | --- | --- | --- | --- | --- |
-| 25 Dec 2026 | Leon has two touches: yes to the report each quarter, "go" to one batch each week | "i think i'm too involved at each step" | Leon for the aim, Claude for the shape | |
+| 25 Dec 2026 | Every line passes the reader test before it goes in this repo or anywhere public, and each one carries a heat level | Marketing needs an edge, and the edge has to be safe for the company. See [the test](skills/judge/SKILL.md#the-reader-test) | Leon for the aim, Claude for the test | |
+| 25 Dec 2026 | Leon has two touches: yes to the report each quarter, "go" to one batch each week | Every step of his that isn't a decision slows the week | Leon for the aim, Claude for the shape | |
 | 25 Dec 2026 | His go on a batch approves every post in it, and an agent schedules exactly those | It keeps his rule that he approves each public post, with one word | Claude, told to Leon | |
-| 25 Dec 2026 | Never say that something is fiction, unless Leon asks, and then keep it vague. Never claim it's real either. The page says "By Connective Labs" | "do not state that its fiction unless EXPLICITLY request" | Leon | |
+| 25 Dec 2026 | A page with a character or a scripted story says "By Connective Labs", and never claims that it's real | Readers see who makes it | Leon | |
 | 25 Dec 2026 | The server half is removed: jobs, bot, database, approvals page, connectors | It never ran on a real account, and the new line doesn't need it. The [last version with it](https://github.com/connectivehub/connective-marketing/tree/7fee726f39b5e4cebaf6100aa218d927f4f8089f) stays in history | Leon | |
-| 25 Dec 2026 | Claude writes full specs and Muse makes the clips, asked on Pachat | "you should be writing specs for muse to generate". Muse says it can post the clip back itself | Leon | |
-| 25 Dec 2026 | Buffer channels: Leon's LinkedIn, Leon's X, then SG SME Stories on Instagram | Owners and advisors who know him are on the first two. The third waits for a drama he likes | Proposed | |
-| 25 Dec 2026 | v2 and S3 wait until we edit real footage | Each clip is made once and is small, so git keeps the versions, and it's two less things to set up | Proposed | |
+| 25 Dec 2026 | Claude writes full specs and Muse makes the clips, asked on Pachat | Clear instructions make better clips. Muse says it can post the clip back itself | Leon | |
+| 25 Dec 2026 | Buffer channels: Leon's LinkedIn, Leon's X, then SG SME Stories on Instagram | His readers are on the first two. The third waits for a drama he likes | Proposed | |
+| 25 Dec 2026 | v2 and S3 wait until we edit real footage | Each clip is made once and is small, so git keeps the versions, and it's two fewer things to set up | Proposed | |
+| 25 Dec 2026 | Drafts stay in a private folder. Only posts Leon approved reach this repo | A draft in a public repo is published before he says yes | Leon for the limit, Claude for the shape | |
+| 25 Dec 2026 | One file records every past post, and each new one is checked against it | So nothing repeats. A database service isn't needed for a few hundred rows | Leon for the idea, Claude for the shape | |
 | 25 Dec 2026 | This repo stays public | GitHub Actions is free for public repos | Leon | |
 | 25 Dec 2026 | Infographic videos use Remotion | Free while the whole company is three people or fewer | Leon | |
 | 25 Dec 2026 | v2 keeps the versions of each video, with our own copy to S3 | v2 doesn't store to S3 by itself | Leon | v2 waits, same day |
 | 25 Dec 2026 | Nothing starts on a timer. Leon's yes to the report, then his weekly note, start the work | He asked for events, not schedules | Leon for the rule, Claude for the triggers | His go starts the next week. No note, same day |
-| 25 Dec 2026 | Leon's voice rules come from his own picks between unnamed snippets, one core page and one file for each place | He liked the method and asked for more. See [PLAN.md](docs/writing-system/PLAN.md) | Leon | |
+| 25 Dec 2026 | Leon's voice rules come from his own picks between unnamed snippets, one core page and one file for each place | He liked the method and asked for more. See [the skill](skills/produce/leon/SKILL.md) | Leon | |
 | 22 Dec 2026 | The X scorer follows X's published weights on links: adding one does not cost points | X weighs opening a link and publishes no penalty for carrying one | Proposed | |
 | 22 Dec 2026 | This repo is the one home. Docs, Notion and chats point to it | Copies drift apart | Leon | |
 | 22 Dec 2026 | Kenji keeps the stack page | One owner per page | Leon, agreeing to Claude's suggestion | |
@@ -25,7 +28,7 @@ Newest first. Lines are never deleted. When a choice changes, add a new line and
 | 22 Dec 2026 | All records sit in the same Turso database as the opinions, not in Notion | One database to run, back up and leave. Kenji's notes still say Notion: see [STACK.md](STACK.md#conflicts-to-settle) | Proposed | No database, 25 Dec |
 | 22 Dec 2026 | No Notion databases for this system | Leon plans to leave Notion | Proposed | |
 | 22 Dec 2026 | The opinion database is on Turso, as long as it stays free | Search by meaning is built in. The free plan was checked that day; going over a limit blocks, it doesn't bill | Leon | A local file until it is needed, 25 Dec |
-| 22 Dec 2026 | Capy builds the opinion library on made-up data only | Real calls hold client details, and its free model may keep what it reads | Leon, agreeing to Claude's suggestion | |
+| 22 Dec 2026 | Capy builds the opinion library on made-up data only | Made-up data proves the same thing | Leon, agreeing to Claude's suggestion | |
 | 22 Dec 2026 | Everything flows from one quarterly house note | Research, then the note, then pillars, then channels | Leon | |
 | 22 Dec 2026 | Personas, AI video, SEO, ads and extra accounts are tactics at the edges | They can be swapped without touching what Connective thinks | Leon | |
 | 22 Dec 2026 | Tactics in this order: SEO and GEO, then personas and video, then ads | Cheapest and closest to the note first | Proposed | |
@@ -37,10 +40,10 @@ Newest first. Lines are never deleted. When a choice changes, add a new line and
 | 21 Dec 2026 | Pull requests merge without asking once checks pass | "merge ofc always" | Leon | |
 | 21 Dec 2026 | Vercel Pro, Granola Business, ElevenLabs active, a separate Telegram bot called Nova | Recorded in the [Wave 2 brief](docs/handoff/WAVE-2-BRIEF.md) as confirmed by Leon | Leon, through Camille | No server and no bot, 25 Dec |
 | 21 Dec 2026 | Every tool sits behind an adapter, picked by a setting | So tools can change without rewriting jobs | Kenji | Fewer tools, so no adapters, 25 Dec |
-| 21 Dec 2026 | The anonymous persona is TK Ong, openly fictional | | Leon | The page no longer says fictional, 25 Dec |
+| 21 Dec 2026 | The anonymous persona is TK Ong, openly fictional | | Leon | The page says who makes it, 25 Dec |
 | 21 Dec 2026 | The persona is called Uncle Raymond | | Leon | TK Ong, same day |
 | 21 Dec 2026 | Notion holds takes, drafts, approvals and stats | Paid for, and Leon reviews there | Claude and Kenji | Turso, 22 Dec |
 | 21 Dec 2026 | News comes from Perplexity | An older project used it | Claude | RSS feeds, free, Kenji's default |
 | 21 Dec 2026 | GroundLevel becomes a weekly round-up | First plan | Claude | A monthly issue, 22 Dec |
 | 21 Dec 2026 | Opus judges once a week. Cheap models do the repeated work | Pay for taste only | Claude | Claude writes the whole week, 25 Dec |
-| 21 Dec 2026 | Leon's voice is cloned for his own pages only, never from client calls | | Leon | |
+| 21 Dec 2026 | Leon's voice is cloned for his own pages only, from recordings of him alone | | Leon | |

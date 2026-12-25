@@ -2,8 +2,7 @@
 
 Scores a draft post before a person reads it, and says what to fix. It only grades: it never writes, schedules or publishes a post. It runs on your own computer and is not deployed.
 
-- **Layer 1** always runs. It is deterministic and makes no network call.
-- **Layer 2** is a model's taste verdict. It is off unless asked for.
+It is deterministic and makes no network call. Its result is called `layer1`.
 
 The grading code is in `lib/grade/`; the three entrypoints in `mcp/grade-content/` are thin wrappers around it and return the same JSON for the same input.
 
@@ -30,7 +29,6 @@ The programs read the environment they are started in, once, at start. No `.env`
 | `GUARDRAIL_CLIENT_BLOCKLIST` | Comma-separated client names that hard fail a draft. |
 | `ELECTION_PERIOD_START`, `ELECTION_PERIOD_END` | Policy posts dated in this range hard fail. Set both or neither. |
 | `GRADE_MCP_TOKEN` | HTTP only. When set, every request needs `Authorization: Bearer <token>`. |
-| `LLM_PROVIDER` and the model variables | Layer 2 only. See `.env.example`. |
 
 The HTTP server listens on `127.0.0.1` by default. `--host` changes that, and any host other than this computer is refused unless `GRADE_MCP_TOKEN` is set. It also refuses requests from web pages on other origins, and bodies over 5 MB.
 
@@ -42,7 +40,7 @@ The HTTP server listens on `127.0.0.1` by default. `--host` changes that, and an
 | `grade_batch` | `{ "items": [draft, ...] }`, 1 to 200 | `{ "results": [...] }` in the same order; an invalid item gets `{ "error": ... }` in its place |
 | `list_rubrics` | nothing | `{ "rubrics": [{ name, version, description }] }` |
 
-The CLI takes one draft, an array, or `{ "items": [...] }`. `--rubric <name>` and `--layer2` apply to every draft. `--list-rubrics` prints the rubrics.
+The CLI takes one draft, an array, or `{ "items": [...] }`. `--rubric <name>` applies to every draft. `--list-rubrics` prints the rubrics.
 
 CLI exit code: `0` every draft passed, `1` at least one hard fail, `2` invalid input, usage or configuration. In a batch, `2` wins over `1`.
 
@@ -58,12 +56,11 @@ CLI exit code: `0` every draft passed, `1` at least one hard fail, `2` invalid i
 | `format`, `topic` | Optional. `topic` helps the repeat check. |
 | `postDate` | `YYYY-MM-DD`. Needed for policy posts while an election period is set. |
 | `history` | Past posts, each `{ text, url?, id?, summary?, topic? }`. Without it, repeats are not checked. |
-| `bio` | The page bio, checked for TK Ong's fictional disclosure. |
+| `bio` | The page bio, checked for TK Ong. It has to say who makes the page. |
 | `links` | Source URLs behind the post's claims. They are not links shown in the post. |
 | `isPolicyPost` | Treats the draft as policy content whatever its wording. |
 | `isDivisive` | Marks the draft as a divisive take. No wording reveals one, so the caller has to declare it. Only a rubric that blocks the category acts on it. |
 | `rubric` | A name from `list_rubrics`. Defaults to `default`. |
-| `layer2` | `true` asks for the model verdict. |
 
 ### A result
 
@@ -77,14 +74,13 @@ CLI exit code: `0` every draft passed, `1` at least one hard fail, `2` invalid i
     "hardFails": [{ "check": "em_dash", "reason": "..." }],
     "signals": [{ "id": "x.reply_chain", "group": "x_ranking", "weight": 10, "score": 0, "maxScore": 11.76, "reason": "..." }],
     "fixes": [{ "signal": "em_dash", "instruction": "...", "priority": 1 }]  // 1 clears a hard fail, 2 large gain, 3 small
-  },
-  "layer2": { "status": "skipped", "provider": "none", "notes": "..." }  // only when asked for
+  }
 }
 ```
 
 A refused call returns `{ "error": { "code": "invalid_input" | "unknown_rubric", "message": "..." } }`. The CLI adds `usage`, `unreadable_input`, `invalid_json` and `config`.
 
-## Layer 1
+## Checks and signals
 
 Hard fails: the guardrail checks in `lib/guardrails` (`client_name`, `banned_word`, `em_dash`, `platform_length`, `never_says`, `ai_label`, `tk_ong_bio`, `tk_ong_claims`, `policy_source`, `election_period`), plus `repeat`, `foreign_interference`, `forbidden_topic` and `blocked_category`.
 
@@ -108,11 +104,11 @@ Edit `lib/grade/rubrics/default.ts` and raise its `version`. For a pilot, add a 
 
 `tk-ong-pilot-1` is the rubric for the Kopi and Cashflow pilot. It spreads `default`, so the weights and word lists are the same, and adds the formats and rules the pilot needs.
 
-**The bio must say he is fictional.** A draft with no `bio`, or with a bio that does not say so, hard-fails `tk_ong_bio`.
+**The bio must say who makes the page.** A draft with no `bio`, with a bio that doesn't name Connective Labs, or with one that claims he's a real person, hard-fails `tk_ong_bio`.
 
-**Policy and divisive posts are blocked.** The rubric sets `blockedCategories: ["policy", "divisive"]`, so either one is a `blocked_category` hard fail whose fix is to hold the post until Leon approves that category. Policy is what the grader already detects (`POLICY_KEYWORDS`, an official claim, or `isPolicyPost`) and, for this block only, the words "grant", "grants", "subsidy" and "subsidies". A policy take that uses none of these has to arrive as `isPolicyPost: true`. A divisive take cannot be read off the wording, so it has to arrive as `isDivisive: true`. A policy post reports `blocked_category` beside its own compliance check; a post in both categories gets one `blocked_category` naming both. The block reaches an approval queue only where that queue grades with this rubric. The text pipeline (`lib/pipeline/text-drafts.ts`) does: it grades every TK Ong draft with it, passes the page bio it was given, and sets `isPolicyPost` and `isDivisive` from the take's `categories`, which the mining step records. It holds a marked take's TK Ong drafts as `failed`; the other identities stay on `default`.
+**Policy and divisive posts are blocked.** The rubric sets `blockedCategories: ["policy", "divisive"]`, so either one is a `blocked_category` hard fail whose fix is to hold the post until Leon approves that category. Policy is what the grader already detects (`POLICY_KEYWORDS`, an official claim, or `isPolicyPost`) and, for this block only, the words "grant", "grants", "subsidy" and "subsidies". A policy take that uses none of these has to arrive as `isPolicyPost: true`. A divisive take cannot be read off the wording, so it has to arrive as `isDivisive: true`. A policy post reports `blocked_category` beside its own compliance check; a post in both categories gets one `blocked_category` naming both.
 
-**Approving a category** means removing it from `blockedCategories` and raising the rubric's `version`. The next pipeline run grades the held drafts again, however old their call, without rewriting them. Those that pass join the approval queue and that run's approval prompt. A held draft that still fails stays as it was and is graded again on later runs; once its category is approved, the run's report says what else stops it. The pipeline passes no source links, so a policy draft that fails `policy_source` stays held. Nor is a draft queued if its take has since been killed or used, its take now repeats a past post, or its words were withheld for naming a client.
+**Approving a category** means removing it from `blockedCategories` and raising the rubric's `version`.
 
 **Its own officialdom terms.** "named official", "civil servant", "permanent secretary" and "statutory board" join the "ministers or officials" topic, matched as whole words.
 
@@ -135,14 +131,3 @@ What those format files say that is **not** scored, because it needs a person or
 
 `tests/grade/fixtures/tk-ong-golden-50.json` holds 50 invented posts against this rubric, labelled `great`, `slop` or `violation`, over X, Threads, Instagram and Facebook. Each entry carries its grade inputs and its expected outcome. `npm test` checks that every post gets the outcome it lists, that every `great` post scores above every `slop` post, that every `slop` post has no hard fail (so the ranking rests on the soft signals), and that two runs agree.
 
-## Layer 2
-
-Set `layer2: true`, or pass `--layer2`. A judge-tier model (through `lib/llm.ts`) reads the draft only when Layer 1 passed with at least the rubric's `layer2.minScore` (60 in `default`).
-
-| `status` | When |
-| --- | --- |
-| `graded` | The model answered. `score` is never above the Layer 1 score. |
-| `skipped` | Layer 1 failed or scored too low (`provider: "none"`), or `LLM_PROVIDER` is unset (`provider: "fake"`). |
-| `unavailable` | The call failed or the answer had the wrong shape. The Layer 1 result still stands. |
-
-With a real provider, each judged draft is a paid model call, and a second one if the first answer does not match the expected shape. A batch judges one draft at a time.

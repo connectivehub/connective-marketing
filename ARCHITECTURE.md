@@ -4,23 +4,27 @@
 
 One approved report a quarter turns into one batch of posts a week. Leon says yes to the report, then "go" to each week's batch. Agents and GitHub Actions do everything else. What's built is in [ROADMAP.md](ROADMAP.md), the tools are in [STACK.md](STACK.md), and the files and commands are in [SPEC.md](SPEC.md).
 
+**This repo is public.** It holds the rules, the tools and the posts Leon has approved. Drafts, briefs, scripts and reasons stay in a private folder.
+
 ## 1. The line
 
 ```mermaid
 flowchart LR
-  aim[Positioning and goal] --> note{{Report, each quarter}}
-  calls[Leon's recorded calls] --> batch
-  note --> batch[Next week's batch]
-  batch --> check[Checks]
-  batch --> media[Remotion and Muse]
-  check & media --> go{{Leon: go}}
-  go --> buffer[Scheduled in Buffer]
+  subgraph private [Private folder]
+    note{{Report, each quarter}} --> batch[Next week's batch]
+    past[Past posts] --> batch
+    batch --> check[Checks and videos] --> go{{Leon: go}}
+  end
+  subgraph public [This repo]
+    posts[Approved posts]
+  end
+  go --> posts --> buffer[Scheduled in Buffer]
   go -. starts the next week .-> batch
   classDef leon fill:#ff6b35,stroke:#ff6b35,color:#0b1626
   class note,go leon
 ```
 
-**The goal** is more first calls with owners who already trust us ([positioning.md](positioning.md)). In 2025 every paying client came through an introduction, so the posts that matter most are the ones an advisor can forward.
+**The goal** is in [positioning.md](positioning.md).
 
 ## 2. What Leon does
 
@@ -30,9 +34,9 @@ flowchart LR
 | Each week | Answers one message in the main chat: "go", or "go, drop 3" | **1** |
 | Once | [One sitting](TODO.md#only-leon) to connect Buffer | 2 |
 
-Only four things ever reach him outside that: money, a change to positioning, a post on policy or one meant to split readers, and an answer that only he has. Everything else, agents decide and write down.
+Only four things ever reach him outside that: money, a change to positioning, a post on policy, and an answer that only he has. Everything else, agents decide and write down.
 
-**His go is the approval for every post in that batch, and for nothing else.** The scheduling step takes a fingerprint of the exact words and the exact video when the batch is shown. If one letter changes after that, it refuses.
+**His go is the approval for every post in that batch, and for nothing else.** A fingerprint of the exact words and videos is taken when the batch is shown. If one letter changes after that, it can't be released.
 
 ## 3. What starts each step
 
@@ -40,10 +44,10 @@ No clock. Each step starts because the one before it finished.
 
 | This happens | It starts |
 | --- | --- |
-| Leon says yes to the report | Claude Duet plans the 13 weeks and writes week 1 |
-| A week's files reach `main` | GitHub Actions checks them, builds the video and freezes the batch |
-| The batch is frozen | Claude Duet shows Leon the week, whole, in one message |
-| Leon says go | Claude Duet records it. Actions schedules those posts in Buffer. Claude Duet starts the next week |
+| Leon says yes to the report | Claude Duet plans the 13 weeks and makes week 1 |
+| A week passes its checks | Claude Duet shows him the whole week in one message |
+| Leon says go | Claude Duet releases those posts to this repo, then makes the next week |
+| A release reaches `main` | GitHub Actions schedules it in Buffer |
 
 If he doesn't answer, nothing is posted and nothing nags. The posts go out in the next empty week, so answering late loses nothing.
 
@@ -51,16 +55,15 @@ If he doesn't answer, nothing is posted and nothing nags. The posts go out in th
 
 | # | Step | Who |
 | --- | --- | --- |
-| 1 | Take the next chapter, or a news slot when something that week changes what we think. Ten chapters, three slots | Claude Duet |
-| 2 | Look through his recorded calls since the last batch for one story or line that fits. [The rules](#his-stories) are strict | Claude Duet |
-| 3 | Open every source again. A figure that moved is updated, and noted for the next report. A source that won't open means the fact goes | Claude Duet |
-| 4 | Write the posts with [his voice files](skills/produce/leon/language.md), and the [Muse spec](skills/produce/muse/SKILL.md) for the drama | Claude Duet |
-| 5 | Ask Muse for the clips, on Pachat. It posts them back | Muse |
-| 6 | `week:check` with the private list of client names, before anything is pushed | Claude Duet |
-| 7 | Build the infographic, join the drama's clips, add captions and the end card, freeze the batch | GitHub Actions |
-| 8 | Watch both videos, read every post once more, send the batch | Claude Duet |
-| 9 | **Go** | **Leon** |
-| 10 | Schedule exactly what he approved | GitHub Actions |
+| 1 | Read what was said in the last 90 days, the examples already used, and what Leon turned down | Claude Duet |
+| 2 | Take the next chapter, or a news slot when something that week changes what we think. Ten chapters, three slots | Claude Duet |
+| 3 | Open every source again. A source that won't open means the fact goes | Claude Duet |
+| 4 | Write the posts in [his voice](skills/produce/leon/SKILL.md), and the [Muse spec](skills/produce/muse/SKILL.md) for the drama | Claude Duet |
+| 5 | Make the clips, and post them back on Pachat | Muse |
+| 6 | Check everything, build the videos, freeze the batch, then watch and read all of it | Claude Duet |
+| 7 | **Go** | **Leon** |
+| 8 | Release what he approved, and add it to the past posts | Claude Duet |
+| 9 | Schedule it | GitHub Actions |
 
 **What's in it**
 
@@ -68,25 +71,28 @@ If he doesn't answer, nothing is posted and nothing nags. The posts go out in th
 | --- | --- |
 | The chapter's argument | Leon LinkedIn |
 | Its strongest number, as a Remotion infographic | Leon LinkedIn and Leon X |
-| Two short takes | Leon X |
+| Two short takes. One of the week's posts may be [hot](skills/craft/edge/SKILL.md), and it's marked | Leon X |
 | One drama, about 30 seconds | SG SME Stories on Instagram, once that account exists |
 
-The drama never holds up the rest. If a clip is late or wrong after two tries, the batch goes without it.
+The drama never holds up the rest. If a clip is late, or wrong after two tries, the batch goes without it.
 
-### His stories
+### Never twice
 
-- Only his own words and his own experience, from calls he recorded.
-- Never a client's name, and never a detail that would let a client recognise themselves: trade plus size, a place, a date, a sum, a project.
-- If it's not clear that it's safe, it's left out. A week without a story is fine. A made-up one isn't.
+One private file has a row for every post: what it said, the example it leaned on, how it did, and whether Leon turned it down.
+
+- The same point rests for 90 days on the same channel, unless it has a new example.
+- An example is used once.
+- A line he turned down never comes back.
 
 ## 5. Rules that never bend
 
 - Nothing is scheduled without Leon's go on that exact batch. No setting skips it.
-- No client is named or traceable, in posts, files, tests or pull requests.
-- **We don't say that something is fiction, unless Leon asks.** Even then, keep it vague. The page says who makes it: "By Connective Labs". We also never say that a story really happened, that a character is a real person, or that one is a client. If someone sincerely asks, tell them the truth.
+- Every line passes [the reader test](skills/judge/SKILL.md#the-reader-test) before it goes anywhere public, and merging here counts.
+- Only Leon's own views, in his own words. No client or person is named or traceable.
+- **A scripted story never claims that it happened,** that a character is a real person, or that one is a client. The page says who makes it: "By Connective Labs". If someone sincerely asks, tell them the truth.
 - Realistic AI video or voice carries the platform's AI label.
 - Replies on X are drafted, and Leon sends them himself.
-- Leon's voice clone is for his own pages only, and never made from client calls.
+- Leon's voice clone is for his own pages only, from recordings of him alone.
 
 ## 6. Core and edges
 
@@ -124,7 +130,7 @@ TK Ong's staff, cashflow, rent and suppliers, customers and succession topics (a
 
 ### The house note
 
-Its layout has [its own page](docs/house-note/FORMAT.md). Public sources and Leon's opinion only: no client, project or person, and nothing learned under an NDA. Each prediction is later marked held, missed or too early.
+Its layout has [its own page](docs/house-note/FORMAT.md). Public sources and Leon's opinion only: no client, project or person. Each prediction is later marked held, missed or too early.
 
 ## 7. Playbook: spin up a new identity
 
@@ -140,9 +146,9 @@ Its layout has [its own page](docs/house-note/FORMAT.md). Public sources and Leo
 
 Each identity has a character bible, so every take sounds like one consistent voice with its own point of view. The frame comes from Aaron Sorkin’s rule that a character is defined by what they want and what stands in the way (intention and obstacle). Two other well-known tools add to it: a want against a deeper need, and one contradiction that makes a character human.
 
-The template lives at `skills/produce/character-bible.md`. Each identity’s folder holds its filled copy. The judge stage checks every draft against the right bible: a take that breaks a “never says” line or argues against a hard opinion is sent back.
+The template lives at `skills/produce/character-bible.md`. Each identity’s folder holds its filled copy. Every draft is checked against the right bible: a take that breaks a “never says” line or argues against a hard opinion is sent back.
 
-**Limits for TK Ong:** he is a cartoon character. His page says Connective Labs makes it, and nothing about him being made up or real. His backstory surfaces only sideways, and never in the bio; he never claims real qualifications, clients or results. His opinions come from the composite owner views in Leon’s calls, with no client named.
+**Limits for TK Ong:** he is a cartoon character. His page says Connective Labs makes it, and never claims he’s a real person. His backstory surfaces only sideways, and never in the bio; he never claims real qualifications, clients or results. His opinions are Connective’s own positions.
 
 | Field | TK Ong (Kopi and Cashflow) | Leon (LinkedIn, X) | Connective Labs (Instagram, Facebook, clips) |
 | --- | --- | --- | --- |
@@ -155,7 +161,7 @@ The template lives at `skills/produce/character-bible.md`. Each identity’s fol
 | Signature phrases | “Tell me the price first.” “Uncle ask you ah…” | Plain, short sentences; one strong line per post | “We’ll still pick up the phone.” |
 | Never says | Real qualifications, real clients or results; client names; Silicon Valley terms | Hype words, posts that read as written by AI, client names | Promises of guaranteed results, client names |
 
-Leon’s column is a first draft from his recorded words on calls and his LinkedIn voice guide. His written answers to the questions below replace it. TK Ong’s signature phrases are placeholders for Leon to keep or change.
+Leon’s column is a first draft. TK Ong’s signature phrases are placeholders for Leon to keep or change.
 
 ## 9. What we know about the platforms
 
@@ -176,7 +182,7 @@ Leon’s column is a first draft from his recorded words on calls and his Linked
 
 - Myth-vs-fact carousel, 8 to 10 slides, ending on a checklist. Fits the HTML template.
 - A last slide that asks readers to send it to a partner. Shares by DM matter most for a new account.
-- Contrarian takes from Leon’s calls, for LinkedIn, X and voice clips.
+- Contrarian takes from Leon, for LinkedIn, X and voice clips.
 - Threads takes on Singapore business news within hours, one topic tag. Leon posts the replies himself.
 - Trial Reels, which show a hook to non-followers first, at no cost.
 - Illustrated story carousels need one drawing style, which stock photos can’t give. TK Ong’s cartoon could be that style.

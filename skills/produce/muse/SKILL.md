@@ -2,7 +2,7 @@
 
 Claude writes every word of the spec, and Muse turns it into clips. The spec has to say everything, because Muse only sees what's in the message.
 
-**Copy [spec-template.md](spec-template.md)** to `drama.md` in the week's folder. A finished one is [Who picks up?](../../../weeks/trial/w01/drama.md).
+**Copy [spec-template.md](spec-template.md)** to `drama.md` in the week's private folder. A spec never goes in this repo.
 
 ## What Muse can do
 
@@ -41,15 +41,15 @@ From Muse's own answer on 25 December 2026, and [OpenArt's prompt guide](https:/
 - An accent played for laughs, or an owner made to look stupid.
 - Anything about race, religion, politics or a government scheme.
 
-## What it says, and doesn't
+## What the page says
 
-- **Don't say that it's fiction**, in the video, the caption or the bio, unless Leon asks. Then keep it vague.
-- **Don't say that it happened**, or that anyone in it is a client.
-- Set `fiction: true` and `ai_label: true` in `week.json`. The first is for agents. The second turns on Instagram's AI label.
+- The end card and the bio say "By Connective Labs".
+- **It never claims that it happened**, or that anyone in it is a client or a real person.
+- Set `story` and `ai_label` to `true` in `week.json`. The second turns on Instagram's AI label.
 
 ## Ask for the clips
 
-1. Post one message to Muse in Leon's Pachat group: the character sheet, then each prompt, numbered. Ask for one take of each, inside the free allowance, and to stop if anything would cost money.
+1. Post one message to Muse in Leon's Pachat group with every prompt, numbered. Ask for one take of each, inside the free allowance, and to stop if anything would cost money. **Muse waits for Leon's own yes** before it uses his allowance on another agent's ask.
 2. Save each clip as `clips/1.mp4`, `clips/2.mp4` and so on.
 3. **Watch and listen to all of it.** Check the faces, the hands, the words spoken, and that no writing or logo crept in.
 4. Ask again for a bad clip once, changing only what failed. After two bad tries, the week goes without the drama.

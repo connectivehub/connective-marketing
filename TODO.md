@@ -8,9 +8,9 @@ Take the first open line. Say so by pushing a branch named `take/<word>`, using 
 
 | | Item | Needs | Finished when |
 | --- | --- | --- | --- |
-| [ ] | **rehearse**: send the trial week to Buffer as drafts | Leon's sitting, below | Every post shows in Buffer as a draft with the right words and video, then the drafts are deleted. Correct `lib/week/buffer.ts` if a field differs from Buffer's pages |
+| [ ] | **rehearse**: release the trial week with `"rehearsal": true` | Leon's go on it, and his sitting below | Every post shows in Buffer as a draft with the right words and video. Correct `lib/week/buffer.ts` if a field differs from Buffer's pages |
 | [ ] | **instagram**: check a Reel draft carries the AI label | The Instagram account | Buffer shows the label on the draft |
-| [ ] | **results**: put last week's numbers at the top of each batch message, first calls first | Two weeks posted | Three lines at most, and a missing number reads as missing, not 0 |
+| [ ] | **results**: add last week's numbers to the past posts, and put three lines at the top of each batch message | Two weeks posted | A missing number reads as missing, not 0 |
 
 **After every approved report:** plan 13 weeks from its ten chapters, with three slots left open for news. [SPEC.md](SPEC.md#a-week) has the files.
 
