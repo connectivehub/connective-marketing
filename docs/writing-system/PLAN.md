@@ -4,7 +4,7 @@ One tree that lets any AI write like Leon in each place he writes. Asked for by 
 
 ## How it runs
 
-An AI opens three small files and no more: the **core**, the **place** it's writing for, and the **job** it's doing. It also gets three to five real samples in Leon's own hand from the private folder, because models copy a style better from examples than from a description of it ([study, 2025](https://arxiv.org/html/2509.14543v1)). The same study found that extra examples past a few add little, and that casual writing is the hardest to copy.
+An AI opens three small files and no more: the **core**, the **place** it's writing for, and the **job** it's doing. The core has it name the **purpose** (teach, resonate, instigate, vent, joke, hook or answer) before it chooses a shape. It also gets three to five real samples in Leon's own hand from the private folder, because models copy a style better from examples than from a description of it ([study, 2025](https://arxiv.org/html/2509.14543v1)). The same study found that extra examples past a few add little, and that casual writing is the hardest to copy.
 
 ## The tree
 
@@ -19,7 +19,7 @@ skills/
     blind-pick/                 two unnamed drafts, he picks
     learn-from-edits/           his change becomes a rule, once he says yes
   produce/leon/
-    language.md                 the core voice: do, don't, how sure each rule is
+    language.md                 the core voice: purpose, do, don't, how sure each rule is
     platforms/                  one file for each place, read by the drafting job too
       report.md  blog.md  linkedin.md  x.md  messages.md  speech.md
       scripts.md                short drama script, infographic script (to do)
@@ -64,10 +64,13 @@ Structure only, never their voice or their words.
 1. **On X he's drier and less sure than we wrote.** He says "i think", laughs at himself and asks real questions. See `platforms/x.md`.
 2. **The neat pair is out of the report.** The old guide had it as a core habit. In the first nine snippets he took the joined-up sentence instead.
 3. **His edits run one way:** out go formal, vague and pleading lines, and in come shorter and more specific ones.
+4. **He picks by purpose, not only by place.** In round two he took both lines in seven of 13 pairs, and mostly said when he'd use each. So purpose sits between place and shape.
+5. **In messages he copies the other person.** No fixed style for greetings or smileys can be right.
 
 ## Next
 
 1. Done: Leon judged nine pairs on 25 Dec 2026, and his picks are in the rules.
-2. Round two tests the guesses on new topics.
-3. Build the branches, one place at a time, starting with `craft/` and the report methods.
-4. Test on new topics with unnamed drafts.
+2. Done: round two, 13 pairs, same day. It added purpose, and took "we think" out of the report.
+3. Round three: six whole pieces, two versions each. He picks one and edits it, since his edits teach more than the pick.
+4. Build the branches, one place at a time, starting with `craft/` and the report methods.
+5. Test on new topics with unnamed drafts.
