@@ -60,7 +60,7 @@ If he doesn't answer, nothing is posted and nothing nags. The posts go out in th
 | 3 | Open every source again. A source that won't open means the fact goes | Claude Duet |
 | 4 | Write the posts in [his voice](skills/produce/leon/SKILL.md), and the [Muse spec](skills/produce/muse/SKILL.md) for the drama | Claude Duet |
 | 5 | Make the clips, and post them back on Pachat | Muse |
-| 6 | Pass [eight gates](rules/README.md), build the videos, freeze the batch, then watch and read all of it | Claude Duet |
+| 6 | Pass [eight gates](skills/craft/gates/README.md), build the videos, freeze the batch, then watch and read all of it | Claude Duet |
 | 7 | **Go** | **Leon** |
 | 8 | Release what he approved, and add it to the past posts | Claude Duet |
 | 9 | Schedule it | GitHub Actions |
@@ -70,7 +70,7 @@ If he doesn't answer, nothing is posted and nothing nags. The posts go out in th
 | Piece | Goes to |
 | --- | --- |
 | The chapter's argument | Leon LinkedIn |
-| Its strongest number, as a Remotion infographic | Leon LinkedIn and Leon X |
+| Its strongest number, as a Remotion infographic of about 15 seconds | Leon LinkedIn, and Leon X when it adds something |
 | Two short takes. One of the week's posts may be [hot](skills/craft/edge/SKILL.md), and it's marked | Leon X |
 | One drama, about 30 seconds | SG SME Stories on Instagram, once that account exists |
 
@@ -89,7 +89,7 @@ One private file has a row for every post: what it said, the example it leaned o
 ## 5. Rules that never bend
 
 - Nothing is scheduled without Leon's go on that exact batch. No setting skips it.
-- Every post passes all [eight gates](rules/README.md), and there is a report to show it.
+- Every post passes all [eight gates](skills/craft/gates/README.md), and there is a report to show it.
 - Every line passes [the reader test](skills/judge/SKILL.md#the-reader-test) before it goes anywhere public, and merging here counts.
 - Only Leon's own views, in his own words. No client or person is named or traceable.
 - **A scripted story never claims that it happened,** that a character is a real person, or that one is a client. The page says who makes it: "By Connective Labs". If someone sincerely asks, tell them the truth.
@@ -118,7 +118,7 @@ Draft wording. An anchor is the one big piece kept up to date behind a pillar.
 | Pillar | Belief | Anchor | Leads |
 | --- | --- | --- | --- |
 | What to buy, what to skip (`market`) | Most AI on sale isn't sized for a small business. Right-size it first. | The Connective Take, a new edition each quarter | Leon |
-| Busier is not faster (`organisation`) | One person quick with AI doesn't make the whole company quick. | The 200+ owners report, already launched, and Leon's talk | Leon |
+| Busier is not faster (`organisation`) | One person quick with AI doesn't make the whole company quick. | Leon's talk | Leon |
 | The real cost is upkeep (`upkeep`) | Building is cheap now. Ask who picks up the phone. | The month-six checklist, now a sample carousel in [demo-week.md](demo/demo-week.md) | Connective Labs |
 | Running the shop (`shop`) | Cash, staff, customers and handing over matter before any tool. | TK Ong's lessons, from [his bible](skills/produce/tk-ong/bible.md) | TK Ong |
 

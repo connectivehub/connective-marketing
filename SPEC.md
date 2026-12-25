@@ -6,7 +6,7 @@
 
 | Place | Holds |
 | --- | --- |
-| The private folder, named in `PRIVATE_DIR` | `weeks/`, `past.jsonl`, private `rules/`, and `words.txt`, the names and phrases that must never appear |
+| The private folder, named in `PRIVATE_DIR` | `weeks/`, `past.jsonl`, private `gates/`, and `words.txt`, the names and phrases that must never appear |
 | `posts/` in this repo | Only what Leon approved, one folder for each week |
 
 ## A week
@@ -76,8 +76,8 @@ It matches on words, not on meaning. The writer reads `week -- past` before writ
 | Command | Does | Refuses when |
 | --- | --- | --- |
 | `npm run week -- past` | Prints what was said in the last 90 days, every example used, and what Leon turned down | |
-| `npm run week -- judge <week>` | Prints the questions for the judge | |
-| `npm run week -- check <week>` | Runs [the eight gates](rules/README.md), saves `report.json`, and prints the batch as Leon will see it | Any rule fails, or the judge hasn't answered |
+| `npm run week -- judge <week>` | Prints the questions for the judge, for posts whose words changed since they were last answered | |
+| `npm run week -- check <week>` | Runs [the eight gates](skills/craft/gates/README.md), saves `report.json`, and prints the batch as Leon will see it | Any rule fails, or the judge hasn't answered |
 | `npm run week -- cases` | Tests the checklist on lines Leon approved and turned down | One comes out wrong |
 | `npm run week -- build <week>` | Makes the videos and writes `batch.json` | The check fails, or a clip is missing |
 | `npm run week -- show <week>` | Prints the message for Leon, and changes nothing | |
