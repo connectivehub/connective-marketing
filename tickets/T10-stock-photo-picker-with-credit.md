@@ -1,6 +1,6 @@
 # T10: Stock photos with credit
 
-**Status:** done (#60)
+**Status:** removed 25 Dec 2026 with the server. It was: done (#60)
 **Needs:** nothing
 **Who:** Capy or Infinitary (`capy-safe`)
 

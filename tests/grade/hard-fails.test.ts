@@ -41,7 +41,7 @@ const T07_CASES: Case[] = [
     check: "tk_ong_bio",
     text: "Pay your staff on time. The ones who stay remember it.",
     over: { identity: "tk_ong", platform: "x", bio: "Ran a trading company for 30 years." },
-    fix: "fictional character",
+    fix: "By Connective Labs",
   },
   {
     check: "tk_ong_claims",
@@ -176,12 +176,12 @@ describe("POFMA, FICA and election flags", () => {
     expect(result.layer1.hardFails.map((fail) => fail.reason)).toContain(`The character never writes about ${topic}.`);
   });
 
-  it("reminds every TK Ong post that the bio must say he is fictional", () => {
+  it("reminds every TK Ong post that the bio must say who makes the page", () => {
     const over = { identity: "tk_ong", platform: "facebook" } as const;
 
     expect(signal(grade(TK_FACEBOOK, over), "compliance.tk_ong_disclosure").reason).toContain("Reminder");
-    const checked = grade(TK_FACEBOOK, { ...over, bio: "TK Ong is a fictional character." });
-    expect(signal(checked, "compliance.tk_ong_disclosure").reason).toBe("The bio says the character is fictional.");
+    const checked = grade(TK_FACEBOOK, { ...over, bio: "By Connective Labs." });
+    expect(signal(checked, "compliance.tk_ong_disclosure").reason).toBe("The bio says who makes the page.");
     expect(checked.layer1.passed).toBe(true);
   });
 

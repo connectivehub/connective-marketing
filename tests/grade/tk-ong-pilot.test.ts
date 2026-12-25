@@ -8,7 +8,7 @@ import { DEFAULT_RUBRIC, TK_ONG_PILOT_1, type Rubric } from "../../lib/grade/rub
 import type { GradeInput, GradeResult } from "../../lib/grade/types.ts";
 import { CONFIG, failedChecks, grade, signal } from "./support.ts";
 
-const BIO = "Kopi and Cashflow. TK Ong is a fictional character.";
+const BIO = "Kopi and Cashflow. By Connective Labs.";
 const CLEAN = "A supplier sent a quotation of S$3,200 for 40 cartons.\n\nMy suggestion: ask for the year two price. Do you agree?";
 // A policy post with no figure, so nothing but the category block can fail it.
 const POLICY = "My suggestion: the grant form should be one page. Do you agree?";

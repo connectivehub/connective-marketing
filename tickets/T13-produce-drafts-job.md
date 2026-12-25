@@ -1,6 +1,6 @@
 # T13: Write the drafts once Leon has picked
 
-**Status:** half: writing and grading work; nothing starts them
+**Status:** parked 25 Dec 2026, do not build. It was: half: writing and grading work; nothing starts them
 **Needs:** T08, T28
 **Who:** Infinitary
 

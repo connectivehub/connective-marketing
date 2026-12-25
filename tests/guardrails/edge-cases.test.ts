@@ -53,7 +53,7 @@ describe("guardrails: local wording clears every text check", () => {
           platform: "facebook",
           body: "Can or not lah? Our colour-coded plan is shiok, and the auntie at the kopitiam says steady.",
         }),
-        tkOngBio: "TK Ong is a fictional character. Not a real person.",
+        tkOngBio: "Kopi and Cashflow. By Connective Labs.",
         bible: { never_says: ["game changer"] },
       },
       periodConfig,
@@ -299,37 +299,32 @@ describe("guardrails: em dash in published fields", () => {
   });
 });
 
-// Ticket: "TK Ong profile/bio passes only if it states he is fictional".
-describe("guardrails: TK Ong bio", () => {
+// Leon, 25 Dec 2026: "do not state that its fiction unless EXPLICITLY request."
+describe("guardrails: what a made-up character says about itself", () => {
   const tkOng = { identity: "tk_ong" as const, platform: "facebook" as const };
 
   it.each([
-    ["the word fictional", "TK Ong is a fictional cartoon character."],
-    ["the word fictitious", "TK Ong is a fictitious persona."],
-    ["the phrase not a real person", "TK Ong is not a real person."],
-    ["an affirming clause beside a denial", "TK Ong is a fictional character. He is not a real person."],
-  ])("passes a bio that states he is fictional with %s", (_, tkOngBio) => {
-    const report = run({ draft: draft(tkOng), tkOngBio });
-    expect(resultFor(report, "tk_ong_bio").pass).toBe(true);
-  });
-
-  it("fails a bio with no fictional statement", () => {
-    const report = run({
-      draft: draft(tkOng),
-      tkOngBio: "TK Ong traded commodities in Singapore for thirty years.",
-    });
-    expect(resultFor(report, "tk_ong_bio").pass).toBe(false);
+    ["a bio that only names the maker", "Kopi and Cashflow. By Connective Labs.", true],
+    ["a bio with no maker", "Kopi and Cashflow. One lesson a day.", false],
+    ["a bio that says fiction", "TK Ong is a fictional character by Connective Labs.", false],
+    ["a bio that claims he is real", "TK Ong is a real person. By Connective Labs.", false],
+  ])("%s", (_, tkOngBio, pass) => {
+    expect(resultFor(run({ draft: draft(tkOng), tkOngBio }), "tk_ong_bio").pass).toBe(pass);
   });
 
   it.each([
-    ["not fictional", "TK Ong is not fictional; he traded for thirty years."],
-    ["not fictional with an aside", "TK Ong is not, I repeat, fictional."],
-    ["not a fictional character", "He is not a fictional character."],
-    ["no fictional creation", "TK Ong is no fictional creation."],
-    ["isn't fictional", "TK Ong isn't fictional."],
-  ])("fails a bio that denies the statement with '%s'", (_, tkOngBio) => {
-    const report = run({ draft: draft(tkOng), tkOngBio });
-    expect(resultFor(report, "tk_ong_bio").pass).toBe(false);
+    ["an ordinary shop moment", "The supplier raised his price again. I asked for the old one.", true],
+    ["a claim that it happened", "This really happened to a wholesaler last year.", false],
+    ["a true story label", "True story. The vendor stopped picking up.", false],
+    ["a fiction label", "A fictional story about a wholesaler.", false],
+  ])("a TK Ong post or a declared story with %s", (_, body, pass) => {
+    expect(resultFor(run({ draft: draft({ ...tkOng, body }) }), "story_claims").pass).toBe(pass);
+    expect(resultFor(run({ draft: draft({ body }), fiction: true }), "story_claims").pass).toBe(pass);
+  });
+
+  it("leaves Leon's own posts alone, so he can say something happened", () => {
+    const report = run({ draft: draft({ body: "This really happened on Tuesday." }) });
+    expect(report.results.some((result) => result.check === "story_claims")).toBe(false);
   });
 });
 

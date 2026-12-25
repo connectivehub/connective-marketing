@@ -1,6 +1,6 @@
 # T16: Collect the results
 
-**Status:** open
+**Status:** parked 25 Dec 2026, do not build. It was: open
 **Needs:** T29
 **Who:** Infinitary
 

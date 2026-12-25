@@ -1,6 +1,6 @@
 # T20: Leon answers the news in one tap
 
-**Status:** half: Telegram can show options and read a tap; the answer is thrown away
+**Status:** parked 25 Dec 2026, do not build. It was: half: Telegram can show options and read a tap; the answer is thrown away
 **Needs:** T05, T28, T34
 **Who:** Infinitary
 

@@ -1,6 +1,6 @@
 # T29: Copy, post, mark as posted
 
-**Status:** open
+**Status:** parked 25 Dec 2026, do not build. It was: open
 **Needs:** T13
 **Who:** Infinitary
 

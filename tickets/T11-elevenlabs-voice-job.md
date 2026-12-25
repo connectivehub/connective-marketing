@@ -1,6 +1,6 @@
 # T11: Voice clips
 
-**Status:** later: a tactic. Half built: the ElevenLabs adapter works in tests, nothing uses it
+**Status:** parked 25 Dec 2026, do not build. It was: later: a tactic. Half built: the ElevenLabs adapter works in tests, nothing uses it
 **Needs:** T35, T37
 **Who:** Infinitary
 

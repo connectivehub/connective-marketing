@@ -1,6 +1,6 @@
 # T23: A store that lasts
 
-**Status:** open
+**Status:** parked 25 Dec 2026, do not build. It was: open
 **Needs:** T25
 **Who:** Infinitary
 

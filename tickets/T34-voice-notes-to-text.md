@@ -1,6 +1,6 @@
 # T34: Voice notes to text
 
-**Status:** open
+**Status:** parked 25 Dec 2026, do not build. It was: open
 **Needs:** nothing
 **Who:** Capy or Infinitary (`capy-safe`)
 

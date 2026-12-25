@@ -1,6 +1,6 @@
 # T30: Rehearse a whole week
 
-**Status:** open
+**Status:** parked 25 Dec 2026, do not build. It was: open
 **Needs:** T17
 **Who:** Infinitary
 

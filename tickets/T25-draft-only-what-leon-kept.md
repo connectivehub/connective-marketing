@@ -1,6 +1,6 @@
 # T25: Draft only what Leon kept
 
-**Status:** open
+**Status:** parked 25 Dec 2026, do not build. It was: open
 **Needs:** T24, T26
 **Who:** Infinitary
 

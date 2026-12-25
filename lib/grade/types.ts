@@ -24,7 +24,7 @@ export interface GradeInput {
   postDate?: string;
   rubric?: string;
   history?: GradeHistoryPost[];
-  /** The page bio, checked for TK Ong's fictional disclosure. */
+  /** The page bio, checked to say who makes the page. */
   bio?: string;
   /** Source URLs behind the post's claims. They stand in for the draft notes. */
   links?: string[];
@@ -34,8 +34,6 @@ export interface GradeInput {
    * has to be declared. Only a rubric that blocks the divisive category acts on it.
    */
   isDivisive?: boolean;
-  /** Ask for the model taste gate. It only runs on a draft that passes Layer 1. */
-  layer2?: boolean;
 }
 
 export type HardFailCheck =
@@ -87,20 +85,8 @@ export interface Layer1 {
   fixes: Fix[];
 }
 
-export interface Layer2 {
-  status: "skipped" | "graded" | "unavailable";
-  /** "none" when no model was asked. */
-  provider: string;
-  model?: string;
-  /** Never above the Layer 1 score. */
-  score?: number;
-  notes?: string;
-  fixes?: Fix[];
-}
-
 export interface GradeResult {
   rubric: string;
   rubricVersion: string;
   layer1: Layer1;
-  layer2?: Layer2;
 }

@@ -1,6 +1,6 @@
 # T08: Weekly job, find the week's best takes
 
-**Status:** open
+**Status:** parked 25 Dec 2026, do not build. It was: open
 **Needs:** T06
 **Who:** Infinitary
 

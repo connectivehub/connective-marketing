@@ -1,6 +1,6 @@
 # T38: Check every connection, then switch on
 
-**Status:** open, but only the check can be built now
+**Status:** parked 25 Dec 2026, do not build. It was: open, but only the check can be built now
 **Needs:** T30, then Leon's list in TODO.md
 **Who:** Infinitary
 

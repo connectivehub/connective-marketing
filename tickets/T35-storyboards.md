@@ -1,6 +1,6 @@
 # T35: Storyboards and carousels
 
-**Status:** half: the slide renderer works on a computer; nothing writes the slides
+**Status:** parked 25 Dec 2026, do not build. It was: half: the slide renderer works on a computer; nothing writes the slides
 **Needs:** T13, T10
 **Who:** Infinitary
 

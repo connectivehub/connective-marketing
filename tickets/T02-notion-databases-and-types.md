@@ -1,6 +1,6 @@
 # T02: Record shapes
 
-**Status:** done (#12), Notion part dropped
+**Status:** removed 25 Dec 2026 with the server. It was: done (#12), Notion part dropped
 **Needs:** nothing
 **Who:** closed
 

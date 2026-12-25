@@ -39,7 +39,7 @@ export const TK_ONG_PILOT_1: Rubric = {
   name: "tk-ong-pilot-1",
   version: "1.0.0",
   description:
-    "Kopi and Cashflow pilot: TK Ong's written register and per-platform formats, a bio that says he is fictional, and no policy or divisive posts until their category is approved.",
+    "Kopi and Cashflow pilot: TK Ong's written register and per-platform formats, a bio that says who makes the page, and no policy or divisive posts until their category is approved.",
   platforms: { ...DEFAULT_RUBRIC.platforms, x: X, threads: THREADS, instagram: INSTAGRAM, facebook: FACEBOOK },
   personas: {
     ...DEFAULT_RUBRIC.personas,

@@ -1,6 +1,6 @@
 # T33: Read news and newsletters from their feeds
 
-**Status:** done (#64)
+**Status:** removed 25 Dec 2026 with the server. It was: done (#64)
 **Needs:** nothing
 **Who:** Capy or Infinitary (`capy-safe`)
 

@@ -70,7 +70,7 @@ export const POLICY_KEYWORDS: readonly string[] = [
 export const TK_ONG_SHOP_RULE = /\bmy\s+policy\s+is\b/gi;
 
 // Phrases that claim real qualifications, clients or results. A TK Ong post
-// must never contain them, because he is an openly fictional character. A
+// must never contain them, because he is a made-up character. A
 // review flag is cheaper than a claim slipping through.
 export const TK_ONG_REAL_CLAIM_PATTERNS: readonly RegExp[] = [
   /\b(my|our)\s+(real\s+)?clients?\b/i,
@@ -81,9 +81,13 @@ export const TK_ONG_REAL_CLAIM_PATTERNS: readonly RegExp[] = [
   /\bI\s+(?:helped|grew|saved|made|earned)\b[^.!?]{0,16}?(?:S\$|US\$|\$|RM|£)\s?\d/i,
 ];
 
-// A TK Ong bio passes only if a clause says he is fictional without denying it.
-export const TK_ONG_FICTION_STATEMENT = /\b(fictional|fictitious|not a real person)\b/i;
-export const TK_ONG_FICTION_NEGATION = /\b(not|never|no)\b|n['’]t\b/i;
+// Leon's standing rule, 25 Dec 2026: a made-up character or story never says it is fiction,
+// unless he asks for it. It never says it is real either. A bio says who makes the page.
+export const MAKER_BYLINE = /\bConnective Labs\b/i;
+export const SAYS_FICTION =
+  /\b(fiction|fictional|fictionali[sz]ed|fictitious|not a real person|not a true story|made[- ]up (character|person|story))\b/i;
+export const SAYS_REAL =
+  /\b(true stor(y|ies)|true events|real[- ]life|real (person|people|stor(y|ies)|clients?|customers?)|(really|actually) happened)\b/i;
 
 export interface GuardrailConfig {
   /** Client names that must never appear in publishable text. */

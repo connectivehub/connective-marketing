@@ -22,8 +22,9 @@ const INSTRUCTIONS: Record<CheckName, (result: CheckResult, context: SignalConte
   },
   never_says: (result) => `Remove "${quoted(result.reason)}"; this character never says it.`,
   ai_label: () => "Set the AI label on the draft before it can be published.",
-  tk_ong_bio: () => "Change the page bio so it says TK Ong is a fictional character.",
+  tk_ong_bio: () => "Say who makes the page, such as \"By Connective Labs\", and nothing about the character being real or made up.",
   tk_ong_claims: () => "Remove the claim of a real qualification, client or result.",
+  story_claims: () => "Take out the words that say the story is real or made up.",
   policy_source: () => "Put the source URL for the claim in `links`, or remove the claim.",
   election_period: () =>
     "Hold this policy post until the election period ends, or take the policy content out. A person must review it.",

@@ -1,6 +1,6 @@
 # T04: Nightly job, find new calls
 
-**Status:** open
+**Status:** parked 25 Dec 2026, do not build. It was: open
 **Needs:** T27
 **Who:** Infinitary
 

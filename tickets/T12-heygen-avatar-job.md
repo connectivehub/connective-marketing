@@ -1,6 +1,6 @@
 # T12: Video
 
-**Status:** later: a tactic
+**Status:** parked 25 Dec 2026, do not build. It was: later: a tactic
 **Needs:** T11, and a HeyGen account
 **Who:** Infinitary
 

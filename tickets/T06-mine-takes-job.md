@@ -1,6 +1,6 @@
 # T06: Nightly job, cut the quotes
 
-**Status:** open
+**Status:** parked 25 Dec 2026, do not build. It was: open
 **Needs:** T04
 **Who:** Infinitary
 

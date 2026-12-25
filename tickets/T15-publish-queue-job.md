@@ -1,6 +1,6 @@
 # T15: The scheduler
 
-**Status:** open, starts after two weeks of posting by hand
+**Status:** parked 25 Dec 2026, do not build. It was: open, starts after two weeks of posting by hand
 **Needs:** T29, T37
 **Who:** Infinitary
 

@@ -3,14 +3,11 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Connective Labs marketing pipeline: Next.js app with cron job routes.",
+  "description": "Connective Labs marketing: the writing rules, the checks, and the steps from an approved batch to Buffer.",
   "engines": {
     "node": ">=22"
   },
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "render:carousel": "tsx scripts/render-carousel.ts",
@@ -31,16 +28,10 @@
   "dependencies": {
     "@huggingface/transformers": "^4.3.2",
     "@libsql/client": "^0.18.0",
-    "@modelcontextprotocol/sdk": "^1.32.3",
-    "fast-xml-parser": "^5.12.1",
-    "next": "^16.5.3",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "@modelcontextprotocol/sdk": "^1.32.3"
   },
   "devDependencies": {
     "@types/node": "^22.20.8",
-    "@types/react": "^19.3.4",
-    "@types/react-dom": "^19.3.0",
     "playwright": "^1.66.1",
     "tsx": "^4.23.16",
     "typescript": "^5.9.3",

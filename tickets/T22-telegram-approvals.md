@@ -1,6 +1,6 @@
 # T22: The Telegram bot
 
-**Status:** half: Keep, Kill, Approve all, Reject and voice notes work in tests; no real bot is connected
+**Status:** parked 25 Dec 2026, do not build. It was: half: Keep, Kill, Approve all, Reject and voice notes work in tests; no real bot is connected
 **Needs:** T28, T34, T38
 **Who:** nobody: closes by itself
 

@@ -4,9 +4,8 @@ import { createServer, type Server } from "node:http";
 import os from "node:os";
 import path from "node:path";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
-import { FakeAssetStoreAdapter } from "../../src/adapters/providers/fake/asset-store";
 import { readPngSize } from "../../lib/carousel/png";
-import { renderCarousel, SLIDE_HEIGHT, SLIDE_WIDTH, type CarouselDraft } from "../../lib/carousel/render";
+import { renderCarousel, SLIDE_HEIGHT, SLIDE_WIDTH, type CarouselAssetStore, type CarouselDraft } from "../../lib/carousel/render";
 import type { CarouselSlide } from "../../lib/carousel/template";
 
 const SAMPLE_DRAFT = JSON.parse(
@@ -23,7 +22,9 @@ function slide(overrides: Partial<CarouselSlide> & { text: string }): CarouselSl
 }
 
 function fakeStore() {
-  const store = new FakeAssetStoreAdapter();
+  const store: CarouselAssetStore = {
+    put: async (assetPath, data, mime) => ({ url: `memory://${assetPath}`, mime, kind: "image", bytes: data.byteLength }),
+  };
   const put = vi.spyOn(store, "put");
   return { store, put };
 }

@@ -6,10 +6,11 @@ import type {
 import {
   BANNED_TERMS,
   EM_DASH,
+  MAKER_BYLINE,
   PLATFORM_CHAR_LIMITS,
   POLICY_KEYWORDS,
-  TK_ONG_FICTION_NEGATION,
-  TK_ONG_FICTION_STATEMENT,
+  SAYS_FICTION,
+  SAYS_REAL,
   TK_ONG_REAL_CLAIM_PATTERNS,
   TK_ONG_SHOP_RULE,
   type GuardrailConfig,
@@ -25,6 +26,7 @@ export type CheckName =
   | "ai_label"
   | "tk_ong_bio"
   | "tk_ong_claims"
+  | "story_claims"
   | "policy_source"
   | "election_period";
 
@@ -144,24 +146,22 @@ export function checkAiLabel(
   };
 }
 
-const BIO_CLAUSE_BREAK = /[.!?;\n]+/;
-
-function statesHeIsFictional(clause: string): boolean {
-  const statement = TK_ONG_FICTION_STATEMENT.exec(clause);
-  if (statement === null) return false;
-  // "not fictional" reads as a denial, so only the words before it count.
-  return !TK_ONG_FICTION_NEGATION.test(clause.slice(0, statement.index));
+export function checkTkOngBio(bio: string): CheckResult {
+  const fail = (reason: string): CheckResult => ({ check: "tk_ong_bio", pass: false, reason });
+  if (!MAKER_BYLINE.test(bio)) return fail("The page bio does not say Connective Labs makes it.");
+  if (SAYS_FICTION.test(bio)) return fail("The page bio says it is fiction, which Leon asked us not to do.");
+  if (SAYS_REAL.test(bio)) return fail("The page bio claims the character or story is real.");
+  return { check: "tk_ong_bio", pass: true, reason: "The bio says who makes the page." };
 }
 
-export function checkTkOngBio(bio: string): CheckResult {
-  if (bio.split(BIO_CLAUSE_BREAK).some(statesHeIsFictional)) {
-    return { check: "tk_ong_bio", pass: true, reason: "The bio says the character is fictional." };
+/** For a made-up character or story: it says neither that it is fiction nor that it happened. */
+export function checkStoryClaims(texts: string[]): CheckResult {
+  const fail = (reason: string): CheckResult => ({ check: "story_claims", pass: false, reason });
+  if (texts.some((text) => SAYS_REAL.test(text))) return fail("The post claims a made-up story is real.");
+  if (texts.some((text) => SAYS_FICTION.test(text))) {
+    return fail("The post says it is fiction, which Leon asked us not to do.");
   }
-  return {
-    check: "tk_ong_bio",
-    pass: false,
-    reason: "The TK Ong bio does not say he is fictional.",
-  };
+  return { check: "story_claims", pass: true, reason: "The post makes no claim about being real or made up." };
 }
 
 export function checkTkOngClaims(texts: string[]): CheckResult {

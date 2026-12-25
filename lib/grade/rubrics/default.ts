@@ -63,7 +63,6 @@ export const DEFAULT_RUBRIC: Rubric = {
     youtube_shorts: INSTAGRAM,
   },
   repeat: { mode: "hard_fail", nearThreshold: 0.4 },
-  layer2: { minScore: 60 },
   antiSlop: {
     cliches: [
       "in today's fast-paced world",

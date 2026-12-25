@@ -1,6 +1,6 @@
 # T39: Turn on Connective Labs and TK Ong
 
-**Status:** later: a tactic, after two weeks of Leon's own posts
+**Status:** parked 25 Dec 2026, do not build. It was: later: a tactic, after two weeks of Leon's own posts
 **Needs:** T35, T15, and Leon's accounts
 **Who:** Infinitary
 

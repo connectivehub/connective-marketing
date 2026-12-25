@@ -1,6 +1,6 @@
 # T26: Read only the calls Leon marks
 
-**Status:** done (#62)
+**Status:** removed 25 Dec 2026 with the server. It was: done (#62)
 **Needs:** nothing
 **Who:** Infinitary
 

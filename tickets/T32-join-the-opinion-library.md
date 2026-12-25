@@ -1,6 +1,6 @@
 # T32: Join the opinion library to the system
 
-**Status:** open
+**Status:** parked 25 Dec 2026, do not build. It was: open
 **Needs:** T23, T31
 **Who:** Infinitary
 

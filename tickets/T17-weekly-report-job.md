@@ -1,6 +1,6 @@
 # T17: Monday report
 
-**Status:** half: the report is worked out and laid out in `lib/analytics/weekly-report.ts`; no job makes it and it doesn't count by pillar
+**Status:** parked 25 Dec 2026, do not build. It was: half: the report is worked out and laid out in `lib/analytics/weekly-report.ts`; no job makes it and it doesn't count by pillar
 **Needs:** T16 step 1
 **Who:** Infinitary
 

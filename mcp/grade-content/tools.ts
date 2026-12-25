@@ -4,7 +4,6 @@
 import { loadGuardrailConfig, type GuardrailConfig } from "../../lib/guardrails/index.ts";
 import { gradeContent } from "../../lib/grade/index.ts";
 import { GRADE_INPUT_SCHEMA, GradeInputError, isRecord, parseGradeInput } from "../../lib/grade/input.ts";
-import { addTasteVerdict } from "../../lib/grade/layer2.ts";
 import { findRubric, listRubrics } from "../../lib/grade/rubrics/index.ts";
 import type { GradeResult } from "../../lib/grade/types.ts";
 
@@ -14,7 +13,7 @@ export const TOOLS = [
   {
     name: "grade_content",
     description:
-      "Grade one draft post. Returns a 0-100 score, hard fails, per-signal breakdown and concrete fixes. Deterministic unless layer2 is set.",
+      "Grade one draft post. Returns a 0-100 score, hard fails, per-signal breakdown and concrete fixes. Deterministic: no model is asked.",
     inputSchema: GRADE_INPUT_SCHEMA,
   },
   {
@@ -60,8 +59,7 @@ function toError(error: unknown): ToolError {
 async function gradeOne(value: unknown, context: ToolContext): Promise<GradeResult> {
   const input = parseGradeInput(value);
   const rubric = findRubric(input.rubric)!;
-  const result = gradeContent(input, { guardrails: context.guardrails, rubric });
-  return input.layer2 ? addTasteVerdict(input, result, rubric) : result;
+  return gradeContent(input, { guardrails: context.guardrails, rubric });
 }
 
 async function run(name: string, args: unknown, context: ToolContext): Promise<object> {
@@ -73,7 +71,6 @@ async function run(name: string, args: unknown, context: ToolContext): Promise<o
   if (!Array.isArray(items) || items.length === 0 || items.length > BATCH_LIMIT) {
     throw new GradeInputError("invalid_input", `items must be an array of 1 to ${BATCH_LIMIT} drafts`);
   }
-  // One at a time, so layer2 does not fire a burst of judge calls.
   const results: (GradeResult | ToolError)[] = [];
   for (const item of items) {
     results.push(await gradeOne(item, context).catch(toError));

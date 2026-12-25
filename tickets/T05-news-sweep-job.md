@@ -1,6 +1,6 @@
 # T05: Morning job, news worth an opinion
 
-**Status:** open
+**Status:** parked 25 Dec 2026, do not build. It was: open
 **Needs:** T27, T33
 **Who:** Infinitary
 

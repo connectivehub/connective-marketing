@@ -1,6 +1,6 @@
 # T21: Read-only status API
 
-**Status:** done (#18)
+**Status:** removed 25 Dec 2026 with the server. It was: done (#18)
 **Needs:** nothing
 **Who:** closed
 
