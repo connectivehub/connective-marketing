@@ -1,5 +1,7 @@
 # To-dos
 
+> **On hold since 25 December 2026. Don't take anything from this list.** Leon has a leaner plan, and most of these items may no longer be wanted. Read [the proposal](docs/proposals/lean-pipeline.md). The list is rewritten once he answers it. Merged code stays as it is until then.
+
 **Leon only has to say "read the to-dos".** Everything needed to build this system is on this page and in the ticket each row links to. Nothing depends on a chat.
 
 ## Pick up an item

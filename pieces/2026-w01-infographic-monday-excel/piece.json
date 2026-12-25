@@ -1,0 +1,25 @@
+{
+  "id": "2026-w01-infographic-monday-excel",
+  "shape": "infographic",
+  "state": "briefed",
+  "ai_label": false,
+  "fiction": false,
+  "checks": {
+    "guardrails": null,
+    "grade": null,
+    "legal": null
+  },
+  "files": [],
+  "drafts": [
+    {
+      "channel": "leon-linkedin",
+      "file": null,
+      "buffer_post_id": null
+    },
+    {
+      "channel": "leon-x",
+      "file": null,
+      "buffer_post_id": null
+    }
+  ]
+}

@@ -123,7 +123,7 @@ Until then, ask your leadership team one question. If drafting became instant to
 - **The voice:** short statements, "you" and "your", one thought to a paragraph, two cases side by side. It follows the 200+ owners report and leaves out that report’s dashes.
 - **The form:** a bold summary first, then one argument told straight through. Exhibits have a claim for a title and a source underneath. The case against comes near the end. No boxes, no bullet points.
 
-- **Your words behind it:** ten times the deliverables means ten times the checking (call, 17 Dec 2026), everyone has more to do and no work is being done (call, 14 Jul 2026), and the wrong quote nobody noticed (22 Dec 2026).
+- **Your words behind it:** ten times the deliverables means ten times the checking (call, 2026), everyone has more to do and no work is being done (call, 14 Jul 2026), and the wrong quote nobody noticed (22 Dec 2026).
 - **My additions, for you to keep or cut:** one in five, the 15-minute check, the three points where it gets harder, and what would change our mind.
 - **The one gap:** a real job, timed before and after AI, to replace the made-up hours.
 - **Not read in full:** the patent study. The figures come from its abstract and the authors’ own summary.

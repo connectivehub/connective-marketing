@@ -1,0 +1,20 @@
+{
+  "id": "2026-w01-drama-who-picks-up",
+  "shape": "drama",
+  "state": "briefed",
+  "ai_label": true,
+  "fiction": true,
+  "checks": {
+    "guardrails": null,
+    "grade": null,
+    "legal": null
+  },
+  "files": [],
+  "drafts": [
+    {
+      "channel": "sg-sme-stories-instagram",
+      "file": null,
+      "buffer_post_id": null
+    }
+  ]
+}
