@@ -1,6 +1,6 @@
 # Leon: how he writes, place by place
 
-One core voice, then a separate profile for each place. Pick the column first and don't blend them. Leon set the four on 22 Dec 2026. Method: [../linguistic-profile/SKILL.md](../linguistic-profile/SKILL.md). Style only: nothing here is an opinion to borrow.
+One core voice, then a separate profile for each place. Pick the column first and don't blend them. Leon set the four on 22 Dec 2026. The wider writing system is planned in [docs/writing-system/PLAN.md](../../../docs/writing-system/PLAN.md). Method: [../linguistic-profile/SKILL.md](../linguistic-profile/SKILL.md). Style only: nothing here is an opinion to borrow.
 
 **Which file wins:** this page, for how anything in Leon's name or the report should sound. [voice.md](voice.md) covers formats and approval, [profile/leon.md](../../../profile/leon.md) covers what he believes, and [FORMAT.md](../../../docs/house-note/FORMAT.md) covers how the report is laid out.
 
@@ -11,20 +11,20 @@ One core voice, then a separate profile for each place. Pick the column first an
 | **Leon's words, 22 Dec 2026** | "very happy" with the 200 conversations report | "a bit abstract and philosophical" | "a bit snappy" | "a bit sarcastic and direct" |
 | **Speaks as** | "we", to "you" | "I" or "we", to anyone curious | "I", to referrers | "i", to nobody in particular |
 | **Opens on** | A real event with a number | An idea, or a tweet or essay he read | The silly fact or the whole claim | The point |
-| **Moves by** | Case, count, what to do | Turning one idea over | Short scenes, then the take | One thought, sometimes two |
+| **Moves by** | Case, count, what to do | Turning one idea over | Short scenes, then the take | One thought, then how sure he is |
 | **Closes on** | A question or a plain verdict | A line that widens the idea | A joke or a flat take | Wherever it stops |
 | **Words per sentence** | About 12 | About 8 (2026), 19 (2024) | About 9 | About 13 |
-| **Sentences of 7 words or fewer** | 28% | 52% (2026), 2% (2024) | 43% | 17% |
-| **Capitals** | Normal | Normal | Normal, one word in CAPS for a joke | Mostly none |
-| **Emoji** | None | None | 😂 and 🤣 on funny posts only | None seen |
-| **How sure we are** | Good | Fair | Fair | **Thin: five posts** |
+| **Sentences of 7 words or fewer** | 28% | 52% (2026), 2% (2024) | 43% | 29% |
+| **Capitals** | Normal | Normal | Normal, one word in CAPS for a joke | Lower case for quick thoughts |
+| **Emoji** | None | None | 😂 and 🤣 on funny posts only | A few, more in replies |
+| **How sure we are** | Good | Fair | Fair | Good |
 
-Counts come from a script run on 22 Dec 2026 over the samples listed at the end. The 2026 blog, LinkedIn and X counts are from selected passages or few posts, so read them as a guide.
+Counts come from a script run on 22 Dec 2026 over the samples listed at the end. The 2026 blog and LinkedIn counts are from selected passages, so read them as a guide. The X column was recounted on 25 Dec from 98 posts and replies.
 
 ## The core voice, everywhere
 
 1. **Two or three short sentences, then a longer one that explains.** He rarely writes three long ones in a row.
-2. **A pair with one difference.** "Everyone sees what needs fixing. Not everyone has the conviction to fix it." (LinkedIn, 15 Oct 2025)
+2. **A pair with one difference (in doubt since 25 Dec 2026).** It hardly shows in the X posts he typed himself, so it may be the AI's habit. Use at most one a page until Leon says. "Everyone sees what needs fixing. Not everyone has the conviction to fix it." (LinkedIn, 15 Oct 2025)
 3. **"If" does the persuading.** "If someone needs to disguise your product to feel normal using it, that's a design problem." (LinkedIn, 26 Mar 2026)
 4. **Things you can see.** Excel sheets, WhatsApp, the purchase order that has to go through Uncle, Mac Minis sold out.
 5. **"But", "And", "So" and "Because" start sentences.**
@@ -97,23 +97,37 @@ Best openers by reach: "If someone needs to disguise your product, that's a desi
 
 ## X
 
-**Account:** @leonleehx, confirmed by Leon on 22 Dec 2026. Only five posts, 7 to 16 Dec 2026, show without signing in, so this profile is thin.
+**Account:** @leonleehx. Read on 25 Dec 2026: 64 posts and 34 replies from Oct to Dec 2026, plus 15 from 2025. Long posts were read only as far as X shows before "Show more".
 
-1. **Mostly lower case,** "i" and "ai" included, in four of the five. Full stops stay, except on one-liners.
-2. **One to four sentences.** A blank line between thoughts.
-3. **No hook, no hashtags, no emoji, no question to the reader.**
-4. **Sarcasm is dry and aimed at the work.** "by this point, humans are just a .env secrets manager" (10 Dec)
-5. **Direct means a verdict, then its limit.** "a skills.md or prompt library is viable, but it's a short term fix." (7 Dec)
-6. **Tech words are fine here** (harnesses, compute, .env). They aren't anywhere else.
-7. **"lol" can end a line.** (16 Dec)
+| Measure | Posts | Replies |
+| --- | --- | --- |
+| Middle length | 37 words | 16 words |
+| Words per sentence | 12.6 | 9.2 |
+| Starts in lower case | 55% | 94% |
+| Has an exclamation mark | 16% | 32% |
+| Asks a question | 17% | 21% |
+| Has an emoji or a typed smiley | 8% | 26% |
+| Says "i think", "i feel", "imo" or "i suppose" | 14% | 15% |
 
-**Where the samples differ:** two of the five are sarcastic. The other three are direct and quite serious.
+1. **Two registers.** Quick thoughts are lower case, with "bc", "tryna", "its" and "theres". Longer product takes use normal capitals.
+2. **He says it, then says how sure he is.** Most often "i think", "i suppose" or "imo".
+3. **The joke is usually on himself.** He plays the one the machines are overtaking.
+4. **Dry one-liners do best.** His best post by far was one flat, unhinged line (2 Nov, 209 likes).
+5. **Real numbers from his own use.** What he used, what it cost, what he pays.
+6. **Blank line between thoughts,** often three short blocks.
+7. **Questions are real ones** he wants answered, to someone who'd know.
+8. **Warm to builders.** He thanks and cheers people who ship.
+9. **No em dashes and no hashtags.** Tech words are fine here and nowhere else.
+
+**Don't copy:** posts from May to Sep 2025 read as AI-written ("But the real lesson?", "no hype, just real stories"). The older @cryptleon account from 2022 is promotion for a past startup.
+
+**Where the samples differ from Leon's description:** direct, yes. Sarcastic, some of the time. More often he's curious, or laughing at himself.
 
 ## Speech, for voice clips and scripts
 
 From calls in November and December 2026.
 
-- Long runs joined by "and so" and "right?", landing on one flat line. "You cannot hide behind AI and do business."
+- Long runs joined by "and so" and "right?", landing on one flat line.
 - Says the key word twice.
 - Explains by comparing: training an intern, a music teacher, a hotel.
 - "At the end of the day", "of course", "for sure".
@@ -129,7 +143,7 @@ Leon has said his LinkedIn feels "very AI generated". This is a judgement from t
 | --- | --- | --- |
 | Blog, 31 Dec 2024, the middle | **His own** | Small grammar slips, exact prices, long uneven sentences, admits what failed |
 | Blog, 31 Dec 2024, first and last paragraphs | AI-polished | Adonis, ivory towers, "a stark reality" |
-| X, Dec 2026 | **His own** | Lower case, no shaping, "lol" |
+| X, Oct to Dec 2026 | **His own**, bar a few smooth ones on 17 Oct | Lower case, no shaping, "lol" |
 | His messages in chat, Dec 2026 | **His own** | Lower case, "bc", asks "does it really benefit" |
 | LinkedIn, OpenClaw install and uninstall, Mar 2026 | **AI draft, edited by him** | His cuts are on record |
 | LinkedIn, talk to SME owners, 5 Mar 2026 | Mostly his | Uncle and the purchase order. The ending is smoother than the start |
@@ -167,7 +181,7 @@ Leon has said his LinkedIn feels "very AI generated". This is a judgement from t
 - The 200+ report: working draft in Notion (31 May 2026) and the published 10-page PDF.
 - Bridge Builder's Notes: all four posts, 31 Dec 2024 to 31 Jul 2026, and the About page. https://bridgebuildersnotes.wordpress.com/
 - LinkedIn: the copies kept in his post log in Notion, 24 of 33 entries, Dec 2024 to Jul 2026. LinkedIn itself wasn't opened, so posts missing from the log aren't covered.
-- X: five posts, above.
+- X: 113 posts and replies, above.
 - Calls: parts of two from November and December 2026, plus the five behind the first version of this page.
 
-Full texts aren't stored here. **To firm up X:** ten posts Leon likes, pasted by him.
+Full texts and longer samples aren't stored here. They live in the private project folder.
