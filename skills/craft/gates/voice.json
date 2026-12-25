@@ -756,6 +756,28 @@
   "date": "2026-12-25"
  },
  {
+  "id": "VOI-031",
+  "gate": "voice",
+  "kind": "judge",
+  "level": "warn",
+  "applies": {
+   "place": [
+    "x"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "any"
+   ]
+  },
+  "question": "Could an X post stand by itself, because it carries its own reason, example or turn?",
+  "pass_example": "i pay for four tools and use one, and it's the one i got free",
+  "fail_example": "buy the cheaper tool",
+  "source": "Leon's notes on hot lines. How to tell is our reading",
+  "date": "2026-12-25"
+ },
+ {
   "id": "VOI-030",
   "gate": "voice",
   "kind": "judge",
