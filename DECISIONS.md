@@ -6,12 +6,11 @@ Newest first. Lines are never deleted. When a choice changes, add a new line and
 
 | Date | Choice | Why | Who | Replaced by |
 | --- | --- | --- | --- | --- |
-| 25 Dec 2026 | The report runs three methods again every quarter: the AI performance review, the Friday test and the resignation test. No chapter is named after the limiting step | He wants something hooky that readers look forward to. See the [report outline](docs/house-note/v0.1/state-of-ai.md) | Leon agreed the names. The outline waits for his approval | |
 | 25 Dec 2026 | This repo stays public | GitHub Actions is free for public repos | Leon | |
 | 25 Dec 2026 | Infographic videos use Remotion | Free while the whole company is three people or fewer | Leon | |
 | 25 Dec 2026 | v2 keeps the versions of each video, with our own copy to S3 | v2 doesn't store to S3 by itself | Leon | |
 | 25 Dec 2026 | Nothing starts on a timer. Leon's yes to the report, then his weekly note, start the work | He asked for events, not schedules | Leon for the rule, Claude for the triggers | |
-| 25 Dec 2026 | Leon's voice rules come from his own picks between unnamed snippets, one core page and one file for each place | He liked the method and asked for more. See [PLAN.md](docs/writing-system/PLAN.md) | Leon | |
+| 25 Dec 2026 | Leon's voice rules come from his own picks between unnamed snippets, one core page and one file for each place | He liked the method and asked for more. See [the skill](skills/produce/leon/SKILL.md) | Leon | |
 | 22 Dec 2026 | The X scorer follows X's published weights on links: adding one does not cost points | X weighs opening a link and publishes no penalty for carrying one | Proposed | |
 | 22 Dec 2026 | This repo is the one home. Docs, Notion and chats point to it | Copies drift apart | Leon | |
 | 22 Dec 2026 | Kenji keeps the stack page | One owner per page | Leon, agreeing to Claude's suggestion | |

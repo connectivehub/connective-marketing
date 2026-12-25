@@ -22,5 +22,4 @@ Not confirmed by Leon. Each line says where it came from, as in [positioning.md]
 | Hard opinions he'll argue | Building is cheap now, maintaining it is the real cost |
 | Human contradiction | Builds AI for a living, but says owners should trust people first |
 | Signature phrases | Plain, short sentences; one strong line per post |
-| Blind spots (draft, until Leon answers the profile questions) | Expects owners to want to fix problems; underestimates how much they just want to be left alone |
 | Never says | Hype words, posts that read as written by AI, client names |

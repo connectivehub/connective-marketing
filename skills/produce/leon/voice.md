@@ -5,7 +5,7 @@ How he sounds in each place (report, blog, LinkedIn, X): [language.md](language.
 From the "Skill: Leon's LinkedIn" voice guide and his own direction (21 Dec).
 
 - His raw takes first. AI only shapes them; it never adds opinions he didn't say.
-- Opinionated, sometimes controversial. He felt his LinkedIn read "very AI generated"; avoid that.
+- Opinionated, sometimes controversial.
 - Hook first: a silly or human moment. The take is the punchline. End on the take.
 - Low-tech language. No Silicon Valley model talk. Practical SME uses, relatable.
 - No em dashes. No emoji on serious posts.
@@ -13,7 +13,7 @@ From the "Skill: Leon's LinkedIn" voice guide and his own direction (21 Dec).
 
 ## LinkedIn
 
-3 to 6 short paragraphs, one idea each. Best past performers: Leon on stage with owners (SCCCI talk, 2,569 impressions) and news plus opinion published first. Worst: reposts and one-line philosophy.
+3 to 6 short paragraphs, one idea each. Leon on stage with owners does well, and so does news with an opinion published first. Skip reposts and one-line philosophy.
 
 ## X
 

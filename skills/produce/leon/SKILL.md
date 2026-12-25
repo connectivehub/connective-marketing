@@ -3,7 +3,7 @@
 One job, one place at a time. Each file in [platforms/](platforms/) is a separate writer. Never let one do another's work.
 
 1. **Brief.** Follow [../../craft/brief/SKILL.md](../../craft/brief/SKILL.md). No brief, no draft.
-2. **Open three files and no more:** [language.md](language.md), the one platform file, and the brief. For the report, also [methods.md](methods.md).
+2. **Open three files and no more:** [language.md](language.md), the one platform file, and the brief.
 3. **Read three to five real samples** he typed himself, for that place, if you have the private folder. Copy how they move, never their words. Without samples, say so with the draft.
 4. **Write ten openings** that fit the purpose. Throw away any that could sit on someone else's post. Keep one.
 5. **Draft it in one go.** Then follow [../../craft/edit/SKILL.md](../../craft/edit/SKILL.md).
@@ -11,12 +11,13 @@ One job, one place at a time. Each file in [platforms/](platforms/) is a separat
 
 | Writing | Open |
 | --- | --- |
-| The quarterly report or a research note | [report.md](platforms/report.md) and [methods.md](methods.md) |
+| The quarterly report or a research note | [report.md](platforms/report.md) |
 | Bridge Builder's Notes | [blog.md](platforms/blog.md) |
 | LinkedIn | [linkedin.md](platforms/linkedin.md) |
 | X | [x.md](platforms/x.md) |
-| Email or WhatsApp | [messages.md](platforms/messages.md) |
 | A talk or a clip | [speech.md](platforms/speech.md) |
 | A short drama or an infographic video | [scripts.md](platforms/scripts.md) |
+
+Email and WhatsApp rules, the report's methods and unapproved chapters are kept in the private project folder. Ask for them there, and don't copy them here.
 
 [voice.md](voice.md) covers formats and approval. [bible.md](bible.md) covers who he is.
