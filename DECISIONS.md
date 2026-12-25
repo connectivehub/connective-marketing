@@ -6,6 +6,7 @@ Newest first. Lines are never deleted. When a choice changes, add a new line and
 
 | Date | Choice | Why | Who | Replaced by |
 | --- | --- | --- | --- | --- |
+| 25 Dec 2026 | Leon's voice rules come from his own picks between unnamed snippets, one core page and one file for each place | He liked the method and asked for more. See [PLAN.md](docs/writing-system/PLAN.md) | Leon | |
 | 22 Dec 2026 | The X scorer follows X's published weights on links: adding one does not cost points | X weighs opening a link and publishes no penalty for carrying one | Proposed | |
 | 22 Dec 2026 | This repo is the one home. Docs, Notion and chats point to it | Copies drift apart | Leon | |
 | 22 Dec 2026 | Kenji keeps the stack page | One owner per page | Leon, agreeing to Claude's suggestion | |

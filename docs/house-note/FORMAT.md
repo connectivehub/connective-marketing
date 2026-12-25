@@ -54,7 +54,7 @@ Every note has the same seven parts, so all the notes read as one report and eac
 
 ## Voice
 
-Leon chose the 200+ owners report as the model on 22 December 2026. The rules are in the report column of [Leon's language profile](../../skills/produce/leon/language.md).
+Leon chose the 200+ owners report as the model on 22 December 2026. The rules are in [language.md](../../skills/produce/leon/language.md) and [platforms/report.md](../../skills/produce/leon/platforms/report.md).
 
 ## Look
 
