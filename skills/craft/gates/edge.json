@@ -1,0 +1,407 @@
+[
+ {
+  "id": "EDG-001",
+  "gate": "edge",
+  "kind": "code",
+  "level": "block",
+  "applies": {
+   "place": [
+    "report",
+    "blog",
+    "linkedin",
+    "x",
+    "instagram"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "any"
+   ]
+  },
+  "question": "Does the piece state a heat of mild or hot?",
+  "check": {
+   "type": "field_in",
+   "field": "heat",
+   "values": [
+    "mild",
+    "hot"
+   ]
+  },
+  "pass_example": "heat: hot",
+  "fail_example": "heat missing, or too hot",
+  "source": "The edge Leon confirmed",
+  "date": "2026-12-25"
+ },
+ {
+  "id": "EDG-002",
+  "gate": "edge",
+  "kind": "code",
+  "level": "block",
+  "applies": {
+   "place": [
+    "any"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "hot"
+   ]
+  },
+  "question": "Does a hot piece have its proof beside it?",
+  "check": {
+   "type": "field_present",
+   "field": "hot.proof"
+  },
+  "pass_example": "hot.proof is filled in",
+  "fail_example": "hot.proof is empty",
+  "source": "The edge Leon confirmed",
+  "date": "2026-12-25"
+ },
+ {
+  "id": "EDG-003",
+  "gate": "edge",
+  "kind": "code",
+  "level": "block",
+  "applies": {
+   "place": [
+    "any"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "hot"
+   ]
+  },
+  "question": "Does a hot piece have a reply ready for the likeliest attack?",
+  "check": {
+   "type": "field_present",
+   "field": "hot.reply"
+  },
+  "pass_example": "hot.reply is filled in",
+  "fail_example": "hot.reply is empty",
+  "source": "The edge Leon confirmed",
+  "date": "2026-12-25"
+ },
+ {
+  "id": "EDG-004",
+  "gate": "edge",
+  "kind": "code",
+  "level": "block",
+  "applies": {
+   "place": [
+    "any"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "any"
+   ]
+  },
+  "question": "Does the week have one hot piece at most?",
+  "check": {
+   "type": "batch_max",
+   "field": "heat",
+   "value": "hot",
+   "max": 1
+  },
+  "pass_example": "One of five is hot.",
+  "fail_example": "Two are hot.",
+  "source": "The edge Leon confirmed",
+  "date": "2026-12-25"
+ },
+ {
+  "id": "EDG-005",
+  "gate": "edge",
+  "kind": "code",
+  "level": "warn",
+  "applies": {
+   "place": [
+    "any"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "hot"
+   ]
+  },
+  "question": "Is the ready reply two sentences or fewer?",
+  "check": {
+   "type": "field_max_sentences",
+   "field": "hot.reply",
+   "max": 2
+  },
+  "pass_example": "Yes, we do. So ask us the same thing.",
+  "fail_example": "A paragraph of defence.",
+  "source": "Edge step",
+  "date": "2026-12-25"
+ },
+ {
+  "id": "EDG-006",
+  "gate": "edge",
+  "kind": "judge",
+  "level": "block",
+  "applies": {
+   "place": [
+    "any"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "hot"
+   ]
+  },
+  "question": "Is the target how AI gets sold or used, and not a person or a group of people?",
+  "pass_example": "The course ends and nobody works differently.",
+  "fail_example": "Trainers are frauds.",
+  "source": "The edge Leon confirmed",
+  "date": "2026-12-25"
+ },
+ {
+  "id": "EDG-007",
+  "gate": "edge",
+  "kind": "judge",
+  "level": "block",
+  "applies": {
+   "place": [
+    "any"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "any"
+   ]
+  },
+  "question": "Is every company named in it a giant?",
+  "pass_example": "A maker with millions of users.",
+  "fail_example": "A local vendor by name.",
+  "source": "The edge Leon confirmed",
+  "date": "2026-12-25"
+ },
+ {
+  "id": "EDG-008",
+  "gate": "edge",
+  "kind": "judge",
+  "level": "block",
+  "applies": {
+   "place": [
+    "any"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "any"
+   ]
+  },
+  "question": "Is anything said about a named company backed by his own use or a public fact?",
+  "pass_example": "A price from its own page, with the date.",
+  "fail_example": "A guess about its plans.",
+  "source": "The edge Leon confirmed",
+  "date": "2026-12-25"
+ },
+ {
+  "id": "EDG-009",
+  "gate": "edge",
+  "kind": "judge",
+  "level": "block",
+  "applies": {
+   "place": [
+    "any"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "hot"
+   ]
+  },
+  "question": "Does the proof in hot.proof support the claim as worded?",
+  "pass_example": "The claim says \"often\", and the study shows it.",
+  "fail_example": "The claim says \"always\", and the proof is one case.",
+  "source": "The edge Leon confirmed",
+  "date": "2026-12-25"
+ },
+ {
+  "id": "EDG-010",
+  "gate": "edge",
+  "kind": "judge",
+  "level": "block",
+  "applies": {
+   "place": [
+    "any"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "any"
+   ]
+  },
+  "question": "Would an owner who has done this feel teased by a friend, and not told off?",
+  "pass_example": "A joke they could make about themselves.",
+  "fail_example": "A line that says they were foolish to pay.",
+  "source": "Leon turned a line down for scolding the reader",
+  "date": "2026-12-25"
+ },
+ {
+  "id": "EDG-011",
+  "gate": "edge",
+  "kind": "judge",
+  "level": "block",
+  "applies": {
+   "place": [
+    "any"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "any"
+   ]
+  },
+  "question": "Is it a scene a firm of 20 people would recognise?",
+  "pass_example": "A chat group, an Excel file, a supplier's call.",
+  "fail_example": "A launch event with a stage.",
+  "source": "Leon turned a line down for this",
+  "date": "2026-12-25"
+ },
+ {
+  "id": "EDG-012",
+  "gate": "edge",
+  "kind": "judge",
+  "level": "block",
+  "applies": {
+   "place": [
+    "any"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "any"
+   ]
+  },
+  "question": "Does it leave the reader no more afraid about their data than before?",
+  "pass_example": "Ask who checks the work.",
+  "fail_example": "Imagine what it could do with your passwords.",
+  "source": "Leon: small firms are careful with data and trust AI little",
+  "date": "2026-12-25"
+ },
+ {
+  "id": "EDG-013",
+  "gate": "edge",
+  "kind": "judge",
+  "level": "block",
+  "applies": {
+   "place": [
+    "any"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "any"
+   ]
+  },
+  "question": "Is it free of blame on staff?",
+  "pass_example": "Nobody told the team what changes for them.",
+  "fail_example": "Your admin team is the problem.",
+  "source": "Leon turned a line down for this",
+  "date": "2026-12-25"
+ },
+ {
+  "id": "EDG-014",
+  "gate": "edge",
+  "kind": "judge",
+  "level": "block",
+  "applies": {
+   "place": [
+    "any"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "any"
+   ]
+  },
+  "question": "Is it free of doubt about a client, a partner, a public body or a grant?",
+  "pass_example": "A lot of demos stop at the easy part.",
+  "fail_example": "A line about one agency's scheme.",
+  "source": "The edge Leon confirmed",
+  "date": "2026-12-25"
+ },
+ {
+  "id": "EDG-015",
+  "gate": "edge",
+  "kind": "judge",
+  "level": "warn",
+  "applies": {
+   "place": [
+    "any"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "hot"
+   ]
+  },
+  "question": "Would someone selling AI badly dislike it?",
+  "pass_example": "Ask to see it working after six months.",
+  "fail_example": "Choose your vendor with care.",
+  "source": "The edge Leon confirmed",
+  "date": "2026-12-25"
+ },
+ {
+  "id": "EDG-016",
+  "gate": "edge",
+  "kind": "judge",
+  "level": "warn",
+  "applies": {
+   "place": [
+    "any"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "hot"
+   ]
+  },
+  "question": "Could an owner use it or forward it today?",
+  "pass_example": "A question to put to a vendor tomorrow.",
+  "fail_example": "A remark about the industry.",
+  "source": "The edge Leon confirmed",
+  "date": "2026-12-25"
+ },
+ {
+  "id": "EDG-017",
+  "gate": "edge",
+  "kind": "judge",
+  "level": "warn",
+  "applies": {
+   "place": [
+    "report"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "any"
+   ]
+  },
+  "question": "In the report, does the chapter make one hot claim at most?",
+  "pass_example": "One claim, argued with evidence.",
+  "fail_example": "Three attacks in two pages.",
+  "source": "The edge Leon confirmed",
+  "date": "2026-12-25"
+ }
+]

@@ -1,0 +1,780 @@
+[
+ {
+  "id": "VOI-001",
+  "gate": "voice",
+  "kind": "code",
+  "level": "block",
+  "applies": {
+   "place": [
+    "any"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "any"
+   ]
+  },
+  "question": "Is the text free of em dashes?",
+  "check": {
+   "type": "absent",
+   "pattern": "—",
+   "flags": ""
+  },
+  "pass_example": "It works, but only if someone checks it.",
+  "fail_example": "It works — but only if someone checks it.",
+  "source": "Leon's voice guide",
+  "date": "2026-12-25"
+ },
+ {
+  "id": "VOI-002",
+  "gate": "voice",
+  "kind": "code",
+  "level": "block",
+  "applies": {
+   "place": [
+    "any"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "any"
+   ]
+  },
+  "question": "Is the text free of the banned words?",
+  "check": {
+   "type": "guardrail",
+   "name": "banned_word"
+  },
+  "pass_example": "We use AI to draft quotes.",
+  "fail_example": "We leverage AI to unlock growth.",
+  "source": "Leon's voice guide. Same list as lib/guardrails BANNED_TERMS",
+  "date": "2026-12-25"
+ },
+ {
+  "id": "VOI-003",
+  "gate": "voice",
+  "kind": "code",
+  "level": "warn",
+  "applies": {
+   "place": [
+    "report",
+    "linkedin",
+    "x",
+    "instagram",
+    "messages"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "any"
+   ]
+  },
+  "question": "Is it free of the \"X isn't Y. It's Z\" shape?",
+  "check": {
+   "type": "absent",
+   "pattern": "\\b(isn['’]t|is not|aren['’]t|wasn['’]t)\\b[^.!?\\n]{1,60}[.!?,]\\s*(it|they|that)(['’]s|['’]re| is| are)\\b",
+   "flags": "i"
+  },
+  "pass_example": "The tool is fine, but nobody has time to learn it.",
+  "fail_example": "The tool isn't the problem. It's the training.",
+  "source": "Leon's picks, rounds 1 and 2",
+  "date": "2026-12-25"
+ },
+ {
+  "id": "VOI-004",
+  "gate": "voice",
+  "kind": "code",
+  "level": "warn",
+  "applies": {
+   "place": [
+    "blog"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "any"
+   ]
+  },
+  "question": "In the blog, is that shape used once at most?",
+  "check": {
+   "type": "max_count",
+   "pattern": "\\b(isn['’]t|is not|aren['’]t|wasn['’]t)\\b[^.!?\\n]{1,60}[.!?,]\\s*(it|they|that|but)\\b",
+   "max": 1,
+   "flags": "i"
+  },
+  "pass_example": "One use in the whole post.",
+  "fail_example": "Two or more uses.",
+  "source": "Leon's picks, round 1",
+  "date": "2026-12-25"
+ },
+ {
+  "id": "VOI-005",
+  "gate": "voice",
+  "kind": "code",
+  "level": "warn",
+  "applies": {
+   "place": [
+    "report"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "any"
+   ]
+  },
+  "question": "Does the report state its claims without \"we think\"?",
+  "check": {
+   "type": "absent",
+   "pattern": "\\bwe (think|believe|feel)\\b",
+   "flags": "i"
+  },
+  "pass_example": "Firms keep tools they don't use because nobody checks the bill.",
+  "fail_example": "We think firms keep tools they don't use.",
+  "source": "Leon's picks, round 2",
+  "date": "2026-12-25"
+ },
+ {
+  "id": "VOI-006",
+  "gate": "voice",
+  "kind": "code",
+  "level": "warn",
+  "applies": {
+   "place": [
+    "x"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "any"
+   ]
+  },
+  "question": "Does a short X post start in lower case?",
+  "check": {
+   "type": "starts_lower",
+   "max_words": 25
+  },
+  "pass_example": "the new model is faster and i still wait for it",
+  "fail_example": "The new model is faster and I still wait for it.",
+  "source": "Leon's picks, round 2, and his posts",
+  "date": "2026-12-25"
+ },
+ {
+  "id": "VOI-007",
+  "gate": "voice",
+  "kind": "code",
+  "level": "warn",
+  "applies": {
+   "place": [
+    "report",
+    "blog",
+    "linkedin",
+    "x",
+    "messages"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "any"
+   ]
+  },
+  "question": "Is it free of hashtags?",
+  "check": {
+   "type": "absent",
+   "pattern": "(^|\\s)#[A-Za-z]\\w+",
+   "flags": "i"
+  },
+  "pass_example": "Went to a talk on AI today.",
+  "fail_example": "Went to a talk today. #AI #SME",
+  "source": "Leon's posts",
+  "date": "2026-12-25"
+ },
+ {
+  "id": "VOI-008",
+  "gate": "voice",
+  "kind": "code",
+  "level": "warn",
+  "applies": {
+   "place": [
+    "report",
+    "blog"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "any"
+   ]
+  },
+  "question": "Is the report or blog free of emoji?",
+  "check": {
+   "type": "absent",
+   "pattern": "[🌀-🫿☀-➿]",
+   "flags": "u"
+  },
+  "pass_example": "The bill went up.",
+  "fail_example": "The bill went up 😂",
+  "source": "Leon's voice guide",
+  "date": "2026-12-25"
+ },
+ {
+  "id": "VOI-009",
+  "gate": "voice",
+  "kind": "code",
+  "level": "warn",
+  "applies": {
+   "place": [
+    "linkedin",
+    "x"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "any"
+   ]
+  },
+  "question": "Does a LinkedIn or X post have one emoji at most?",
+  "check": {
+   "type": "max_count",
+   "pattern": "[🌀-🫿☀-➿]",
+   "max": 1,
+   "flags": "u"
+  },
+  "pass_example": "See you next year 😂",
+  "fail_example": "🚀 Big news 🎉🎉",
+  "source": "Leon's posts",
+  "date": "2026-12-25"
+ },
+ {
+  "id": "VOI-010",
+  "gate": "voice",
+  "kind": "code",
+  "level": "warn",
+  "applies": {
+   "place": [
+    "any"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "any"
+   ]
+  },
+  "question": "Is there one exclamation mark at most?",
+  "check": {
+   "type": "max_count",
+   "pattern": "!",
+   "max": 1,
+   "flags": ""
+  },
+  "pass_example": "Thanks for coming!",
+  "fail_example": "Thanks! So good! See you!",
+  "source": "Leon's voice guide",
+  "date": "2026-12-25"
+ },
+ {
+  "id": "VOI-011",
+  "gate": "voice",
+  "kind": "code",
+  "level": "warn",
+  "applies": {
+   "place": [
+    "report"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "any"
+   ]
+  },
+  "question": "Is the report free of three short sentences in a row?",
+  "check": {
+   "type": "short_run",
+   "max_words": 10,
+   "max_run": 2
+  },
+  "pass_example": "A customer calls, someone writes it on paper, and someone else types it in at night.",
+  "fail_example": "A customer calls. Someone writes it down. Someone types it in.",
+  "source": "Leon's picks, round 2",
+  "date": "2026-12-25"
+ },
+ {
+  "id": "VOI-012",
+  "gate": "voice",
+  "kind": "code",
+  "level": "warn",
+  "applies": {
+   "place": [
+    "report"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "any"
+   ]
+  },
+  "question": "Is every report sentence 35 words or fewer?",
+  "check": {
+   "type": "max_sentence_words",
+   "max": 35
+  },
+  "pass_example": "A sentence of 20 words.",
+  "fail_example": "A sentence of 50 words.",
+  "source": "The 200+ owners report",
+  "date": "2026-12-25"
+ },
+ {
+  "id": "VOI-013",
+  "gate": "voice",
+  "kind": "code",
+  "level": "warn",
+  "applies": {
+   "place": [
+    "report"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "any"
+   ]
+  },
+  "question": "Does the report open without a staged scene?",
+  "check": {
+   "type": "absent",
+   "pattern": "^\\s*(say|picture|imagine|suppose|it['’]s (monday|friday))\\b",
+   "flags": "i"
+  },
+  "pass_example": "A tool can do the task, but a person still has to sign.",
+  "fail_example": "Picture a firm on a Monday morning.",
+  "source": "Leon's picks, round 3",
+  "date": "2026-12-25"
+ },
+ {
+  "id": "VOI-014",
+  "gate": "voice",
+  "kind": "code",
+  "level": "warn",
+  "applies": {
+   "place": [
+    "linkedin"
+   ],
+   "purpose": [
+    "teach"
+   ],
+   "heat": [
+    "any"
+   ]
+  },
+  "question": "When a LinkedIn post teaches, is it free of a numbered list?",
+  "check": {
+   "type": "absent",
+   "pattern": "(^|\\s)1[.)]\\s.*(\\s|\\n)2[.)]\\s",
+   "flags": "is"
+  },
+  "pass_example": "Want to know if it's used? Ask to see last month's work.",
+  "fail_example": "Ask for 3 things: 1. The bill 2. The users 3. The work",
+  "source": "Leon's picks, round 3. A list is fine when the items really are separate",
+  "date": "2026-12-25"
+ },
+ {
+  "id": "VOI-015",
+  "gate": "voice",
+  "kind": "code",
+  "level": "warn",
+  "applies": {
+   "place": [
+    "any"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "any"
+   ]
+  },
+  "question": "Is it free of stock openers and turns?",
+  "check": {
+   "type": "absent",
+   "pattern": "\\b(for context|but the real lesson|here['’]s the thing|let that sink in|read that again|the truth is|in today['’]s)\\b",
+   "flags": "i"
+  },
+  "pass_example": "The bill came in and nobody could explain it.",
+  "fail_example": "Here's the thing. But the real lesson?",
+  "source": "Leon's voice guide",
+  "date": "2026-12-25"
+ },
+ {
+  "id": "VOI-016",
+  "gate": "voice",
+  "kind": "code",
+  "level": "warn",
+  "applies": {
+   "place": [
+    "any"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "any"
+   ]
+  },
+  "question": "Is it free of Singlish particles?",
+  "check": {
+   "type": "absent",
+   "pattern": "\\b(lah|lor|leh|sia|hor|meh)\\b",
+   "flags": "i"
+  },
+  "pass_example": "It works, but slowly.",
+  "fail_example": "It works lah, but slow leh.",
+  "source": "Leon's voice guide",
+  "date": "2026-12-25"
+ },
+ {
+  "id": "VOI-017",
+  "gate": "voice",
+  "kind": "code",
+  "level": "warn",
+  "applies": {
+   "place": [
+    "messages"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "any"
+   ]
+  },
+  "question": "Is a message free of formal filler?",
+  "check": {
+   "type": "absent",
+   "pattern": "\\b(next steps|thank you for taking the time|look forward to|hope this finds you|best regards|kindly)\\b",
+   "flags": "i"
+  },
+  "pass_example": "Thanks for lunch! Sending the notes tonight.",
+  "fail_example": "Thank you for taking the time. I look forward to next steps.",
+  "source": "Leon's picks, round 1",
+  "date": "2026-12-25"
+ },
+ {
+  "id": "VOI-018",
+  "gate": "voice",
+  "kind": "code",
+  "level": "warn",
+  "applies": {
+   "place": [
+    "linkedin"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "any"
+   ]
+  },
+  "question": "Is every LinkedIn paragraph three sentences or fewer?",
+  "check": {
+   "type": "max_paragraph_sentences",
+   "max": 3
+  },
+  "pass_example": "Two sentences, then a blank line.",
+  "fail_example": "A block of six sentences.",
+  "source": "Leon's posts",
+  "date": "2026-12-25"
+ },
+ {
+  "id": "VOI-019",
+  "gate": "voice",
+  "kind": "code",
+  "level": "warn",
+  "applies": {
+   "place": [
+    "x"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "any"
+   ]
+  },
+  "question": "Is an X post 60 words or fewer?",
+  "check": {
+   "type": "max_words",
+   "max": 60
+  },
+  "pass_example": "A thought of 40 words.",
+  "fail_example": "A thread squeezed into one post.",
+  "source": "Leon's posts: the middle length is 37 words",
+  "date": "2026-12-25"
+ },
+ {
+  "id": "VOI-020",
+  "gate": "voice",
+  "kind": "judge",
+  "level": "block",
+  "applies": {
+   "place": [
+    "any"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "any"
+   ]
+  },
+  "question": "Would an owner understand every sentence the first time, without guessing what a word points to?",
+  "pass_example": "Ask them to connect it while you watch.",
+  "fail_example": "Ask them to show it to you there.",
+  "source": "Leon turned a line down because he couldn't follow it",
+  "date": "2026-12-25"
+ },
+ {
+  "id": "VOI-021",
+  "gate": "voice",
+  "kind": "judge",
+  "level": "block",
+  "applies": {
+   "place": [
+    "any"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "any"
+   ]
+  },
+  "question": "Does every opinion in the piece appear in its brief as something Leon has said?",
+  "pass_example": "An opinion quoted in the brief with its date.",
+  "fail_example": "A new opinion nobody can trace.",
+  "source": "Leon's rule that nothing is put in his mouth",
+  "date": "2026-12-25"
+ },
+ {
+  "id": "VOI-022",
+  "gate": "voice",
+  "kind": "judge",
+  "level": "block",
+  "applies": {
+   "place": [
+    "any"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "any"
+   ]
+  },
+  "question": "Is every story in the first person listed in the brief as real?",
+  "pass_example": "Something from the brief.",
+  "fail_example": "\"Last week a client told me\", with nothing behind it.",
+  "source": "Leon's rule that nothing is made up",
+  "date": "2026-12-25"
+ },
+ {
+  "id": "VOI-023",
+  "gate": "voice",
+  "kind": "judge",
+  "level": "warn",
+  "applies": {
+   "place": [
+    "report",
+    "blog",
+    "linkedin",
+    "x",
+    "instagram"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "any"
+   ]
+  },
+  "question": "Does the opening fit the stated purpose?",
+  "pass_example": "To teach: a question the piece then answers.",
+  "fail_example": "To teach: a joke that leads nowhere.",
+  "source": "Leon's notes, round 2",
+  "date": "2026-12-25"
+ },
+ {
+  "id": "VOI-024",
+  "gate": "voice",
+  "kind": "judge",
+  "level": "warn",
+  "applies": {
+   "place": [
+    "report",
+    "blog",
+    "linkedin",
+    "x",
+    "instagram"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "any"
+   ]
+  },
+  "question": "Does the ending fit the stated purpose?",
+  "pass_example": "To instigate: a question to the reader. To teach: a flat answer.",
+  "fail_example": "To teach: \"What do you think?\"",
+  "source": "Leon's notes, round 2",
+  "date": "2026-12-25"
+ },
+ {
+  "id": "VOI-025",
+  "gate": "voice",
+  "kind": "judge",
+  "level": "warn",
+  "applies": {
+   "place": [
+    "report",
+    "linkedin"
+   ],
+   "purpose": [
+    "teach",
+    "resonate",
+    "instigate",
+    "answer"
+   ],
+   "heat": [
+    "any"
+   ]
+  },
+  "question": "Does the main claim come with its reason or its result?",
+  "pass_example": "Nobody opens the tool, because it lives in a tab they never visit.",
+  "fail_example": "Nobody opens the tool.",
+  "source": "Leon's picks, rounds 1 and 3",
+  "date": "2026-12-25"
+ },
+ {
+  "id": "VOI-026",
+  "gate": "voice",
+  "kind": "judge",
+  "level": "warn",
+  "applies": {
+   "place": [
+    "report",
+    "linkedin",
+    "x"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "any"
+   ]
+  },
+  "question": "Is there something the reader can see, like a price, a file or a person at a desk?",
+  "pass_example": "The price list is a photo in a chat group.",
+  "fail_example": "Processes are often inefficient.",
+  "source": "Leon's picks, round 1",
+  "date": "2026-12-25"
+ },
+ {
+  "id": "VOI-027",
+  "gate": "voice",
+  "kind": "judge",
+  "level": "warn",
+  "applies": {
+   "place": [
+    "report"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "any"
+   ]
+  },
+  "question": "Is the report free of two matching sentences set against each other for effect?",
+  "pass_example": "The demo takes an hour, and then the real work starts.",
+  "fail_example": "The demo is easy. The work is hard.",
+  "source": "Leon's picks, rounds 1 and 2",
+  "date": "2026-12-25"
+ },
+ {
+  "id": "VOI-028",
+  "gate": "voice",
+  "kind": "judge",
+  "level": "warn",
+  "applies": {
+   "place": [
+    "report"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "any"
+   ]
+  },
+  "question": "Is advice in the report given as \"we'd\" and not as an order?",
+  "pass_example": "We'd test it on one job first.",
+  "fail_example": "Test it on one job first.",
+  "source": "Leon's picks, round 2. An order is fine in a step the reader does alone",
+  "date": "2026-12-25"
+ },
+ {
+  "id": "VOI-029",
+  "gate": "voice",
+  "kind": "judge",
+  "level": "warn",
+  "applies": {
+   "place": [
+    "x"
+   ],
+   "purpose": [
+    "joke",
+    "vent"
+   ],
+   "heat": [
+    "any"
+   ]
+  },
+  "question": "On X, is a self-joke dry instead of polished into a punchline at the reader?",
+  "pass_example": "i think the bot has better work hours than me",
+  "fail_example": "You didn't buy a tool. You bought a second boss.",
+  "source": "Leon's picks, round 1",
+  "date": "2026-12-25"
+ },
+ {
+  "id": "VOI-030",
+  "gate": "voice",
+  "kind": "judge",
+  "level": "warn",
+  "applies": {
+   "place": [
+    "messages"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "any"
+   ]
+  },
+  "question": "Does a message copy the form of the other person's own writing?",
+  "pass_example": "Short and lower case, to someone who writes that way.",
+  "fail_example": "Three formal paragraphs to a one-line text.",
+  "source": "Leon's notes, round 2",
+  "date": "2026-12-25"
+ }
+]

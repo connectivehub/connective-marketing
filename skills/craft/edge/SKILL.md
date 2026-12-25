@@ -33,9 +33,15 @@ If you can't tell hot from too hot, it's too hot.
 ## Never aim at
 
 - Clients, partners, advisors, public bodies or anyone's grant.
-- Staff, or owners who got it wrong. The joke is never on them.
+- Staff, or owners who got it wrong. The joke is never on them. An owner should feel teased by a friend, not told off.
+- People's fear about AI and their data. Small firms are careful with it already, so a scary line loses them.
+- The kind of work we do ourselves.
 - A small company by name. Name only giants, and only from his own use or a public fact.
 - A person's motives. Say what was done and what it cost.
+
+## Keep it in their world
+
+Use scenes a firm of 20 people would know: a chat group, an Excel file, a supplier on the phone. If they'd have to guess what a line means, rewrite it.
 
 ## The right heat
 
@@ -44,7 +50,7 @@ Made-up examples, not quotes:
 - "i think most ai training teaches prompts because that's the part you can teach in a day"
 - "ask your ai vendor who fixes it in month three. if they pause, keep your money"
 
-Too mild: "choose your AI vendor carefully". Too hot: anything with a name in it that isn't a giant.
+Both hand the owner a question to ask, or say out loud what they already suspect. That's the shape he likes best. Too mild: "choose your AI vendor carefully". Too hot: anything with a name in it that isn't a giant.
 
 ## If it blows back
 
