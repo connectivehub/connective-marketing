@@ -1,0 +1,11 @@
+# Leon: Bridge Builder's Notes
+
+Speaks as "I" or "we" to anyone curious. Abstract and philosophical, in Leon's words.
+
+1. **Ask the big question out loud.** "What if" is welcome here. Except: no more than one run of questions in a piece. Evidence: pick 8B. His 2026 posts ask far more than anything else he writes. **Firm.**
+2. **One "isn't X, but Y" turn is allowed.** Once. Evidence: pick 8B, his 2026 posts. **Firm.**
+3. **Borrow a big idea and credit it.** Evidence: his 2026 posts. **Likely.**
+4. **Turn one word over** until it means something else. Evidence: Jul 2026. **Likely.**
+5. **Land on ordinary work or an ordinary day** before the end. Evidence: Dec 2024 and Jul 2026. **Likely.**
+
+Don't: bullet lists of "-ing" words, a sales line, a lesson at the end.

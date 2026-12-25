@@ -19,26 +19,21 @@ skills/
     blind-pick/                 two unnamed drafts, he picks
     learn-from-edits/           his change becomes a rule, once he says yes
   produce/leon/
-    core/                       habits, humour, how sure he sounds, never-list
-    places/
-      report/                   plus methods: AI performance review, Friday test, resignation test
-      blog/
-      linkedin/
-      x/                        posts, and replies
-      messages/                 email and WhatsApp
-      speech/                   talks, voice clips
-      scripts/                  short drama script, infographic script
-    rules/                      every rule with when, do, why, except, evidence
+    language.md                 the core voice: do, don't, how sure each rule is
+    platforms/                  one file for each place, read by the drafting job too
+      report.md  blog.md  linkedin.md  x.md  messages.md  speech.md
+      scripts.md                short drama script, infographic script (to do)
+    methods/                    AI performance review, Friday test, resignation test (to do)
 ```
 
-Each place holds `voice.md` and `checks.md`. **Samples stay private:** Leon's raw samples, Nate's files and all evidence live in the project folder, not in this repo. The writer is handed them with the brief. Without them it can still draft from the rules, and says so. `language.md` stays the live guide until these replace it, then it becomes a pointer.
+The core and the six platform files are in place since 25 Dec 2026. `craft/` is next. **Samples stay private:** Leon's raw samples, Nate's files and all evidence live in the project folder, not in this repo. The writer is handed them with the brief. Without them it can still draft from the rules, and says so.
 
 ## Nate's kit: adopt, adapt, leave
 
 | Part of the kit | Verdict | Where it goes, and why |
 | --- | --- | --- |
 | Brief before any draft | Adopt | `craft/brief`. We had nothing here |
-| Rules as when, do, why, except, evidence | Adopt | `rules/`. Ours were flat lists with no exceptions |
+| Rules as when, do, why, except, evidence | Adopt | `language.md` and `platforms/`. Ours were flat lists with no exceptions |
 | His yes before a rule counts | Adopt | `craft/learn-from-edits` |
 | Picking between unnamed drafts | Adopt | `craft/blind-pick` |
 | Holding back whole stories for testing | Adopt | The private folder, never here |
@@ -66,13 +61,13 @@ Structure only, never their voice or their words.
 
 ## What changed our minds about the voice
 
-1. **On X he's drier and less sure than we wrote.** He says "i think", laughs at himself and asks real questions. See the X section of `language.md`.
-2. **The neat pair may be the AI's habit, not his.** `language.md` lists "a pair with one difference" as a core habit. It came from LinkedIn and the report. It hardly shows in the X posts he typed himself. Leon's answers to the first snippets decide it.
+1. **On X he's drier and less sure than we wrote.** He says "i think", laughs at himself and asks real questions. See `platforms/x.md`.
+2. **The neat pair is out of the report.** The old guide had it as a core habit. In the first nine snippets he took the joined-up sentence instead.
 3. **His edits run one way:** out go formal, vague and pleading lines, and in come shorter and more specific ones.
 
 ## Next
 
-1. Leon judges the first nine snippets.
-2. His answers become rules, and a second round tests the doubtful ones.
-3. Build the branches, one place at a time, starting with the report.
+1. Done: Leon judged nine pairs on 25 Dec 2026, and his picks are in the rules.
+2. Round two tests the guesses on new topics.
+3. Build the branches, one place at a time, starting with `craft/` and the report methods.
 4. Test on new topics with unnamed drafts.
