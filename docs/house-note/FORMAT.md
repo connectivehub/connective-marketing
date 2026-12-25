@@ -26,6 +26,8 @@ One page in plain words for traditional owners, drawn from each note. It has thr
 
 ## Pages, in order
 
+*Older plan, from 22 December. The [report outline](v0.1/state-of-ai.md) replaces the order of the pages, once Leon approves it. The look, the sources and the rules below still hold.*
+
 About 20 A4 pages. A reader can stop after page 2 and still have the point.
 
 | # | Page | What it's for | Length | Chart | Numbers from |
