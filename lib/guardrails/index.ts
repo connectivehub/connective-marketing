@@ -31,8 +31,8 @@ export interface GuardrailInput {
   allowedWords?: string[];
   /** Intended publish date, YYYY-MM-DD. The election period is judged against it. */
   postDate: string;
-  /** The post tells a made-up story. Always true for TK Ong. */
-  fiction?: boolean;
+  /** The post tells a scripted story. Always true for TK Ong. */
+  story?: boolean;
   /** Marks a post as policy content regardless of its wording. */
   isPolicyPost?: boolean;
 }
@@ -64,7 +64,7 @@ export function runGuardrails(input: GuardrailInput, config: GuardrailConfig): G
     results.push(checkNeverSays(texts, input.bible));
   }
 
-  if (input.fiction === true || draft.identity === "tk_ong") results.push(checkStoryClaims(texts));
+  if (input.story === true || draft.identity === "tk_ong") results.push(checkStoryClaims(texts));
 
   if (draft.identity === "tk_ong") {
     if (input.tkOngBio !== undefined) results.push(checkTkOngBio(input.tkOngBio));

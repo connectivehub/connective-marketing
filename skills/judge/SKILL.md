@@ -1,9 +1,9 @@
 # Judge
 
-Decides which takes are worth Leon's time. Job: `judge-week` (Sunday 20:00 SGT). One Opus session a week, together with final video scripts.
+Decides what goes in the week's batch, so Leon only sees posts worth his one read.
 
-**Inputs:** last week's fresh takes; [positioning.md](../../positioning.md); the history archive; [profile/leon.md](../../profile/leon.md); the character bibles under [produce/](../produce/).
-**Outputs:** heat score 0 to 10, pass or fail, one-line reason; a shortlist sent to Leon.
+**Inputs:** the week's drafts and takes; [positioning.md](../../positioning.md); the history archive; [profile/leon.md](../../profile/leon.md); the character bibles under [produce/](../produce/).
+**Outputs:** pass or fail with a one-line reason. A fail is fixed or dropped before Leon sees the batch.
 **Model:** Opus. Prompt: [prompts/heat-check.md](../../prompts/heat-check.md).
 
 ## Checks, in order
@@ -21,7 +21,7 @@ Decides which takes are worth Leon's time. Job: `judge-week` (Sunday 20:00 SGT).
 Not legal advice; ask a lawyer before the first policy post.
 
 - **POFMA (Protection from Online Falsehoods and Manipulation Act):** a false statement of fact about a public matter can draw a correction or takedown direction. Keep policy posts to opinion and checkable facts, with the source in the draft notes.
-- **FICA (Foreign Interference (Countermeasures) Act):** covers hostile information campaigns and can apply to accounts whose authorship is hidden. Keep TK Ong to business practice, not politics, and keep a clear record that Connective Labs runs the page.
+- **FICA (Foreign Interference (Countermeasures) Act):** covers hostile information campaigns and can apply to accounts whose authorship is hidden. Keep TK Ong to business practice, not politics, and keep "By Connective Labs" in the page's bio.
 - **Election periods:** pause any policy or government-related posts from TK Ong during an election period, because election advertising rules apply.
 - **No astroturfing:** Leon's and Connective Labs' accounts never like, share, quote or reply to TK Ong's policy posts, and no other account is used to boost them. Platforms treat that as coordinated inauthentic behaviour.
 
@@ -31,16 +31,6 @@ A policy draft that breaks any of these fails, whatever its heat.
 
 To sharpen a take that's too safe, use [divisive-takes/SKILL.md](divisive-takes/SKILL.md): it turns an identity's blind spot into a take that splits the audience, with hard guardrails.
 
-## Shortlist size
+## What Leon sees
 
-Rank passing takes by heat and show Leon the spiciest first. If fewer pass than the week needs, top up from other sources (unused older takes, past top posts for a planned re-run, interview answers, news-interview answers) and label each with its source. He approves every one.
-
-## Where Leon decides
-
-In Telegram (Keep, Kill, Edit buttons) or on the approvals page. Both write the same fields. In Telegram only allowed accounts count (Leon's own chat ID when no list is set), and only Leon approves a draft.
-
-## After Leon decides
-
-- Keep → status `kept`, goes to produce.
-- Kill → status `killed` with his reason. The reason becomes a suggested line for `profile/leon.md`, added only when Leon confirms.
-- A take replaced by a newer view → `retired`.
+Only posts that passed. A policy or divisive post is marked `sensitive`, and goes out only if he says yes to it by number. If he drops a post with a reason, the reason becomes a suggested line for `profile/leon.md`, added when he confirms it.

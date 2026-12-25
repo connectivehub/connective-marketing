@@ -5,12 +5,11 @@ description: Grade every marketing draft with the grade-content MCP tool or CLI,
 
 # Grade content
 
-Grade-content scores a draft before a person reads it. In this job it runs deterministic Layer 1 only: no model, no network call, no publishing. Read [docs/GRADE-CONTENT.md](../../../docs/GRADE-CONTENT.md) if a field or code is unclear.
+Grade-content scores a draft before a person reads it. It is deterministic: no model, no network call, no publishing. Its result is called `layer1`. Read [docs/GRADE-CONTENT.md](../../../docs/GRADE-CONTENT.md) if a field or code is unclear.
 
 ## Setup
 
 - The grader runs from the repository root after `npm ci` (Node 22 or later, dev dependencies included).
-- Leave `LLM_PROVIDER` unset. Do not pass `--layer2` and do not set `layer2: true`.
 
 ## 1. Grade every draft
 
@@ -26,7 +25,7 @@ If the MCP tool is not available, use the CLI instead: write the drafts to `draf
 Every `tk_ong` draft is a pilot draft. Set these fields on the draft itself, for MCP and CLI alike. The `--rubric` flag would put every other identity in the batch on the pilot rubric too.
 
 - `rubric`: `"tk-ong-pilot-1"`. The `default` rubric does not hold policy or divisive posts.
-- `bio`: the page bio the job gives. If it gives none, use the "Bio promise (draft)" in [bible.md](../../../skills/produce/tk-ong/bible.md) followed by `TK Ong is a fictional character.`
+- `bio`: the page bio the job gives. If it gives none, use the "Bio promise (draft)" in [bible.md](../../../skills/produce/tk-ong/bible.md) unchanged. It says who makes the page. Never add that he is fictional, or real.
 - `isPolicyPost`: `true` when the post gives a view or a claim on a government or agency rule, scheme, tax, levy, grant or subsidy, or the job calls it a policy post. The grader knows only a few policy words, so do not wait for it to notice. Paying CPF on time, or a shop's own "no deposit, no order", is not policy.
 - `isDivisive`: `true` when the take is meant to split readers: the job calls it divisive, or it comes from the bible's "Blind spots" or [divisive-takes](../../../skills/judge/divisive-takes/SKILL.md). The grader cannot tell from the wording.
 
@@ -62,7 +61,7 @@ If the job names no threshold, a draft passes when `layer1.passed` is true and n
 ## 5. Stay draft-only
 
 - Write drafts only to the files the job names, never to a publishing queue.
-- Make no live vendor calls: no model provider, social platform, Notion, Drive, scheduler or email. Layer 1 makes none, so do not add a call.
+- Make no live vendor calls: no model provider, social platform, scheduler or email.
 - Do not publish, schedule, post, send or reply, even when a draft passes.
 - Never edit `positioning.md` or `profile/leon.md`.
 

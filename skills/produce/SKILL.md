@@ -1,14 +1,13 @@
 # Produce
 
-Turns kept takes into drafts for each identity and platform. Job: `produce-drafts` (when Leon marks a take Keep).
+Writes the week's posts, one for each place they go.
 
-**Inputs:** a kept TakeBankEntry and the identities it allows.
-**Outputs:** one Draft per identity and platform, under each platform's length limit.
-**Model:** cheap for posts and slide text; Opus for video scripts (in the weekly session).
+**Inputs:** the chapter or news item, the story if there is one, and the identity's files.
+**Outputs:** the text files, `week.json` and the drama's spec, laid out as in [SPEC.md](../../SPEC.md#a-week). For a video from Muse, follow [muse/SKILL.md](muse/SKILL.md).
 
 ## Propagate
 
-One approved take becomes a version for every identity and channel it fits, each written to that identity's bible and platform. Leon gives no input here beyond the weekly batch approval. Check each draft against the history archive before saving.
+One idea becomes a version for each place it fits, written to that identity's bible and platform. Never paste the same words in two places. Check each draft against past batches in `weeks/`.
 
 ## Pick the identity, then open its folder
 
@@ -22,10 +21,10 @@ Each folder holds `bible.md` (who they are), `language.md` (how they talk), plus
 
 ## New identity
 
-Copy [character-bible.md](character-bible.md) into a new folder and follow the playbook in ARCHITECTURE.md section 6. Run two weeks of drafts through Leon's approval before anything posts.
+Copy [character-bible.md](character-bible.md) into a new folder and follow the playbook in ARCHITECTURE.md section 6. Its first posts go in a weekly batch like any others.
 
 ## Rules
 
 - Keep Leon's meaning. Shaping is fine; inventing a claim is not.
-- Any call to action built from his point gets a "keep or kill" note for Leon.
-- Mark `ai_label_required: true` on any draft with realistic AI voice or video.
+- Any call to action built from his point is shown in the batch, never added after.
+- Mark `ai_label: true` on any draft with realistic AI voice or video.

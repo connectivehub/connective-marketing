@@ -4,26 +4,28 @@ Every job enters the marketing system through this file. Read the job, pick one 
 
 | If the job is… | Go to | Model |
 | --- | --- | --- |
-| Pull in call notes, news, interview answers and past posts; run the news mini-interview | [capture/SKILL.md](capture/SKILL.md) | None or cheap |
+| Make this week's batch, start to finish | [ARCHITECTURE.md](../ARCHITECTURE.md#4-a-week), then the stages below as they come up | Claude Duet |
+| Write a video spec for Muse | [produce/muse/SKILL.md](produce/muse/SKILL.md) | Claude Duet |
+| Find a story in his calls, or the week's news | [capture/SKILL.md](capture/SKILL.md) | None or cheap |
 | Cut Leon's exact quotes out of sources into the Take Bank | [mine/SKILL.md](mine/SKILL.md) | Cheap |
-| Heat check, profile and positioning check, bible check, repeat check against history | [judge/SKILL.md](judge/SKILL.md) | Opus, weekly |
-| Turn an approved take into a version for every identity and channel it fits | [produce/SKILL.md](produce/SKILL.md) | Cheap; Opus for video scripts |
-| Upload approved posts to the scheduler, set AI labels | [publish/SKILL.md](publish/SKILL.md) | None |
-| Stats, weekly report, peer study, the read-only status API | [learn/SKILL.md](learn/SKILL.md) | Cheap; Opus monthly review |
+| Heat check, profile and positioning check, bible check, repeat check against history | [judge/SKILL.md](judge/SKILL.md) | Opus |
+| Turn an approved take into a version for every identity and channel it fits | [produce/SKILL.md](produce/SKILL.md) | Opus |
+| Schedule the batch he said go to | [publish/SKILL.md](publish/SKILL.md) | None |
+| Results and peer study | [learn/SKILL.md](learn/SKILL.md) | Cheap |
 
 ## Rules every stage keeps
 
 1. Only Leon's own words from calls. No client, fund or person named or traceable.
-2. No fake people passed off as real. A fictional character (TK Ong) may have a fictional backstory only if his bio says he is fictional; never real-sounding credentials, clients or results.
+2. Never say that a story or a character is fiction, unless Leon asks, and then keep it vague. Never say that it's real either: no real credentials, clients or results, and nobody in a story is a client. The page says "By Connective Labs".
 3. Realistic AI video or voice gets the platform's AI label.
-4. Leon approves every batch. Agents draft; the scheduler posts through official connections. Nothing skips approval.
+4. Leon approves every batch with one go. Only the posts in that exact batch are scheduled.
 5. Replies on X are drafted only. Leon sends them himself.
 6. TK Ong has a designed voice, never Leon's clone or anyone else's.
 7. Anything that repeats unchanged runs in the repo on a cheap model. Anything that needs taste goes to Opus.
 
 ## Leon's role
 
-Leon gives taste and heat only: he keeps or kills the week's spiciest takes, and picks or edits takes in the news mini-interview. Don't ask him for anything a stage can do itself. Read [positioning.md](../positioning.md) for who we're for.
+Two things: yes to the report each quarter, and "go" to one batch a week. Don't ask him for anything a stage can settle itself. Read [positioning.md](../positioning.md) for who we're for.
 
 ## Where things live
 

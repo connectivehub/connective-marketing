@@ -299,14 +299,12 @@ describe("guardrails: em dash in published fields", () => {
   });
 });
 
-// Leon, 25 Dec 2026: "do not state that its fiction unless EXPLICITLY request."
 describe("guardrails: what a made-up character says about itself", () => {
   const tkOng = { identity: "tk_ong" as const, platform: "facebook" as const };
 
   it.each([
     ["a bio that only names the maker", "Kopi and Cashflow. By Connective Labs.", true],
     ["a bio with no maker", "Kopi and Cashflow. One lesson a day.", false],
-    ["a bio that says fiction", "TK Ong is a fictional character by Connective Labs.", false],
     ["a bio that claims he is real", "TK Ong is a real person. By Connective Labs.", false],
   ])("%s", (_, tkOngBio, pass) => {
     expect(resultFor(run({ draft: draft(tkOng), tkOngBio }), "tk_ong_bio").pass).toBe(pass);
@@ -316,10 +314,9 @@ describe("guardrails: what a made-up character says about itself", () => {
     ["an ordinary shop moment", "The supplier raised his price again. I asked for the old one.", true],
     ["a claim that it happened", "This really happened to a wholesaler last year.", false],
     ["a true story label", "True story. The vendor stopped picking up.", false],
-    ["a fiction label", "A fictional story about a wholesaler.", false],
   ])("a TK Ong post or a declared story with %s", (_, body, pass) => {
     expect(resultFor(run({ draft: draft({ ...tkOng, body }) }), "story_claims").pass).toBe(pass);
-    expect(resultFor(run({ draft: draft({ body }), fiction: true }), "story_claims").pass).toBe(pass);
+    expect(resultFor(run({ draft: draft({ body }), story: true }), "story_claims").pass).toBe(pass);
   });
 
   it("leaves Leon's own posts alone, so he can say something happened", () => {

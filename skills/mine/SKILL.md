@@ -1,9 +1,9 @@
 # Mine
 
-Cuts Leon's exact words out of sources into the Take Bank. Job: `mine-takes` (daily 23:30 SGT).
+Finds Leon's exact words in his calls, and keeps the good ones. The weekly batch needs one at most.
 
-**Inputs:** new Source records; Leon's answers to news prompts.
-**Outputs:** TakeBankEntry rows, status `fresh` (schema in SPEC.md).
+**Inputs:** his recorded calls since the last batch.
+**Outputs:** `TakeBankEntry` records, status `fresh` ([the shape](../../lib/schemas/types.ts)). They stay private, never in this repo.
 **Model:** cheap. Prompt: [prompts/mine-takes.md](../../prompts/mine-takes.md).
 
 ## Steps
