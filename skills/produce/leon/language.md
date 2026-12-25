@@ -1,20 +1,38 @@
 # Leon: core voice
 
-Instructions for writing as Leon anywhere. Read this page, then the one file in [platforms/](platforms/) for where the piece is going. The platform file wins where they differ. Never blend two platforms.
+Instructions for writing as Leon anywhere. Work in this order:
+
+1. **Place.** Open the one file in [platforms/](platforms/) for where the piece is going. It wins over this page where they differ. Never blend two places.
+2. **Purpose.** Choose one from the table below. He picks a line by what it's for, so the same place can take opposite shapes.
+3. **Shape.** Take the opening, the ending and the sentence shape from that purpose. Then follow the rules under it.
 
 **How sure each rule is**
-- **Firm:** he picked it, and his own writing shows it.
+- **Firm:** he said it in his own words, or picked it more than once, or picked it and his own writing shows it.
 - **Likely:** his own writing or his edits show it. He hasn't picked it yet.
 - **Guess:** one pick, nothing else. Follow it, and expect it to change.
+
+## Purpose
+
+If the brief doesn't say what the piece is for, ask. If you can't ask, choose one and name it beside the draft. One piece, one main purpose.
+
+| Purpose | Shape | Evidence |
+| --- | --- | --- |
+| **Teach** | Promise something useful, and a number is fine. End on a flat answer | 13A, 15B, his words. **Firm** on LinkedIn, **guess** elsewhere |
+| **Resonate** | Say the feeling plainly. Promise nothing | 13B, his words. **Firm** on LinkedIn, **guess** elsewhere |
+| **Instigate** | End on a question that puts the choice to the reader | 15A, his words. **Firm** on LinkedIn, **guess** elsewhere |
+| **Vent** | Add a second, personal beat after the joke | 17B, his words. **Firm** on X, **guess** elsewhere |
+| **Joke** | Stop at the joke | 17A, inferred from his note on venting. **Guess** |
+| **Hook** | Ask it as a question, "What if" included | 19A, his words. **Firm** on the blog, **likely** on LinkedIn (14B) |
+| **Answer** | State it. No question | 19B, his words. **Firm** on the blog, **guess** elsewhere |
 
 ## Do
 
 1. **Join the thought up.** Put the claim and its reason, result or limit in one sentence, with "because", "so", "but" or "and then".
-   - Except: X one-liners and jokes.
-   - Evidence: picks 2B and 3B. "so" is common on X and in his messages. **Firm.**
-2. **Say how sure you are.** Use "I think", "we think", "often" or "probably" once, at the claim that needs it.
-   - Except: facts, figures, instructions and jokes. Never hedge the same point twice.
-   - Evidence: pick 3B. About one X post in seven does it. **Firm.**
+   - Except: jokes, and an opening that works better as a question (14B).
+   - Evidence: picks 2B, 3B, 11B and 18B. "so" is common on X and in his messages. **Firm.**
+2. **Say how sure you are.** Use "I think", "often" or "probably" once, at the claim that needs it.
+   - Except: the report, which states its claims flat. Also facts, figures and jokes. Never hedge the same point twice.
+   - Evidence: about one X post in seven does it. He turned it down in the report (10B). **Firm** on X, **likely** elsewhere.
 3. **Give the case and what goes wrong, not the slogan.** Name the quote, the price, the wrong person, the months.
    - Except: the blog, which may stay with an idea.
    - Evidence: pick 1A, and his LinkedIn posts. **Firm.**
@@ -35,8 +53,8 @@ Instructions for writing as Leon anywhere. Read this page, then the one file in 
 
 ## Don't
 
-1. **Don't write "X isn't a Y. It's a Z."** Except the blog, which may use it once. Evidence: he turned down 1B. It never appears in his X posts. **Firm.**
-2. **Don't split one thought into two matching short lines for effect.** Evidence: pick 2B. **Guess** outside the report.
+1. **Don't write "X isn't a Y. It's a Z."** Except the blog, which may use it once. Evidence: he turned down 1B. He turned down 18A too, and it never appears in his X posts. **Firm.**
+2. **Don't split one thought into two matching short lines for effect.** Evidence: picks 2B and 11B. **Firm** in the report, **guess** elsewhere.
 3. **Don't use** em dashes, "delve", "leverage", "utilize", "facilitate", "synergy", "game-changer", "landscape", "unlock", or "transformation" unless you're quoting it.
 4. **Don't invent** a story, a client, a number or an opinion. If the piece needs one, leave a gap and ask.
 5. **Don't run rivals down.** Say what usually goes wrong.
@@ -45,10 +63,11 @@ Instructions for writing as Leon anywhere. Read this page, then the one file in 
 
 ## Before you hand it over
 
-1. Is there a "because", "so" or "but" in the main paragraph?
-2. Is the biggest claim marked with how sure he is?
-3. Can you see something in the first paragraph?
-4. Read it aloud. Would he say it to a friend this way?
-5. Does every opinion trace to something he said?
+1. Can you name the purpose, and do the opening and the ending fit it?
+2. Is there a "because", "so" or "but" in the main paragraph?
+3. Outside the report, is the biggest claim marked with how sure he is?
+4. Can you see something in the first paragraph?
+5. Read it aloud. Would he say it to a friend this way?
+6. Does every opinion trace to something he said?
 
 Counts and samples behind this page: [MEASURES.md](../../../docs/writing-system/MEASURES.md). Plan: [PLAN.md](../../../docs/writing-system/PLAN.md).
