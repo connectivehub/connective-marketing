@@ -178,9 +178,9 @@
     "any"
    ]
   },
-  "question": "Is every company named in it a giant?",
-  "pass_example": "A maker with millions of users.",
-  "fail_example": "A local vendor by name.",
+  "question": "Is every company it criticises a giant? A company that's only cited as a source, or named as the author, doesn't count.",
+  "pass_example": "A figure from a small research firm, with its name as the source.",
+  "fail_example": "A dig at a local vendor by name.",
   "source": "The edge Leon confirmed",
   "date": "2026-12-25"
  },
