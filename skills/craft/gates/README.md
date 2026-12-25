@@ -18,7 +18,9 @@ Each rule Leon has given is one row here, so a piece is checked the way code is.
 
 ## Kinds of `check`
 
-`absent` (a pattern that mustn't appear), `max_count`, `starts_lower`, `short_run` (short sentences in a row), `max_words`, `max_sentence_words`, `max_paragraph_sentences`, `wordlist`, `guardrail` (one that already exists in `lib/guardrails`), `field_in`, `field_present`, `field_max_sentences`, and `batch_max` (across the week).
+`absent` (a pattern that mustn't appear), `max_count`, `starts_lower`, `short_run` (short sentences in a row), `max_words`, `max_sentence_words`, `max_paragraph_sentences`, `wordlist`, `guardrail` (one that already exists in `lib/guardrails`), `field_in`, `field_present`, `field_max_sentences`, `batch_max` (across the week), and `not_a_seed` (the piece can't be one saved line and nothing else).
+
+A **seed** is a good line that isn't a post yet. Use it as an opening, or as a point inside a longer piece.
 
 ## Adding a rule
 
