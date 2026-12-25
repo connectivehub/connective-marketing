@@ -8,7 +8,7 @@ Two halves. The first happens before Leon sees a draft. The second happens after
 2. **Check the purpose.** Do the opening and the ending do that job?
 3. **Read it aloud.** Would he say it to a friend? If not, say it aloud and write that down.
 4. **Cut what it makes sense without.** Then stop. If a paragraph works, leave it alone.
-5. **Run the last check** in [language.md](../../produce/leon/language.md).
+5. **Run the last check** in [language.md](../../produce/leon/language.md), then the [gates](../gates/README.md).
 6. **Check the heat** against [edge](../edge/SKILL.md). Don't sand a hot line down to make it safe. Either it passes, or it goes.
 7. **Check for sameness.** If the last two pieces opened or ended the same way, change this one.
 
@@ -31,5 +31,7 @@ He approves one batch a week. That's the only time we ask, so each answer has to
 4. **Three drops of one kind** (same purpose, same opening) means stop making that kind.
 5. Put it in the platform file it came from. It moves to [language.md](../../produce/leon/language.md) once it has shown up in two places.
 6. **Don't ask him to confirm it.** Tell him in one line what changed, with the next batch.
+
+7. **If he turned it down outright, add a check** to the [gates](../gates/README.md) and his line to the private test cases. A note by itself doesn't stop it from happening again.
 
 His raw lines stay in the private project folder. Only the rule comes into this repo.
