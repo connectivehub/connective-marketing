@@ -14,7 +14,8 @@ The step before any draft. It keeps what Leon said apart from what we found and 
 5. **Facts.** Each with its source, opened this week.
 6. **Guesses.** Anything we'd like to say that he hasn't said and no source shows. These don't go in the piece.
 7. **The best case against it.**
-8. **What's missing.** A number, an example or his view.
+8. **Heat.** Mild or hot, from [edge](../edge/SKILL.md). A hot one needs its proof and its reply here.
+9. **What's missing.** A number, an example or his view.
 
 ## Rules
 

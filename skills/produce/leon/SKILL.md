@@ -2,7 +2,7 @@
 
 One job, one place at a time. Each file in [platforms/](platforms/) is a separate writer. Never let one do another's work.
 
-1. **Brief.** Follow [../../craft/brief/SKILL.md](../../craft/brief/SKILL.md). No brief, no draft.
+1. **Brief.** Follow [../../craft/brief/SKILL.md](../../craft/brief/SKILL.md). No brief, no draft. Set its heat with [../../craft/edge/SKILL.md](../../craft/edge/SKILL.md).
 2. **Open three files and no more:** [language.md](language.md), the one platform file, and the brief.
 3. **Read three to five real samples** he typed himself, for that place, if you have the private folder. Copy how they move, never their words. Without samples, say so with the draft.
 4. **Write ten openings** that fit the purpose. Throw away any that could sit on someone else's post. Keep one.

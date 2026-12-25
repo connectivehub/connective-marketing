@@ -23,6 +23,7 @@ Example (TK Ong): "Subscription is just rent for software. Good or not?" Owners 
 
 ## Guardrails (hard)
 
+- For Leon and Connective Labs, [craft/edge](../../craft/edge/SKILL.md) sets how hot a take may be. It wins over this page.
 - Argue about practices: money, staff, customers, tools, time. Never about race, religion, gender, nationality or foreigners, or any named individual.
 - No medical, legal or financial advice framed as fact.
 - Never punch down at workers, customers or any group.
