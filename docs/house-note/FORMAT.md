@@ -51,12 +51,12 @@ Every note has the same seven parts, so all the notes read as one report and eac
 3. **One chart** that proves the claim.
 4. **The source and date** directly under the chart.
 5. **What this means** for each reader: a design-led firm, an advisor, policy and research.
-6. **How we know:** what is fact, what is our view, the limits, and the best evidence against us.
+6. **Where we could be wrong:** the best evidence against us, kept short.
 7. **What would change our view,** and when we look again.
 
 ## Voice
 
-Leon chose the 200+ owners report as the model on 22 December 2026. The rules are in [language.md](../../skills/produce/leon/language.md) and [platforms/report.md](../../skills/produce/leon/platforms/report.md).
+Leon chose the layout and voice of an earlier Connective report as the model on 22 December 2026. Only those two carry over, never its story or its figures. The rules are in [language.md](../../skills/produce/leon/language.md) and [platforms/report.md](../../skills/produce/leon/platforms/report.md).
 
 ## Look
 
@@ -67,7 +67,7 @@ Leon chose the 200+ owners report as the model on 22 December 2026. The rules ar
 - **No figure, no bar.** A missing number is shown as a labelled placeholder in drafts and cut before release.
 - **Professional, not borrowed.** It should feel like a bank's or a consulting firm's research, in our own design.
 
-**Kept from the 200+ owners report:** A4 pages, the opening story, the cost-of-manual-work sums, and permission to share with credit. **New:** charts, and a source under each figure.
+**Kept from the earlier report:** A4 pages, and permission to share with credit. **New:** charts, and a source under each figure.
 
 ## Keeping it current (*proposed*)
 
@@ -101,5 +101,5 @@ The live page adds an opinion beside the [Model index](https://www.connective-la
 2. Every fact has a public source, opened and dated in the week of release.
 3. No client, project, person or private figure. Every line passes [the reader test](../../skills/judge/SKILL.md#the-reader-test).
 4. Ideas from other writers are credited by name.
-5. The page about Connective says plainly that we sell AI services.
+5. No chapter carries a disclaimer. One short "About this report" at the back of the edition says who Connective is, what it does and how the views are formed.
 6. Leon signs off the whole note.

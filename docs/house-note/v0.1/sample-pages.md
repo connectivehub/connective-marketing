@@ -256,16 +256,6 @@ Research note 1 of 12. Sample page 5
 
 ## Before pricing the AI, price the job done by hand.
 
-### What manual work costs over two years
-
-- 2 hours a day: S$26,400
-
-- 4 hours a day: S$52,800
-
-- 8 hours a day: S$105,600
-
-At S$25 an hour and 22 working days a month. Source: Connective Labs, What 200+ Singapore SME Owners Told Us About AI, 2026.
-
 Placeholder, no data yet
 
 ### Where the money goes in the first 12 months
@@ -295,8 +285,6 @@ If the job costs less than looking after the AI, tell them to leave it alone.
 Upkeep is the missing number. This chart should fill that gap once the totals are in.
 
 ### How we know
-
-- **Worked out:** Hours × S$25 × 22 days × 24 months. It’s a sum, not a survey.
 
 - **Limit:** It assumes the whole job goes away. Most of the time only part of it does.
 

@@ -118,7 +118,7 @@ Draft wording. An anchor is the one big piece kept up to date behind a pillar.
 | Pillar | Belief | Anchor | Leads |
 | --- | --- | --- | --- |
 | What to buy, what to skip (`market`) | Most AI on sale isn't sized for a small business. Right-size it first. | The Connective Take, a new edition each quarter | Leon |
-| Busier is not faster (`organisation`) | One person quick with AI doesn't make the whole company quick. | The 200+ owners report, already launched, and Leon's talk | Leon |
+| Busier is not faster (`organisation`) | One person quick with AI doesn't make the whole company quick. | Leon's talk | Leon |
 | The real cost is upkeep (`upkeep`) | Building is cheap now. Ask who picks up the phone. | The month-six checklist, now a sample carousel in [demo-week.md](demo/demo-week.md) | Connective Labs |
 | Running the shop (`shop`) | Cash, staff, customers and handing over matter before any tool. | TK Ong's lessons, from [his bible](skills/produce/tk-ong/bible.md) | TK Ong |
 

@@ -330,7 +330,7 @@
   },
   "pass_example": "A sentence of 20 words.",
   "fail_example": "A sentence of 50 words.",
-  "source": "The 200+ owners report",
+  "source": "The report model Leon chose, 22 Dec",
   "date": "2026-12-25"
  },
  {
@@ -797,6 +797,128 @@
   "pass_example": "Short and lower case, to someone who writes that way.",
   "fail_example": "Three formal paragraphs to a one-line text.",
   "source": "Leon's notes, round 2",
+  "date": "2026-12-25"
+ },
+ {
+  "id": "VOI-032",
+  "gate": "voice",
+  "kind": "judge",
+  "level": "block",
+  "applies": {
+   "place": [
+    "report",
+    "blog",
+    "linkedin"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "any"
+   ]
+  },
+  "question": "Would the conclusion be new to somebody who reads LinkedIn every day? Search for it first. If two posts already say it, the answer is no.",
+  "pass_example": "AI makes a tidy client cheap to serve and an untidy one dear, so one discount for everybody is a mistake.",
+  "fail_example": "Faster drafts only make a longer queue. Checking is the new bottleneck.",
+  "source": "Leon, 25 Dec: \"too stereotypical. i feel if i open linkedin im gonna see it\"",
+  "date": "2026-12-25"
+ },
+ {
+  "id": "VOI-033",
+  "gate": "voice",
+  "kind": "judge",
+  "level": "block",
+  "applies": {
+   "place": [
+    "report"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "any"
+   ]
+  },
+  "question": "Does the conclusion follow from the evidence in the piece, and go a step past the title?",
+  "pass_example": "The title asks who is drowning. The end says which clients to charge differently, from figures shown.",
+  "fail_example": "The end repeats the title in other words.",
+  "source": "Our reading of Leon's note, 25 Dec",
+  "date": "2026-12-25"
+ },
+ {
+  "id": "VOI-034",
+  "gate": "voice",
+  "kind": "code",
+  "level": "block",
+  "applies": {
+   "place": [
+    "report"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "any"
+   ]
+  },
+  "question": "Is the chapter free of a disclaimer?",
+  "check": {
+   "type": "absent",
+   "pattern": "disclosure\\b|disclaimer|we (also )?sell ai|sells? ai (services )?too|for transparency",
+   "flags": "i"
+  },
+  "pass_example": "Source: Connective, from public pages. Illustrative.",
+  "fail_example": "Disclosure. We sell AI services too.",
+  "source": "Leon, 25 Dec: \"the disclaimer is WAY overkill. no need disclaimer\"",
+  "date": "2026-12-25"
+ },
+ {
+  "id": "VOI-035",
+  "gate": "voice",
+  "kind": "code",
+  "level": "warn",
+  "applies": {
+   "place": [
+    "report"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "any"
+   ]
+  },
+  "question": "Does it state the firm's view without hedging?",
+  "check": {
+   "type": "absent",
+   "pattern": "\\b(perhaps|arguably|it could be argued|in our humble|we believe|we feel)\\b",
+   "flags": "i"
+  },
+  "pass_example": "We'd count the questions first.",
+  "fail_example": "It could perhaps be argued that firms may want to count.",
+  "source": "Leon, 25 Dec: it should be \"representing our firm's view\"",
+  "date": "2026-12-25"
+ },
+ {
+  "id": "VOI-036",
+  "gate": "voice",
+  "kind": "judge",
+  "level": "block",
+  "applies": {
+   "place": [
+    "report"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "any"
+   ]
+  },
+  "question": "Does the brief list what was read, what was found against us, and what evidence is our own?",
+  "pass_example": "Read in full: two. Summary only: one. Against us: one. Our own: nine price pages, read and counted.",
+  "fail_example": "Sources: three links.",
+  "source": "Leon, 25 Dec: \"more research is needed per report\"",
   "date": "2026-12-25"
  }
 ]
