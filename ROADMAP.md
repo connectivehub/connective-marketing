@@ -13,8 +13,8 @@
 | Past posts, and the check against them | done. It matches on words, and the writer reads the list for meaning | `tests/week/past.test.ts` |
 | Releasing and sending only what Leon approved | done, on a stand-in | `tests/week/send.test.ts` |
 | Infographic video | done, built once for the trial week | `video/src/Infographic.tsx` |
-| Drama video: clips, captions, end card | done, one drama built from Muse's clips | `video/src/Drama.tsx` |
-| Muse clips from a written spec | works, three clips made. A talking-to-camera clip hasn't been tried | [The spec format](skills/produce/muse/SKILL.md) |
+| Drama video: clips, captions, end card | done | `video/src/Drama.tsx` |
+| Muse clips from a written spec | works, but the first three clips told no story. The format now tests the story first, and no clip has been made with it. A talking-to-camera clip hasn't been tried | [The spec format](skills/produce/muse/SKILL.md) |
 | Buffer, for real | waits on [Leon's ten minutes](TODO.md#only-leon) | |
 | The report | being written, and Leon hasn't approved it | [docs/house-note/v0.1](docs/house-note/v0.1/) |
 | Opinion library | done on made-up data, not in the line | `npm run eval:opinions` |

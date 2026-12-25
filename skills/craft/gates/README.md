@@ -29,7 +29,7 @@ Each rule Leon has given is one row here, so a piece is checked the way code is.
 | `gate` | `complete`, `safe`, `true`, `voice`, `edge`, `company` or `fresh` |
 | `kind` | `code` if a script can decide it. Otherwise `judge`: a model that didn't write the piece answers, and quotes the line it means |
 | `level` | `block` stops the piece. `warn` is shown and doesn't stop it |
-| `applies` | Place, purpose and heat. `any` means all |
+| `applies` | Place, purpose and heat. `any` means all. `video`, if it is there, limits the rule to one kind of video |
 | `question` | One yes or no question. **Yes always means pass.** For a judge, unsure is a no |
 | `check` | For code rules: what to look for |
 | `pass_example`, `fail_example` | Made up, so nobody mistakes them for his lines |

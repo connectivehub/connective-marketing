@@ -158,7 +158,7 @@ describe("the report", () => {
   it("has a result for every rule that applies", () => {
     const folder = makeWeek();
     const [report] = checkWeek(folder, readWeek(folder), options);
-    const forAny = options.rules.filter(({ applies }) => applies.heat.includes("any")).map(({ id }) => id);
+    const forAny = options.rules.filter(({ applies }) => applies.heat.includes("any") && !applies.video).map(({ id }) => id);
     expect(report!.results.map(({ rule }) => rule).sort()).toEqual(forAny.sort());
     expect(RULE_FUNCTIONS.size).toBeGreaterThan(0);
   });

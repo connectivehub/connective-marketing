@@ -1,10 +1,11 @@
-// npm run week -- <past|cases|check|judge|show|build|release|send> <folder>. SPEC.md explains each one.
+// npm run week -- <past|cases|check|judge|show|silent|prompt|frames|build|release|send> <folder>. SPEC.md explains each one.
 
 import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { loadGuardrailConfig } from "../lib/guardrails/index.ts";
 import { createBufferPublisher } from "../lib/week/buffer.ts";
 import { caseProblems, checkWeek, judgeBrief, problemsIn, RULE_FUNCTIONS, showWeek, warningsIn, type CheckOptions } from "../lib/week/check.ts";
+import { clipProblems, prepareReview, promptFor, readDrama, SHARE_PER_SECOND, silentReading, type DramaSpec } from "../lib/week/drama.ts";
 import { freeze, readApproval, readWeek, WeekError } from "../lib/week/files.ts";
 import { appendPast, pastBrief, readPast, rowsFromGo } from "../lib/week/past.ts";
 import { loadCases, loadRules } from "../lib/week/rules.ts";
@@ -36,6 +37,12 @@ function guardrails() {
   });
 }
 
+function drama(folder: string): DramaSpec {
+  const spec = readDrama(folder);
+  if (spec === undefined) throw new WeekError(["there is no drama.json in this folder"]);
+  return spec;
+}
+
 async function main([command, folder, target]: string[]): Promise<void> {
   const now = new Date();
   const past = pastFile ? readPast(pastFile) : undefined;
@@ -49,13 +56,28 @@ async function main([command, folder, target]: string[]): Promise<void> {
     if (problems.length > 0) throw new WeekError(problems);
     return console.log(`passed   ${cases.length} cases against ${rules.length} rules`);
   }
-  if (!command || !folder) throw new WeekError(["usage: npm run week -- <past|cases|check|judge|show|build|release|send> <folder>"]);
+  if (!command || !folder) throw new WeekError(["usage: npm run week -- <past|cases|check|judge|show|silent|prompt|frames|build|release|send> <folder>"]);
 
   switch (command) {
     case "show":
       return console.log(showWeek(folder, readWeek(folder)));
     case "judge":
       return console.log(judgeBrief(folder, readWeek(folder), options));
+    case "silent":
+      return console.log(silentReading(drama(folder)));
+    case "frames":
+      return prepareReview(folder, drama(folder)).forEach((sheet) => console.log(`frames   ${sheet}`));
+    case "prompt": {
+      // Nothing is asked of Muse until the story has passed, because every clip uses the allowance.
+      const spec = drama(folder);
+      const problems = problemsIn(checkWeek(folder, readWeek(folder), options));
+      if (problems.length > 0) throw new WeekError(problems);
+      const number = Number(target ?? spec.make_first);
+      const first = clipProblems(folder, spec).filter((line) => line.startsWith(`clip ${spec.make_first}`));
+      if (number !== spec.make_first && first.length > 0) throw new WeekError([`clip ${spec.make_first} is the hardest, so it comes first`, ...first]);
+      console.log(promptFor(spec, number));
+      return console.warn(`note     about ${spec.clips[number - 1]!.seconds * SHARE_PER_SECOND}% of a week's free allowance`);
+    }
     case "check":
     case "build": {
       const week = readWeek(folder);
@@ -68,6 +90,10 @@ async function main([command, folder, target]: string[]): Promise<void> {
         console.warn("note     PRIVATE_DIR isn't set, so private names and past posts weren't checked");
       }
       if (command === "check") return console.log(showWeek(folder, week));
+      if (week.pieces.some(({ video }) => video?.kind === "drama")) {
+        const wrong = clipProblems(folder, drama(folder));
+        if (wrong.length > 0) throw new WeekError(wrong);
+      }
       const { buildVideos } = await import("../video/build.ts");
       await buildVideos(folder, week);
       const batch = freeze(folder, week);

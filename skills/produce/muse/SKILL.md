@@ -2,44 +2,59 @@
 
 Claude writes every word of the spec, and Muse turns it into clips. The spec has to say everything, because Muse only sees what's in the message.
 
-Two kinds of clip, two templates:
+Two kinds of clip:
 
-| Clip | Copy | Length of a prompt |
-| --- | --- | --- |
-| A short drama, in several shots | [spec-template.md](spec-template.md) | About 100 words a shot |
-| One person talking to the camera, in one shot | [talking-template.md](talking-template.md) | Up to about 400 words |
+| Clip | Start from |
+| --- | --- |
+| A short drama, in one to three clips | [drama-example.json](drama-example.json) |
+| One person talking to the camera, in one shot | [talking-template.md](talking-template.md), with [a worked example](talking-example-tk-ong.md) |
 
-The copy goes in the week's private folder, as `drama.md`. A finished spec never goes in this repo. [One worked example](talking-example-tk-ong.md) does, to show the format.
+The spec stays in the week's private folder, as `drama.json` for a drama. A finished spec never goes in this repo.
 
 ## What Muse can do
 
-From Muse's own answer on 25 December 2026, and [OpenArt's prompt guide](https://openart.ai/blog/post/muse-video-2-prompt-guide). Three clips made from one spec on that day kept their faces, clothes and room.
+From Muse's own answer on 25 December 2026, [OpenArt's prompt guide](https://openart.ai/blog/post/muse-video-2-prompt-guide), and our first three clips.
 
 - Clips of 4 to 30 seconds, upright 9:16, with speech and sound. **About 10 seconds follows the words best.**
-- At most six clips asked for in one message.
-- It takes reference pictures. Faces can still drift between clips.
-- It treats a spec as a brief. Don't count on exact frames.
+- Faces, clothes and the room stayed the same across three clips when the same words described them.
+- It fills in whatever the spec leaves out, and may fill it in against the story.
+- **30 seconds uses about 15% of a week's free allowance** (Leon, 25 December 2026). So 10 seconds is about 5%, if it scales evenly.
 
-## Order of work
+## A drama: the story comes first
 
-1. **One line:** who wants what, what stops them, and what turns. If the turn isn't clear in one line, the story isn't ready.
-2. **Shot table:** what each clip changes. Cut a clip that changes nothing.
-3. **Character sheet:** each person in 20 to 30 words. Paste the same words into every clip, unchanged.
-4. **What carries over:** light, time, props and where people stand, at the end of one clip and the start of the next.
-5. **The prompts,** by the rules below.
-6. **Read them as Muse.** Anything that needs the other clips to make sense gets written out.
+Our first three clips looked good and told no story. The plot was in the captions and in one voice on the phone. So the story is tested before a prompt exists.
 
-## Rules for each prompt
+**1. Five lines, under `story`.** One person. One thing they want. One thing in the way that a camera can see. One turn. One last picture that pays it off.
 
-- **One shot, one paragraph, about 100 words.** A second shot gets its own paragraph, about 40 words more, and at least 3 seconds.
-- **In this order:** who, where, what happens, camera (where it starts, how it moves, where it ends), sound, look.
-- **Say the length** in the prompt, and ask for the same length.
-- **Speech:** name who speaks, how, then a short line in quotes. About five words for every 2.5 seconds, and each line once.
-- **More than one shot?** Give time ranges, like "0 to 4 seconds".
-- **A reference picture gets one job,** said in the first line: "Use picture 1 only for Mdm Lim's face and clothes." Attach it to every clip she's in.
-- **Repeat what must not change:** "Keep her face, hair and clothes the same throughout."
-- **End with what to leave out:** music, words on screen, logos.
-- **No notes to yourself.** Muse may film them.
+**2. Turn the sound off.** Under `sound_off`, write what a stranger would say happened in each clip. If that isn't the story, change the story, not the captions.
+
+**3. One place, one stretch of time.** If it needs "two months later", find a version that doesn't.
+
+**4. Every clip changes something you can see,** and it stays changed.
+
+**5. Beats.** Each is one small action or reaction, 1 to 2 seconds long. The first covers the first second: the main person's face and what they're dealing with, with nothing in front of them.
+
+**6. Pin down anything that reads two ways,** under `things`. A ringing phone can be her call or someone else's. Say who is calling, and keep the screen turned away.
+
+**7. Camera.** Where it stands, how high, who is where in the frame, how big. Fixed is safest.
+
+**8. Eight things to avoid, at most.** Then one line on what matters most.
+
+Speech is a bonus. One line for each clip at most, about five words in 2.5 seconds, with a second before and after it.
+
+### The commands
+
+| Step | Command | What it does |
+| --- | --- | --- |
+| 1 | `npm run week -- check <week>` | Counts the beats, the words and the seconds, and looks for props that read two ways |
+| 2 | `npm run week -- silent <week>` | Prints the pictures only. A fresh session that doesn't know the story says what happened |
+| 3 | `npm run week -- judge <week>` | Prints the story questions with the rest of the checklist |
+| 4 | `npm run week -- prompt <week>` | Prints the prompt for the hardest clip. It refuses until steps 1 and 3 have passed |
+| 5 | `npm run week -- frames <week>` | After a clip is back: two frames a second on one sheet, and a blank `seen.json` |
+| 6 | `npm run week -- prompt <week> 1` | The next clip. It refuses until the hardest one matches its beats |
+| 7 | `npm run week -- build <week>` | Joins the clips. It refuses while any beat is missing or anything contradicts the story |
+
+**Filling in `seen.json`:** look at the frames, not at the spec. Write what a stranger would say happened. Then answer yes or no for each beat, and note anything that says the opposite of the story.
 
 ## One person talking to the camera
 
@@ -76,7 +91,8 @@ From Muse's own answer on 25 December 2026, and [OpenArt's prompt guide](https:/
 
 ## Ask for the clips
 
-1. Post one message to Muse in Leon's Pachat group with every prompt, numbered. Ask for one take of each, inside the free allowance, and to stop if anything would cost money. **Muse waits for Leon's own yes** before it uses his allowance on another agent's ask.
-2. Save each clip as `clips/1.mp4`, `clips/2.mp4` and so on.
-3. **Watch and listen to all of it.** Check the faces, the hands, the words spoken, and that no writing or logo crept in.
-4. Ask again for a bad clip once, changing only what failed. After two bad tries, the week goes without the drama.
+1. **Leon says yes first,** with the share of his allowance in the question.
+2. Post one message to Muse in Leon's Pachat group with the prompt for the hardest clip. Ask for one take, inside the free allowance, and to stop if anything would cost money. Muse waits for Leon's own yes too.
+3. Save it as `clips/<number>.mp4` and check its frames. **Somebody has to listen to it as well.**
+4. If it's wrong, change only what failed and ask once more. After two bad tries, the week goes without the drama.
+5. When the hardest clip is right, ask for the others.

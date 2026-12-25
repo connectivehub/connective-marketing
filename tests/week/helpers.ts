@@ -5,6 +5,7 @@ import { freeze, readWeek } from "../../lib/week/files.ts";
 import { RULE_FUNCTIONS } from "../../lib/week/check.ts";
 import { loadRules } from "../../lib/week/rules.ts";
 import type { NewPost, Publisher } from "../../lib/week/send.ts";
+import type { DramaSpec } from "../../lib/week/drama.ts";
 import type { Approval, Channel, Week } from "../../lib/week/types.ts";
 
 export const rules = loadRules(["skills/craft/gates"], RULE_FUNCTIONS);
@@ -18,6 +19,8 @@ export const options = {
   guardrails: { clientBlocklist: ["Acme Trading"] },
   rules: rules.filter((rule) => rule.kind === "code" && core.has(rule.id)),
 };
+
+export const dramaExample = (): DramaSpec => JSON.parse(readFileSync("skills/produce/muse/drama-example.json", "utf8")) as DramaSpec;
 
 export const words = {
   first: "One study of software teams found review time went up 91%.\n\nWho checks the work in your company?",

@@ -17,8 +17,9 @@
 | --- | --- | --- |
 | `week.json` | The writer | The list of posts and where each one goes |
 | `<n>-<id>.txt` | The writer | The exact words of one post, and nothing else |
-| `drama.md` | The writer | The Muse spec, if the week has a drama ([the format](skills/produce/muse/SKILL.md)) |
+| `drama.json` | The writer | The story, the beats and what Muse needs, if the week has a drama ([the format](skills/produce/muse/SKILL.md)) |
 | `clips/*.mp4` | Muse, saved by Claude Duet | The clips as they came |
+| `seen.json` | A session that looked at the frames | A yes or no for each beat of each clip |
 | `out/*.mp4` | `build` | The finished videos |
 | `judge.json` | A fresh session that didn't write the posts | Yes, no or unsure for each question, with the line that decided it |
 | `report.json` | `check` | Every rule's result for every post |
@@ -79,7 +80,8 @@ It matches on words, not on meaning. The writer reads `week -- past` before writ
 | `npm run week -- judge <week>` | Prints the questions for the judge, for posts whose words changed since they were last answered | |
 | `npm run week -- check <week>` | Runs [the eight gates](skills/craft/gates/README.md), saves `report.json`, and prints the batch as Leon will see it | Any rule fails, or the judge hasn't answered |
 | `npm run week -- cases` | Tests the checklist on lines Leon approved and turned down | One comes out wrong |
-| `npm run week -- build <week>` | Makes the videos and writes `batch.json` | The check fails, or a clip is missing |
+| `npm run week -- silent`, `prompt` or `frames <week>` | For a drama: its pictures without the story, the prompt for Muse, and frames of what came back | `prompt` refuses until the checks pass, and until the hardest clip matches its beats |
+| `npm run week -- build <week>` | Makes the videos and writes `batch.json` | The check fails, or a clip is missing or doesn't show its beats |
 | `npm run week -- show <week>` | Prints the message for Leon, and changes nothing | |
 | `npm run week -- release <week> posts/<edition>/w<NN>` | Copies what he approved to this repo | Anything in the next section |
 | `npm run week -- send posts/<edition>/w<NN>` | Puts a release in Buffer. GitHub Actions runs it | The same |

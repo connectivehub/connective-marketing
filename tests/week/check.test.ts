@@ -1,9 +1,11 @@
 // What must be true of a week before Leon sees it.
 
+import { writeFileSync } from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { checkWeek, problemsIn, showWeek, shownText } from "../../lib/week/check.ts";
 import { freeze, readWeek, WeekError } from "../../lib/week/files.ts";
-import { makeWeek, options, words } from "./helpers.ts";
+import { dramaExample, makeWeek, options, words } from "./helpers.ts";
 
 const problems = (folder: string): string => {
   const week = readWeek(folder);
@@ -40,13 +42,14 @@ describe("a week's check", () => {
   });
 
   it("stops a drama that says it really happened, or has no AI label", () => {
-    const drama = (text: string, label = true): string =>
-      problems(
-        makeWeek((week) => {
-          Object.assign(week.pieces[1]!, { channel: "instagram", story: true, ai_label: label });
-          week.pieces[1]!.video = { kind: "drama", file: "out/a.mp4", props: {} };
-        }, { second: text }),
-      );
+    const drama = (text: string, label = true): string => {
+      const folder = makeWeek((week) => {
+        Object.assign(week.pieces[1]!, { channel: "instagram", story: true, ai_label: label });
+        week.pieces[1]!.video = { kind: "drama", file: "out/a.mp4", props: {} };
+      }, { second: text });
+      writeFileSync(path.join(folder, "drama.json"), JSON.stringify(dramaExample()));
+      return problems(folder);
+    };
     expect(drama("Who picks up the phone?")).toBe("");
     expect(drama("Based on a true story.")).toContain("real");
     expect(drama("Who picks up the phone?", false)).toContain("AI label");

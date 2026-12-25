@@ -13,6 +13,8 @@ export interface Applies {
   place: string[];
   purpose: string[];
   heat: string[];
+  /** Only posts with this kind of video. */
+  video?: string[];
 }
 
 export type Check =
@@ -114,8 +116,9 @@ export const loadCases = (folders: string[]): Case[] =>
 
 const matches = (allowed: string[], value: string | null): boolean => allowed.includes("any") || (value !== null && allowed.includes(value));
 
-export const ruleApplies = ({ applies }: Rule, place: string, purpose: string | null, heat: string): boolean =>
-  matches(applies.place, place) && matches(applies.purpose, purpose) && matches(applies.heat, heat);
+export const ruleApplies = ({ applies }: Rule, place: string, purpose: string | null, heat: string, video?: string): boolean =>
+  matches(applies.place, place) && matches(applies.purpose, purpose) && matches(applies.heat, heat) &&
+  (applies.video === undefined || (video !== undefined && applies.video.includes(video)));
 
 const wordsIn = (text: string): string[] => text.trim().split(/\s+/).filter(Boolean);
 const paragraphsIn = (text: string): string[] => text.split(/\n\s*\n/).map((part) => part.trim()).filter(Boolean);

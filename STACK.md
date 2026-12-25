@@ -29,7 +29,7 @@ One week, end to end. No step calls a paid service, and only two keys exist.
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | Gather | Claude Duet | Its connectors to Leon's own accounts, web search, `week -- past` | The report's chapter, the news, past posts | What this week says | Leon's sign-ins, held by Claude | It uses what it has. A missing story isn't replaced | live |
 | 2 | Write | Claude Duet | The skills in this repo | Step 1 | Text files, `week.json`, the Muse spec | none | | live |
-| 3 | Clips | Muse, Leon's | Pachat's web API, one message each way | The spec | `clips/*.mp4` | Duet's Pachat token, in its private folder | Two tries, then the week goes without the drama. Muse also waits for Leon's own yes | worked, three clips |
+| 3 | Clips | Muse, Leon's | Pachat's web API, one message each way | The spec | `clips/*.mp4` | Duet's Pachat token, in its private folder | It's made one clip at a time, hardest first. Two tries, then the week goes without the drama. Muse also waits for Leon's own yes | works. New story format not tried yet |
 | 4 | Check | [Eight gates](skills/craft/gates/README.md), our code, and a fresh Claude session as judge | `week -- check`, `week -- judge` | Text, sources, past posts, rules | `report.json` | none | Two rewrites, then the post is dropped | live |
 | 5 | Build | Remotion and ffmpeg, our code | `week -- build`, in Duet's own cloud computer | `week.json`, clips | `out/*.mp4`, `batch.json` with the fingerprint | none | It stops, and nothing is shown to Leon | live |
 | 6 | Go | Leon | A message in the main chat | The whole batch | `approval.json` | none | No answer means nothing goes out | live |
