@@ -1,6 +1,6 @@
 # T21: Read-only status API
 
-**Status:** done (#18)
+**Status:** removed 25 Dec 2026 with the server. It was: done (#18)
 **Needs:** nothing
 **Who:** closed
 
@@ -12,4 +12,4 @@
 
 It shows made-up records until T23 gives it a real store.
 
-Rules for every item: [TODO.md](../TODO.md#rules-for-every-item).
+Rules for every item: [TODO.md](../AGENTS.md).

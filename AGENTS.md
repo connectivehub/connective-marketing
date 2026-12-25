@@ -4,7 +4,11 @@ Every agent reads this page first. It says where each fact lives and how work ge
 
 ## Asked to "read the to-dos" or to build
 
-Open [TODO.md](TODO.md) and follow it. It has the order, the rules for building, and a full spec for each item.
+Open [TODO.md](TODO.md) and follow it. It is short on purpose.
+
+## Asked to make a week of posts
+
+Follow [ARCHITECTURE.md](ARCHITECTURE.md#4-a-week), with the files in [SPEC.md](SPEC.md#a-week).
 
 ## Asked to write, judge or grade content
 
@@ -21,8 +25,11 @@ Open [skills/router.md](skills/router.md) and open only the stage it names.
 | What was chosen, when, and what replaced it | [DECISIONS.md](DECISIONS.md) |
 | What is built, half built or missing | [ROADMAP.md](ROADMAP.md) |
 | What to build next, and what waits on Leon | [TODO.md](TODO.md) |
-| The full spec of one piece | its file in [tickets/](tickets/) |
-| Jobs, record shapes, approval rules, error rules | [SPEC.md](SPEC.md) |
+| The files of a week, the commands, and how approval is enforced | [SPEC.md](SPEC.md) |
+| Posts Leon has approved | [posts/](posts/) |
+| What every post has to pass | [rules/README.md](rules/README.md) |
+| How to write a spec for Muse | [skills/produce/muse/SKILL.md](skills/produce/muse/SKILL.md) |
+| The first design, parked | [tickets/](tickets/) |
 | Setting names (never values) | [.env.example](.env.example) |
 | How the quarterly house note is laid out | [docs/house-note/FORMAT.md](docs/house-note/FORMAT.md) |
 | The report's outline, positions and fact checks (v0.1) | [docs/house-note/v0.1/](docs/house-note/v0.1/) |
@@ -42,16 +49,16 @@ Open [skills/router.md](skills/router.md) and open only the stage it names.
 
 ## Limits for every agent
 
-- Draft only. Never publish, schedule, post, send, or reply to anyone. A ticket may build code that can do these, tested on stand-ins.
-- Zero live vendor calls. Do not call a model provider, a social platform, Notion, Drive or any other service from a job or a test. Going live is its own ticket and waits for Leon.
+- Draft only. Nothing is scheduled without Leon's go on that exact batch. Only `week -- release` writes to `posts/`, and only the Post action sends it. Never post, send, or reply to anyone.
+- No live calls from a test. Only the Post action talks to Buffer.
 - Spend nothing. No paid model, service or compute without Leon's word.
-- Leon approves every post. No setting or flag skips that.
 - Every line passes [the reader test](skills/judge/SKILL.md#the-reader-test) before it goes in this repo, which is public. If you're not sure, leave it out and say so.
+- Drafts, briefs, scripts and reasons never go in this repo. They live in the private folder.
 - No client names or details that point to one, in code, tests, samples, pull requests or logs. No secrets either: names go in `.env.example`, values never.
-- TK Ong is fictional, and his bio says so.
+- A scripted story or a character never claims to be real. [The rule](ARCHITECTURE.md#5-rules-that-never-bend).
 
 ## Drafts are graded before they are handed back
 
 Every draft a worker writes is graded with grade-content before it is reported done. The procedure, the tool calls and the exit codes are in [.agents/skills/grade-content/SKILL.md](.agents/skills/grade-content/SKILL.md). Follow it for `/goal` and `/swarm` jobs alike.
 
-For a grading job, Layer 2 stays off and `LLM_PROVIDER` stays unset unless the owner asks for it in the job's own words. Do not change code under `lib/` or `mcp/` for one: documentation and skill files only, unless the job says otherwise.
+For a grading job, do not change code under `lib/` or `mcp/` for one: documentation and skill files only, unless the job says otherwise.

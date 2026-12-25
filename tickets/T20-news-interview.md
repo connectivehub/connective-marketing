@@ -1,6 +1,6 @@
 # T20: Leon answers the news in one tap
 
-**Status:** half: Telegram can show options and read a tap; the answer is thrown away
+**Status:** parked 25 Dec 2026, do not build. It was: half: Telegram can show options and read a tap; the answer is thrown away
 **Needs:** T05, T28, T34
 **Who:** Infinitary
 
@@ -23,4 +23,4 @@
 - A second tap on the same prompt changes nothing.
 - An answer goes through the repeat and client-name checks before drafting.
 
-Rules for every item: [TODO.md](../TODO.md#rules-for-every-item).
+Rules for every item: [TODO.md](../AGENTS.md).

@@ -1,6 +1,6 @@
 # T29: Copy, post, mark as posted
 
-**Status:** open
+**Status:** parked 25 Dec 2026, do not build. It was: open
 **Needs:** T13
 **Who:** Infinitary
 
@@ -23,4 +23,4 @@ For the first two weeks Leon posts by hand. He needs a list to copy from, and th
 - A draft that isn't approved can't be marked as posted.
 - Marking twice changes nothing.
 
-Rules for every item: [TODO.md](../TODO.md#rules-for-every-item).
+Rules for every item: [TODO.md](../AGENTS.md).

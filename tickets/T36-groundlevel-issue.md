@@ -1,6 +1,6 @@
 # T36: The monthly GroundLevel issue
 
-**Status:** open
+**Status:** parked 25 Dec 2026, do not build. It was: open
 **Needs:** T32, and Leon's answer on what GroundLevel is
 **Who:** Infinitary
 
@@ -22,4 +22,4 @@ New `lib/pipeline/issue.ts`, new `prompts/groundlevel.md`, new `skills/produce/g
 - No issue is written without a story from Leon.
 - Every factual line has a source link, and the draft fails without one.
 
-Rules for every item: [TODO.md](../TODO.md#rules-for-every-item).
+Rules for every item: [TODO.md](../AGENTS.md).

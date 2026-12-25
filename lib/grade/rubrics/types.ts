@@ -47,7 +47,7 @@ export interface PersonaRules {
   closers: string[];
   /** Openers and particles the written register bans. */
   caricature: RegExp[];
-  /** When true, grading fails unless a bio is supplied to check for the fictional disclosure. */
+  /** When true, grading fails unless a bio is supplied to check that it says who makes the page. */
   requireDisclosureBio: boolean;
 }
 
@@ -77,10 +77,6 @@ export interface Rubric {
     mode: "hard_fail" | "penalty";
     /** Similarity from which a draft is warned it is close, under the repeat threshold. */
     nearThreshold: number;
-  };
-  layer2: {
-    /** A draft under this Layer 1 score is not worth a judge call. */
-    minScore: number;
   };
   antiSlop: {
     cliches: string[];

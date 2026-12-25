@@ -1,6 +1,6 @@
 # T08: Weekly job, find the week's best takes
 
-**Status:** open
+**Status:** parked 25 Dec 2026, do not build. It was: open
 **Needs:** T06
 **Who:** Infinitary
 
@@ -29,4 +29,4 @@ Whether the judging model is the Anthropic API or Claude Duet is still Leon's ch
 - A week with three good takes still sends eight, each labelled with its source.
 - Running it twice on one Sunday sends nothing twice.
 
-Rules for every item: [TODO.md](../TODO.md#rules-for-every-item).
+Rules for every item: [TODO.md](../AGENTS.md).

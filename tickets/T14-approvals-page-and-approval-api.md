@@ -1,6 +1,6 @@
 # T14: Approvals page for drafts
 
-**Status:** done (#18)
+**Status:** removed 25 Dec 2026 with the server. It was: done (#18)
 **Needs:** nothing
 **Who:** closed
 
@@ -12,4 +12,4 @@
 
 Takes on the page and editing are T28.
 
-Rules for every item: [TODO.md](../TODO.md#rules-for-every-item).
+Rules for every item: [TODO.md](../AGENTS.md).

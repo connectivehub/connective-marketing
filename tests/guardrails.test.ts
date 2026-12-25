@@ -180,16 +180,16 @@ describe("guardrails: AI label", () => {
 describe("guardrails: TK Ong", () => {
   const tkOng = { identity: "tk_ong" as const, platform: "facebook" as const };
 
-  it("passes a bio that says he is fictional and fails one that does not", () => {
-    const fictional = check({
+  it("passes a bio that says who makes the page and fails one that does not", () => {
+    const signed = check({
       draft: draft(tkOng),
-      tkOngBio: "TK Ong is a fictional cartoon character. Not a real person.",
+      tkOngBio: "Kopi and Cashflow. By Connective Labs.",
     });
     const realSounding = check({
       draft: draft(tkOng),
       tkOngBio: "TK Ong, owner of a trading firm for thirty years.",
     });
-    expect(resultFor(fictional, "tk_ong_bio").pass).toBe(true);
+    expect(resultFor(signed, "tk_ong_bio").pass).toBe(true);
     expect(resultFor(realSounding, "tk_ong_bio").pass).toBe(false);
   });
 

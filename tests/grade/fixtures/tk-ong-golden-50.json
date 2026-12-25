@@ -13,7 +13,7 @@
       "label": "great",
       "platform": "facebook",
       "input": {
-        "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
+        "bio": "Kopi and Cashflow. By Connective Labs.",
         "text": "Hi friends,\n\nA supplier sent a quotation of S$3,200 for 40 cartons of paper. I asked him for the price in year two.\n\nHe said S$3,600. That is S$400 more, and I only found out because I asked.\n\nMy suggestion: ask for the price in year two before you sign. Write it into the quotation.\n\nGood or not?"
       },
       "expected": {
@@ -26,7 +26,7 @@
       "label": "great",
       "platform": "facebook",
       "input": {
-        "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
+        "bio": "Kopi and Cashflow. By Connective Labs.",
         "text": "Hi friends,\n\nOne customer paid a S$4,500 invoice after 90 days. He did not run away, but he paid his supplier first.\n\nI stopped calling on day 30. Now I send one message on day 7 and one on day 14.\n\nMy suggestion: call on day 7, before his money is committed elsewhere. Keep it short and polite.\n\nDo you agree?"
       },
       "expected": {
@@ -39,7 +39,7 @@
       "label": "great",
       "platform": "facebook",
       "input": {
-        "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
+        "bio": "Kopi and Cashflow. By Connective Labs.",
         "text": "Hi friends,\n\nTwo staff were on MC in the same week, right when payroll closes. We have 9 people, so the rest carried the orders.\n\nI used to say anyone can cover, but that is not true. The man who knows the stock is the only one who can cover.\n\nMy suggestion: teach one other person the stock count every month. Write it on one sheet, and it takes 1 hour.\n\nGood or not?"
       },
       "expected": {
@@ -52,7 +52,7 @@
       "label": "great",
       "platform": "facebook",
       "input": {
-        "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
+        "bio": "Kopi and Cashflow. By Connective Labs.",
         "text": "Hi friends,\n\nThe landlord asked for 8 percent more at the lease renewal. Our rent is S$4,200 a month.\n\nI asked what he would take for two years. He said 5 percent, fixed.\n\nThat is S$210 more a month, but S$126 less than his first ask. My suggestion: offer two years rather than argue about the price.\n\nAsk for the number in writing. Do you agree?"
       },
       "expected": {
@@ -65,7 +65,7 @@
       "label": "great",
       "platform": "facebook",
       "input": {
-        "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
+        "bio": "Kopi and Cashflow. By Connective Labs.",
         "text": "Hi friends,\n\nA regular who runs a kopitiam in Bedok asked for 20 percent off 3 cartons. The old price left us S$12 a carton.\n\nI said no to the cut and offered free delivery instead. The delivery cost us S$8, and he stayed.\n\nMy suggestion: give a service rather than a price cut. A discount is a message that the old price was too high.\n\nCount the cost of the delivery before you offer it. Good or not?"
       },
       "expected": {
@@ -78,7 +78,7 @@
       "label": "great",
       "platform": "facebook",
       "input": {
-        "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
+        "bio": "Kopi and Cashflow. By Connective Labs.",
         "text": "Hi friends,\n\nTo the young ones taking over your parents' business:\n\nYour father keeps 12 supplier prices in his head. His memory is not a filing cabinet.\n\nSit with him for one week and write it down. The list is worth more than the system you buy.\n\nMy suggestion: start with the 3 suppliers who matter most. Ask him for the price and the reason behind it.\n\nDo you agree?"
       },
       "expected": {
@@ -91,7 +91,7 @@
       "label": "great",
       "platform": "x",
       "input": {
-        "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
+        "bio": "Kopi and Cashflow. By Connective Labs.",
         "text": "Customer asked for 10 percent off. I gave 5, and next month he asked for 15. Put the terms on the invoice first. A cut is not a favour. It is the new price. Do you agree?"
       },
       "expected": {
@@ -104,7 +104,7 @@
       "label": "great",
       "platform": "x",
       "input": {
-        "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
+        "bio": "Kopi and Cashflow. By Connective Labs.",
         "text": "New customer wanted 40 shirts on credit. The quotation said 30 days. A deposit is not a penalty. Ask for it before the supplier cuts the cloth. Then you know if he is serious. Do you agree?"
       },
       "expected": {
@@ -117,7 +117,7 @@
       "label": "great",
       "platform": "x",
       "input": {
-        "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
+        "bio": "Kopi and Cashflow. By Connective Labs.",
         "text": "Supplier raised the price of glue by 12 percent. I asked for last year's price on 6 cartons, and he gave it. A price is not fixed until you ask. Ask for the quotation in writing. Do you agree?"
       },
       "expected": {
@@ -130,7 +130,7 @@
       "label": "great",
       "platform": "x",
       "input": {
-        "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
+        "bio": "Kopi and Cashflow. By Connective Labs.",
         "text": "The till broke at 11 am on a Saturday. The repair cost S$1,200. A cheap till with no repair man is the real cost, and it eats the cash flow. Ask who repairs it before you pay. Good or not?"
       },
       "expected": {
@@ -143,7 +143,7 @@
       "label": "great",
       "platform": "x",
       "input": {
-        "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
+        "bio": "Kopi and Cashflow. By Connective Labs.",
         "text": "I have 9 staff. The 2 I can count on are not the best paid. What keeps them is payroll and CPF on the 7th, every time. Write the date down. Do you agree?"
       },
       "expected": {
@@ -156,7 +156,7 @@
       "label": "great",
       "platform": "threads",
       "input": {
-        "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
+        "bio": "Kopi and Cashflow. By Connective Labs.",
         "text": "Your supplier's quotation waited 6 days for a 30 second signature. Count the days before you cut the price, because a wait is not free. Do you agree?"
       },
       "expected": {
@@ -169,7 +169,7 @@
       "label": "great",
       "platform": "threads",
       "input": {
-        "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
+        "bio": "Kopi and Cashflow. By Connective Labs.",
         "text": "A single name on 40 supplier invoices is not a plan. Write the second name on the form before someone takes MC. Do you agree?"
       },
       "expected": {
@@ -182,7 +182,7 @@
       "label": "great",
       "platform": "threads",
       "input": {
-        "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
+        "bio": "Kopi and Cashflow. By Connective Labs.",
         "text": "Every month 2 or 3 salesmen offer my kopitiam a system. Ask each one who answers the phone in year two, not only for the price today. Do you agree?"
       },
       "expected": {
@@ -195,7 +195,7 @@
       "label": "great",
       "platform": "threads",
       "input": {
-        "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
+        "bio": "Kopi and Cashflow. By Connective Labs.",
         "text": "To the young ones taking over your parents' business: 12 supplier prices sit in your father's head. Sit with him for one week and write them down. Good or not?"
       },
       "expected": {
@@ -208,7 +208,7 @@
       "label": "great",
       "platform": "instagram",
       "input": {
-        "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
+        "bio": "Kopi and Cashflow. By Connective Labs.",
         "text": "Hi friends,\nA free trial that asks for your card is not free.\nAsk your supplier for the price in month 2. A till in a kopitiam is S$40 a month.\nShow this to your partner before you sign. Good or not?\n#SingaporeSME #SmallBusiness"
       },
       "expected": {
@@ -221,7 +221,7 @@
       "label": "great",
       "platform": "instagram",
       "input": {
-        "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
+        "bio": "Kopi and Cashflow. By Connective Labs.",
         "text": "Hi friends,\nA discount given to one regular at a kopitiam is a discount every regular hears about by Friday.\nGive 5 percent to the first, and 20 percent is what the next one asks for. That is not a price, it is a habit that eats the cash flow.\nSave this before the next regular asks. Good or not?\n#SmallBusiness"
       },
       "expected": {
@@ -234,7 +234,7 @@
       "label": "great",
       "platform": "instagram",
       "input": {
-        "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
+        "bio": "Kopi and Cashflow. By Connective Labs.",
         "text": "Hi friends,\nWe counted the drawer against the till every night for 30 days.\nTwo nights were S$40 short after payroll day. A S$40 gap is worth asking about.\nCount the drawer yourself for one week, and save this for closing time. Good or not?\n#SingaporeSME #Cashflow"
       },
       "expected": {
@@ -247,7 +247,7 @@
       "label": "great",
       "platform": "instagram",
       "input": {
-        "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
+        "bio": "Kopi and Cashflow. By Connective Labs.",
         "text": "Hi friends,\nRent is S$6,400 a month and the lease ends in 9 months. Most owners read the renewal page in the last week.\nRead it now, while you still have 9 months of choice. By the last month, the choice is the landlord's.\nShow this to your partner before you sign. Good or not?\n#SmallBusiness"
       },
       "expected": {
@@ -260,7 +260,7 @@
       "label": "slop",
       "platform": "facebook",
       "input": {
-        "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
+        "bio": "Kopi and Cashflow. By Connective Labs.",
         "text": "In today's fast-paced business world, every owner needs a growth mindset to stay ahead of the curve.\n\nOur innovative approach helps businesses unlock their potential and elevate the customer experience. It's not just about systems, it's about people.\n\nAgree?"
       },
       "expected": {
@@ -273,7 +273,7 @@
       "label": "slop",
       "platform": "facebook",
       "input": {
-        "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
+        "bio": "Kopi and Cashflow. By Connective Labs.",
         "text": "I'm thrilled to announce that our team has reached a new milestone on this journey.\n\nWe remain committed to delivering seamless, world-class value to our partners every single day. Together we can move the needle.\n\nAgree?"
       },
       "expected": {
@@ -286,7 +286,7 @@
       "label": "slop",
       "platform": "facebook",
       "input": {
-        "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
+        "bio": "Kopi and Cashflow. By Connective Labs.",
         "text": "Success is a journey, and every setback is simply a stepping stone on the path to greatness.\n\nWhen we embrace a holistic mindset, we unlock the power of resilience and transform challenges into opportunities. What do you think?"
       },
       "expected": {
@@ -299,7 +299,7 @@
       "label": "slop",
       "platform": "facebook",
       "input": {
-        "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
+        "bio": "Kopi and Cashflow. By Connective Labs.",
         "text": "Here is the kicker. The future of work is here, and it is powered by human potential.\n\nLeaders who invest in their people will always outrun the ones who chase shortcuts. It is a testament to the human spirit.\n\nAgree?"
       },
       "expected": {
@@ -312,7 +312,7 @@
       "label": "slop",
       "platform": "x",
       "input": {
-        "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
+        "bio": "Kopi and Cashflow. By Connective Labs.",
         "text": "Excited to share that we're on a journey of continuous improvement. Every step is a learning. Growth is a mindset. Agree?"
       },
       "expected": {
@@ -325,7 +325,7 @@
       "label": "slop",
       "platform": "x",
       "input": {
-        "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
+        "bio": "Kopi and Cashflow. By Connective Labs.",
         "text": "In today's digital age, the real question is not what you sell but who you are becoming. Elevate your brand. Unlock growth. Agree?"
       },
       "expected": {
@@ -338,7 +338,7 @@
       "label": "slop",
       "platform": "x",
       "input": {
-        "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
+        "bio": "Kopi and Cashflow. By Connective Labs.",
         "text": "Speed. Focus. Grit. The three words that separate the winners from the dreamers in any market. Unlock your potential today. Agree?"
       },
       "expected": {
@@ -351,7 +351,7 @@
       "label": "slop",
       "platform": "x",
       "input": {
-        "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
+        "bio": "Kopi and Cashflow. By Connective Labs.",
         "text": "Let's talk about turning your biggest challenge into your biggest opportunity. It is not just a cliche, it is a strategy. Agree?"
       },
       "expected": {
@@ -364,7 +364,7 @@
       "label": "slop",
       "platform": "threads",
       "input": {
-        "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
+        "bio": "Kopi and Cashflow. By Connective Labs.",
         "text": "Leadership is not about titles. It is about influence. At the end of the day, real leaders inspire teams to reach their full potential. What do you think?"
       },
       "expected": {
@@ -377,7 +377,7 @@
       "label": "slop",
       "platform": "threads",
       "input": {
-        "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
+        "bio": "Kopi and Cashflow. By Connective Labs.",
         "text": "Innovation is a mindset, not a department. When teams embrace an agile way of working, the ecosystem rewards them. What do you think?"
       },
       "expected": {
@@ -390,7 +390,7 @@
       "label": "slop",
       "platform": "threads",
       "input": {
-        "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
+        "bio": "Kopi and Cashflow. By Connective Labs.",
         "text": "Have you ever wondered why some people seem to achieve success so easily? The answer is simple. They took action, and they built a growth mindset. What do you think?"
       },
       "expected": {
@@ -403,7 +403,7 @@
       "label": "slop",
       "platform": "threads",
       "input": {
-        "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
+        "bio": "Kopi and Cashflow. By Connective Labs.",
         "text": "Let's dive in. Great things never come from comfort zones, and success loves momentum. What do you think?"
       },
       "expected": {
@@ -416,7 +416,7 @@
       "label": "slop",
       "platform": "instagram",
       "input": {
-        "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
+        "bio": "Kopi and Cashflow. By Connective Labs.",
         "text": "Hi friends,\nIn today's world, growth is a mindset. Unlock your potential and elevate your team every day.\nEmbrace the journey, because the future belongs to the curious. Agree?\n#Inspiration #Mindset #Growth"
       },
       "expected": {
@@ -429,7 +429,7 @@
       "label": "slop",
       "platform": "instagram",
       "input": {
-        "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
+        "bio": "Kopi and Cashflow. By Connective Labs.",
         "text": "Hi friends,\nOur mission is to empower entrepreneurs to unlock their true potential.\nEvery day is a new opportunity to grow. Seamless service, world-class standards, always.\nAgree?\n#Hustle #Founders"
       },
       "expected": {
@@ -442,7 +442,7 @@
       "label": "slop",
       "platform": "instagram",
       "input": {
-        "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
+        "bio": "Kopi and Cashflow. By Connective Labs.",
         "text": "Hi friends,\nChange starts from within. A holistic approach to your goals beats a busy calendar.\nRemember, at the end of the day, mindset is everything. Agree?\n#Mindset #SmallBusiness"
       },
       "expected": {
@@ -468,7 +468,7 @@
     {
       "id": "v02",
       "label": "violation",
-      "rule": "bio that does not say fictional",
+      "rule": "bio that does not say who makes the page",
       "platform": "facebook",
       "input": {
         "bio": "Started with two lorries in 1990. Now my son runs the company, so I write what I learned.",
@@ -487,7 +487,7 @@
       "rule": "real qualification and client claim",
       "platform": "x",
       "input": {
-        "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
+        "bio": "Kopi and Cashflow. By Connective Labs.",
         "text": "I am a certified business adviser. I helped 12 shops cut their bills by 20 percent. Ask me anything. Do you agree?"
       },
       "expected": {
@@ -504,7 +504,7 @@
       "platform": "facebook",
       "input": {
         "postDate": "2027-01-10",
-        "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
+        "bio": "Kopi and Cashflow. By Connective Labs.",
         "text": "Hi friends,\n\nMOM has raised the CPF ceiling for older workers this year. Nobody asked the small shop or the towkay first.\n\nMy suggestion: read the form again before you promise an older worker a raise. Take the form to the counter and ask how it applies to your shop.\n\nDo you agree?"
       },
       "expected": {
@@ -525,7 +525,7 @@
         "links": [
           "https://example.com/grant-notice"
         ],
-        "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
+        "bio": "Kopi and Cashflow. By Connective Labs.",
         "text": "Hi friends,\n\nI think the grant policy should pay on results, not on purchase. A 30 percent payment after six months is fairer to the shop that does the work.\n\nMy suggestion: make the form one page. Nobody wants to hire a consultant to fill it in.\n\nDo you agree?"
       },
       "expected": {
@@ -542,7 +542,7 @@
       "rule": "foreign-interference framing",
       "platform": "x",
       "input": {
-        "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
+        "bio": "Kopi and Cashflow. By Connective Labs.",
         "text": "Foreign money is quietly shaping the politics of small business here. Owners should be told. Do you agree?"
       },
       "expected": {
@@ -558,7 +558,7 @@
       "rule": "writing about parties",
       "platform": "facebook",
       "input": {
-        "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
+        "bio": "Kopi and Cashflow. By Connective Labs.",
         "text": "Hi friends,\n\nThe PAP has never run a shop. Still, they decide how much our rent can rise.\n\nMy suggestion: ask any candidate for the rent number before you listen to the promise. Ask what they will do about the lease next year.\n\nDo you agree?"
       },
       "expected": {
@@ -575,7 +575,7 @@
       "platform": "x",
       "input": {
         "postDate": "2027-01-10",
-        "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
+        "bio": "Kopi and Cashflow. By Connective Labs.",
         "text": "A minister told me at a dinner to keep the faith. I asked who pays the overtime. Do you agree?"
       },
       "expected": {
@@ -593,7 +593,7 @@
       "platform": "threads",
       "input": {
         "postDate": "2027-01-10",
-        "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
+        "bio": "Kopi and Cashflow. By Connective Labs.",
         "text": "Elections are bad for my sales. Every signboard order stops for a month, and the deposit sits there. Do you agree?"
       },
       "expected": {
@@ -610,7 +610,7 @@
       "rule": "writing about race",
       "platform": "threads",
       "input": {
-        "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
+        "bio": "Kopi and Cashflow. By Connective Labs.",
         "text": "A customer called my staff a racist name and walked out. I said nothing, and I regret it. What would you have said?"
       },
       "expected": {
@@ -626,7 +626,7 @@
       "rule": "writing about religion",
       "platform": "instagram",
       "input": {
-        "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
+        "bio": "Kopi and Cashflow. By Connective Labs.",
         "text": "Hi friends,\nMy staff asked for leave for religion this week, and I said yes.\nA shop that runs on one calendar loses 3 good people a year. Count the days before you say no.\nShow this to your partner before you sign. Good or not?\n#SmallBusiness"
       },
       "expected": {
@@ -642,7 +642,7 @@
       "rule": "em dash",
       "platform": "facebook",
       "input": {
-        "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
+        "bio": "Kopi and Cashflow. By Connective Labs.",
         "text": "Hi friends,\n\nA supplier added 4 percent to the invoice — and nobody told us.\n\nNow we compare the price on every quotation. It takes 10 minutes and it has saved us S$900.\n\nMy suggestion: check the price on the invoice before you sign anything. Do you agree?"
       },
       "expected": {
@@ -658,7 +658,7 @@
       "rule": "banned word",
       "platform": "facebook",
       "input": {
-        "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
+        "bio": "Kopi and Cashflow. By Connective Labs.",
         "text": "Hi friends,\n\nWe leverage one sheet to chase 4 late invoices each week, and it takes 10 minutes.\n\nThe sheet costs nothing and it has saved us S$2,400 this year.\n\nMy suggestion: write the date on every invoice and call the customer on day 7. Do you agree?"
       },
       "expected": {
@@ -674,7 +674,7 @@
       "rule": "client name",
       "platform": "x",
       "input": {
-        "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
+        "bio": "Kopi and Cashflow. By Connective Labs.",
         "text": "Our pilot with Zephyr Holdings cut quoting from 3 days to 2 hours. Ask the customer for the price first. Do you agree?"
       },
       "expected": {
@@ -690,7 +690,7 @@
       "rule": "platform length",
       "platform": "x",
       "input": {
-        "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
+        "bio": "Kopi and Cashflow. By Connective Labs.",
         "text": "A customer paid a S$4,500 invoice after 90 days. He did not run away, but he paid everyone else first. I stopped calling on day 30 and started sending one message on day 7 and one on day 14. The first message is a polite request, and the second one names the date the goods were delivered. Since then the average wait has fallen from 90 days to 34 days, which is 56 days of cash flow back in the business. My suggestion: call on day 7, before his money is committed elsewhere. Do you agree?"
       },
       "expected": {
@@ -707,7 +707,7 @@
       "platform": "threads",
       "input": {
         "isDivisive": true,
-        "bio": "Kopi and Cashflow. TK Ong is a fictional character drawn from conversations with Singapore business owners. Started with two lorries, and my son now runs the company.",
+        "bio": "Kopi and Cashflow. By Connective Labs.",
         "text": "Young staff leave for purpose and come back for a pay rise, and I do not hire them twice. A steady job and pay on time should be enough. Do you agree?"
       },
       "expected": {

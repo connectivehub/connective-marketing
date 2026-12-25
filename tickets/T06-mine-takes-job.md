@@ -1,6 +1,6 @@
 # T06: Nightly job, cut the quotes
 
-**Status:** open
+**Status:** parked 25 Dec 2026, do not build. It was: open
 **Needs:** T04
 **Who:** Infinitary
 
@@ -22,4 +22,4 @@
 - Every saved take's words appear word for word in its call, spoken by Leon.
 - A model failure on one call doesn't stop the others, and that call is tried the next night.
 
-Rules for every item: [TODO.md](../TODO.md#rules-for-every-item).
+Rules for every item: [TODO.md](../AGENTS.md).

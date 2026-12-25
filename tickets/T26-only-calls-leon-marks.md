@@ -1,6 +1,6 @@
 # T26: Read only the calls Leon marks
 
-**Status:** done (#62)
+**Status:** removed 25 Dec 2026 with the server. It was: done (#62)
 **Needs:** nothing
 **Who:** Infinitary
 
@@ -24,4 +24,4 @@ Today every call is read unless its title says "off the record". The default has
 - A call marked both ways is left out.
 - A real source with a blank blocklist stops before any request.
 
-Rules for every item: [TODO.md](../TODO.md#rules-for-every-item).
+Rules for every item: [TODO.md](../AGENTS.md).

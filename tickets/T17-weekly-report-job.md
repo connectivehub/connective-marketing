@@ -1,6 +1,6 @@
 # T17: Monday report
 
-**Status:** half: the report is worked out and laid out in `lib/analytics/weekly-report.ts`; no job makes it and it doesn't count by pillar
+**Status:** parked 25 Dec 2026, do not build. It was: half: the report is worked out and laid out in `lib/analytics/weekly-report.ts`; no job makes it and it doesn't count by pillar
 **Needs:** T16 step 1
 **Who:** Infinitary
 
@@ -25,4 +25,4 @@ Already on the schedule: Monday, 8 AM Singapore time.
 - A week with no numbers says so, and doesn't report zeros.
 - Running it twice on one Monday sends one message.
 
-Rules for every item: [TODO.md](../TODO.md#rules-for-every-item).
+Rules for every item: [TODO.md](../AGENTS.md).

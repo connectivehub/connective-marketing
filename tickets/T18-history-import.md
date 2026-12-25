@@ -1,6 +1,6 @@
 # T18: Bring in past posts
 
-**Status:** half: the importer works on our own CSV and JSON layout, not on the files LinkedIn, X or Meta give
+**Status:** parked 25 Dec 2026, do not build. It was: half: the importer works on our own CSV and JSON layout, not on the files LinkedIn, X or Meta give
 **Needs:** T23
 **Who:** Capy or Infinitary (`capy-safe`)
 
@@ -26,4 +26,4 @@ Fixtures are made up, five posts each. Real exports stay in `/private/` and are 
 - An export with columns nobody expected stops with a message naming the missing column.
 - A draft repeating an imported post is refused with that post's link.
 
-Rules for every item: [TODO.md](../TODO.md#rules-for-every-item).
+Rules for every item: [TODO.md](../AGENTS.md).

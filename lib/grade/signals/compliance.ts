@@ -103,12 +103,12 @@ function forbiddenTopics(context: SignalContext): Violation[] {
     }));
 }
 
-/** The disclosure reminder every TK Ong post carries, and the stricter rule a pilot can turn on. */
+/** The bio reminder every TK Ong post carries, and the stricter rule a pilot can turn on. */
 function disclosure(context: SignalContext): { violations: Violation[]; evaluations: Evaluation[] } {
   const { input, persona } = context;
   if (input.identity !== "tk_ong") return { violations: [], evaluations: [] };
 
-  let reason = "Reminder: the page bio must say TK Ong is a fictional character. Pass `bio` to have it checked.";
+  let reason = "Reminder: the page bio must say Connective Labs makes it. Pass `bio` to have it checked.";
   if (input.bio !== undefined) {
     reason = checkTkOngBio(input.bio).reason;
   }
@@ -117,7 +117,7 @@ function disclosure(context: SignalContext): { violations: Violation[]; evaluati
       ? [
           {
             check: "tk_ong_bio",
-            reason: "This rubric needs the page bio to check the fictional disclosure, and none was given.",
+            reason: "This rubric needs the page bio to check who it says makes the page, and none was given.",
             instruction: "Pass the page bio in `bio`.",
           },
         ]

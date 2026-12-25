@@ -1,6 +1,6 @@
 # T15: The scheduler
 
-**Status:** open, starts after two weeks of posting by hand
+**Status:** parked 25 Dec 2026, do not build. It was: open, starts after two weeks of posting by hand
 **Needs:** T29, T37
 **Who:** Infinitary
 
@@ -26,4 +26,4 @@ New `src/adapters/providers/buffer/publisher.ts`, new `jobs/publish-queue.ts`, `
 - With the pause on, nothing is sent.
 - A text changed after approval is refused.
 
-Rules for every item: [TODO.md](../TODO.md#rules-for-every-item).
+Rules for every item: [TODO.md](../AGENTS.md).

@@ -1,6 +1,6 @@
 # T23: A store that lasts
 
-**Status:** open
+**Status:** parked 25 Dec 2026, do not build. It was: open
 **Needs:** T25
 **Who:** Infinitary
 
@@ -46,4 +46,4 @@ Records sit in memory, so a restart clears them and the app shows made-up ones. 
 - Export, then import into an empty file, loses nothing.
 - Every existing approvals, Telegram, status and pipeline test passes.
 
-Rules for every item: [TODO.md](../TODO.md#rules-for-every-item).
+Rules for every item: [TODO.md](../AGENTS.md).

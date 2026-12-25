@@ -28,4 +28,4 @@ $0, no model and no network when scoring. Made-up posts only: Leon's real drafts
 - Every weight in the table carries its source, and every estimate is marked as one.
 - Adding a link, stuffing hashtags and asking for likes each move the score the way X's weights say.
 
-Rules for every item: [TODO.md](../TODO.md#rules-for-every-item).
+Rules for every item: [TODO.md](../AGENTS.md).

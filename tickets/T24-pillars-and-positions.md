@@ -31,4 +31,4 @@ Later items all read these shapes, so they land first. Adding fields only; nothi
 - The invented seed holds at least one take in each pillar and one `current` position.
 - Nothing imports the Notion database file. The Notion **notes reader** in `src/adapters/providers/notion/` stays.
 
-Rules for every item: [TODO.md](../TODO.md#rules-for-every-item).
+Rules for every item: [TODO.md](../AGENTS.md).

@@ -1,6 +1,6 @@
 # T05: Morning job, news worth an opinion
 
-**Status:** open
+**Status:** parked 25 Dec 2026, do not build. It was: open
 **Needs:** T27, T33
 **Who:** Infinitary
 
@@ -23,4 +23,4 @@ New `jobs/news-sweep.ts`, new `lib/pipeline/news.ts`, new `prompts/news-sweep.md
 - Every prompt carries a link that was in the feed, and running twice adds nothing.
 - The planted instruction changes nothing.
 
-Rules for every item: [TODO.md](../TODO.md#rules-for-every-item).
+Rules for every item: [TODO.md](../AGENTS.md).

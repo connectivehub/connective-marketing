@@ -1,0 +1,62 @@
+# Sends a release to Buffer when one reaches main. A release only exists after Leon's go.
+name: Post
+
+on:
+  push:
+    branches: [main]
+    paths: ["posts/**/release.json"]
+  workflow_dispatch:
+    inputs:
+      folder:
+        description: A release folder to send again after a break, like posts/2027-q1/w01
+        required: true
+
+# One at a time, and never cut off halfway through sending.
+concurrency:
+  group: post
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Find the releases
+        id: find
+        env:
+          FOLDER: ${{ inputs.folder }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [ -n "$FOLDER" ]; then
+            echo "$FOLDER" > releases.txt
+          else
+            git diff --name-only --diff-filter=AM "$BEFORE" HEAD -- 'posts/**/release.json' | xargs -r -n1 dirname > releases.txt
+          fi
+          cat releases.txt
+      - name: Send them
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: |
+          failed=0
+          while read -r folder; do npm run -s week -- send "$folder" || failed=1; done < releases.txt
+          exit $failed
+      - name: Record what Buffer accepted
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add posts
+          git diff --cached --quiet && exit 0
+          git commit -m "chore(posts): record what Buffer accepted"
+          git pull --rebase origin main
+          git push

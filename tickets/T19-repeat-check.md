@@ -12,4 +12,4 @@
 
 T08 uses it when judging and T13 when drafting.
 
-Rules for every item: [TODO.md](../TODO.md#rules-for-every-item).
+Rules for every item: [TODO.md](../AGENTS.md).

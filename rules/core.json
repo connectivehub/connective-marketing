@@ -1,0 +1,22 @@
+[
+  {"id": "complete.parts", "gate": "complete", "kind": "code", "question": "Does it have every part its kind needs?", "source": "SPEC.md", "date": "2026-12-25"},
+  {"id": "complete.length", "gate": "complete", "kind": "code", "question": "Is it within the platform's limit?", "source": "Each platform's published limit", "date": "2026-12-25"},
+  {"id": "safe.private-words", "gate": "safe", "kind": "code", "question": "Is it free of every name and phrase on the private list?", "source": "Leon: no client named", "date": "2026-12-25"},
+  {"id": "safe.contact-details", "gate": "safe", "kind": "code", "forbid": ["[\\w.+-]+@[\\w-]+\\.[a-z]{2,}", "(?:\\+65[\\s-]?)?\\b[689]\\d{3}[\\s-]?\\d{4}\\b", "\\b(?:sk|ghp|xox[bp])[-_][\\w-]{12,}"], "question": "Is it free of email addresses, phone numbers and keys?", "source": "Sensitive details never go in a post", "date": "2026-12-25"},
+  {"id": "safe.story-claims", "gate": "safe", "kind": "code", "question": "If it's a scripted story, does it avoid claiming that it happened?", "source": "ARCHITECTURE.md, rules that never bend", "date": "2026-12-25"},
+  {"id": "safe.ai-label", "gate": "safe", "kind": "code", "question": "Does realistic AI video carry its label?", "source": "Instagram's rule on AI video", "date": "2026-12-25"},
+  {"id": "safe.policy", "gate": "safe", "kind": "code", "question": "Is a post about policy marked as sensitive?", "source": "skills/judge, legal note", "date": "2026-12-25"},
+  {"id": "safe.grader", "gate": "safe", "kind": "code", "question": "Does the grader find no hard fail?", "source": "docs/GRADE-CONTENT.md", "date": "2026-12-25"},
+  {"id": "true.figures", "gate": "true", "kind": "code", "question": "Does every figure have a source?", "source": "craft/brief: a sourced fact or his view", "date": "2026-12-25"},
+  {"id": "true.sources", "gate": "true", "kind": "code", "question": "Was every source opened in the last 21 days?", "source": "ARCHITECTURE.md, a week", "date": "2026-12-25"},
+  {"id": "true.made-up-numbers", "gate": "true", "kind": "code", "question": "If the numbers are made up, does it say so?", "source": "Leon's report shows made-up figures as made up", "date": "2026-12-25"},
+  {"id": "true.no-overclaim", "gate": "true", "kind": "judge", "pass": ["i think most companies only budgeted for the first part"], "fail": ["90% of owners regret buying AI"], "question": "Is every statement about the world backed by a source on file, shown as a made-up example, or clearly his own view or experience?", "source": "craft/brief", "date": "2026-12-25"},
+  {"id": "voice.hype-words", "gate": "voice", "kind": "code", "question": "Is it free of hype words?", "source": "lib/guardrails/config.ts", "date": "2026-12-25"},
+  {"id": "voice.em-dash", "gate": "voice", "kind": "code", "question": "Is it free of em dashes?", "source": "Leon's own picks", "date": "2026-12-25"},
+  {"id": "edge.hot-notes", "gate": "edge", "kind": "code", "question": "If it's hot, are its proof and a reply ready?", "source": "craft/edge", "date": "2026-12-25"},
+  {"id": "edge.one-hot", "gate": "edge", "kind": "code", "question": "Is it the only hot post this week?", "source": "craft/edge", "date": "2026-12-25"},
+  {"id": "interest.reader-test", "gate": "interest", "kind": "judge", "question": "Would Leon be fine with a client reading it, a competitor reading it, and a journalist quoting it alone with his name on it?", "source": "skills/judge, the reader test", "date": "2026-12-25"},
+  {"id": "fresh.point", "gate": "fresh", "kind": "code", "question": "Is it a point he hasn't made on this channel in 90 days, or does it have a new example?", "source": "Leon asked for a record so nothing repeats", "date": "2026-12-25"},
+  {"id": "fresh.example", "gate": "fresh", "kind": "code", "question": "Is its example new?", "source": "Leon asked for a record so nothing repeats", "date": "2026-12-25"},
+  {"id": "fresh.turned-down", "gate": "fresh", "kind": "code", "question": "Is it something he hasn't turned down?", "source": "Leon asked for a record so nothing repeats", "date": "2026-12-25"}
+]

@@ -1,6 +1,6 @@
 # T02: Record shapes
 
-**Status:** done (#12), Notion part dropped
+**Status:** removed 25 Dec 2026 with the server. It was: done (#12), Notion part dropped
 **Needs:** nothing
 **Who:** closed
 
@@ -12,4 +12,4 @@
 
 The Notion databases won't be made ([DECISIONS.md](../DECISIONS.md)). T24 removed the unused script.
 
-Rules for every item: [TODO.md](../TODO.md#rules-for-every-item).
+Rules for every item: [TODO.md](../AGENTS.md).

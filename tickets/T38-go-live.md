@@ -1,6 +1,6 @@
 # T38: Check every connection, then switch on
 
-**Status:** open, but only the check can be built now
+**Status:** parked 25 Dec 2026, do not build. It was: open, but only the check can be built now
 **Needs:** T30, then Leon's list in TODO.md
 **Who:** Infinitary
 
@@ -25,4 +25,4 @@ New `scripts/live-check.ts`, `npm run live:check`, tests on stand-ins.
 
 Stop at the first step that fails and tell Leon what it needs. No agent takes a step here without his word that day.
 
-Rules for every item: [TODO.md](../TODO.md#rules-for-every-item).
+Rules for every item: [TODO.md](../AGENTS.md).

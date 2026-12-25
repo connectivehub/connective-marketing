@@ -1,6 +1,6 @@
 # T01: App, timed jobs and the secret check
 
-**Status:** done (#10)
+**Status:** removed 25 Dec 2026 with the server. It was: done (#10)
 **Needs:** nothing
 **Who:** closed
 
@@ -12,4 +12,4 @@
 
 Nothing.
 
-Rules for every item: [TODO.md](../TODO.md#rules-for-every-item).
+Rules for every item: [TODO.md](../AGENTS.md).

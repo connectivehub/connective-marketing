@@ -1,6 +1,6 @@
 # T25: Draft only what Leon kept
 
-**Status:** open
+**Status:** parked 25 Dec 2026, do not build. It was: open
 **Needs:** T24, T26
 **Who:** Infinitary
 
@@ -31,4 +31,4 @@ Three functions in place of one, each returning a report like today's:
 - A call with no good quotes is read once, not every night.
 - Every existing pipeline test still holds, moved to the function it belongs to.
 
-Rules for every item: [TODO.md](../TODO.md#rules-for-every-item).
+Rules for every item: [TODO.md](../AGENTS.md).

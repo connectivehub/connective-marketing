@@ -1,6 +1,6 @@
 # T28: Pick and edit takes, on the phone or the page
 
-**Status:** half: Keep and Kill work in Telegram; Edit answers "not available yet" and the page shows drafts only
+**Status:** parked 25 Dec 2026, do not build. It was: half: Keep and Kill work in Telegram; Edit answers "not available yet" and the page shows drafts only
 **Needs:** T23
 **Who:** Infinitary
 
@@ -22,4 +22,4 @@
 - Someone other than Leon can't approve, or edit a take.
 - An edited draft that names a blocklisted client can't be approved.
 
-Rules for every item: [TODO.md](../TODO.md#rules-for-every-item).
+Rules for every item: [TODO.md](../AGENTS.md).

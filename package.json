@@ -3,16 +3,14 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Connective Labs marketing pipeline: Next.js app with cron job routes.",
+  "description": "Connective Labs marketing: the writing rules, the checks, and the steps from an approved batch to Buffer.",
   "engines": {
     "node": ">=22"
   },
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "week": "tsx scripts/week.ts",
     "render:carousel": "tsx scripts/render-carousel.ts",
     "grade:cli": "tsx mcp/grade-content/cli.ts",
     "grade:mcp:stdio": "tsx mcp/grade-content/stdio.ts",
@@ -31,17 +29,19 @@
   "dependencies": {
     "@huggingface/transformers": "^4.3.2",
     "@libsql/client": "^0.18.0",
-    "@modelcontextprotocol/sdk": "^1.32.3",
-    "fast-xml-parser": "^5.12.1",
-    "next": "^16.5.3",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "@modelcontextprotocol/sdk": "^1.32.3"
   },
   "devDependencies": {
+    "@fontsource-variable/inter-tight": "^5.3.1",
+    "@remotion/bundler": "4.0.551",
+    "@remotion/renderer": "4.0.551",
+    "@sparticuz/chromium": "^158.0.1",
     "@types/node": "^22.20.8",
     "@types/react": "^19.3.4",
-    "@types/react-dom": "^19.3.0",
     "playwright": "^1.66.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "4.0.551",
     "tsx": "^4.23.16",
     "typescript": "^5.9.3",
     "vitest": "^4.1.12"

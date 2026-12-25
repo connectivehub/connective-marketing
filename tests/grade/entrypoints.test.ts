@@ -99,7 +99,6 @@ const PERSONA = {
   text: TK_FACEBOOK,
   platform: "facebook",
   identity: "tk_ong",
-  layer2: true,
   history: [{ text: "Pay your staff on time.", url: "https://example.com/p/1" }],
 };
 const PILOT = {
@@ -107,7 +106,7 @@ const PILOT = {
   platform: "threads",
   identity: "tk_ong",
   rubric: "tk-ong-pilot-1",
-  bio: "Kopi and Cashflow. TK Ong is a fictional character.",
+  bio: "Kopi and Cashflow. By Connective Labs.",
 };
 
 let stdio: Client;
@@ -142,7 +141,7 @@ describe("the three entrypoints agree", () => {
   it.each<[string, string, Record<string, unknown>, string[]]>([
     ["a clean draft", "grade_content", CLEAN, []],
     ["a failing draft", "grade_content", FAILING, []],
-    ["a persona draft with layer2 and history", "grade_content", PERSONA, []],
+    ["a persona draft with history", "grade_content", PERSONA, []],
     ["a mixed batch", "grade_batch", { items: [CLEAN, { text: "" }, FAILING] }, []],
     ["a pilot draft", "grade_content", PILOT, []],
     ["a pilot draft in a blocked category", "grade_content", { ...PILOT, isDivisive: true }, []],

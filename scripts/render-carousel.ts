@@ -7,8 +7,6 @@ import { renderCarousel, type CarouselAssetStore, type CarouselDraft } from "../
 const OUT_DIR = path.resolve("renders");
 const SAMPLE_DRAFT = path.resolve("templates", "carousel", "sample-draft.json");
 
-// The store the renderer gets here writes to disk; the pipeline plugs the real
-// AssetStoreAdapter into the same shape.
 const diskStore: CarouselAssetStore = {
   async put(assetPath, data, mime) {
     const file = path.join(OUT_DIR, assetPath);

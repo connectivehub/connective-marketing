@@ -1,6 +1,6 @@
 // grade-content on the command line.
 //
-//   npm run --silent grade:cli -- [draft.json] [--layer2] [--rubric <name>]
+//   npm run --silent grade:cli -- [draft.json] [--rubric <name>]
 //   npm run --silent grade:cli -- --list-rubrics
 //
 // The JSON comes from the file, or from stdin when no file is given. One object is graded
@@ -14,7 +14,7 @@ import { parseArgs } from "node:util";
 import { isRecord } from "../../lib/grade/input.ts";
 import { callTool, contextFromEnv, type ToolOutcome } from "./tools.ts";
 
-const USAGE = "usage: grade-content [draft.json] [--layer2] [--rubric <name>] | --list-rubrics";
+const USAGE = "usage: grade-content [draft.json] [--rubric <name>] | --list-rubrics";
 
 const refused = (code: string, message: string): ToolOutcome => ({
   payload: { error: { code, message } },
@@ -27,7 +27,6 @@ async function grade(): Promise<ToolOutcome> {
     args = parseArgs({
       allowPositionals: true,
       options: {
-        layer2: { type: "boolean" },
         rubric: { type: "string" },
         "list-rubrics": { type: "boolean" },
       },
@@ -59,7 +58,7 @@ async function grade(): Promise<ToolOutcome> {
 
   const withFlags = (item: unknown): unknown =>
     isRecord(item)
-      ? { ...item, ...(values.layer2 ? { layer2: true } : {}), ...(values.rubric ? { rubric: values.rubric } : {}) }
+      ? { ...item, ...(values.rubric ? { rubric: values.rubric } : {}) }
       : item;
   const items = Array.isArray(json) ? json : isRecord(json) && Array.isArray(json.items) ? json.items : undefined;
   return items === undefined

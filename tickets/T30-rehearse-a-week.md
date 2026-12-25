@@ -1,6 +1,6 @@
 # T30: Rehearse a whole week
 
-**Status:** open
+**Status:** parked 25 Dec 2026, do not build. It was: open
 **Needs:** T17
 **Who:** Infinitary
 
@@ -21,4 +21,4 @@ Include one unmarked call, one off-the-record call, one quote naming a blocklist
 - The command passes with no network and no keys, and so does the same run as a test.
 - Breaking any one join, such as drafting `fresh` takes, makes it fail. Show this in the pull request.
 
-Rules for every item: [TODO.md](../TODO.md#rules-for-every-item).
+Rules for every item: [TODO.md](../AGENTS.md).

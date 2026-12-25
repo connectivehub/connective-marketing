@@ -1,19 +1,26 @@
 // Renders one Draft's slides[] through templates/carousel/index.html to PNG
 // (T09). Chromium is the renderer; assets leave through the injected asset
-// store, so nothing here writes to Drive or knows about a vendor.
+// store, so nothing here knows where files are kept.
 
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { chromium } from "playwright";
-import type { AssetStoreAdapter } from "../../src/adapters/asset-store";
-import type { MediaRef } from "../../src/adapters/types";
 import { readPngSize, SLIDE_HEIGHT, SLIDE_WIDTH } from "./png";
 import { photoUrl, slideHtml, type CarouselDraft } from "./template";
 
 export { SLIDE_HEIGHT, SLIDE_WIDTH };
 export type { CarouselDraft, CarouselSlide } from "./template";
 
-export type CarouselAssetStore = Pick<AssetStoreAdapter, "put">;
+export interface MediaRef {
+  url: string;
+  mime: string;
+  kind: "image" | "video" | "audio";
+  bytes?: number;
+}
+
+export interface CarouselAssetStore {
+  put(path: string, data: Uint8Array, mime: string): Promise<MediaRef>;
+}
 
 export interface RenderedSlide {
   slide: number;

@@ -1,6 +1,6 @@
 # T37: A place for pictures and video
 
-**Status:** open
+**Status:** parked 25 Dec 2026, do not build. It was: open
 **Needs:** T23, and the storage choice in STACK.md
 **Who:** Infinitary
 
@@ -21,4 +21,4 @@ New `src/adapters/providers/<tool>/asset-store.ts`, `src/adapters/registry.ts`, 
 - `runAssetStoreContract` passes with stubbed `fetch`.
 - A file from a draft that isn't approved has no open address.
 
-Rules for every item: [TODO.md](../TODO.md#rules-for-every-item).
+Rules for every item: [TODO.md](../AGENTS.md).

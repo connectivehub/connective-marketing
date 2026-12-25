@@ -1,6 +1,6 @@
 # T01b: Provider adapter layer (interfaces, registry, fakes, contract tests)
 
-**Status:** done (#11, #15). The live tool choices now live in [STACK.md](../STACK.md).
+**Status:** removed 25 Dec 2026 with the server. It was: done (#11, #15). The live tool choices now live in [STACK.md](../STACK.md).
 **Status:** done (#11, #15). The live tool choices now live in [STACK.md](../STACK.md).
 **Status:** done (#11, #15). The live tool choices now live in [STACK.md](../STACK.md).
 **Needs:** T01

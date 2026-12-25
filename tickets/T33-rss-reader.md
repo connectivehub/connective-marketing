@@ -1,6 +1,6 @@
 # T33: Read news and newsletters from their feeds
 
-**Status:** done (#64)
+**Status:** removed 25 Dec 2026 with the server. It was: done (#64)
 **Needs:** nothing
 **Who:** Capy or Infinitary (`capy-safe`)
 
@@ -26,4 +26,4 @@ Start the list with public Singapore business and technology feeds, and the publ
 
 As written, `runResearchContract` refused a blank query and expected results in the order given, which point 3 contradicts. It now takes two named choices, `newestFirst` and `blankQueryReturnsAll`. Its defaults keep the stand-in's behaviour.
 
-Rules for every item: [TODO.md](../TODO.md#rules-for-every-item).
+Rules for every item: [TODO.md](../AGENTS.md).

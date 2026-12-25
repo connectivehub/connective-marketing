@@ -6,10 +6,10 @@ import type {
 import {
   BANNED_TERMS,
   EM_DASH,
+  MAKER_BYLINE,
   PLATFORM_CHAR_LIMITS,
   POLICY_KEYWORDS,
-  TK_ONG_FICTION_NEGATION,
-  TK_ONG_FICTION_STATEMENT,
+  SAYS_REAL,
   TK_ONG_REAL_CLAIM_PATTERNS,
   TK_ONG_SHOP_RULE,
   type GuardrailConfig,
@@ -25,6 +25,7 @@ export type CheckName =
   | "ai_label"
   | "tk_ong_bio"
   | "tk_ong_claims"
+  | "story_claims"
   | "policy_source"
   | "election_period";
 
@@ -144,24 +145,18 @@ export function checkAiLabel(
   };
 }
 
-const BIO_CLAUSE_BREAK = /[.!?;\n]+/;
-
-function statesHeIsFictional(clause: string): boolean {
-  const statement = TK_ONG_FICTION_STATEMENT.exec(clause);
-  if (statement === null) return false;
-  // "not fictional" reads as a denial, so only the words before it count.
-  return !TK_ONG_FICTION_NEGATION.test(clause.slice(0, statement.index));
+export function checkTkOngBio(bio: string): CheckResult {
+  const fail = (reason: string): CheckResult => ({ check: "tk_ong_bio", pass: false, reason });
+  if (!MAKER_BYLINE.test(bio)) return fail("The page bio does not say Connective Labs makes it.");
+  if (SAYS_REAL.test(bio)) return fail("The page bio claims the character or story is real.");
+  return { check: "tk_ong_bio", pass: true, reason: "The bio says who makes the page." };
 }
 
-export function checkTkOngBio(bio: string): CheckResult {
-  if (bio.split(BIO_CLAUSE_BREAK).some(statesHeIsFictional)) {
-    return { check: "tk_ong_bio", pass: true, reason: "The bio says the character is fictional." };
-  }
-  return {
-    check: "tk_ong_bio",
-    pass: false,
-    reason: "The TK Ong bio does not say he is fictional.",
-  };
+/** A drawn character or a scripted story never claims that it happened. */
+export function checkStoryClaims(texts: string[]): CheckResult {
+  const fail = (reason: string): CheckResult => ({ check: "story_claims", pass: false, reason });
+  if (texts.some((text) => SAYS_REAL.test(text))) return fail("The post claims that a scripted story is real.");
+  return { check: "story_claims", pass: true, reason: "The post makes no claim about being real." };
 }
 
 export function checkTkOngClaims(texts: string[]): CheckResult {

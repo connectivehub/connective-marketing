@@ -12,4 +12,4 @@
 
 The real client list is Leon's to load (TODO.md, Only Leon).
 
-Rules for every item: [TODO.md](../TODO.md#rules-for-every-item).
+Rules for every item: [TODO.md](../AGENTS.md).

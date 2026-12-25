@@ -38,17 +38,6 @@ export type TakeStatus = (typeof TAKE_STATUSES)[number];
 export const TAKE_CATEGORIES = ["policy", "divisive"] as const;
 export type TakeCategory = (typeof TAKE_CATEGORIES)[number];
 
-export interface SourceRecord {
-  id: string;
-  title: string;
-  /** Granola or Notion meeting id. Never a client name. */
-  meeting_id: string;
-  started_at: string;
-  off_record: boolean;
-  /** When the call was read for takes, even if it gave none. Unset means not read yet. */
-  mined_at?: string;
-}
-
 export interface TakeBankEntry {
   id: string;
   /** Leon's exact words. */
@@ -150,44 +139,6 @@ export interface Asset {
   ai_generated: boolean;
 }
 
-export const STATS_SOURCES = [
-  "aggregator",
-  "platform_api",
-  "csv_import",
-  "manual",
-  "attribution",
-] as const;
-export type StatsSource = (typeof STATS_SOURCES)[number];
-
-export interface StatsRecord {
-  id: string;
-  draft_id: string;
-  platform: Platform;
-  captured_at: string;
-  impressions: number;
-  reach: number;
-  likes: number;
-  comments: number;
-  shares: number;
-  saves: number;
-  dm_shares?: number;
-  followers: number;
-  persona: Identity;
-  topic?: string;
-  pillar?: Pillar;
-  replies?: number;
-  profile_visits?: number;
-  clicks?: number;
-  /** Never from social APIs; comes from attribution. */
-  inbound_leads?: number;
-  source: StatsSource;
-  /**
-   * Names of metric fields this platform or source cannot supply. A missing
-   * field is left unset, never written as 0, and listed here.
-   */
-  missing: string[];
-}
-
 export const HISTORY_SOURCES = ["import", "published"] as const;
 export type HistorySource = (typeof HISTORY_SOURCES)[number];
 
@@ -206,20 +157,6 @@ export interface HistoryPost {
   /** HistoryPost id this post re-runs. */
   rerun_of?: string;
   source: HistorySource;
-}
-
-export const NEWS_PROMPT_STATUSES = ["open", "answered", "skipped"] as const;
-export type NewsPromptStatus = (typeof NEWS_PROMPT_STATUSES)[number];
-
-export interface NewsPrompt {
-  id: string;
-  news_url: string;
-  headline: string;
-  /** 3 to 4 provocative take options. */
-  options: string[];
-  leon_choice?: string;
-  leon_edit?: string;
-  status: NewsPromptStatus;
 }
 
 export const POSITION_STATUSES = ["proposed", "current", "changed", "retired"] as const;
@@ -256,29 +193,6 @@ export interface Position {
   result: PositionResult;
   /** Position id this one replaces. */
   replaces?: string;
-}
-
-export const ANCHOR_KINDS = ["house_note", "issue", "talk", "checklist", "lessons"] as const;
-export type AnchorKind = (typeof ANCHOR_KINDS)[number];
-
-/** A big piece kept up to date behind a pillar. */
-export interface Anchor {
-  id: string;
-  kind: AnchorKind;
-  title: string;
-  pillar?: Pillar;
-  edition?: string;
-  published_on?: string;
-  next_check_on?: string;
-  url?: string;
-}
-
-/** One saved weekly report. */
-export interface ReportRecord {
-  id: string;
-  week_of: string;
-  body: string;
-  made_at: string;
 }
 
 export interface CharacterBible {

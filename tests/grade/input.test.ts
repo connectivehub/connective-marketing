@@ -21,7 +21,6 @@ describe("a draft that does not match the schema is refused", () => {
     ["a date that does not exist", { ...VALID, postDate: "2026-02-30" }, "postDate must be a real date"],
     ["history without text", { ...VALID, history: [{ url: "https://x.com/a" }] }, "history[0].text is required"],
     ["a link that is not a URL", { ...VALID, links: ["see the notice"] }, "links[0] must be an http or https URL"],
-    ["layer2 as a string", { ...VALID, layer2: "yes" }, "layer2 must be true or false"],
     ["isDivisive as a string", { ...VALID, isDivisive: "yes" }, "isDivisive must be true or false"],
   ])("%s", (_, value, message) => {
     expect(() => parseGradeInput(value)).toThrow(message);

@@ -1,6 +1,6 @@
 # T34: Voice notes to text
 
-**Status:** open
+**Status:** parked 25 Dec 2026, do not build. It was: open
 **Needs:** nothing
 **Who:** Capy or Infinitary (`capy-safe`)
 
@@ -22,4 +22,4 @@ New `src/adapters/providers/elevenlabs/transcription.ts`, `src/adapters/registry
 - `runTranscriptionContract` passes with stubbed `fetch`.
 - Tests cover a good reply, an empty one, a refused key, a rate limit and a time-out.
 
-Rules for every item: [TODO.md](../TODO.md#rules-for-every-item).
+Rules for every item: [TODO.md](../AGENTS.md).

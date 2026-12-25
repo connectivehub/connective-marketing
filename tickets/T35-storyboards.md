@@ -1,6 +1,6 @@
 # T35: Storyboards and carousels
 
-**Status:** half: the slide renderer works on a computer; nothing writes the slides
+**Status:** parked 25 Dec 2026, do not build. It was: half: the slide renderer works on a computer; nothing writes the slides
 **Needs:** T13, T10
 **Who:** Infinitary
 
@@ -24,4 +24,4 @@ New `lib/pipeline/storyboard.ts`, new `prompts/storyboard.md`, `lib/carousel/`, 
 - A slide naming a blocklisted client stops the draft.
 - The Vercel way gives pictures of the same size as the computer way.
 
-Rules for every item: [TODO.md](../TODO.md#rules-for-every-item).
+Rules for every item: [TODO.md](../AGENTS.md).
