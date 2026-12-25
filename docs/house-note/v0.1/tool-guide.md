@@ -32,7 +32,7 @@
 
 **Type:** Keeper. **Maker:** Microsoft. **Stamp:** Use it at home.
 
-> “Copilot was essentially developed to protect people from switching out of Microsoft.” _(call, 17 Dec 2026)_
+> “Copilot was essentially developed to protect people from switching out of Microsoft.” _(call, 2026)_
 
 - **Strong at:** Firms with many layers of management. He calls it “very secure” and “very reliable”.
 - **Weak at:** Being the best AI in the room. He says it “may not be”.
@@ -58,7 +58,7 @@
 
 **Type:** Doer. **Maker:** xAI. **Stamp:** With care.
 
-> “Grokbot is really powerful, but if you don’t know how to use it properly, you’ll have quite a mess.” _(call, 17 Dec 2026)_
+> “Grokbot is really powerful, but if you don’t know how to use it properly, you’ll have quite a mess.” _(call, 2026)_
 
 - **Strong at:** Whole jobs that need coordination. It works on a computer of its own.
 - **Weak at:** Teams. When many people’s Grokbots touch the same files, they lose track.
@@ -71,7 +71,7 @@
 
 **Type:** Doer. **Maker:** MainFunc. **Stamp:** Try it, read the terms.
 
-> “Certainly the image is very good.” _(call, 17 Dec 2026)_
+> “Certainly the image is very good.” _(call, 2026)_
 
 - **Strong at:** Pictures, and long jobs it can run by itself.
 - **Weak at:** Clarity on your data. He says to look closer at the terms.
@@ -83,7 +83,7 @@
 
 **Type:** Painter. **Maker:** Leonardo.Ai. **Stamp:** Easy start.
 
-> “Leonardo is helpful in the sense where it’s a very easy to use interface.” _(workshop, 18 Sep 2026)_
+> “Leonardo is helpful in the sense where it’s a very easy to use interface.” _(2026)_
 
 - **Strong at:** Getting a picture out fast, with nothing to set up.
 - **Weak at:** Knowing your style. A prompt alone won’t do it. It needs your past projects behind it.

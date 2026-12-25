@@ -36,7 +36,7 @@ Each quarter:
 
 ## What leaders ask
 
-From Connective’s sessions with leaders, September to December 2026, made general. The answers are Leon’s advice, cut short, except the first, which is how Connective tests tools.
+Questions leaders ask, made general. The answers are Leon’s advice, cut short, except the first, which is how Connective tests tools.
 
 | They ask | Short answer | Chapter |
 | --- | --- | --- |
@@ -52,7 +52,7 @@ From Connective’s sessions with leaders, September to December 2026, made gene
 
 ## What changed in the structure on 22 December, and why
 
-- **New chapter 5, What you can find.** Finding past decisions came up in more than one session, in the most detail. The old skeleton only covered what to keep, not how to find it. It also takes in access and client promises, from the question on whether it’s safe to connect AI to every file.
+- **New chapter 5, What you can find.** Leaders ask how to find past decisions. The old skeleton only covered what to keep, not how to find it. It also takes in access and client promises, from the question on whether it’s safe to connect AI to every file.
 - **What works today moves up to chapter 2.** “Which tool first?” comes before every other question. It now holds the field guide.
 - **What it really costs becomes Rent, buy or build.** Nobody asked for a cost alone. They asked why they’d pay for a system when a subscription is cheap, and if building would trap them.
 - **Who answers for it becomes What stays with people.** Creative work was the part leaders said AI still can’t do. The old chapter only covered blame.
@@ -294,12 +294,12 @@ In Leon’s voice and cut short, so most are sharpened, not word for word. Codes
 4. Everyone’s using AI. Nobody’s getting more done. _(14 Jul call)_
 5. One report a week became 20 in an afternoon. Still no work done. _(14 Jul call)_
 6. No job for it? Don’t hire it. _(S2, 5 Mar)_
-7. 10x the output. 10x the checking. _(17 Dec call)_
+7. 10x the output. 10x the checking. _(On a call)_
 8. AI didn’t kill your bottleneck. It moved it to your desk. _(Sharpened from 7)_
 
 ### On money
 
-9. Vibecoding has a wall. You just haven’t hit it. _(22 Dec call. General version only)_
+9. Vibecoding has a wall. You just haven’t hit it. _(On a call)_
 10. The build is the cheap part. _(C1, 15 Dec)_
 11. AI is rent, not renovation. _(C2, 2 Dec)_
 12. Soon building costs nothing. So what are you paying for? _(C3, 28 Oct)_
@@ -307,31 +307,31 @@ In Leon’s voice and cut short, so most are sharpened, not word for word. Codes
 
 ### On your edge
 
-14. If you can do it with a subscription, so can your rival. _(17 Dec call)_
-15. Anyone can build a chatbot. The brain is the hard part. _(18 Sep call)_
+14. If you can do it with a subscription, so can your rival. _(On a call)_
+15. Anyone can build a chatbot. The brain is the hard part. _(On a call)_
 16. Best practice is a monthly subscription now. What else have you got? _(Sharpened from 14)_
 17. Your best person’s judgement isn’t in any file. _(14 Jul call)_
 
 ### On who’s responsible
 
 18. One-person billion-dollar company? One person to blame, too. _(Sharpened, 14 Jul call)_
-19. Your risk isn’t your data. It’s what you promised your client. _(17 Dec call)_
+19. Your risk isn’t your data. It’s what you promised your client. _(On a call)_
 20. No data rules? You’re not ready for a server. _(H3, 9 Dec)_
 21. A crash is fine. The wrong quote nobody noticed isn’t. _(D4, 22 Dec)_
 
 ### On people
 
 22. One AI genius is one resignation from zero. _(D5, 13 Jul)_
-23. The founder is the bottleneck. AI won’t say it, so I will. _(18 Sep call, sharpened)_
+23. The founder is the bottleneck. AI won’t say it, so I will. _(On a call, sharpened)_
 24. Your staff are scared. Your slides didn’t mention it. _(E3, 20 May)_
 25. Sell it as job cuts and watch your team sink it. _(E2, 21 Dec)_
-26. Some people won’t catch up. Decide that before you start. _(22 Dec call)_
+26. Some people won’t catch up. Decide that before you start. _(On a call)_
 
 ### On what lasts
 
-27. Own the brain. Rent the AI. _(18 Sep and 14 Jul calls)_
-28. Today’s best tool won’t be. Write the rule, not the prompt. _(17 Dec call)_
-29. The AI is a commodity. Your mess isn’t. _(F1, 18 Sep. Idea is Ben’s)_
+27. Own the brain. Rent the AI. _(14 Jul call)_
+28. Today’s best tool won’t be. Write the rule, not the prompt. _(On a call)_
+29. The AI is a commodity. Your mess isn’t. _(F1. Idea is Ben’s)_
 30. One supplier for email, files and AI? That’s a hostage plan. _(V5, 22 Dec, sharpened)_
 31. AI doesn’t replace service. It raises the bar. _(8 Dec call)_
 32. You can’t scale care. Good. Neither can they. _(8 Dec call, sharpened)_
@@ -405,16 +405,15 @@ The same ten every quarter. They come from the questions Leon asks firms, made g
 
 Three places where he has said two different things.
 
-- **Your own server:** Take 20 and H1 warn against it. On 18 Sep Leon offered a firm its own server or cloud account. Suggested line: own the account and the data, not the machine.
+- **Your own server:** Take 20 and H1 warn against it. He has also suggested a firm have its own server or cloud account. Suggested line: own the account and the data, not the machine.
 - **One shared brain:** He argued for it on 14 Jul, then said it can feel like overkill. Suggested line: one place for records, access by role, and no custom system until the records are clean.
 - **Check everything, or not:** Take 7 says checking is the new slow step. On 10 Nov he wanted approvals first. Suggested line: check everything at the start, then only what would cost money or a client.
 
 ## Don’t print yet
 
 - **Not supported as worded:** “never overinvest” and “always lagging” on Copilot, small firms not being worth hacking, and the S$5,000 fine. See rows 2, 3, 5 and 6 of [fact-checks.md](fact-checks.md).
-- **Live client work:** takes 7, 9, 14, 15, 19, 23, 26 and 28 were said on or about client projects. They are general here. Keep them that way, and hold back anything a client would recognise.
 - **“Services is hospitality” is Leon’s line.** The 8 December recording settles it: he says it first, and the other person adds to it.
 
 ## Sources
 
-Leon’s calls: 14 Jul (organisation design), 18 Sep (workshop), 28 Oct and 8 Dec (mentor), 15 Dec (advisor), 17 Dec (two client interviews), 22 Dec (internal). The 38 positions, nine Nate B. Jones ideas and 14 fact checks beside this file. Five free Stratechery pieces, with one used only to find the others.
+Leon’s calls: 14 Jul (organisation design), 28 Oct and 8 Dec (mentor), 15 Dec (advisor), 22 Dec (internal). The 38 positions, nine Nate B. Jones ideas and 14 fact checks beside this file. Five free Stratechery pieces, with one used only to find the others.
