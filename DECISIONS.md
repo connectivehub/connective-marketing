@@ -41,7 +41,7 @@ Newest first. Lines are never deleted. When a choice changes, add a new line and
 | 21 Dec 2026 | Pull requests merge without asking once checks pass | "merge ofc always" | Leon | |
 | 21 Dec 2026 | Vercel Pro, Granola Business, ElevenLabs active, a separate Telegram bot called Nova | Recorded in the [Wave 2 brief](docs/handoff/WAVE-2-BRIEF.md) as confirmed by Leon | Leon, through Camille | No server and no bot, 25 Dec |
 | 21 Dec 2026 | Every tool sits behind an adapter, picked by a setting | So tools can change without rewriting jobs | Kenji | Fewer tools, so no adapters, 25 Dec |
-| 21 Dec 2026 | The anonymous persona is TK Ong, openly fictional | | Leon | The page says who makes it, 25 Dec |
+| 21 Dec 2026 | The anonymous persona is TK Ong | | Leon | The page says who makes it, 25 Dec |
 | 21 Dec 2026 | The persona is called Uncle Raymond | | Leon | TK Ong, same day |
 | 21 Dec 2026 | Notion holds takes, drafts, approvals and stats | Paid for, and Leon reviews there | Claude and Kenji | Turso, 22 Dec |
 | 21 Dec 2026 | News comes from Perplexity | An older project used it | Claude | RSS feeds, free, Kenji's default |
