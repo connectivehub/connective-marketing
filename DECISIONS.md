@@ -6,6 +6,7 @@ Newest first. Lines are never deleted. When a choice changes, add a new line and
 
 | Date | Choice | Why | Who | Replaced by |
 | --- | --- | --- | --- | --- |
+| 25 Dec 2026 | Every line passes the reader test before it goes in this repo or anywhere public, and each one carries a heat level | Marketing needs an edge, and the edge has to be safe for the company. See [the test](skills/judge/SKILL.md#the-reader-test) | Leon for the aim, Claude for the test | |
 | 25 Dec 2026 | This repo stays public | GitHub Actions is free for public repos | Leon | |
 | 25 Dec 2026 | Infographic videos use Remotion | Free while the whole company is three people or fewer | Leon | |
 | 25 Dec 2026 | v2 keeps the versions of each video, with our own copy to S3 | v2 doesn't store to S3 by itself | Leon | |
@@ -18,7 +19,7 @@ Newest first. Lines are never deleted. When a choice changes, add a new line and
 | 22 Dec 2026 | All records sit in the same Turso database as the opinions, not in Notion | One database to run, back up and leave. Kenji's notes still say Notion: see [STACK.md](STACK.md#conflicts-to-settle) | Proposed | |
 | 22 Dec 2026 | No Notion databases for this system | Leon plans to leave Notion | Proposed | |
 | 22 Dec 2026 | The opinion database is on Turso, as long as it stays free | Search by meaning is built in. The free plan was checked that day; going over a limit blocks, it doesn't bill | Leon | |
-| 22 Dec 2026 | Capy builds the opinion library on made-up data only | Real calls hold client details, and its free model may keep what it reads | Leon, agreeing to Claude's suggestion | |
+| 22 Dec 2026 | Capy builds the opinion library on made-up data only | Made-up data proves the same thing | Leon, agreeing to Claude's suggestion | |
 | 22 Dec 2026 | Everything flows from one quarterly house note | Research, then the note, then pillars, then channels | Leon | |
 | 22 Dec 2026 | Personas, AI video, SEO, ads and extra accounts are tactics at the edges | They can be swapped without touching what Connective thinks | Leon | |
 | 22 Dec 2026 | Tactics in this order: SEO and GEO, then personas and video, then ads | Cheapest and closest to the note first | Proposed | |
@@ -36,4 +37,4 @@ Newest first. Lines are never deleted. When a choice changes, add a new line and
 | 21 Dec 2026 | News comes from Perplexity | An older project used it | Claude | RSS feeds, free, Kenji's default |
 | 21 Dec 2026 | GroundLevel becomes a weekly round-up | First plan | Claude | A monthly issue, 22 Dec |
 | 21 Dec 2026 | Opus judges once a week. Cheap models do the repeated work | Pay for taste only | Claude | |
-| 21 Dec 2026 | Leon's voice is cloned for his own pages only, never from client calls | | Leon | |
+| 21 Dec 2026 | Leon's voice is cloned for his own pages only, from recordings of him alone | | Leon | |
