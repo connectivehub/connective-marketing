@@ -286,8 +286,6 @@ Upkeep is the missing number. This chart should fill that gap once the totals ar
 
 ### How we know
 
-- **Limit:** It assumes the whole job goes away. Most of the time only part of it does.
-
 - **Our view:** Upkeep costs more than the build. That’s from experience, and it stays a view until the chart above is filled.
 
 House note, Q1 2027. Sample page 6

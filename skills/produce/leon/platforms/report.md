@@ -1,8 +1,8 @@
 # Leon: report and research note
 
-Speaks as "we" to "you", as the firm's official view. The model for layout and voice is an earlier Connective report, corrected by Leon's own picks. Take nothing else from it: no story, no table, no figure.
+Speaks as "we" to "you", as the firm's official view. The rules below come from Leon's long-form writing, corrected by his own picks. Never use a client's story or figures without that client's written permission.
 
-1. **Open with "Our view".** Two or three plain sentences with the claim and its reason, signed Connective, with the edition and date. Then give the case. Except: a real event with a number may open the whole report. Don't stage a made-up scene first. Evidence: pick 23B, the model. **Likely.**
+1. **Open with "Our view".** Two or three plain sentences with the claim and its reason, signed Connective, with the edition and date. Then give the case. Except: a real event with a number may open the whole report. Don't stage a made-up scene first. Evidence: pick 23B, and his note of 25 December. **Likely.**
 2. **Write joined-up sentences of about 12 words, some of 20 to 25.** Except: one short line alone, now and then, to land a point. A chain of steps is one sentence, not three. Evidence: picks 1A, 2B, 3B, 11B. **Firm.**
 3. **State the claim flat and give its reason.** No "we think". Except: when the evidence is thin, say what we don't know. Evidence: pick 10B, and the model never says it. 3B had the reason as well as "we think", so the reason probably won it. **Firm.**
 4. **Show the damage in the reader's own firm:** which quote, which person, for how long. Evidence: pick 1A. **Firm.**

@@ -30,6 +30,7 @@ export const Infographic = ({ title, limit, rows, doneLabel, waitingLabel, endin
   const frame = useCurrentFrame();
   const most = Math.max(limit.value, ...rows.map((row) => row.done + row.waiting));
   const scale = WIDTH / most;
+  const pitch = Math.min(228, 690 / rows.length);
   const last = INTRO + rows.length * ROW;
 
   return (
@@ -47,7 +48,7 @@ export const Infographic = ({ title, limit, rows, doneLabel, waitingLabel, endin
           const done = ease(frame, start + 8, 24);
           const waiting = ease(frame, start + 32, 18);
           return (
-            <div key={row.label} style={{ position: "absolute", top: 78 + index * 172, left: 0, width: WIDTH, opacity: ease(frame, start, 10) }}>
+            <div key={row.label} style={{ position: "absolute", top: 78 + index * pitch, left: 0, width: WIDTH, opacity: ease(frame, start, 10) }}>
               <div style={{ fontSize: 34, fontWeight: 600, marginBottom: 12 }}>{row.label}</div>
               <div style={{ display: "flex", height: 82 }}>
                 <div style={{ width: row.done * scale * done, background: ORANGE, borderRadius: 8, overflow: "hidden", display: "flex", alignItems: "center" }}>

@@ -60,9 +60,9 @@ describe("a week's check", () => {
 
   it("stops a hot post with no proof or reply, and a second one in the same week", () => {
     const hot = { proof: "a dated source", reply: "what Leon would answer" };
-    expect(problems(makeWeek((week) => (week.pieces[1]!.hot = { ...hot, reply: "" })))).toContain("a reply ready");
+    expect(problems(makeWeek((week) => (week.pieces[1]!.hot = { ...hot, reply: "" })))).toContain("hot.reply is empty");
     expect(problems(makeWeek((week) => (week.pieces[1]!.hot = hot)))).toBe("");
-    expect(problems(makeWeek((week) => week.pieces.forEach((piece) => (piece.hot = hot))))).toContain("one hot post a week");
+    expect(problems(makeWeek((week) => week.pieces.forEach((piece) => (piece.hot = hot))))).toContain("2 posts with heat \"hot\", over 1");
   });
 
   it("refuses a file outside the week's folder", () => {
