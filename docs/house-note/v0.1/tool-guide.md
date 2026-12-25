@@ -1,6 +1,6 @@
 # Tools in the wild: a field guide
 
-**v0.1, draft, 2026-12-22.** The tool cards for chapter 2 of the [State of AI skeleton](state-of-ai.md). They also stand alone as Leon’s take on the AI competition, refreshed each quarter. The verdicts are his words from calls, trimmed but not reworded. **He hasn’t approved the stamps or the lines marked “our read”.** Page with drawings: [Tools in the wild](https://claude.ai/artifact/UsgBu5L17G8pEoMGoiu4tf).
+**v0.1, draft, 2026-12-22.** The tool cards. They stand alone as Leon’s take on the AI competition, refreshed each quarter. The verdicts are his words from calls, trimmed but not reworded. **He hasn’t approved the stamps or the lines marked “our read”.** Page with drawings: [Tools in the wild](https://claude.ai/artifact/UsgBu5L17G8pEoMGoiu4tf).
 
 ## 1. ChatGPT
 

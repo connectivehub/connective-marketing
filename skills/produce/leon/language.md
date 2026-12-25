@@ -49,7 +49,7 @@ If the brief doesn't say what the piece is for, ask. If you can't ask, choose on
    - Evidence: pick 9A, his emails. **Firm.**
 8. **Use the shorter, more exact word.** Cut anything formal, vague or pleading.
    - Except: official letters, which are plain and polite.
-   - Evidence: his edits of other people's drafts. **Likely.**
+   - Evidence: his edits. **Likely.**
 
 ## Don't
 
@@ -70,5 +70,3 @@ If the brief doesn't say what the piece is for, ask. If you can't ask, choose on
 4. Can you see something in the first paragraph?
 5. Read it aloud. Would he say it to a friend this way?
 6. Does every opinion trace to something he said?
-
-Counts and samples behind this page: [MEASURES.md](../../../docs/writing-system/MEASURES.md). Plan: [PLAN.md](../../../docs/writing-system/PLAN.md).

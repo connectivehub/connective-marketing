@@ -12,7 +12,7 @@ Speaks as "i", to nobody in particular. Direct, curious, and often laughing at h
 8. **Ask only what he wants to know,** to someone who'd know it. **Likely.**
 9. **Cheer people who ship.** **Likely.**
 
-**Don't overdo it.** Drafts written from this page came out as a costume the first time: all lower case, all short, a hedge in nearly half. Across ten posts, aim for what he really does:
+**Don't overdo it.** It's easy to copy the lower case and miss the thinking. Across ten posts, aim for what he really does:
 
 - about half start in lower case
 - one or two say "i think" or "i guess"
