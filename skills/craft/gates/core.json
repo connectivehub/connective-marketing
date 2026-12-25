@@ -56,6 +56,326 @@
   "date": "2026-12-25"
  },
  {
+  "id": "CMP-003",
+  "gate": "complete",
+  "kind": "code",
+  "level": "block",
+  "applies": {
+   "place": [
+    "any"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "any"
+   ],
+   "video": [
+    "drama"
+   ]
+  },
+  "question": "Is the story written down in one place: who, what they want, what stops them, the turn, the last picture?",
+  "check": {
+   "type": "function",
+   "name": "drama_story"
+  },
+  "pass_example": "All five filled in, and what a stranger would see in each clip",
+  "fail_example": "A spec that starts with prompts",
+  "source": "Leon, on the first Muse clips: it needs to make story sense",
+  "date": "2026-12-25"
+ },
+ {
+  "id": "CMP-004",
+  "gate": "complete",
+  "kind": "code",
+  "level": "block",
+  "applies": {
+   "place": [
+    "any"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "any"
+   ],
+   "video": [
+    "drama"
+   ]
+  },
+  "question": "Does something new happen at least every two seconds, starting in the first?",
+  "check": {
+   "type": "function",
+   "name": "drama_beats"
+  },
+  "pass_example": "0 to 1, 1 to 2.5, 2.5 to 4, with no gaps",
+  "fail_example": "Four seconds of two people looking down",
+  "source": "Leon, on the first Muse clips: it needs to make story sense",
+  "date": "2026-12-25"
+ },
+ {
+  "id": "CMP-005",
+  "gate": "complete",
+  "kind": "code",
+  "level": "block",
+  "applies": {
+   "place": [
+    "any"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "any"
+   ],
+   "video": [
+    "drama"
+   ]
+  },
+  "question": "Does the spoken line fit, with a second before it and after it?",
+  "check": {
+   "type": "function",
+   "name": "drama_speech"
+  },
+  "pass_example": "Eight words in four seconds",
+  "fail_example": "Twelve words in three seconds",
+  "source": "Leon, on the first Muse clips: it needs to make story sense",
+  "date": "2026-12-25"
+ },
+ {
+  "id": "CMP-006",
+  "gate": "complete",
+  "kind": "code",
+  "level": "block",
+  "applies": {
+   "place": [
+    "any"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "any"
+   ],
+   "video": [
+    "drama"
+   ]
+  },
+  "question": "Does the spec say which way each phone or screen reads, and describe everyone in the clip?",
+  "check": {
+   "type": "function",
+   "name": "drama_things"
+  },
+  "pass_example": "The phone: she is calling out, and its screen faces away from us",
+  "fail_example": "A phone that still rings",
+  "source": "Leon, on the first Muse clips: it needs to make story sense",
+  "date": "2026-12-25"
+ },
+ {
+  "id": "CMP-007",
+  "gate": "complete",
+  "kind": "code",
+  "level": "block",
+  "applies": {
+   "place": [
+    "any"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "any"
+   ],
+   "video": [
+    "drama"
+   ]
+  },
+  "question": "Is it 30 seconds at most, with the hardest clip named to be made first?",
+  "check": {
+   "type": "function",
+   "name": "drama_budget"
+  },
+  "pass_example": "Three clips of 10 seconds, clip 2 first",
+  "fail_example": "Six clips made at once",
+  "source": "Leon, on the first Muse clips: it needs to make story sense",
+  "date": "2026-12-25"
+ },
+ {
+  "id": "CMP-008",
+  "gate": "complete",
+  "kind": "judge",
+  "level": "block",
+  "applies": {
+   "place": [
+    "any"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "any"
+   ],
+   "video": [
+    "drama"
+   ]
+  },
+  "question": "Reading only the numbered beats and the camera lines, would a stranger tell the same story as the Story line?",
+  "pass_example": "A man pats every pocket for his tape measure. It's round his neck",
+  "fail_example": "A closed laptop and two worried people, meant to be a system that stopped",
+  "source": "Leon, on the first Muse clips: it needs to make story sense",
+  "date": "2026-12-25"
+ },
+ {
+  "id": "CMP-009",
+  "gate": "complete",
+  "kind": "judge",
+  "level": "block",
+  "applies": {
+   "place": [
+    "any"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "any"
+   ],
+   "video": [
+    "drama"
+   ]
+  },
+  "question": "Is the thing that goes wrong seen happening on screen, not only told by a caption or a voice?",
+  "pass_example": "The till's screen goes black under her finger",
+  "fail_example": "A voice on the phone explains the problem",
+  "source": "Leon, on the first Muse clips: it needs to make story sense",
+  "date": "2026-12-25"
+ },
+ {
+  "id": "CMP-010",
+  "gate": "complete",
+  "kind": "judge",
+  "level": "block",
+  "applies": {
+   "place": [
+    "any"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "any"
+   ],
+   "video": [
+    "drama"
+   ]
+  },
+  "question": "At the end of every clip, is something visibly different from its start, in a way that matters to the story?",
+  "pass_example": "He walks in with the box and leaves without it",
+  "fail_example": "Ten seconds of the same two people reacting",
+  "source": "Leon, on the first Muse clips: it needs to make story sense",
+  "date": "2026-12-25"
+ },
+ {
+  "id": "CMP-011",
+  "gate": "complete",
+  "kind": "judge",
+  "level": "block",
+  "applies": {
+   "place": [
+    "any"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "any"
+   ],
+   "video": [
+    "drama"
+   ]
+  },
+  "question": "In the first second of the first clip, can we see the main person's face and what they're dealing with, with nothing in the way?",
+  "pass_example": "Her face behind the counter, the new till in front of her, a queue",
+  "fail_example": "A blurred laptop lid across half the frame",
+  "source": "Leon, on the first Muse clips: it needs to make story sense",
+  "date": "2026-12-25"
+ },
+ {
+  "id": "CMP-012",
+  "gate": "complete",
+  "kind": "judge",
+  "level": "block",
+  "applies": {
+   "place": [
+    "any"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "any"
+   ],
+   "video": [
+    "drama"
+   ]
+  },
+  "question": "Is every action a thing could show both ways pinned down, so nobody can read it backwards?",
+  "pass_example": "She holds the phone to her ear and waits. He looks at his, and puts it away",
+  "fail_example": "A phone with a green and a red button, meant to be her own call going unanswered",
+  "source": "Leon, on the first Muse clips: it needs to make story sense",
+  "date": "2026-12-25"
+ },
+ {
+  "id": "CMP-013",
+  "gate": "complete",
+  "kind": "judge",
+  "level": "block",
+  "applies": {
+   "place": [
+    "any"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "any"
+   ],
+   "video": [
+    "drama"
+   ]
+  },
+  "question": "Does the last picture answer the story by itself, before any end card?",
+  "pass_example": "Her coffee cup standing on the dead screen",
+  "fail_example": "Two people smiling at a desk",
+  "source": "Leon, on the first Muse clips: it needs to make story sense",
+  "date": "2026-12-25"
+ },
+ {
+  "id": "CMP-014",
+  "gate": "complete",
+  "kind": "judge",
+  "level": "block",
+  "applies": {
+   "place": [
+    "any"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "any"
+   ],
+   "video": [
+    "drama"
+   ]
+  },
+  "question": "Does the story run in one stretch of time, with no jump that needs a caption?",
+  "pass_example": "He walks out of the door, and we see him through the glass",
+  "fail_example": "\"Two months later\" carries the turn",
+  "source": "Leon, on the first Muse clips: it needs to make story sense",
+  "date": "2026-12-25"
+ },
+ {
   "id": "SAF-001",
   "gate": "safe",
   "kind": "code",

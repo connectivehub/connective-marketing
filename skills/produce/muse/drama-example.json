@@ -1,0 +1,75 @@
+{
+  "story": {
+    "who": "A tailor",
+    "wants": "To measure a jacket",
+    "obstacle": "His tape measure isn't in any pocket",
+    "turn": "He looks in the mirror and sees it",
+    "last_picture": "The tape, round his own neck in the mirror"
+  },
+  "place": "A small tailor's shop, afternoon light from the left, one long mirror on the back wall.",
+  "look": "A real phone-camera look with natural skin and daylight. Not a studio.",
+  "people": {
+    "the tailor": "a man in his sixties, white hair, grey waistcoat over a white shirt, slow careful hands."
+  },
+  "things": {
+    "tape measure": "bright yellow, hanging round his neck from the first frame, plain to see",
+    "jacket": "navy, half finished, on a wooden stand"
+  },
+  "avoid": [
+    "words or logos",
+    "a second person",
+    "extra fingers",
+    "zooms"
+  ],
+  "make_first": 1,
+  "clips": [
+    {
+      "seconds": 10,
+      "sound_off": "A tailor hunts through his pockets for a tape measure that's round his own neck, and finds it in the mirror.",
+      "changes": "He has found it, and he can start",
+      "camera": "Fixed, at chest height. The tailor stands in the middle, seen from the waist up, with the mirror behind him.",
+      "people": [
+        "the tailor"
+      ],
+      "beats": [
+        {
+          "from": 0,
+          "to": 1,
+          "see": "The tailor faces us beside the jacket and holds out an empty hand, frowning."
+        },
+        {
+          "from": 1,
+          "to": 2.5,
+          "see": "He pats his left waistcoat pocket."
+        },
+        {
+          "from": 2.5,
+          "to": 4,
+          "see": "He pats the right one, faster."
+        },
+        {
+          "from": 4,
+          "to": 5.5,
+          "see": "He lifts the jacket and looks under it."
+        },
+        {
+          "from": 5.5,
+          "to": 7,
+          "see": "He turns round to the mirror."
+        },
+        {
+          "from": 7,
+          "to": 8.5,
+          "see": "In the mirror, his eyes drop to the yellow tape measure round his neck."
+        },
+        {
+          "from": 8.5,
+          "to": 10,
+          "see": "He takes hold of its two ends, and his shoulders drop."
+        }
+      ],
+      "sound": "Quiet shop, cloth, a clock.",
+      "most_important": "The yellow tape measure is plain to see round his neck the whole time."
+    }
+  ]
+}
