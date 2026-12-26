@@ -1,0 +1,16 @@
+{
+  "kind": "waterfall",
+  "number": 1,
+  "title": "Half of the hours saved came back as checking",
+  "measure": "Time spent on one monthly report",
+  "unit": "hours",
+  "steps": [
+    { "label": "Before", "value": 20, "total": true },
+    { "label": "Writing", "value": -8 },
+    { "label": "Layout", "value": -4 },
+    { "label": "Checking", "value": 6 },
+    { "label": "After", "value": 14, "total": true }
+  ],
+  "highlight": "Checking",
+  "source": "Made-up example."
+}

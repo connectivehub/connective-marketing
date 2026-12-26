@@ -1,0 +1,15 @@
+{
+  "kind": "bars",
+  "number": 1,
+  "title": "Chasing late replies takes longer than writing the report",
+  "measure": "Time spent on one monthly report",
+  "unit": "hours",
+  "items": [
+    { "label": "Chasing replies", "value": 7 },
+    { "label": "Writing", "value": 5 },
+    { "label": "Checking the numbers", "value": 4 },
+    { "label": "Layout", "value": 2.5 }
+  ],
+  "highlight": "Chasing replies",
+  "source": "Made-up example."
+}

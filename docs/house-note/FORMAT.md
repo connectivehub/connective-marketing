@@ -60,7 +60,7 @@ The rules are in [language.md](../../skills/produce/leon/language.md) and [platf
 
 ## Look
 
-How to plan and check exhibits: [craft/charts](../../skills/craft/charts/SKILL.md).
+How to pick, draw and check exhibits: [craft/charts](../../skills/craft/charts/SKILL.md). Draw them with `scripts/render-exhibit.ts`, never by hand.
 
 - **Brand:** navy, cream and orange, with the original logo file. Never redraw the logo. Headings in Instrument Sans, text in Inter Tight.
 - **Headlines state the finding**, not the topic. "Small firms are moving. Larger ones are still three times ahead", not "AI adoption in Singapore".

@@ -1097,5 +1097,71 @@
   "fail_example": "A wide chart shrunk until its labels are seven pixels high.",
   "source": "Leon, 26 Dec: \"graphics gotta be more logically coherent and clearer (find best practices)\". The sizes come from the sources in craft/charts",
   "date": "2026-12-26"
+ },
+ {
+  "id": "VOI-045",
+  "gate": "voice",
+  "kind": "judge",
+  "level": "block",
+  "applies": {
+   "place": [
+    "report"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "any"
+   ]
+  },
+  "question": "Was every exhibit drawn by the exhibit tool, with the finding, the measure and unit, numbers on the shapes, names beside them and the source underneath?",
+  "pass_example": "A stacked column with minutes on each part, under a title that says what changed.",
+  "fail_example": "A row of hand-drawn squares with a colour key.",
+  "source": "Leon, 26 Dec: \"find a proper graphics library for displaying info like mckinsey style or BCG or big banks\"",
+  "date": "2026-12-26"
+ },
+ {
+  "id": "VOI-046",
+  "gate": "voice",
+  "kind": "judge",
+  "level": "warn",
+  "applies": {
+   "place": [
+    "report"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "any"
+   ]
+  },
+  "question": "If there is a quadrant, do two separate things decide the answer, with at least four real things placed across three corners?",
+  "pass_example": "Ten office jobs, by hours saved and by cost of a mistake.",
+  "fail_example": "Three jobs, all in the top right corner.",
+  "source": "Leon, 26 Dec: \"quadrants whenever needed (idk if it is needed here though!)\". The numbers are our reading",
+  "date": "2026-12-26"
+ },
+ {
+  "id": "VOI-047",
+  "gate": "voice",
+  "kind": "judge",
+  "level": "block",
+  "applies": {
+   "place": [
+    "report"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "any"
+   ]
+  },
+  "question": "Does the conclusion move from the one firm to its market, say what we would do about it, and stop on a plain statement?",
+  "pass_example": "Every bakery will have the fast oven soon. So we'd spend the spare hour teaching a second person to judge the dough.",
+  "fail_example": "So ask your baker one question. If they can't answer it, the oven has already won.",
+  "source": "Leon, 26 Dec: \"language wise the final conclusion still needs rework\". How it should close is our reading of his blog",
+  "date": "2026-12-26"
  }
 ]
