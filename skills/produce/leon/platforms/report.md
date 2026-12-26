@@ -12,7 +12,7 @@ Speaks as "we" to "you", as the firm's official view. On 26 December Leon chose 
 8. **Give advice they can start alone,** with the reason beside it, and say when to stop and keep the money. Then say where it gets hard enough to pay for help. **Likely.**
 9. **Argue the best case against us,** in a few calm paragraphs, and say what would change our mind and when we'll look again. **Firm.**
 10. **No disclaimer, and nothing that reads like one.** No run of caveats about our own sources. If a source sells something, say so in one clause where you first name it. **Firm,** his words, 25 and 26 December.
-11. **End on something new.** It grows out of the chapter's own story and numbers and goes a step past the title. If a regular LinkedIn reader has seen it, find another. **Firm,** his words, 25 December.
+11. **End on something new.** It grows out of the chapter's own story and numbers and goes a step past the title. If a regular LinkedIn reader has seen it, find another. **Firm,** his words, 25 December. Close the way his March and July 2026 posts do: ask where the value goes, follow the economics from the one firm out to its market, say what we would do about it, and stop on a plain statement. No instruction with a twist, no "if they can't, then". **Our reading** of "the final conclusion still needs rework", 26 December.
 12. **One hot claim a chapter,** argued with its evidence. **Firm,** his words.
 
 ## The words
