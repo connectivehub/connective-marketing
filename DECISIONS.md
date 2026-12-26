@@ -6,6 +6,14 @@ Newest first. Lines are never deleted. When a choice changes, add a new line and
 
 | Date | Choice | Why | Who | Replaced by |
 | --- | --- | --- | --- | --- |
+| 25 Dec 2026 | The report speaks as Connective's official view. No disclaimer, and one short "About this report" at the back | "representing our firm's view". See [the rules](skills/produce/leon/platforms/report.md) | Leon for the aim, Claude for the shape | |
+| 25 Dec 2026 | Every chapter needs more research: studies read in full, Singapore first, the best case against us, and something we counted ourselves | "more research is needed per report" | Leon for the aim, Claude for the four parts | |
+| 25 Dec 2026 | A chapter can't end on something a LinkedIn reader has seen before | "too stereotypical" | Leon | |
+| 25 Dec 2026 | A video has to make story sense. The story is tested with the sound off before any prompt is written | The first three clips told no story. See [the format](skills/produce/muse/SKILL.md) | Leon for the aim, Claude for the test | |
+| 25 Dec 2026 | Budget for Muse: 30 seconds of video uses about 15% of the free week. The hardest clip is made first, and each new round waits for Leon's yes | He measured it on three clips of 10 seconds | Leon for the figure, Claude for the order | |
+| 25 Dec 2026 | One person talking to the camera is a second mode of the Muse skill, not a new skill | Same tool, same checks. Not tried on Muse yet | Claude, asked by Leon | |
+| 25 Dec 2026 | A sharp line by itself isn't a post. It needs a reason, an example or a turn, or it goes inside a longer piece | Good but "half baked" | Leon for the verdict, Claude for the test | |
+| 25 Dec 2026 | A client's story or figures appear only with that client's written permission | Their work is theirs | Claude, told to Leon | |
 | 25 Dec 2026 | Every line passes the reader test before it goes in this repo or anywhere public, and each one carries a heat level | Marketing needs an edge, and the edge has to be safe for the company. See [the test](skills/judge/SKILL.md#the-reader-test) | Leon for the aim, Claude for the test | |
 | 25 Dec 2026 | Leon has two touches: yes to the report each quarter, "go" to one batch each week | Every step of his that isn't a decision slows the week | Leon for the aim, Claude for the shape | |
 | 25 Dec 2026 | His go on a batch approves every post in it, and an agent schedules exactly those | It keeps his rule that he approves each public post, with one word | Claude, told to Leon | |

@@ -53,7 +53,7 @@ Open [skills/router.md](skills/router.md) and open only the stage it names.
 - No live calls from a test. Only the Post action talks to Buffer.
 - Spend nothing. No paid model, service or compute without Leon's word.
 - Every line passes [the reader test](skills/judge/SKILL.md#the-reader-test) before it goes in this repo, which is public. If you're not sure, leave it out and say so.
-- Drafts, briefs, scripts and reasons never go in this repo. They live in the private folder.
+- Drafts, briefs, scripts and reasons never go in this repo. They live in the private folder. If you can open Connective's private repo, there's a copy in its Marketing System folder, and START-HERE.md there says what's decided and what's open.
 - No client names or details that point to one, in code, tests, samples, pull requests or logs. No secrets either: names go in `.env.example`, values never.
 - A scripted story or a character never claims to be real. [The rule](ARCHITECTURE.md#5-rules-that-never-bend).
 

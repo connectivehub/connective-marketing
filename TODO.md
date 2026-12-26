@@ -14,6 +14,15 @@ Take the first open line. Say so by pushing a branch named `take/<word>`, using 
 
 **After every approved report:** plan 13 weeks from its ten chapters, with three slots left open for news. [SPEC.md](SPEC.md#a-week) has the files.
 
+## Waiting for Leon's word
+
+Not decided, so don't build on any of them.
+
+- The report. No chapter is approved yet.
+- A new round of Muse clips, starting with the hardest one.
+- The trial posts going into Buffer as drafts.
+- TK Ong's look. He stays a drawn cartoon until Leon says otherwise.
+
 ## Only Leon
 
 **Once, about ten minutes, on the PC.** Both are needed before the first post can go out.
