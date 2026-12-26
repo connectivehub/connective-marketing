@@ -7,6 +7,7 @@
 import {
   asksForLike,
   extractFeatures,
+  findInsults,
   hookStrength,
   irritation,
   readability,
@@ -205,10 +206,15 @@ function inCaseOf(original: string, word: string): string {
 }
 
 function withoutInsults(text: string): string {
-  return text.replace(SWAPPABLE_INSULT, (_, article: string | undefined, gap: string | undefined, insult: string) => {
-    const calmer = inCaseOf(insult, CALMER_WORDS[insult.toLowerCase()]!);
-    return article === undefined ? calmer : `${inCaseOf(article, "a")}${gap}${calmer}`;
-  });
+  const counted = new Set(findInsults(text));
+  return text.replace(
+    SWAPPABLE_INSULT,
+    (match, article: string | undefined, gap: string | undefined, insult: string, offset: number) => {
+      if (!counted.has(offset + match.length - insult.length)) return match;
+      const calmer = inCaseOf(insult, CALMER_WORDS[insult.toLowerCase()]!);
+      return article === undefined ? calmer : `${inCaseOf(article, "a")}${gap}${calmer}`;
+    },
+  );
 }
 
 /** Deterministic ways to improve a draft, each measured by scoring it again. */

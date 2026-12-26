@@ -1,7 +1,8 @@
 // Intent: ticket T40. "Adding a link, stuffing hashtags and asking for likes each move the
 // score the way X's weights say", "Give a score, each part of it, and what to change",
 // "every estimate is marked as one", and one post scores the same however it is sent.
-// And a fixed bug: the rewrite offered for an insult reads as a correct sentence.
+// And two fixed bugs: the rewrite offered for an insult reads as a correct sentence, and
+// a listed word said in its ordinary sense is not an insult.
 
 import { describe, expect, it } from "vitest";
 import { scoreDraft, type ScoreResult } from "../../lib/score-x/score.ts";
@@ -114,6 +115,78 @@ describe("dropping an insult", () => {
     ['An "idiot" chases invoices by hand.', 'A "beginner" chases invoices by hand.'],
     ["YOU ARE AN IDIOT IF YOU CHASE INVOICES BY HAND.", "YOU ARE A BEGINNER IF YOU CHASE INVOICES BY HAND."],
   ])("rewrites '%s' as a sentence", (post, rewrite) => {
+    const fix = scoreDraft(post).fixes.find((candidate) => candidate.suggestion === INSULT_FIX)!;
+
+    expect(fix.after.posts).toEqual([rewrite]);
+  });
+});
+
+describe("a listed word said in its ordinary sense", () => {
+  // Each pair differs only in the words that carry the listed one, word for word, so
+  // every part of the score has to come out the same.
+  it.each([
+    ["Trash the spreadsheet and invoice from the job sheet.", "Bin the spreadsheet and invoice from the job sheet."],
+    ["Trash old quotes every Friday.", "Bin old quotes every Friday."],
+    ["What do you trash after a job?", "What do you shred after a job?"],
+    ["The paper job sheet goes in the trash.", "The paper job sheet goes in the bin."],
+    ["Tuesday is trash day for the shop.", "Tuesday is bin day for the shop."],
+    ["We run a garbage collection company.", "We run a waste collection company."],
+    ["Garbage in, garbage out: check the job sheet first.", "Errors in, errors out: check the job sheet first."],
+    ["Trash posts that bring no calls.", "Bin posts that bring no calls."],
+    ["Late payments kill small shops.", "Late payments sink small shops."],
+    ["Don't kill yourself chasing invoices.", "Don't tire yourself chasing invoices."],
+    ["Slow follow-up will kill you.", "Slow follow-up will sink you."],
+    ["Keep it simple, stupid.", "Keep it simple, always."],
+    ["It's the follow-up, stupid.", "It's the follow-up, always."],
+    ["A stupid simple invoice habit.", "A very simple invoice habit."],
+    ["There are no stupid questions about tax.", "There are no silly questions about tax."],
+    ["An idiot-proof invoice template saves 2 hours.", "A fool-proof invoice template saves 2 hours."],
+    ["Clear the soap scum before the inspection.", "Clear the lime scale before the inspection."],
+    ["Late payers made us shut up shop.", "Late payers made us close up shop."],
+    ["Shut up and take my money.", "Wake up and take my money."],
+    ["Every price change has winners and losers.", "Every price change has upsides and downsides."],
+    ["Your customers will hate you for late invoices.", "Your customers will blame you for late invoices."],
+  ])("'%s' keeps its score", (post, plain) => {
+    const result = scoreDraft(post);
+
+    expect(result.actions).toEqual(scoreDraft(plain).actions);
+    expect(result.fixes.map((fix) => fix.suggestion)).not.toContain(INSULT_FIX);
+  });
+
+  it.each([
+    "You're trash.",
+    "That pitch is total trash, honestly.",
+    "What a load of garbage.",
+    "This app? Garbage.",
+    "Another trash take on cold calling.",
+    "Trash advice: chase every invoice yourself.",
+    "This is completely trash.",
+    "Your landing page looks like garbage.",
+    "Trash take on cold calling.",
+  ])("still counts '%s'", (post) => {
+    expect(scoreDraft(post).features.insults).toBe(1);
+  });
+
+  // Orders, threats and hate are built from their opening words, so this public file holds
+  // no abusive sentence that could be quoted on its own.
+  it.each(["Go", "Please", "Honestly,"])("still counts an order opening '%s'", (lead) => {
+    expect(scoreDraft(`${lead} kill yourself.`).features.insults).toBe(1);
+  });
+
+  it.each(["I'll", "I will literally"])("still counts a threat opening '%s'", (lead) => {
+    expect(scoreDraft(`${lead} kill you.`).features.insults).toBe(1);
+  });
+
+  it.each(["I", "I really"])("still counts hate when the writer says it, as '%s'", (speaker) => {
+    expect(scoreDraft(`${speaker} hate you.`).features.insults).toBe(1);
+  });
+
+  it.each([
+    ["You idiot, trash the old spreadsheet.", "You beginner, trash the old spreadsheet."],
+    ["Only an idiot skips the idiot-proof template.", "Only a beginner skips the idiot-proof template."],
+    ["Stupid advice. Keep it simple, stupid.", "Wrong advice. Keep it simple, stupid."],
+    ["You idiot, read https://example.com/stupid-mistakes", "You beginner, read https://example.com/stupid-mistakes"],
+  ])("is left alone when '%s' is rewritten for a real insult", (post, rewrite) => {
     const fix = scoreDraft(post).fixes.find((candidate) => candidate.suggestion === INSULT_FIX)!;
 
     expect(fix.after.posts).toEqual([rewrite]);

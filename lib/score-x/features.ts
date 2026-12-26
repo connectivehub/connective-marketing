@@ -41,8 +41,48 @@ export interface DraftFeatures {
 const LINK = /https?:\/\/\S+/g;
 const CONTRAST = /\b(but|however|instead|most people|nobody|almost|actually|turns out|the thing is|n't)\b/i;
 const UTILITY = /\b(how to|steps?|checklist|template|guide|framework|save[sd]? you|takes? \d+|minutes?|before you|avoid|mistake)/i;
-const INSULT =
-  /\b(idiot|stupid|moron|scum|trash|garbage|pathetic|clown|shut up|losers?|hate you|kill)\b/i;
+// Every place a listed insult could be. "Hate you" needs a speaker, because "your customers
+// will hate you" is a warning about a choice, not abuse.
+const MAYBE_INSULT =
+  /\b(idiot|stupid|moron|scum|trash|garbage|pathetic|clown|shut up|losers?|(?:i|we)\s+(?:(?:really|so|just|actually|absolutely|fucking)\s+)?hate\s+you|kill\s+(?:yourself|urself|yourselves|you|u))\b/gi;
+// Sayings that carry a listed word and insult nobody.
+const SET_PHRASES = new RegExp(
+  [
+    // "Keep it simple, stupid", "It's the economy, stupid"
+    String.raw`\bkeep\s+it\s+(?:simple|short)(?:\s+and)?[\s,:;–—-]+stupid\b`,
+    String.raw`\bit(?:['’]s|\s+is)\s+the\s+[\w'’-]+(?:\s+[\w'’-]+)?,\s*stupid\b`,
+    String.raw`\bstupid[ \t-]+(?:simple|easy|cheap)\b`,
+    String.raw`\bno\s+(?:such\s+thing\s+as\s+(?:a\s+)?)?stupid\s+questions?\b`,
+    String.raw`\bidiot[ \t-]*proof(?:ed|ing)?\b`,
+    String.raw`\bsoap\s+scum\b`,
+    String.raw`\bshut\s+up\s+shop\b`,
+    String.raw`\bshut\s+up\s+and\s+take\s+my\s+money\b`,
+    String.raw`\b(?:can['’]?t|cannot|couldn['’]?t|won['’]?t)\s+shut\s+up\s+about\b`,
+    String.raw`\bwinners?\s+(?:and|&|or|vs\.?)\s+losers?\b`,
+  ].join("|"),
+  "gi",
+);
+// "Trash" and "garbage" are mostly things people throw out, so they count only where the
+// words around them pass judgment. These are read against the text just before the word
+// (ending in $) or just after it (starting with ^).
+const SENTENCE_START = /(?:^|[.!?\n])\s*$/;
+const SENTENCE_END = /^[ \t]*(?:$|[.!?\n])/;
+// "is total", "you're", "what a load of". A bare "you" is left out: "what do you trash?"
+// is the verb.
+const CALLED =
+  /(?:\b(?:is|are|was|were|am|be|sounds?|looks?|total|pure|complete|absolute|utter|hot|such|what|you['’]?re|ur|(?:piece|load|pile) of)|\b(?:it|that|this|he|she)['’]s)(?:\s+(?:just|really|so|all|like|literally|actually|basically|totally|completely|absolutely|utterly|a|an|total|pure|complete|absolute|utter|hot))*\s+$/i;
+// The verdict has to end there: "is trash." judges something, "is trash day" does not.
+const PHRASE_END = /^(?:[ \t]*(?:$|\n|[^\w\s'’-])|[ \t]+(?:[-–—]|(?:and|but|because|if|so|tbh|imo|lol)\b))/i;
+// "a trash take". "Trash posts that don't sell" is the verb, so a noun alone is not enough.
+const BEFORE_JUDGED = /\b(?:a|an|another|this|that|these|those|your|some|such|is|are|total|pure|complete|absolute|utter|hot)\s+$/i;
+const JUDGED = /^[ \t]+(?:advice|takes?|opinions?|ideas?|posts?|content|products?|people|person|humans?)\b/i;
+// Opening a sentence, "Trash take on this" cannot be the verb, which would need "the take".
+const JUDGED_SINGULAR = /^[ \t]+(?:advice|take|opinion|idea)\b/i;
+// "Late payments kill shops" and "don't kill yourself over it" are ordinary talk: only an
+// order or a threat counts.
+const ORDERED = /(?:(?:^|[.!?,\n])\s*|\b(?:go(?:\s+and)?|just|should|please|pls)\s+)$/i;
+const THREATENED =
+  /\b(?:i['’]?ll|i will|i['’]?m going to|i am going to|i['’]?m gonna|i am gonna|imma)\s+(?:(?:actually|literally|fucking)\s+)?$/i;
 const ASK_REPLY = /\b(reply|comment|tell me|let me know|drop a(?! like\b)|what do you think|your take|which one|agree\?)/i;
 // Asking for the like itself. "Like this:" and "like it or not" lead into a point and ask
 // for nothing, so a bare "like" is not enough.
@@ -71,6 +111,35 @@ function clamp01(value: number): number {
 
 export function asksForLike(text: string): boolean {
   return ASK_LIKE.test(text);
+}
+
+function isInsult(found: string, before: string, after: string): boolean {
+  const word = found.toLowerCase();
+  if (word === "trash" || word === "garbage") {
+    return (
+      (SENTENCE_START.test(before) && (SENTENCE_END.test(after) || JUDGED_SINGULAR.test(after))) ||
+      (CALLED.test(before) && PHRASE_END.test(after)) ||
+      (BEFORE_JUDGED.test(before) && JUDGED.test(after))
+    );
+  }
+  if (!word.startsWith("kill")) return true;
+  return /\s(?:you|u)$/.test(word) ? THREATENED.test(before) : ORDERED.test(before);
+}
+
+/**
+ * Where each insult starts in `text`. The count and the rewrite both read this, so a rewrite
+ * changes only words that were counted.
+ */
+export function findInsults(text: string): number[] {
+  // Blanked rather than cut, so a position still holds in the text as written.
+  const blank = (hidden: string) => " ".repeat(hidden.length);
+  const said = text.replace(LINK, blank).replace(SET_PHRASES, blank);
+  return [...said.matchAll(MAYBE_INSULT)]
+    .filter(({ 0: found, index }) =>
+      // No context pattern looks further back than this, and a long thread stays quick to read.
+      isInsult(found, said.slice(Math.max(0, index - 80), index), said.slice(index + found.length)),
+    )
+    .map(({ index }) => index);
 }
 
 export function extractFeatures(draft: DraftInput): DraftFeatures {
@@ -110,7 +179,7 @@ export function extractFeatures(draft: DraftInput): DraftFeatures {
     asksForFollow: ASK_FOLLOW.test(whole) ? 1 : 0,
     asksForLike: asksForLike(whole) ? 1 : 0,
     utilityWords: UTILITY.test(whole) ? 1 : 0,
-    insults: INSULT.test(whole) ? 1 : 0,
+    insults: findInsults(whole).length > 0 ? 1 : 0,
     hasMedia: draft.hasMedia ? 1 : 0,
   };
 }
