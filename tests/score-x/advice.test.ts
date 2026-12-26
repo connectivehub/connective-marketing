@@ -143,6 +143,7 @@ describe("a listed word said in its ordinary sense", () => {
     ["An idiot-proof invoice template saves 2 hours.", "A fool-proof invoice template saves 2 hours."],
     ["Clear the soap scum before the inspection.", "Clear the lime scale before the inspection."],
     ["Late payers made us shut up shop.", "Late payers made us close up shop."],
+    ["Shut up and take my money.", "Wake up and take my money."],
     ["Every price change has winners and losers.", "Every price change has upsides and downsides."],
     ["Your customers will hate you for late invoices.", "Your customers will blame you for late invoices."],
   ])("'%s' keeps its score", (post, plain) => {
@@ -159,21 +160,24 @@ describe("a listed word said in its ordinary sense", () => {
     "This app? Garbage.",
     "Another trash take on cold calling.",
     "Trash advice: chase every invoice yourself.",
+    "This is completely trash.",
+    "Your landing page looks like garbage.",
+    "Trash take on cold calling.",
   ])("still counts '%s'", (post) => {
     expect(scoreDraft(post).features.insults).toBe(1);
   });
 
   // Orders, threats and hate are built from their opening words, so this public file holds
   // no abusive sentence that could be quoted on its own.
-  it.each(["Go"])("still counts an order opening '%s'", (lead) => {
+  it.each(["Go", "Please", "Honestly,"])("still counts an order opening '%s'", (lead) => {
     expect(scoreDraft(`${lead} kill yourself.`).features.insults).toBe(1);
   });
 
-  it.each(["I'll"])("still counts a threat opening '%s'", (lead) => {
+  it.each(["I'll", "I will literally"])("still counts a threat opening '%s'", (lead) => {
     expect(scoreDraft(`${lead} kill you.`).features.insults).toBe(1);
   });
 
-  it.each(["I"])("still counts hate when the writer says it, as '%s'", (speaker) => {
+  it.each(["I", "I really"])("still counts hate when the writer says it, as '%s'", (speaker) => {
     expect(scoreDraft(`${speaker} hate you.`).features.insults).toBe(1);
   });
 

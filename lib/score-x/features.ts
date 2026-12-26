@@ -44,7 +44,7 @@ const UTILITY = /\b(how to|steps?|checklist|template|guide|framework|save[sd]? y
 // Every place a listed insult could be. "Hate you" needs a speaker, because "your customers
 // will hate you" is a warning about a choice, not abuse.
 const MAYBE_INSULT =
-  /\b(idiot|stupid|moron|scum|trash|garbage|pathetic|clown|shut up|losers?|(?:i|we) hate you|kill\s+(?:yourself|urself|yourselves|you|u))\b/gi;
+  /\b(idiot|stupid|moron|scum|trash|garbage|pathetic|clown|shut up|losers?|(?:i|we)\s+(?:(?:really|so|just|actually|absolutely|fucking)\s+)?hate\s+you|kill\s+(?:yourself|urself|yourselves|you|u))\b/gi;
 // Sayings that carry a listed word and insult nobody.
 const SET_PHRASES = new RegExp(
   [
@@ -56,6 +56,7 @@ const SET_PHRASES = new RegExp(
     String.raw`\bidiot[ \t-]*proof(?:ed|ing)?\b`,
     String.raw`\bsoap\s+scum\b`,
     String.raw`\bshut\s+up\s+shop\b`,
+    String.raw`\bshut\s+up\s+and\s+take\s+my\s+money\b`,
     String.raw`\b(?:can['’]?t|cannot|couldn['’]?t|won['’]?t)\s+shut\s+up\s+about\b`,
     String.raw`\bwinners?\s+(?:and|&|or|vs\.?)\s+losers?\b`,
   ].join("|"),
@@ -69,18 +70,19 @@ const SENTENCE_END = /^[ \t]*(?:$|[.!?\n])/;
 // "is total", "you're", "what a load of". A bare "you" is left out: "what do you trash?"
 // is the verb.
 const CALLED =
-  /(?:\b(?:is|are|was|were|am|be|sounds?|looks?|total|pure|complete|absolute|utter|hot|such|what|you['’]?re|ur|(?:piece|load|pile) of)|\b(?:it|that|this|he|she)['’]s)(?:\s+(?:just|really|so|all|literally|actually|basically|a|an|total|pure|complete|absolute|utter|hot))*\s+$/i;
+  /(?:\b(?:is|are|was|were|am|be|sounds?|looks?|total|pure|complete|absolute|utter|hot|such|what|you['’]?re|ur|(?:piece|load|pile) of)|\b(?:it|that|this|he|she)['’]s)(?:\s+(?:just|really|so|all|like|literally|actually|basically|totally|completely|absolutely|utterly|a|an|total|pure|complete|absolute|utter|hot))*\s+$/i;
 // The verdict has to end there: "is trash." judges something, "is trash day" does not.
 const PHRASE_END = /^(?:[ \t]*(?:$|\n|[^\w\s'’-])|[ \t]+(?:[-–—]|(?:and|but|because|if|so|tbh|imo|lol)\b))/i;
 // "a trash take". "Trash posts that don't sell" is the verb, so a noun alone is not enough.
 const BEFORE_JUDGED = /\b(?:a|an|another|this|that|these|those|your|some|such|is|are|total|pure|complete|absolute|utter|hot)\s+$/i;
 const JUDGED = /^[ \t]+(?:advice|takes?|opinions?|ideas?|posts?|content|products?|people|person|humans?)\b/i;
-// "Garbage advice:" opening a sentence, with nothing between the noun and its end.
-const JUDGED_ALONE = /^[ \t]+(?:advice|take|opinion|idea)[ \t]*(?:$|[.!?:\n])/i;
+// Opening a sentence, "Trash take on this" cannot be the verb, which would need "the take".
+const JUDGED_SINGULAR = /^[ \t]+(?:advice|take|opinion|idea)\b/i;
 // "Late payments kill shops" and "don't kill yourself over it" are ordinary talk: only an
 // order or a threat counts.
-const ORDERED = /(?:(?:^|[.!?\n])\s*|\b(?:go|just|should)\s+)$/i;
-const THREATENED = /\b(?:i['’]?ll|i will|i['’]?m going to|i am going to|i['’]?m gonna|imma)\s+$/i;
+const ORDERED = /(?:(?:^|[.!?,\n])\s*|\b(?:go(?:\s+and)?|just|should|please|pls)\s+)$/i;
+const THREATENED =
+  /\b(?:i['’]?ll|i will|i['’]?m going to|i am going to|i['’]?m gonna|i am gonna|imma)\s+(?:(?:actually|literally|fucking)\s+)?$/i;
 const ASK_REPLY = /\b(reply|comment|tell me|let me know|drop a(?! like\b)|what do you think|your take|which one|agree\?)/i;
 // Asking for the like itself. "Like this:" and "like it or not" lead into a point and ask
 // for nothing, so a bare "like" is not enough.
@@ -115,7 +117,7 @@ function isInsult(found: string, before: string, after: string): boolean {
   const word = found.toLowerCase();
   if (word === "trash" || word === "garbage") {
     return (
-      (SENTENCE_START.test(before) && (SENTENCE_END.test(after) || JUDGED_ALONE.test(after))) ||
+      (SENTENCE_START.test(before) && (SENTENCE_END.test(after) || JUDGED_SINGULAR.test(after))) ||
       (CALLED.test(before) && PHRASE_END.test(after)) ||
       (BEFORE_JUDGED.test(before) && JUDGED.test(after))
     );
