@@ -857,7 +857,7 @@
     "any"
    ]
   },
-  "question": "Is the chapter free of a disclaimer?",
+  "question": "Is the chapter free of a disclaimer? The one place for it is the fine print at the back of the edition.",
   "check": {
    "type": "absent",
    "pattern": "disclosure\\b|disclaimer|we (also )?sell ai|sells? ai (services )?too|for transparency|(figures|numbers) (here |above |in exhibits? [^.]{0,20})?are made up|about this report",
@@ -1162,6 +1162,50 @@
   "pass_example": "Every bakery will have the fast oven soon. So we'd spend the spare hour teaching a second person to judge the dough.",
   "fail_example": "So ask your baker one question. If they can't answer it, the oven has already won.",
   "source": "Leon, 26 Dec: \"language wise the final conclusion still needs rework\". How it should close is our reading of his blog",
+  "date": "2026-12-26"
+ },
+ {
+  "id": "VOI-048",
+  "gate": "voice",
+  "kind": "judge",
+  "level": "block",
+  "applies": {
+   "place": [
+    "report"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "any"
+   ]
+  },
+  "question": "Shown only the exhibit for five seconds, would a stranger say the point and not describe the chart? If a sentence would do the job, the answer is no.",
+  "pass_example": "Twelve squares and a wall after the eighth, with \"12 written, 4 left waiting\" underneath.",
+  "fail_example": "Two bars, 84.9 and 73.3, that the sentence before them has already said.",
+  "source": "Leon, 26 Dec: \"halfway reading i am reading smoothly and then i read the graph and i get totally confused as to what its trying to explain\"",
+  "date": "2026-12-26"
+ },
+ {
+  "id": "VOI-049",
+  "gate": "voice",
+  "kind": "judge",
+  "level": "block",
+  "applies": {
+   "place": [
+    "report"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "any"
+   ]
+  },
+  "question": "Is it free of a section about how we could be wrong, and of any chapter built on our mistakes?",
+  "pass_example": "One fair paragraph for the other side, answered, inside the chapter.",
+  "fail_example": "A heading that says \"Where we could be wrong\" in every chapter.",
+  "source": "Leon, 26 Dec: \"there are too many 'what we might get wrong'\"",
   "date": "2026-12-26"
  }
 ]

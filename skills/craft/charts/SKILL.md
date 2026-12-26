@@ -1,13 +1,30 @@
 # Charts for the report
 
-Use this for every exhibit in a report chapter. Leon, 26 December: graphics need to be "more logically coherent and clearer (find best practices)", then "find a proper graphics library for displaying info like mckinsey style or BCG or big banks".
+Use this for every exhibit in a report chapter. On 26 December Leon said that he was "reading smoothly and then i read the graph and i get totally confused as to what its trying to explain", and asked for charts that "show the important, not just display the data". So a chart has one job: to be understood in five seconds by somebody in the middle of a paragraph.
+
+## First, does it need a chart?
+
+1. **Write the point as a sentence.** If the sentence does the job, keep the sentence and drop the chart. Two numbers are a sentence.
+2. **A list of verdicts, jobs or examples is a table,** and the table goes in the text.
+3. **Draw it only when seeing the gap beats reading it:** a pile past a limit, one part that never moved, four squares in a hundred.
+
+## Then make it explain itself
+
+1. **Lead in.** The sentence before it says what to look at: "Follow the orange block. It's the drive." [11]
+2. **Draw the comparison itself,** and not only the numbers behind it. If the point is "it won't last as long as a lease", draw the lease. [12]
+3. **One thing in orange,** and it's the thing in the title. Readers take away whatever stands out the most, even when the caption says something else. [12]
+4. **Say it on the chart.** One plain line under the row that matters. Readers prefer charts with more words on them to charts with fewer. [13]
+5. **Use things people can count or feel:** a square for each proposal, a hundred squares for a hundred firms, a strip of time.
+6. **Go on from it.** The sentence after it says what it means for the firm in the chapter.
+
+**The five-second test.** Show only the chart to somebody who hasn't read the chapter. Ask what it says. If they describe the chart and not the point, redraw it or drop it.
 
 ## Draw it with the tool
 
-Never draw an exhibit by hand. Write a small JSON file and run it. [Vega-Lite](https://vega.github.io/vega-lite/) makes the plot, and `lib/exhibits/exhibit.ts` adds the frame, the colours and the checks.
+Never draw an exhibit by hand. Write a small JSON file and run it. `lib/exhibits/story.ts` draws the first six shapes below. For the older four, [Vega-Lite](https://vega.github.io/vega-lite/) makes the plot and `lib/exhibits/exhibit.ts` adds the frame, the colours and the checks.
 
 ```bash
-npx tsx scripts/render-exhibit.ts skills/craft/charts/examples/quadrant.json out
+npx tsx scripts/render-exhibit.ts skills/craft/charts/examples/story/strip.json out
 ```
 
 It refuses a title that isn't a finding, a missing source, a stack of more than four parts and a waterfall that doesn't add up.
@@ -16,12 +33,25 @@ It refuses a title that isn't a finding, a missing source, a stack of more than 
 
 ## Pick the shape from the question
 
+Start with these. They're in `lib/exhibits/story.ts`, with an example of each in [examples/story](examples/story), and they come out as an SVG and as chart code for a Claude Doc.
+
 | The question | Shape | `kind` |
 |---|---|---|
-| What is this made of, and how did that change? | Stacked columns, with a change arrow or a limit line | `columns` |
+| Which part moved, and which part didn't? | Strips of blocks, one row for each case | `strip` |
+| How many people or firms, out of all of them? | A hundred squares | `hundred` |
+| What can't get past the limit? | One square for each thing, and a wall | `count` |
+| Does it last, reach or pay as much as something they know? | Bars against one named line | `against` |
+| Who changed, and who didn't? | Two moments, one line each | `slope` |
+| What should we do with each of these? | Four boxes, each headed with what to do | `boxes` |
+
+Use the older shapes only when none of those fits, because they ask more of the reader.
+
+| The question | Shape | `kind` |
+|---|---|---|
+| What is this made of, across many cases? | Stacked columns | `columns` |
 | Which is biggest? | Sorted bars, one highlighted | `bars` |
 | How did we get from A to B? | Waterfall | `waterfall` |
-| Which of these should we do, keep or drop? | Quadrant | `quadrant` |
+| Where do 4 to 12 things sit on two scales? | Quadrant with dots | `quadrant` |
 
 **A quadrant needs two things that pull apart,** such as hours saved and cost of a mistake, and 4 to 12 real things to place in it. If one thing decides, sort bars instead. If everything lands in one or two corners, the second axis isn't doing any work. Leon: "quadrants whenever needed".
 
@@ -86,3 +116,6 @@ Navy and blue are the person or thing the chapter follows. Greys are everyone an
 8. BCG, [AI at Work: Strategy Matters More Than Tools, 2026](https://www.bcg.com/publications/2026/ai-at-work-why-strategy-matters-more-than-tools)
 9. Morgan Stanley Research, [Mapping AI's Rate of Change, February 2026](https://prod-mssip.morganstanley.com/content/dam/msdotcom/en/assets/pdfs/Research_AI-Rate-of-Change.pdf)
 10. Umbrex, [Design principles](https://umbrex.com/resources/the-busy-consultants-guide-to-quantitative-charts/design-principles-for-mckinsey-quantitative-charts/) and [chart choice](https://umbrex.com/resources/the-busy-consultants-guide-to-quantitative-charts/from-question-to-chart-a-practical-selection-guide/) for consulting charts
+11. Storytelling with Data, [Is your point clear?](https://www.storytellingwithdata.com/blog/is-your-point-clear), read 26 December 2026
+12. Kim, Setlur and Agrawala, [How readers integrate charts and captions](https://arxiv.org/pdf/2101.08235), a study of line charts, read 26 December 2026
+13. Stokes and others, [Striking a balance](https://vis.csail.mit.edu/pubs/vis-text-balance), 302 people, read 26 December 2026

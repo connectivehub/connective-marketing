@@ -1,0 +1,25 @@
+{
+  "kind": "against",
+  "number": 1,
+  "title": "Only one of these three ovens outlasts its loan",
+  "measure": "Years until each oven is replaced",
+  "line": {
+    "value": 7,
+    "say": "Loan ends"
+  },
+  "items": [
+    {
+      "label": "Stone",
+      "value": 12
+    },
+    {
+      "label": "Gas",
+      "value": 6
+    },
+    {
+      "label": "Electric",
+      "value": 4
+    }
+  ],
+  "source": "Made-up example."
+}

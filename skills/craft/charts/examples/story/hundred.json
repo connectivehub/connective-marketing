@@ -1,0 +1,24 @@
+{
+  "kind": "hundred",
+  "number": 1,
+  "title": "Of 100 bakeries, 12 take orders online and 3 plan the day from them",
+  "measure": "Bakeries, by what they do with online orders",
+  "groups": [
+    {
+      "count": 88,
+      "tone": "quiet",
+      "say": "take none"
+    },
+    {
+      "count": 9,
+      "tone": "leadLight",
+      "say": "take them and print them out"
+    },
+    {
+      "count": 3,
+      "tone": "alert",
+      "say": "plan the day from them"
+    }
+  ],
+  "source": "Made-up example."
+}

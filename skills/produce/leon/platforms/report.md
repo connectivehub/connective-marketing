@@ -10,12 +10,28 @@ Speaks as "we" to "you", as the firm's official view. On 26 December Leon chose 
 6. **Let the story show the idea.** Don't name it with a borrowed label like "limiting step", or with a stand-in like "slow step" or "bottleneck". Leave out where it came from too: no Goldratt, no factory story. Our own method names are fine. **Firm,** his words, 26 December.
 7. **Show the damage in the reader's own firm:** which quote, which person, for how long. **Firm.**
 8. **Give advice they can start alone,** with the reason beside it, and say when to stop and keep the money. Then say where it gets hard enough to pay for help. **Likely.**
-9. **Argue the best case against us,** in a few calm paragraphs, and say what would change our mind and when we'll look again. **Firm.**
-10. **No disclaimer, and nothing that reads like one.** No run of caveats about our own sources. If a source sells something, say so in one clause where you first name it. **Firm,** his words, 25 and 26 December.
+9. **Give the other side a fair paragraph, and move on.** Put it where the reader would raise it, answer it, and carry on. No section headed "where we could be wrong", and no chapter about our mistakes. **Firm,** his words, 26 December: "there are too many 'what we might get wrong'... it destroys every credibility".
+10. **No disclaimer in a chapter, and nothing that reads like one.** No run of caveats about our own sources. If a source sells something, say so in one clause where you first name it. The whole edition has one short block of fine print, at the very back, and a lawyer reads it before it goes out. **Firm,** his words, 25 and 26 December.
 11. **End on something new.** It grows out of the chapter's own story and numbers and goes a step past the title. If a regular LinkedIn reader has seen it, find another. **Firm,** his words, 25 December. Close the way his March and July 2026 posts do: ask where the value goes, follow the economics from the one firm out to its market, say what we would do about it, and stop on a plain statement. No instruction with a twist, no "if they can't, then". **Our reading** of "the final conclusion still needs rework", 26 December.
 12. **One hot claim a chapter,** argued with its evidence. **Firm,** his words.
 13. **Keep niche tools out of the text.** Name a specialist tool only inside a table that ranks its whole group by the same score, with the date and the source. **Firm,** his words, 26 December.
 14. **Read the edition as one report** before anyone sees it. Each chapter follows a different kind of firm and has an ending no other chapter uses, and a figure means the same thing wherever it appears. **Likely.**
+
+## The edition around the chapters
+
+Leon asked for these on 26 December. The first and last are written once and used again every quarter.
+
+1. **Before you read:** who we are, why we write this, how we keep it honest, and how the tools are sorted. Under 300 words. **Reused.**
+2. **This quarter on one page:** three things that moved, then what to replace, buy, pilot and skip. **New each quarter.**
+3. **The chapters.**
+4. **The last chapter says what to cancel and what to add.** What moved, what held up, five things to do by a date, and one set-up to try. **New each quarter.**
+5. **About this report, and the fine print. Reused.**
+
+**Four groups for tools:** Buy now, Pilot only, Skip, Replace. They're the results of the AI performance review. Every verdict names one job, a price and the date it runs out.
+
+**When a view changes, say what moved in the market and what to do now,** in one short paragraph for each. Put what held up beside it. Never claim that an earlier edition said something it didn't, and never invent a win. Some forecasters print their hits and misses together, each miss with its reason, [Deloitte](https://www.deloitte.com/uk/en/blogs/monday-briefing/what-we-got-right-and-wrong-in-2025.html) and [Oxford Economics](https://www.oxfordeconomics.com/resource/2025-year-in-review-what-we-got-right-and-what-we-didnt/) among them.
+
+**Advise on how the firm is set up, more than on which tool.** Instructions, examples and records stay in the firm's own folder, so that a tool can be swapped.
 
 ## The words
 

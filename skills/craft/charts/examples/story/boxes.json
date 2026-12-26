@@ -1,0 +1,44 @@
+{
+  "kind": "boxes",
+  "number": 1,
+  "title": "Weigh the orders where a mistake costs a lot and looks fine",
+  "measure": "Six mistakes in one bakery order",
+  "across": [
+    "Looks fine",
+    "Easy to spot"
+  ],
+  "down": [
+    "Costs a lot",
+    "Costs little"
+  ],
+  "boxes": [
+    {
+      "do": "Weigh it",
+      "things": [
+        "Wrong flour",
+        "Too few buns"
+      ],
+      "main": true
+    },
+    {
+      "do": "One look",
+      "things": [
+        "Wrong cake"
+      ]
+    },
+    {
+      "do": "Check a few",
+      "things": [
+        "Old label"
+      ]
+    },
+    {
+      "do": "Let it go",
+      "things": [
+        "Crooked icing",
+        "Bent box"
+      ]
+    }
+  ],
+  "source": "Made-up example."
+}

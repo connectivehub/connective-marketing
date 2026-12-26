@@ -12,7 +12,7 @@ const stack: Columns = {
 };
 
 describe("exhibits", () => {
-  it.each(readdirSync(dir))("draws the example %s", async (f) => {
+  it.each(readdirSync(dir).filter((f) => f.endsWith(".json")))("draws the example %s", async (f) => {
     const e = read(f);
     expect(problems(e)).toEqual([]);
     const svg = await draw(e);
