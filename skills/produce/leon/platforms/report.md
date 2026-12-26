@@ -14,6 +14,8 @@ Speaks as "we" to "you", as the firm's official view. On 26 December Leon chose 
 10. **No disclaimer, and nothing that reads like one.** No run of caveats about our own sources. If a source sells something, say so in one clause where you first name it. **Firm,** his words, 25 and 26 December.
 11. **End on something new.** It grows out of the chapter's own story and numbers and goes a step past the title. If a regular LinkedIn reader has seen it, find another. **Firm,** his words, 25 December. Close the way his March and July 2026 posts do: ask where the value goes, follow the economics from the one firm out to its market, say what we would do about it, and stop on a plain statement. No instruction with a twist, no "if they can't, then". **Our reading** of "the final conclusion still needs rework", 26 December.
 12. **One hot claim a chapter,** argued with its evidence. **Firm,** his words.
+13. **Keep niche tools out of the text.** Name a specialist tool only inside a table that ranks its whole group by the same score, with the date and the source. **Firm,** his words, 26 December.
+14. **Read the edition as one report** before anyone sees it. Each chapter follows a different kind of firm and has an ending no other chapter uses, and a figure means the same thing wherever it appears. **Likely.**
 
 ## The words
 
