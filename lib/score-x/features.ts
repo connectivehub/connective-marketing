@@ -38,11 +38,31 @@ export interface DraftFeatures {
   hasMedia: number;
 }
 
-const LINK = /https?:\/\/\S+/g;
+export const LINK = /https?:\/\/\S+/g;
 const CONTRAST = /\b(but|however|instead|most people|nobody|almost|actually|turns out|the thing is|n't)\b/i;
 const UTILITY = /\b(how to|steps?|checklist|template|guide|framework|save[sd]? you|takes? \d+|minutes?|before you|avoid|mistake)/i;
-const INSULT =
-  /\b(idiot|stupid|moron|scum|trash|garbage|pathetic|clown|shut up|losers?|hate you|kill)\b/i;
+// What is counted and what replaces it share one table, so no word can cost a draft points
+// without a calmer one to offer. A stand-in is the same part of speech as the words it replaces,
+// or the sentence around it stops reading as one. Each starts with a consonant, so an "an" in
+// front has to become "a". A phrase comes before the word it starts with, or the word wins.
+export const INSULT_STAND_INS: Readonly<Record<string, string>> = {
+  idiot: "beginner",
+  moron: "beginner",
+  clown: "beginner",
+  loser: "beginner",
+  losers: "beginners",
+  stupid: "wrong",
+  scum: "wrong",
+  pathetic: "weak",
+  trash: "noise",
+  garbage: "noise",
+  "shut up": "be quiet",
+  "hate you": "blame you",
+  "kill yourself": "tire yourself",
+  kill: "stop",
+};
+export const INSULT_PATTERN = Object.keys(INSULT_STAND_INS).join("|");
+const INSULT = new RegExp(String.raw`\b(?:${INSULT_PATTERN})\b`, "i");
 const ASK_REPLY = /\b(reply|comment|tell me|let me know|drop a(?! like\b)|what do you think|your take|which one|agree\?)/i;
 // Asking for the like itself. "Like this:" and "like it or not" lead into a point and ask
 // for nothing, so a bare "like" is not enough.

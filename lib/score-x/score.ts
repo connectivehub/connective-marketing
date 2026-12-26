@@ -8,7 +8,10 @@ import {
   asksForLike,
   extractFeatures,
   hookStrength,
+  INSULT_PATTERN,
+  INSULT_STAND_INS,
   irritation,
+  LINK,
   readability,
   valueStrength,
   type DraftFeatures,
@@ -182,21 +185,9 @@ interface Candidate {
   after: DraftInput;
 }
 
-// A stand-in is the same part of speech as the insult it replaces, or the sentence around it
-// stops reading as one. Each starts with a consonant, so an "an" in front has to become "a".
-const CALMER_WORDS: Record<string, string> = {
-  idiot: "beginner",
-  moron: "beginner",
-  clown: "beginner",
-  loser: "beginner",
-  losers: "beginners",
-  stupid: "wrong",
-  scum: "wrong",
-  pathetic: "weak",
-  trash: "noise",
-  garbage: "noise",
-};
-const SWAPPABLE_INSULT = new RegExp(String.raw`\b(?:(an)(\s+["'“‘]?))?(${Object.keys(CALMER_WORDS).join("|")})\b`, "gi");
+const SWAPPABLE_INSULT = new RegExp(String.raw`\b(?:(an)(\s+["'“‘]?))?(${INSULT_PATTERN})\b`, "gi");
+// Captured, so that splitting on it keeps each link as a part of its own.
+const LINK_PART = new RegExp(`(${LINK.source})`);
 
 /** `word` in the capitals of `original`, so a sentence still opens with one. */
 function inCaseOf(original: string, word: string): string {
@@ -205,10 +196,16 @@ function inCaseOf(original: string, word: string): string {
 }
 
 function withoutInsults(text: string): string {
-  return text.replace(SWAPPABLE_INSULT, (_, article: string | undefined, gap: string | undefined, insult: string) => {
-    const calmer = inCaseOf(insult, CALMER_WORDS[insult.toLowerCase()]!);
-    return article === undefined ? calmer : `${inCaseOf(article, "a")}${gap}${calmer}`;
-  });
+  const calm = (words: string) =>
+    words.replace(SWAPPABLE_INSULT, (_, article: string | undefined, gap: string | undefined, insult: string) => {
+      const calmer = inCaseOf(insult, INSULT_STAND_INS[insult.toLowerCase()]!);
+      return article === undefined ? calmer : `${inCaseOf(article, "a")}${gap}${calmer}`;
+    });
+  // A link's words are not counted, and changing them would break the link.
+  return text
+    .split(LINK_PART)
+    .map((part, index) => (index % 2 === 1 ? part : calm(part)))
+    .join("");
 }
 
 /** Deterministic ways to improve a draft, each measured by scoring it again. */
@@ -249,7 +246,7 @@ function candidateFixes(draft: DraftInput, features: DraftFeatures): Candidate[]
     offer("shorter_first_line", { posts: [`${shorter.trim()}\n${first.slice(shorter.length).trim()}`, ...posts.slice(1)] });
   }
   if (features.insults === 1) {
-    offer("no_insult", { posts: [withoutInsults(first), ...posts.slice(1)] });
+    offer("no_insult", { posts: posts.map(withoutInsults) });
   }
   if (features.shouting > 0) {
     offer("no_shouting", {

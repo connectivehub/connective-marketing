@@ -1,9 +1,11 @@
 // Intent: ticket T40. "Adding a link, stuffing hashtags and asking for likes each move the
 // score the way X's weights say", "Give a score, each part of it, and what to change",
 // "every estimate is marked as one", and one post scores the same however it is sent.
-// And a fixed bug: the rewrite offered for an insult reads as a correct sentence.
+// And two fixed bugs: the rewrite offered for an insult reads as a correct sentence, and every
+// insult that costs a draft points is offered one, wherever in a thread it sits.
 
 import { describe, expect, it } from "vitest";
+import { INSULT_STAND_INS } from "../../lib/score-x/features.ts";
 import { scoreDraft, type ScoreResult } from "../../lib/score-x/score.ts";
 import { callTool } from "../../mcp/score-x/tools.ts";
 
@@ -113,10 +115,40 @@ describe("dropping an insult", () => {
     ["Most invoicing advice is garbage.", "Most invoicing advice is noise."],
     ['An "idiot" chases invoices by hand.', 'A "beginner" chases invoices by hand.'],
     ["YOU ARE AN IDIOT IF YOU CHASE INVOICES BY HAND.", "YOU ARE A BEGINNER IF YOU CHASE INVOICES BY HAND."],
+    ["Shut up and stop chasing invoices by hand.", "Be quiet and stop chasing invoices by hand."],
+    ["SHUT UP AND SEND THE INVOICE.", "BE QUIET AND SEND THE INVOICE."],
+    ["Your customers will hate you for late invoices.", "Your customers will blame you for late invoices."],
+    ["Late payments kill small shops.", "Late payments stop small shops."],
+    ["Don't kill yourself over month-end invoices.", "Don't tire yourself over month-end invoices."],
+    ["Only an idiot retypes invoices: https://example.com/stupid-mistakes", "Only a beginner retypes invoices: https://example.com/stupid-mistakes"],
   ])("rewrites '%s' as a sentence", (post, rewrite) => {
     const fix = scoreDraft(post).fixes.find((candidate) => candidate.suggestion === INSULT_FIX)!;
 
     expect(fix.after.posts).toEqual([rewrite]);
+    expect(scoreDraft(fix.after).features.insults).toBe(0);
+  });
+
+  it.each(Object.keys(INSULT_STAND_INS))("is offered for '%s' in any post of a thread", (insult) => {
+    const thread = [POST, "Here is the fix.", "Send it the same day."];
+    for (let at = 0; at < thread.length; at += 1) {
+      const posts = thread.map((post, index) => (index === at ? `${post} ${insult}` : post));
+      const fix = scoreDraft({ posts }).fixes[0]!;
+
+      expect(fix.suggestion).toBe(INSULT_FIX);
+      expect(fix.after.posts.filter((_, index) => index !== at)).toEqual(thread.filter((_, index) => index !== at));
+      expect(scoreDraft(fix.after).features.insults).toBe(0);
+    }
+  });
+
+  it("takes out every insult in the thread at once", () => {
+    const posts = ["Stupid advice: chase every invoice yourself.", "Only losers do that. Shut up and automate it, idiot."];
+    const fix = scoreDraft({ posts }).fixes[0]!;
+
+    expect(fix.after.posts).toEqual([
+      "Wrong advice: chase every invoice yourself.",
+      "Only beginners do that. Be quiet and automate it, beginner.",
+    ]);
+    expect(scoreDraft(fix.after).features.insults).toBe(0);
   });
 });
 
