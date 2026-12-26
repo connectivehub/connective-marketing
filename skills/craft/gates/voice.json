@@ -939,7 +939,7 @@
    "pattern": "\\b(rate[- ])?(limiting|slow|slowest) steps?\\b|\\bbottlenecks?\\b",
    "flags": "i"
   },
-  "pass_example": "The owner still reads 8, and the rest wait on the desk.",
+  "pass_example": "Two people can sign the forms, so the rest sit in a tray.",
   "fail_example": "Checking is the limiting step.",
   "source": "Leon, 26 Dec: \"i just dont like that you used limiting step then and there\"",
   "date": "2026-12-26"
@@ -983,7 +983,7 @@
    ]
   },
   "question": "Does the chapter follow one firm step by step, with each exhibit after the point it shows?",
-  "pass_example": "The job goes from 7 hours to 4. Then the chart of those hours.",
+  "pass_example": "The shop packs 40 boxes a day. Then the chart of those boxes.",
   "fail_example": "A chart of a market nobody has mentioned yet.",
   "source": "Leon, 26 Dec, on the style he wants for the report",
   "date": "2026-12-26"

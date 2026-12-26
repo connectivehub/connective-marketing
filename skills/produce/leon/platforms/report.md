@@ -3,7 +3,7 @@
 Speaks as "we" to "you", as the firm's official view. On 26 December Leon chose the style below over two later versions, so where an older pick says something else, this page wins. Never use a client's story or figures without that client's written permission.
 
 1. **Open plainly.** A short title, one line that sums the chapter up, then four or five plain sentences in bold with the claim, its reason and what we expect. **Firm.**
-2. **Then follow one firm, step by step.** "Picture an event company" is fine here, because the claim is already made. Give the hours, run the week, and keep coming back to the same firm. **Firm.**
+2. **Then follow one firm, step by step.** "Picture a firm that does this" is fine here, because the claim is already made. Give the hours, run the week, and keep coming back to the same firm. **Firm.**
 3. **Keep it short and even.** Sentences of about 12 words, few over 25. Paragraphs of one to four sentences, about 45 words. Short sentences in a row are fine when each one is a new step or a new number. When it's a reason, join it with "because" or "so". **Firm.**
 4. **Put each exhibit after the point it shows.** Its title is the finding, the source sits under it, and made-up figures get one word, "Illustrative". **Firm.**
 5. **Say facts flat, and "we think" for a view,** three times a chapter at most. **Likely.**
