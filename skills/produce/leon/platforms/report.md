@@ -7,7 +7,7 @@ Speaks as "we" to "you", as the firm's official view. On 26 December Leon chose 
 3. **Mostly joined-up sentences, about 15 words.** Give the claim and its cause or result in one sentence, then land it with a short one. One sentence in ten may pass 25 words. Short sentences in a row are for steps and numbers only. Paragraphs of one to six sentences. **Likely.**
 4. **Put each exhibit after the point it shows,** and build the set with [charts](../../../craft/charts/SKILL.md). **Firm.**
 5. **Say facts flat, and "we think" for a view,** three times a chapter at most. **Likely.**
-6. **Let the story show the idea.** Don't name it with a borrowed label like "limiting step", or with a stand-in like "slow step" or "bottleneck". Our own method names are fine. **Firm,** his words, 26 December.
+6. **Let the story show the idea.** Don't name it with a borrowed label like "limiting step", or with a stand-in like "slow step" or "bottleneck". Leave out where it came from too: no Goldratt, no factory story. Our own method names are fine. **Firm,** his words, 26 December.
 7. **Show the damage in the reader's own firm:** which quote, which person, for how long. **Firm.**
 8. **Give advice they can start alone,** with the reason beside it, and say when to stop and keep the money. Then say where it gets hard enough to pay for help. **Likely.**
 9. **Argue the best case against us,** in a few calm paragraphs, and say what would change our mind and when we'll look again. **Firm.**

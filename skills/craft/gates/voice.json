@@ -933,15 +933,15 @@
     "any"
    ]
   },
-  "question": "Is the report free of \"limiting step\" and of any stand-in label for it?",
+  "question": "Is the report free of \"limiting step\", of any stand-in label for it, and of the book and factory story it comes from?",
   "check": {
    "type": "absent",
-   "pattern": "\\b(rate[- ])?(limiting|slow|slowest) steps?\\b|\\bbottlenecks?\\b",
+   "pattern": "\\b(rate[- ])?(limiting|slow|slowest) steps?\\b|\\bbottlenecks?\\b|goldratt|theory of constraints|slowest machine",
    "flags": "i"
   },
   "pass_example": "Two people can sign the forms, so the rest sit in a tray.",
-  "fail_example": "Checking is the limiting step.",
-  "source": "Leon, 26 Dec: \"i just dont like that you used limiting step then and there\"",
+  "fail_example": "Checking is the limiting step, as Goldratt showed in a factory.",
+  "source": "Leon, 26 Dec: \"i just dont like that you used limiting step then and there\", then \"i thought we werent gonna mention\" its author",
   "date": "2026-12-26"
  },
  {
