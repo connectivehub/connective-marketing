@@ -185,6 +185,7 @@ interface Candidate {
 
 // A stand-in is the same part of speech as the insult it replaces, or the sentence around it
 // stops reading as one. Each starts with a consonant, so an "an" in front has to become "a".
+// A counted phrase such as "I really hate you" keeps its other words: only the word here changes.
 const CALMER_WORDS: Record<string, string> = {
   idiot: "beginner",
   moron: "beginner",
@@ -196,8 +197,11 @@ const CALMER_WORDS: Record<string, string> = {
   pathetic: "weak",
   trash: "noise",
   garbage: "noise",
+  "shut up": "be quiet",
+  hate: "blame",
+  kill: "stop",
 };
-const SWAPPABLE_INSULT = new RegExp(String.raw`\b(?:(an)(\s+["'“‘]?))?(${Object.keys(CALMER_WORDS).join("|")})\b`, "gi");
+const SWAPPABLE_WORD = new RegExp(String.raw`\b(${Object.keys(CALMER_WORDS).join("|")})\b`, "i");
 
 /** `word` in the capitals of `original`, so a sentence still opens with one. */
 function inCaseOf(original: string, word: string): string {
@@ -205,16 +209,21 @@ function inCaseOf(original: string, word: string): string {
   return original.charAt(0) === original.charAt(0).toUpperCase() ? word.charAt(0).toUpperCase() + word.slice(1) : word;
 }
 
+/** A counted insult as it should read instead. */
+function calmer(insult: string): string {
+  return insult.replace(SWAPPABLE_WORD, (word) => {
+    // "Stop yourself" is not a sentence anyone would write, so an order against oneself differs.
+    const atSelf = word.toLowerCase() === "kill" && /(self|selves)$/i.test(insult);
+    return inCaseOf(word, atSelf ? "tire" : CALMER_WORDS[word.toLowerCase()]!);
+  });
+}
+
 function withoutInsults(text: string): string {
-  const counted = new Set(findInsults(text));
-  return text.replace(
-    SWAPPABLE_INSULT,
-    (match, article: string | undefined, gap: string | undefined, insult: string, offset: number) => {
-      if (!counted.has(offset + match.length - insult.length)) return match;
-      const calmer = inCaseOf(insult, CALMER_WORDS[insult.toLowerCase()]!);
-      return article === undefined ? calmer : `${inCaseOf(article, "a")}${gap}${calmer}`;
-    },
-  );
+  // Last first, so the positions still to be replaced do not move.
+  return findInsults(text).reduceRight((rewritten, { start, end }) => {
+    const before = rewritten.slice(0, start).replace(/\ban(?=\s+["'“‘]?$)/i, (article) => inCaseOf(article, "a"));
+    return before + calmer(rewritten.slice(start, end)) + rewritten.slice(end);
+  }, text);
 }
 
 /** Deterministic ways to improve a draft, each measured by scoring it again. */
@@ -255,7 +264,7 @@ function candidateFixes(draft: DraftInput, features: DraftFeatures): Candidate[]
     offer("shorter_first_line", { posts: [`${shorter.trim()}\n${first.slice(shorter.length).trim()}`, ...posts.slice(1)] });
   }
   if (features.insults === 1) {
-    offer("no_insult", { posts: [withoutInsults(first), ...posts.slice(1)] });
+    offer("no_insult", { posts: posts.map(withoutInsults) });
   }
   if (features.shouting > 0) {
     offer("no_shouting", {

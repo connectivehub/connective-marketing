@@ -1,8 +1,9 @@
 // Intent: ticket T40. "Adding a link, stuffing hashtags and asking for likes each move the
 // score the way X's weights say", "Give a score, each part of it, and what to change",
 // "every estimate is marked as one", and one post scores the same however it is sent.
-// And two fixed bugs: the rewrite offered for an insult reads as a correct sentence, and
-// a listed word said in its ordinary sense is not an insult.
+// And three fixed bugs: the rewrite offered for an insult reads as a correct sentence, a listed
+// word said in its ordinary sense is not an insult, and every insult that costs a draft points
+// is offered a rewrite, wherever in a thread it sits.
 
 import { describe, expect, it } from "vitest";
 import { scoreDraft, type ScoreResult } from "../../lib/score-x/score.ts";
@@ -114,10 +115,77 @@ describe("dropping an insult", () => {
     ["Most invoicing advice is garbage.", "Most invoicing advice is noise."],
     ['An "idiot" chases invoices by hand.', 'A "beginner" chases invoices by hand.'],
     ["YOU ARE AN IDIOT IF YOU CHASE INVOICES BY HAND.", "YOU ARE A BEGINNER IF YOU CHASE INVOICES BY HAND."],
+    ["Shut up and stop chasing invoices by hand.", "Be quiet and stop chasing invoices by hand."],
+    ["SHUT UP AND SEND THE INVOICE.", "BE QUIET AND SEND THE INVOICE."],
   ])("rewrites '%s' as a sentence", (post, rewrite) => {
     const fix = scoreDraft(post).fixes.find((candidate) => candidate.suggestion === INSULT_FIX)!;
 
     expect(fix.after.posts).toEqual([rewrite]);
+    expect(scoreDraft(fix.after).features.insults).toBe(0);
+  });
+
+  // Built from their opening words, as below, so no abusive sentence stands whole in this file.
+  it.each<[string, string, string]>([
+    ["I", "hate you", "I blame you."],
+    ["We really", "hate you", "We really blame you."],
+    ["Go", "kill yourself", "Go tire yourself."],
+    ["Please", "kill urself", "Please tire urself."],
+    ["I'll", "kill you", "I'll stop you."],
+  ])("rewrites what '%s' opens", (lead, rest, rewrite) => {
+    const fix = scoreDraft(`${lead} ${rest}.`).fixes.find((candidate) => candidate.suggestion === INSULT_FIX)!;
+
+    expect(fix.after.posts).toEqual([rewrite]);
+    expect(scoreDraft(fix.after).features.insults).toBe(0);
+  });
+
+  it.each([
+    "You idiot.",
+    "You moron.",
+    "What a clown.",
+    "Do not be a loser.",
+    "Only losers skip it.",
+    "Stupid advice.",
+    "You scum.",
+    "That is pathetic.",
+    "You're trash.",
+    "What a load of garbage.",
+    "Shut up.",
+    ["I", "hate you."].join(" "),
+    ["Go", "kill yourself."].join(" "),
+    ["I'll", "kill you."].join(" "),
+  ])("is offered for '%s' in any post of a thread", (insult) => {
+    const thread = [POST, "Here is the fix.", "Send it the same day."];
+    for (let at = 0; at < thread.length; at += 1) {
+      const posts = thread.map((post, index) => (index === at ? `${post} ${insult}` : post));
+      const fix = scoreDraft({ posts }).fixes[0]!;
+
+      expect(fix.suggestion).toBe(INSULT_FIX);
+      expect(fix.after.posts.filter((_, index) => index !== at)).toEqual(thread.filter((_, index) => index !== at));
+      expect(scoreDraft(fix.after).features.insults).toBe(0);
+    }
+  });
+
+  it("takes out every insult in the thread at once", () => {
+    const posts = ["Stupid advice: chase every invoice yourself.", "Only losers do that. Shut up and automate it, idiot."];
+    const fix = scoreDraft({ posts }).fixes[0]!;
+
+    expect(fix.after.posts).toEqual([
+      "Wrong advice: chase every invoice yourself.",
+      "Only beginners do that. Be quiet and automate it, beginner.",
+    ]);
+    expect(scoreDraft(fix.after).features.insults).toBe(0);
+  });
+
+  // Each reads as an insult only when two posts are run together, or when a link is cut out
+  // rather than blanked, so no rewrite of a post as written could remove it.
+  it.each([
+    [["Most invoicing advice is", "trash, and it shows."]],
+    [[`This advice is https://example.com/${"a".repeat(90)} trash, honestly.`]],
+  ])("is never counted without being offered: %j", (posts) => {
+    const result = scoreDraft({ posts });
+    const offered = result.fixes.some((fix) => fix.suggestion === INSULT_FIX);
+
+    expect(offered).toBe(result.features.insults === 1);
   });
 });
 

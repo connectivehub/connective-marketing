@@ -127,10 +127,10 @@ function isInsult(found: string, before: string, after: string): boolean {
 }
 
 /**
- * Where each insult starts in `text`. The count and the rewrite both read this, so a rewrite
+ * Where each insult sits in `text`. The count and the rewrite both read this, so a rewrite
  * changes only words that were counted.
  */
-export function findInsults(text: string): number[] {
+export function findInsults(text: string): { start: number; end: number }[] {
   // Blanked rather than cut, so a position still holds in the text as written.
   const blank = (hidden: string) => " ".repeat(hidden.length);
   const said = text.replace(LINK, blank).replace(SET_PHRASES, blank);
@@ -139,7 +139,7 @@ export function findInsults(text: string): number[] {
       // No context pattern looks further back than this, and a long thread stays quick to read.
       isInsult(found, said.slice(Math.max(0, index - 80), index), said.slice(index + found.length)),
     )
-    .map(({ index }) => index);
+    .map(({ 0: found, index }) => ({ start: index, end: index + found.length }));
 }
 
 export function extractFeatures(draft: DraftInput): DraftFeatures {
@@ -179,7 +179,9 @@ export function extractFeatures(draft: DraftInput): DraftFeatures {
     asksForFollow: ASK_FOLLOW.test(whole) ? 1 : 0,
     asksForLike: asksForLike(whole) ? 1 : 0,
     utilityWords: UTILITY.test(whole) ? 1 : 0,
-    insults: findInsults(whole).length > 0 ? 1 : 0,
+    // Read post by post, as the rewrite does, so nothing is counted that it cannot find. The joined
+    // text runs posts together and cuts links out, and both change the words around a match.
+    insults: posts.some((post) => findInsults(post).length > 0) ? 1 : 0,
     hasMedia: draft.hasMedia ? 1 : 0,
   };
 }
