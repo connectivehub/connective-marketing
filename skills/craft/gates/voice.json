@@ -127,16 +127,17 @@
     "any"
    ]
   },
-  "question": "Does the report state its claims without \"we think\"?",
+  "question": "Does the report say \"we think\" three times at most, and only for a view?",
   "check": {
-   "type": "absent",
+   "type": "max_count",
    "pattern": "\\bwe (think|believe|feel)\\b",
+   "max": 3,
    "flags": "i"
   },
-  "pass_example": "Firms keep tools they don't use because nobody checks the bill.",
-  "fail_example": "We think firms keep tools they don't use.",
-  "source": "Leon's picks, round 2",
-  "date": "2026-12-25"
+  "pass_example": "We think firms will get hurt here, because nobody checks the bill.",
+  "fail_example": "We think four different things in one chapter, and say so each time.",
+  "source": "Leon, 26 Dec, on the style he wants for the report",
+  "date": "2026-12-26"
  },
  {
   "id": "VOI-006",
@@ -283,7 +284,7 @@
  {
   "id": "VOI-011",
   "gate": "voice",
-  "kind": "code",
+  "kind": "judge",
   "level": "warn",
   "applies": {
    "place": [
@@ -296,16 +297,11 @@
     "any"
    ]
   },
-  "question": "Is the report free of three short sentences in a row?",
-  "check": {
-   "type": "short_run",
-   "max_words": 10,
-   "max_run": 2
-  },
-  "pass_example": "A customer calls, someone writes it on paper, and someone else types it in at night.",
-  "fail_example": "A customer calls. Someone writes it down. Someone types it in.",
-  "source": "Leon's picks, round 2",
-  "date": "2026-12-25"
+  "question": "When short sentences run in a row in the report, does each one carry a new step or a new fact?",
+  "pass_example": "A customer calls. Someone writes it down. Someone types it in at night.",
+  "fail_example": "It's fast. It's quiet. It's costing you.",
+  "source": "Leon, 26 Dec, on the style he wants for the report",
+  "date": "2026-12-26"
  },
  {
   "id": "VOI-012",
@@ -818,7 +814,7 @@
    ]
   },
   "question": "Would the conclusion be new to somebody who reads LinkedIn every day? Search for it first. If two posts already say it, the answer is no.",
-  "pass_example": "AI makes a tidy client cheap to serve and an untidy one dear, so one discount for everybody is a mistake.",
+  "pass_example": "The firms that kept their AI longest had written down, on day one, what would make them drop it.",
   "fail_example": "Faster drafts only make a longer queue. Checking is the new bottleneck.",
   "source": "Leon, 25 Dec: \"too stereotypical. i feel if i open linkedin im gonna see it\"",
   "date": "2026-12-25"
@@ -840,7 +836,7 @@
    ]
   },
   "question": "Does the conclusion follow from the evidence in the piece, and go a step past the title?",
-  "pass_example": "The title asks who is drowning. The end says which clients to charge differently, from figures shown.",
+  "pass_example": "The title asks which tool to keep. The end says who should decide it, from figures shown.",
   "fail_example": "The end repeats the title in other words.",
   "source": "Our reading of Leon's note, 25 Dec",
   "date": "2026-12-25"
@@ -864,12 +860,12 @@
   "question": "Is the chapter free of a disclaimer?",
   "check": {
    "type": "absent",
-   "pattern": "disclosure\\b|disclaimer|we (also )?sell ai|sells? ai (services )?too|for transparency",
+   "pattern": "disclosure\\b|disclaimer|we (also )?sell ai|sells? ai (services )?too|for transparency|(figures|numbers) (here |above |in exhibits? [^.]{0,20})?are made up|about this report",
    "flags": "i"
   },
   "pass_example": "Source: Connective, from public pages. Illustrative.",
   "fail_example": "Disclosure. We sell AI services too.",
-  "source": "Leon, 25 Dec: \"the disclaimer is WAY overkill. no need disclaimer\"",
+  "source": "Leon, 25 Dec: \"the disclaimer is WAY overkill. no need disclaimer\". Again on 26 Dec: \"the disclaimer i hate\"",
   "date": "2026-12-25"
  },
  {
@@ -920,5 +916,76 @@
   "fail_example": "Sources: three links.",
   "source": "Leon, 25 Dec: \"more research is needed per report\"",
   "date": "2026-12-25"
+ },
+ {
+  "id": "VOI-037",
+  "gate": "voice",
+  "kind": "code",
+  "level": "block",
+  "applies": {
+   "place": [
+    "report"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "any"
+   ]
+  },
+  "question": "Is the report free of \"limiting step\" and of any stand-in label for it?",
+  "check": {
+   "type": "absent",
+   "pattern": "\\b(rate[- ])?(limiting|slow|slowest) steps?\\b|\\bbottlenecks?\\b",
+   "flags": "i"
+  },
+  "pass_example": "Two people can sign the forms, so the rest sit in a tray.",
+  "fail_example": "Checking is the limiting step.",
+  "source": "Leon, 26 Dec: \"i just dont like that you used limiting step then and there\"",
+  "date": "2026-12-26"
+ },
+ {
+  "id": "VOI-038",
+  "gate": "voice",
+  "kind": "judge",
+  "level": "block",
+  "applies": {
+   "place": [
+    "report"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "any"
+   ]
+  },
+  "question": "Is it free of a run of caveats about its own sources? If a source sells something, one clause where it is first named is enough.",
+  "pass_example": "The survey firm, which sells accounting software, asked 900 owners.",
+  "fail_example": "This is one study. The firm sells software. The figures show a link, not a cause. Our sample is small.",
+  "source": "Leon, 26 Dec: \"the disclaimer i hate\". That this covers caveats is our reading",
+  "date": "2026-12-26"
+ },
+ {
+  "id": "VOI-039",
+  "gate": "voice",
+  "kind": "judge",
+  "level": "warn",
+  "applies": {
+   "place": [
+    "report"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "any"
+   ]
+  },
+  "question": "Does the chapter follow one firm step by step, with each exhibit after the point it shows?",
+  "pass_example": "The shop packs 40 boxes a day. Then the chart of those boxes.",
+  "fail_example": "A chart of a market nobody has mentioned yet.",
+  "source": "Leon, 26 Dec, on the style he wants for the report",
+  "date": "2026-12-26"
  }
 ]

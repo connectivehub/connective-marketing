@@ -28,11 +28,11 @@ If the brief doesn't say what the piece is for, ask. If you can't ask, choose on
 ## Do
 
 1. **Join the thought up.** Put the claim and its reason, result or limit in one sentence, with "because", "so", "but" or "and then".
-   - Except: jokes, and an opening that works better as a question (14B).
+   - Except: jokes, an opening that works better as a question (14B), and the steps of a job in the report, which can be short sentences.
    - Evidence: picks 2B, 3B, 11B, 18B, 23B and 24B. "so" is common on X and in his messages. **Firm.**
 2. **Say how sure you are.** Use "I think", "often" or "probably" once, at the claim that needs it.
-   - Except: the report, which states its claims flat. Also facts, figures and jokes. Never hedge the same point twice.
-   - Evidence: about one X post in seven does it. He turned it down in the report (10B). **Firm** on X, **likely** elsewhere.
+   - Except: facts, figures and jokes. The report says "we think" for a view, three times at most. Never hedge the same point twice.
+   - Evidence: about one X post in seven does it. He turned it down in one report line (10B), then chose a chapter that does it. **Firm** on X, **likely** elsewhere.
 3. **Give the case and what goes wrong, not the slogan.** Name the quote, the price, the wrong person, the months.
    - Except: the blog, which may stay with an idea.
    - Evidence: pick 1A, and his LinkedIn posts. **Firm.**
@@ -54,12 +54,12 @@ If the brief doesn't say what the piece is for, ask. If you can't ask, choose on
 ## Don't
 
 1. **Don't write "X isn't a Y. It's a Z."** Except the blog, which may use it once. Evidence: he turned down 1B. He turned down 18A too, and it never appears in his X posts. **Firm.**
-2. **Don't split one thought into two matching short lines for effect.** Evidence: picks 2B and 11B. **Firm** in the report, **guess** elsewhere.
+2. **Don't split one thought into two matching short lines for effect.** Evidence: picks 2B and 11B. **Likely** in the report, **guess** elsewhere.
 3. **Don't use** em dashes, "delve", "leverage", "utilize", "facilitate", "synergy", "game-changer", "landscape", "unlock", or "transformation" unless you're quoting it.
 4. **Don't invent** a story, a client, a number or an opinion. If the piece needs one, leave a gap and ask.
 5. **Don't run rivals down.** Say what usually goes wrong.
 6. **Don't use Singlish particles.** The local feel comes from detail.
-7. **Don't open on a staged scene,** like "Say it's Friday night" or "Picture a firm". Make the claim, then give the case. Evidence: 23B over 23A. **Guess.**
+7. **Don't open on a staged scene,** like "Say it's Friday night" or "Picture a firm". Make the claim, then give the case. After the claim, a scene is fine. Evidence: 23B over 23A, and the chapter style he chose on 26 December. **Likely.**
 8. **Don't explain who he is.**
 
 ## Before you hand it over
