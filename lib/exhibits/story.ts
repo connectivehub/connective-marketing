@@ -13,17 +13,28 @@ export interface Count extends Frame { kind: "count"; wall: { at: number; say: s
 export interface Against extends Frame { kind: "against"; line: { value: number; say: string }; items: { label: string; value: number }[] }
 /** Two moments, one line for each thing. For "who changed and who didn't?" */
 export interface Slope extends Frame { kind: "slope"; from: string; to: string; lines: { name: string; from: number; to: number; main?: boolean; say?: string }[] }
-/** Four boxes with the things written inside, and what to do as each heading. */
-export interface Boxes extends Frame { kind: "boxes"; across: [string, string]; down: [string, string]; boxes: { do: string; things: string[]; main?: boolean }[] }
-export type Story = Strip | Hundred | Count | Against | Slope | Boxes;
-export const STORIES = ["strip", "hundred", "count", "against", "slope", "boxes"] as const;
+/** Four boxes on two rising scales. What matters most sits top right, where people look for it. */
+export interface Boxes extends Frame { kind: "boxes"; across: string; up: string; topRight: { do: string; things: string[]; say: string }; topLeft: Quiet; bottomLeft: Quiet; bottomRight: Quiet }
+interface Quiet { do: string; thing: string }
+/** Each bar is part of the one above it. For "how many get all the way?" */
+export interface Funnel extends Frame { kind: "funnel"; rows: { label: string; value: number }[] }
+/** Bars along a calendar, with numbered things to do. For "when does this end, and what do I do before?" */
+export interface Plan extends Frame { kind: "plan"; ticks: { at: number; say: string }[]; rows: { label: string; bars: { from: number; to: number; say: string; main?: boolean }[] }[]; steps: { at: number; when: string; say: string }[] }
+/** Work goes in on the left, through one person, and out on the right. */
+export interface Desk extends Frame { kind: "desk"; into: { count: number; who: string; say: string }; person: { who: string; say: string }; out: { count: number; who: string; say: string }; left: string }
+/** What each record says today, and which one is right. */
+export interface Records extends Frame { kind: "records"; heads: [string, string, string]; rows: { where: string; when: string; value: string; tone?: "right" | "wrong"; tag?: string }[]; say: string }
+/** The same people drawn twice: who reports to whom, and who asks whom. */
+export interface Web extends Frame { kind: "web"; people: string[]; top: string; centre: string; labels: [string, string]; says: [string, string] }
+export type Story = Strip | Hundred | Count | Against | Slope | Boxes | Funnel | Plan | Desk | Records | Web;
+export const STORIES = ["strip", "hundred", "count", "against", "slope", "boxes", "funnel", "plan", "desk", "records", "web"] as const;
 
-export interface Mark { x: number; y: number; w: number; h: number; fill: string; name: string; value: number }
+export interface Mark { x: number; y: number; w: number; h: number; fill: string; name: string; value: number; r?: number; line?: string }
 export interface Word { x: number; y: number; t: string; a: "start" | "middle" | "end"; b: boolean; c: string; s: number; r?: number }
 export interface Rule { d: string; c: string; w: number; dash?: string }
 export interface Scene { title: string; height: number; marks: Mark[]; rules: Rule[]; words: Word[] }
 
-const INK = "#0B1626", SOFT = "#5D6878", POINT = "#C2410C", PALE = "#B8C1CC";
+const INK = "#0B1626", SOFT = "#5D6878", POINT = "#C2410C", PALE = "#B8C1CC", BOX = "#EDF1F5";
 const long = (t: string, size = 16, bold = false) => t.length * size * (bold ? 0.545 : 0.5);
 
 export function wrong(e: Story): string[] {
@@ -38,7 +49,11 @@ export function wrong(e: Story): string[] {
   if (e.kind === "count" && e.rows.some((r) => r.count > 16)) out.push("Sixteen squares a row at most.");
   if (e.kind === "against" && e.items.every((i) => i.value > e.line.value)) out.push("Nothing falls short of the line, so it isn't the point.");
   if (e.kind === "slope" && (e.lines.length > 3 || e.lines.filter((l) => l.main).length !== 1)) out.push("Three lines at most, and one of them is the point.");
-  if (e.kind === "boxes" && (e.boxes.length !== 4 || e.boxes.filter((b) => b.main).length !== 1)) out.push("Four boxes, and one of them is the point.");
+  if (e.kind === "funnel" && e.rows.some((r, i) => i > 0 && r.value > e.rows[i - 1]!.value)) out.push("Each bar has to be part of the one above it.");
+  if (e.kind === "plan" && (e.steps.length > 3 || e.rows.flatMap((r) => r.bars).filter((b) => b.main).length !== 1)) out.push("Three steps at most, and one bar is the point.");
+  if (e.kind === "desk" && (e.into.count <= e.out.count || e.into.count > 16)) out.push("More has to go in than comes out, and sixteen at most.");
+  if (e.kind === "records" && ["right", "wrong"].some((k) => e.rows.filter((r) => r.tone === k).length !== 1)) out.push("One record is right, and one is the wrong one that gets used.");
+  if (e.kind === "web" && (e.people.length > 5 || !e.people.includes(e.top) || !e.people.includes(e.centre))) out.push("Five people at most, with the top one and the centre one among them.");
   return out;
 }
 
@@ -171,18 +186,149 @@ export function scene(e: Story): Scene {
     y = py(Math.min(...e.lines.flatMap((l) => [l.from, l.to]))) + 48;
   }
 
+  const arrow = (x: number, y1: number, x2: number, y2: number, c = SOFT, w = 2) => {
+    const a = Math.atan2(y2 - y1, x2 - x), p = (d: number) => `L${x2 - 9 * Math.cos(a + d)},${y2 - 9 * Math.sin(a + d)}`;
+    rules.push({ d: `M${x},${y1}L${x2},${y2}`, c, w }, { d: `M${x2},${y2}${p(0.5)}M${x2},${y2}${p(-0.5)}`, c, w });
+  };
+  const block = (x: number, at: number, w: number, h: number, name: string, o: Partial<Mark> = {}) => marks.push({ x, y: at, w, h, fill: BOX, name, value: 1, r: 4, ...o });
+
   if (e.kind === "boxes") {
-    const left = 26, w = (WIDTH - left) / 2, top = y + 12;
-    e.across.forEach((t, n) => say(t, left + w * (n + 0.5), y + 2, { a: "middle", b: true }));
-    const tall = 40 + 22 * Math.max(...e.boxes.map((b) => b.things.length)) + 12;
-    e.boxes.forEach((b, i) => {
-      const x = left + (i % 2) * w, at = top + Math.floor(i / 2) * tall;
-      marks.push({ x, y: at, w: w - 4, h: tall - 4, fill: b.main ? TONES.alert.fill : "#EDF1F5", name: b.do, value: b.things.length });
-      say(b.do, x + 12, at + 27, { b: true });
-      b.things.forEach((t, n) => say(t, x + 12, at + 52 + n * 22, { c: b.main ? INK : "#3F4A59" }));
+    const left = 34, small = 170, big = WIDTH - left - small, top = y, high = 172, low = 84;
+    const quiet = (q: Quiet, x: number, at: number, w: number, h: number) => {
+      block(x, at, w - 6, h - 6, q.do);
+      say(q.do, x + 12, at + 26, { b: true });
+      wrap(q.thing, w - 26, 16).forEach((l, n) => say(l, x + 12, at + 48 + n * 20));
+    };
+    quiet(e.topLeft, left, top, small, high);
+    quiet(e.bottomLeft, left, top + high, small, low);
+    quiet(e.bottomRight, left + small, top + high, big + 6, low);
+    block(left + small, top, big, high - 6, e.topRight.do, { fill: TONES.alert.fill, value: e.topRight.things.length });
+    say(e.topRight.do, left + small + 14, top + 32, { b: true, s: 21 });
+    e.topRight.things.forEach((l, n) => say(l, left + small + 14, top + 60 + n * 22));
+    wrap(e.topRight.say, big - 26, 16, true).forEach((l, n) => say(l, left + small + 14, top + 72 + (e.topRight.things.length + n) * 21, { b: true }));
+    y = top + high + low;
+    arrow(16, y - 6, 16, top, INK);
+    say(e.up, 7, top + (high + low) / 2, { a: "middle", b: true, r: -90 });
+    arrow(left, y + 8, WIDTH, y + 8, INK);
+    say(e.across, left + (WIDTH - left) / 2, y + 30, { a: "middle", b: true });
+    y += 42;
+  }
+
+  if (e.kind === "funnel") {
+    const most = e.rows[0]!.value;
+    e.rows.forEach((r, i) => {
+      const last = i === e.rows.length - 1, w = (r.value / most) * (WIDTH - 52);
+      say(r.label, 0, y + 4, { b: last, c: last ? POINT : INK });
+      marks.push({ x: 0, y: y + 13, w, h: 30, fill: TONES[last ? "alert" : i ? "lead" : "teamLight"].fill, name: r.label, value: r.value });
+      say(String(r.value), w + 10, y + 36, { b: true, s: 21, c: last ? POINT : INK });
+      y += 70;
     });
-    e.down.forEach((t, n) => say(t, 15, top + tall * (n + 0.5), { a: "middle", b: true, r: -90 }));
-    y = top + 2 * tall + 6;
+    y -= 16;
+  }
+
+  if (e.kind === "plan") {
+    const all = e.rows.flatMap((r) => r.bars), most = Math.max(...all.map((b) => b.to)), px = (v: number) => (v / most) * WIDTH;
+    const pin = (n: number, x: number, at: number, name: string) => {
+      block(x - 13, at, 26, 26, name, { fill: INK, r: 13 });
+      say(String(n), x, at + 19, { a: "middle", b: true, c: "#FFFFFF" });
+    };
+    const pins = e.steps.map((k) => Math.max(13, Math.min(WIDTH - 13, px(k.at))));
+    e.steps.forEach((k, i) => pin(i + 1, pins[i]!, y - 8, `${k.when}, on the calendar`));
+    const top = y + 18;
+    y += 26;
+    for (const r of e.rows) {
+      say(r.label, 0, y + 20, { b: true });
+      y += 28;
+      for (const b of r.bars) {
+        const w = px(b.to) - px(b.from);
+        if (long(b.say) > w - 12) throw new Error(`Exhibit ${e.number}: "${b.say}" doesn't fit its block.`);
+        block(px(b.from), y, w, 36, b.say, { fill: TONES[b.main ? "alert" : "leadLight"].fill, value: b.to - b.from, r: 0 });
+        say(b.say, px(b.from) + 10, y + 24, { b: !!b.main });
+      }
+      y += 42;
+    }
+    y += 6;
+    pins.forEach((x) => { if (x > 13) rules.push({ d: `M${x},${top}V${y - 8}`, c: INK, w: 1.5, dash: "4 4" }); });
+    for (const k of e.ticks) say(k.say, px(k.at), y + 8, { c: SOFT, a: k.at === 0 ? "start" : k.at === most ? "end" : "middle" });
+    y += 46;
+    e.steps.forEach((k, i) => {
+      pin(i + 1, 13, y - 18, `${k.when}: ${k.say}`);
+      say(k.when, 38, y, { b: true });
+      y += 21;
+      lines(k.say, 38, WIDTH - 38);
+      y += 12;
+    });
+    y -= 16;
+  }
+
+  if (e.kind === "desk") {
+    const side = 128, cell = 26, per = 4, mid = side + 34, wide = WIDTH - 2 * (side + 34), top = y;
+    const pile = (n: number, x: number, at: number, fill: string, name: string) => {
+      for (let i = 0; i < n; i++) block(x + (i % per) * cell, at + Math.floor(i / per) * (cell + 4), cell - 5, cell, name, { fill, r: 2 });
+      return Math.ceil(n / per) * (cell + 4);
+    };
+    const heads: [string, string, number][] = [[e.into.who, e.into.say, 0], [e.person.who, e.person.say, mid], [e.out.who, e.out.say, WIDTH - side + 10]];
+    for (const [who, what, x] of heads) {
+      say(who, x, top + 4, { b: true });
+      wrap(what, side - 4, 16).forEach((l, n) => say(l, x, top + 25 + n * 19, { c: SOFT }));
+    }
+    const at = top + 58, tall = Math.max(pile(e.into.count, 0, at, TONES.lead.fill, e.into.who), 104);
+    pile(e.out.count, WIDTH - side + 10, at, TONES.lead.fill, e.out.who);
+    const stuck = e.into.count - e.out.count;
+    block(mid - 8, at - 6, wide + 16, tall + 6, e.person.who, { fill: "#FFF1EA", line: TONES.alert.fill });
+    pile(stuck, mid + (wide - Math.min(stuck, per) * cell + 5) / 2, at + 10, TONES.alert.fill, "Waiting");
+    wrap(e.left, wide + 4, 16, true).forEach((l, n) => say(l, mid + wide / 2, at + 34 + Math.ceil(stuck / per) * 30 + n * 19, { a: "middle", b: true, c: POINT }));
+    arrow(side - 20, at + tall / 2, mid - 14, at + tall / 2, INK, 2.5);
+    arrow(mid + wide + 12, at + tall / 2, WIDTH - side + 4, at + tall / 2, INK, 2.5);
+    y = at + tall + 18;
+  }
+
+  if (e.kind === "records") {
+    e.heads.forEach((h, i) => say(h, [0, 176, WIDTH][i]!, y + 2, { c: SOFT, a: i === 2 ? "end" : "start" }));
+    y += 14;
+    for (const r of e.rows) {
+      const tall = r.tag ? 62 : 44;
+      const ink = r.tone === "right" ? "#FFFFFF" : INK;
+      if (r.tone) block(0, y, WIDTH, tall - 4, r.where, { fill: TONES[r.tone === "right" ? "lead" : "alert"].fill, value: Number(r.value) || 1 });
+      else rules.push({ d: `M0,${y + tall - 4}h${WIDTH}`, c: PALE, w: 1 });
+      say(r.where, 12, y + 26, { b: true, c: ink });
+      say(r.when, 176, y + 26, { c: ink });
+      say(r.value, WIDTH - 12, y + 28, { a: "end", b: true, s: 21, c: ink });
+      if (r.tag) say(r.tag, 12, y + 47, { c: ink });
+      y += tall + 2;
+    }
+    y += 18;
+    lines(e.say, 0, WIDTH, { b: true, c: POINT });
+    y -= 6;
+  }
+
+  if (e.kind === "web") {
+    const w = 98, h = 32, low = e.people.filter((p) => p !== e.top), node = (p: string, x: number, at: number, main = false) => {
+      block(x - w / 2, at, w, h, p, { fill: main ? TONES.alert.fill : BOX });
+      say(p, x, at + 22, { a: "middle", b: main });
+    };
+    say(e.labels[0], 0, y + 4, { b: true });
+    y += 20;
+    const gap = (WIDTH - w) / (low.length - 1), row = y + h + 34;
+    node(e.top, WIDTH / 2, y);
+    rules.push({ d: `M${WIDTH / 2},${y + h}V${row - 17}M${w / 2},${row - 17}H${WIDTH - w / 2}`, c: SOFT, w: 1.5 });
+    low.forEach((p, i) => { node(p, w / 2 + i * gap, row); rules.push({ d: `M${w / 2 + i * gap},${row - 17}V${row}`, c: SOFT, w: 1.5 }); });
+    y = row + h + 24;
+    lines(e.says[0], 0, WIDTH);
+    y += 22;
+    say(e.labels[1], 0, y + 4, { b: true });
+    y += 20;
+    const others = e.people.filter((p) => p !== e.centre), mid = y + 74;
+    node(e.centre, WIDTH / 2, mid - h / 2, true);
+    others.forEach((p, i) => {
+      const x = i % 2 ? WIDTH - w / 2 : w / 2, at = i < 2 ? y : mid + 42;
+      node(p, x, at);
+      const sx = i % 2 ? x - w / 2 : x + w / 2, sy = at + h / 2, tx = WIDTH / 2 + (i % 2 ? 1 : -1) * (w / 2 + 5);
+      arrow(sx, sy, tx, mid + (i < 2 ? -8 : 8), POINT, 2.5);
+    });
+    y = mid + 42 + h + 24;
+    lines(e.says[1], 0, WIDTH, { b: true, c: POINT });
+    y -= 6;
   }
 
   y += 4;
@@ -201,7 +347,7 @@ export function drawStory(e: Story): string {
   const s = scene(e);
   const box = `viewBox="-8 0 ${WIDTH + 16} ${s.height}" width="${WIDTH + 16}" height="${s.height}"`;
   return `<svg xmlns="http://www.w3.org/2000/svg" ${box} font-family="Inter, Arial, sans-serif" role="img" aria-label="${esc(s.title)}"><rect x="-8" width="${WIDTH + 16}" height="${s.height}" fill="#FFFFFF"/>`
-    + s.marks.map((m) => `<rect x="${n2(m.x)}" y="${n2(m.y)}" width="${n2(m.w)}" height="${n2(m.h)}" fill="${m.fill}" stroke="#FFFFFF" stroke-width="1.5"/>`).join("")
+    + s.marks.map((m) => `<rect x="${n2(m.x)}" y="${n2(m.y)}" width="${n2(m.w)}" height="${n2(m.h)}" fill="${m.fill}"${m.r ? ` rx="${m.r}"` : ""} stroke="${m.line ?? "#FFFFFF"}" stroke-width="1.5"/>`).join("")
     + s.rules.map((r) => `<path d="${path(r.d)}" stroke="${r.c}" stroke-width="${r.w}" fill="none"${r.dash ? ` stroke-dasharray="${r.dash}"` : ""}/>`).join("")
     + s.words.map((w) => `<text ${w.r ? `transform="translate(${n2(w.x)},${n2(w.y)}) rotate(${w.r})"` : `x="${n2(w.x)}" y="${n2(w.y)}"`} font-size="${w.s}" font-weight="${w.b ? 700 : 400}" text-anchor="${w.a}" fill="${w.c}">${esc(w.t)}</text>`).join("")
     + "</svg>";
@@ -215,10 +361,10 @@ export function docCode(name: string, s: Scene): string {
   const groups = [...new Set(s.marks.map((m) => m.name))].map((n) => s.marks.filter((m) => m.name === n));
   const rows = grid
     ? groups.map((g) => `{n:${q(g[0]!.name)}, v:${g.length}, s:${s.marks.indexOf(g[0]!)}, f:${q(g[0]!.fill)}}`)
-    : s.marks.map((m) => `{n:${q(m.name.replace(/, $/, ""))}, v:${m.value}, x:${n2(m.x)}, y:${n2(m.y)}, w:${n2(m.w)}, h:${n2(m.h)}, f:${q(m.fill)}}`);
+    : s.marks.map((m) => `{n:${q(m.name.replace(/, $/, ""))}, v:${m.value}, x:${n2(m.x)}, y:${n2(m.y)}, w:${n2(m.w)}, h:${n2(m.h)}, f:${q(m.fill)}${m.r ? `, r:${m.r}` : ""}${m.line ? `, l:${q(m.line)}` : ""}}`);
   const draw = grid
     ? `<path key={i} fill={r.f} d={Array.from({length:r.v}, (_, n) => n + r.s).map(n => \`M${"${n % 10 * 22}"},${"${"}${n2(s.marks[0]!.y)} + Math.floor(n / 10) * 22${"}"}h19v19h-19Z\`).join('')} {...datum(r, 'v')}><title>{r.n}</title></path>`
-    : `<rect key={i} x={r.x} y={r.y} width={r.w} height={r.h} fill={r.f} stroke='#FFFFFF' strokeWidth='1.5' {...datum(r, 'v')}><title>{r.n}</title></rect>`;
+    : `<rect key={i} x={r.x} y={r.y} width={r.w} height={r.h} rx={r.r || 0} fill={r.f} stroke={r.l || '#FFFFFF'} strokeWidth='1.5' {...datum(r, 'v')}><title>{r.n}</title></rect>`;
   const code: Record<string, string> = { [SOFT]: "g", [POINT]: "p", "#FFFFFF": "w" };
   const words = s.words.map((w) => {
     const o = (w.b ? "b" : "") + (w.a === "middle" ? "m" : w.a === "end" ? "e" : "") + (w.s === 21 ? "h" : "") + (code[w.c] ?? "") + (w.r ? "r" : "");
