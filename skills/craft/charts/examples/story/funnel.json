@@ -1,0 +1,21 @@
+{
+  "kind": "funnel",
+  "number": 1,
+  "title": "Only 3 in every 100 bakeries plan the day from online orders",
+  "measure": "Bakeries, out of every 100",
+  "rows": [
+    {
+      "label": "All bakeries",
+      "value": 100
+    },
+    {
+      "label": "Take online orders",
+      "value": 40
+    },
+    {
+      "label": "Plan the day from them",
+      "value": 3
+    }
+  ],
+  "source": "Made-up example."
+}

@@ -1,0 +1,24 @@
+{
+  "kind": "web",
+  "number": 1,
+  "title": "The staff list doesn’t show who everyone depends on",
+  "measure": "The same five people, drawn twice",
+  "people": [
+    "Owner",
+    "Baker",
+    "Icer",
+    "Driver",
+    "Cashier"
+  ],
+  "top": "Owner",
+  "centre": "Icer",
+  "labels": [
+    "Who reports to whom",
+    "Who asks whom"
+  ],
+  "says": [
+    "The icer is one name out of four.",
+    "Take the icer away, and all four have nobody to ask."
+  ],
+  "source": "Made-up example."
+}

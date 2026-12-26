@@ -19,15 +19,17 @@ Speaks as "we" to "you", as the firm's official view. On 26 December Leon chose 
 
 ## The edition around the chapters
 
-Leon asked for these on 26 December. The first and last are written once and used again every quarter.
+Leon asked for these on 26 December and corrected them on the 27th. The first and last are written once and used again every quarter.
 
-1. **Before you read:** who we are, why we write this, how we keep it honest, and how the tools are sorted. Under 300 words. **Reused.**
-2. **This quarter on one page:** three things that moved, then what to replace, buy, pilot and skip. **New each quarter.**
-3. **The chapters.**
-4. **The last chapter says what to cancel and what to add.** What moved, what held up, five things to do by a date, and one set-up to try. **New each quarter.**
-5. **About this report, and the fine print. Reused.**
+1. **Before you read:** why we write this, and how we keep it honest. Nothing else. No "how it works", no list of labels. He loves it as it stands. **Reused.**
+2. **The chapters, straight after.** No one-page summary: "this aint a TLDR".
+3. **The last chapter says what to cancel and what to add.** What moved, what held up, five things to do by a date, and one set-up to try. **New each quarter.**
+4. **About this report.** Who we are, how we write it, then one sentence that starts with "If" and leads into the free first call. No line about AI drafting and a person deciding. **Reused.**
+5. **The notice at the very back,** numbered, in formal legal English and not in his voice. **Reused,** once a lawyer has read it.
 
-**Four groups for tools:** Buy now, Pilot only, Skip, Replace. They're the results of the AI performance review. Every verdict names one job, a price and the date it runs out.
+**Sort tools by the job, and not by the maker.** One maker sells many things. Each row gives the job, how the reader may do it today, what we'd use, and the verdict. Where one tool replaces another, say both names. The verdicts are Buy now, Pilot only, Replace and Skip, explained where the table is.
+
+**Say how far a verdict goes.** "Good enough for general searches" isn't "good for the company". Before printing a verdict, reread what Leon said about that tool and what it was compared with.
 
 **When a view changes, say what moved in the market and what to do now,** in one short paragraph for each. Put what held up beside it. Never claim that an earlier edition said something it didn't, and never invent a win. Some forecasters print their hits and misses together, each miss with its reason, [Deloitte](https://www.deloitte.com/uk/en/blogs/monday-briefing/what-we-got-right-and-wrong-in-2025.html) and [Oxford Economics](https://www.oxfordeconomics.com/resource/2025-year-in-review-what-we-got-right-and-what-we-didnt/) among them.
 

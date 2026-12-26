@@ -1,0 +1,61 @@
+{
+  "kind": "plan",
+  "number": 1,
+  "title": "The oven will need replacing before the loan is paid off",
+  "measure": "A two-year loan, beside an oven",
+  "ticks": [
+    {
+      "at": 0,
+      "say": "Today"
+    },
+    {
+      "at": 12,
+      "say": "1 year"
+    },
+    {
+      "at": 24,
+      "say": "2 years"
+    }
+  ],
+  "rows": [
+    {
+      "label": "The loan",
+      "bars": [
+        {
+          "from": 0,
+          "to": 24,
+          "say": "Same payment"
+        }
+      ]
+    },
+    {
+      "label": "The oven",
+      "bars": [
+        {
+          "from": 0,
+          "to": 15,
+          "say": "The one you bought"
+        },
+        {
+          "from": 15,
+          "to": 24,
+          "say": "A new one",
+          "main": true
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "at": 0,
+      "when": "This month",
+      "say": "Set money aside for the next one."
+    },
+    {
+      "at": 15,
+      "when": "Month 15",
+      "say": "Swap it on a quiet Monday."
+    }
+  ],
+  "source": "Made-up example."
+}

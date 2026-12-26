@@ -1207,5 +1207,98 @@
   "fail_example": "A heading that says \"Where we could be wrong\" in every chapter.",
   "source": "Leon, 26 Dec: \"there are too many 'what we might get wrong'\"",
   "date": "2026-12-26"
+ },
+ {
+  "id": "VOI-050",
+  "gate": "voice",
+  "kind": "judge",
+  "level": "block",
+  "applies": {
+   "place": [
+    "report"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "any"
+   ]
+  },
+  "question": "Say each exhibit in one sentence. Is every sentence a different point, across the whole report?",
+  "pass_example": "One shows where the work stops, the next shows which record is right.",
+  "fail_example": "Five charts that all say AI shortens one part of the job.",
+  "source": "Leon, 27 Dec: \"it repeats and repeats in different ways\"",
+  "date": "2026-12-27"
+ },
+ {
+  "id": "VOI-051",
+  "gate": "voice",
+  "kind": "judge",
+  "level": "block",
+  "applies": {
+   "place": [
+    "report"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "any"
+   ]
+  },
+  "question": "In a two-by-two, does the box that matters sit at the top right, with both scales rising towards it?",
+  "pass_example": "\"Open the original\" at the top right.",
+  "fail_example": "The main box at the top left.",
+  "source": "Leon, 27 Dec: \"almost never seen top left quadrant highlighted\"",
+  "date": "2026-12-27"
+ },
+ {
+  "id": "VOI-052",
+  "gate": "voice",
+  "kind": "judge",
+  "level": "block",
+  "applies": {
+   "place": [
+    "report"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "any"
+   ]
+  },
+  "question": "Does each tool verdict name the job, what it replaces and where it stops?",
+  "pass_example": "\"From Perplexity to Google, for general searches only.\"",
+  "fail_example": "\"Google AI Mode: buy now.\"",
+  "source": "Leon, 27 Dec: \"good enough for generic search. not enterprise\"",
+  "date": "2026-12-27"
+ },
+ {
+  "id": "VOI-053",
+  "gate": "voice",
+  "kind": "code",
+  "level": "block",
+  "applies": {
+   "place": [
+    "any"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "any"
+   ]
+  },
+  "question": "Is it free of a line about AI drafting and a person deciding?",
+  "check": {
+   "type": "absent",
+   "pattern": "(a person|a human|people) (still )?decides? what we",
+   "flags": "i"
+  },
+  "pass_example": "We read each source ourselves and link to it.",
+  "fail_example": "AI helps us draft, and a person decides what we say.",
+  "source": "Leon, 27 Dec: \"such an AI sentence\"",
+  "date": "2026-12-27"
  }
 ]

@@ -1,0 +1,22 @@
+{
+  "kind": "desk",
+  "number": 1,
+  "title": "Ten cakes go in and six come out, because one person ices them all",
+  "measure": "One morning. One block is one cake",
+  "into": {
+    "count": 10,
+    "who": "The oven",
+    "say": "10 baked"
+  },
+  "person": {
+    "who": "The icer",
+    "say": "6 an hour"
+  },
+  "out": {
+    "count": 6,
+    "who": "The shop",
+    "say": "6 sold"
+  },
+  "left": "4 left waiting",
+  "source": "Made-up example."
+}

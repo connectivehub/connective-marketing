@@ -1,6 +1,6 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { docCode, drawStory, scene, wrong, type Hundred, type Story, type Strip } from "../../lib/exhibits/story.ts";
+import { docCode, drawStory, scene, wrong, type Boxes, type Hundred, type Records, type Story, type Strip } from "../../lib/exhibits/story.ts";
 
 const dir = "skills/craft/charts/examples/story/";
 const read = (f: string) => JSON.parse(readFileSync(dir + f, "utf8")) as Story;
@@ -37,5 +37,17 @@ describe("exhibits that explain themselves", () => {
     const e = read("strip.json") as Strip;
     e.rows[1]!.parts[1]!.name = "Baking and cooling and glazing";
     expect(() => scene(e)).toThrow(/doesn't fit its block/);
+  });
+  it("puts the box that matters at the top right", () => {
+    const e = read("boxes.json") as Boxes;
+    const m = scene(e).marks, main = m.find((b) => b.name === e.topRight.do)!;
+    for (const b of m) {
+      expect(main.x).toBeGreaterThanOrEqual(b.x);
+      expect(main.y).toBeLessThanOrEqual(b.y);
+    }
+  });
+  it("wants one right record and one wrong one that gets used", () => {
+    const e = read("records.json") as Records;
+    expect(wrong({ ...e, rows: e.rows.filter((r) => r.tone !== "right") })).toEqual([expect.stringContaining("One record is right")]);
   });
 });

@@ -8,6 +8,10 @@ Use this for every exhibit in a report chapter. On 26 December Leon said that he
 2. **A list of verdicts, jobs or examples is a table,** and the table goes in the text.
 3. **Draw it only when seeing the gap beats reading it:** a pile past a limit, one part that never moved, four squares in a hundred.
 
+**One picture for each idea, across the whole report.** List what every exhibit says in a sentence. If two sentences could swap places, one exhibit goes. Leon, 27 December: the graphics "mostly represent AI cuts some work but not all work. and it repeats and repeats in different ways". One exhibit a chapter is usually plenty, and none is fine.
+
+**Consultants draw how a firm works, and not only numbers.** Who asks whom, where work stops, what each record says, what to do by which date. Look there first. Deloitte draws the same team before and after, and Accenture sorts work on a two-by-two. [14][15]
+
 ## Then make it explain itself
 
 1. **Lead in.** The sentence before it says what to look at: "Follow the orange block. It's the drive." [11]
@@ -17,11 +21,15 @@ Use this for every exhibit in a report chapter. On 26 December Leon said that he
 5. **Use things people can count or feel:** a square for each proposal, a hundred squares for a hundred firms, a strip of time.
 6. **Go on from it.** The sentence after it says what it means for the firm in the chapter.
 
-**The five-second test.** Show only the chart to somebody who hasn't read the chapter. Ask what it says. If they describe the chart and not the point, redraw it or drop it.
+**The five-second test.** Show only the chart to somebody who hasn't read the chapter. Ask what it says. If they describe the chart and not the point, redraw it or drop it. Do this with a reader who has no context, a fresh agent if nobody is around, and ask what they had to read twice.
+
+**The order people read in.** Title first, then whatever stands out most, then down and to the right. [16] So the title says the point, the one orange thing proves it, and the last line says what follows. In a two-by-two, what matters sits **top right** and both arrows rise towards it. Never highlight the top left: Leon has "almost never seen top left quadrant highlighted".
+
+**Orange means trouble or the thing to act on.** Never put it on the right answer. A cold reader took an orange row for the wrong one. The right answer is navy.
 
 ## Draw it with the tool
 
-Never draw an exhibit by hand. Write a small JSON file and run it. `lib/exhibits/story.ts` draws the first six shapes below. For the older four, [Vega-Lite](https://vega.github.io/vega-lite/) makes the plot and `lib/exhibits/exhibit.ts` adds the frame, the colours and the checks.
+Never draw an exhibit by hand. Write a small JSON file and run it. `lib/exhibits/story.ts` draws the first eleven shapes below. For the older four, [Vega-Lite](https://vega.github.io/vega-lite/) makes the plot and `lib/exhibits/exhibit.ts` adds the frame, the colours and the checks.
 
 ```bash
 npx tsx scripts/render-exhibit.ts skills/craft/charts/examples/story/strip.json out
@@ -42,7 +50,12 @@ Start with these. They're in `lib/exhibits/story.ts`, with an example of each in
 | What can't get past the limit? | One square for each thing, and a wall | `count` |
 | Does it last, reach or pay as much as something they know? | Bars against one named line | `against` |
 | Who changed, and who didn't? | Two moments, one line each | `slope` |
-| What should we do with each of these? | Four boxes, each headed with what to do | `boxes` |
+| What should we do with each of these? | Four boxes on two rising arrows, the main one top right | `boxes` |
+| How many get all the way? | Bars, each one part of the bar above | `funnel` |
+| When does this end, and what do I do before then? | A calendar with two or three numbered steps | `plan` |
+| Where does the work stop? | Work in, one person, work out | `desk` |
+| Which of these records is right? | Each record with its date and its answer | `records` |
+| Who does everybody depend on? | The same people drawn twice | `web` |
 
 Use the older shapes only when none of those fits, because they ask more of the reader.
 
@@ -59,7 +72,7 @@ Use the older shapes only when none of those fits, because they ask more of the 
 
 Taken from exhibits by McKinsey, BCG and Morgan Stanley, looked at on 26 December. [7][8][9]
 
-1. A thin dark rule and the exhibit number.
+1. A thin dark rule and the exhibit number. Number them through the whole report, not chapter by chapter.
 2. The finding, in bold, in one sentence.
 3. What is measured, and the unit, in grey.
 4. Solid shapes with the numbers on them. No axis, no gridlines, no box.
@@ -119,3 +132,6 @@ Navy and blue are the person or thing the chapter follows. Greys are everyone an
 11. Storytelling with Data, [Is your point clear?](https://www.storytellingwithdata.com/blog/is-your-point-clear), read 26 December 2026
 12. Kim, Setlur and Agrawala, [How readers integrate charts and captions](https://arxiv.org/pdf/2101.08235), a study of line charts, read 26 December 2026
 13. Stokes and others, [Striking a balance](https://vis.csail.mit.edu/pubs/vis-text-balance), 302 people, read 26 December 2026
+14. Deloitte, [Role fusion and organizational delayering](https://www.deloitte.com/us/en/what-we-do/capabilities/applied-artificial-intelligence/articles/role-fusion-organizational-delayering), read as text on 27 December 2026
+15. Accenture, [Future of Work report](https://www.accenture.com/content/dam/accenture/final/accenture-com/document-fy27/q1/Accenture-Future-of-Work-Report.pdf), read as text on 27 December 2026
+16. [Not always top-left](https://arxiv.org/pdf/2608.06845), 16 readers of dashboards: 42 of 64 readings began at the title. Read 27 December 2026

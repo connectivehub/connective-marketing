@@ -1,0 +1,34 @@
+{
+  "kind": "records",
+  "number": 1,
+  "title": "The till says 12, but the customer’s last word was 20",
+  "measure": "How many buns on Saturday?",
+  "heads": [
+    "Where",
+    "Last changed",
+    "Buns"
+  ],
+  "rows": [
+    {
+      "where": "The till",
+      "when": "Monday",
+      "value": "12",
+      "tone": "wrong",
+      "tag": "The one everybody checks"
+    },
+    {
+      "where": "The diary",
+      "when": "Tuesday",
+      "value": "15"
+    },
+    {
+      "where": "A voicemail",
+      "when": "Last night",
+      "value": "20",
+      "tone": "right",
+      "tag": "The customer’s last word"
+    }
+  ],
+  "say": "Nothing on the till says that it’s out of date.",
+  "source": "Made-up example."
+}
