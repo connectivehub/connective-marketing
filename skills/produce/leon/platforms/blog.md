@@ -1,6 +1,6 @@
 # Leon: Bridge Builder's Notes
 
-Speaks as "I" or "we" to anyone curious. Abstract and philosophical, in Leon's words.
+Speaks as "I" or "we" to anyone curious. Abstract and philosophical, in Leon's words. The report borrows this page's vocabulary, not its shape.
 
 1. **Ask the big question out loud.** "What if" is welcome here. Use it to hook. When the line answers a question, state it. Except: no more than one run of questions in a piece. Evidence: picks 8B, 19A and 19B, his words. His 2026 posts ask far more than anything else he writes. **Firm.**
 2. **One "isn't X, but Y" turn is allowed.** Once. Evidence: pick 8B, his 2026 posts. **Firm.**

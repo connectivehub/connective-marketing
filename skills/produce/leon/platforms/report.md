@@ -1,11 +1,11 @@
 # Leon: report and research note
 
-Speaks as "we" to "you", as the firm's official view. On 26 December Leon chose the style below over two later versions, so where an older pick says something else, this page wins. Never use a client's story or figures without that client's written permission.
+Speaks as "we" to "you", as the firm's official view. On 26 December Leon chose the shape below, then asked for it "in the same way as how my vocabulary would be on bridgebuilders", his blog. So the report has its own shape and borrows the blog's words. Where an older pick says something else, this page wins. Never use a client's story or figures without that client's written permission.
 
 1. **Open plainly.** A short title, one line that sums the chapter up, then four or five plain sentences in bold with the claim, its reason and what we expect. **Firm.**
 2. **Then follow one firm, step by step.** "Picture a firm that does this" is fine here, because the claim is already made. Give the hours, run the week, and keep coming back to the same firm. **Firm.**
-3. **Keep it short and even.** Sentences of about 12 words, few over 25. Paragraphs of one to four sentences, about 45 words. Short sentences in a row are fine when each one is a new step or a new number. When it's a reason, join it with "because" or "so". **Firm.**
-4. **Put each exhibit after the point it shows.** Its title is the finding, the source sits under it, and made-up figures get one word, "Illustrative". **Firm.**
+3. **Mostly joined-up sentences, about 15 words.** Give the claim and its cause or result in one sentence, then land it with a short one. One sentence in ten may pass 25 words. Short sentences in a row are for steps and numbers only. Paragraphs of one to six sentences. **Likely.**
+4. **Put each exhibit after the point it shows,** and build the set with [charts](../../../craft/charts/SKILL.md). **Firm.**
 5. **Say facts flat, and "we think" for a view,** three times a chapter at most. **Likely.**
 6. **Let the story show the idea.** Don't name it with a borrowed label like "limiting step", or with a stand-in like "slow step" or "bottleneck". Our own method names are fine. **Firm,** his words, 26 December.
 7. **Show the damage in the reader's own firm:** which quote, which person, for how long. **Firm.**
@@ -14,6 +14,22 @@ Speaks as "we" to "you", as the firm's official view. On 26 December Leon chose 
 10. **No disclaimer, and nothing that reads like one.** No run of caveats about our own sources. If a source sells something, say so in one clause where you first name it. **Firm,** his words, 25 and 26 December.
 11. **End on something new.** It grows out of the chapter's own story and numbers and goes a step past the title. If a regular LinkedIn reader has seen it, find another. **Firm,** his words, 25 December.
 12. **One hot claim a chapter,** argued with its evidence. **Firm,** his words.
+
+## The words
+
+Leon explains work the way an economist would, then lands it on an ordinary day. **Firm** that the report should do this, his words. The lists are our reading of his four posts.
+
+1. **Ask what's cheap and what's scarce.** Supply, demand, scarce, commodity, unit economics, cost, margin, capacity, output, scope, baseline, gain, "who captures it". Use the one that fits, never three in a row.
+2. **Say what changed in the economics,** then what it does to a person's week.
+3. **Use the business word when it's the exact one:** adopt, enquiry, client, quote, context, approve, supervise, own, in-house. Plain words around it.
+4. **Turn a thought in one step:** "That gain is genuine. But...", "On paper... In reality...", "There are, however, ...", "The natural reaction is to...".
+5. **Go back in history for one comparison,** and credit it.
+6. **Ask one real question in a heading** or at a turn, then answer it.
+7. **Come back to something you can see:** the quote, the desk, Friday, the wrong price.
+
+Leave on the blog: myths, paintings, runs of questions, "It's not X. It's Y.", one-word sentences for drama, and the headings of "-ing" bullets in the February 2025 post. His plainest hand is the middle of the December 2024 post, so when in doubt, sound like that: what we tried, what it cost, why it didn't work.
+
+**Test it.** Put three of our paragraphs beside three of his. If ours could be a manual or a leaflet, the words are still too plain. If you can't see anything in it, it's too abstract. Never lift a sentence of his.
 
 Link every outside figure, and credit any idea that isn't ours.
 

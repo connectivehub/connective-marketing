@@ -60,9 +60,11 @@ The rules are in [language.md](../../skills/produce/leon/language.md) and [platf
 
 ## Look
 
+How to plan and check exhibits: [craft/charts](../../skills/craft/charts/SKILL.md).
+
 - **Brand:** navy, cream and orange, with the original logo file. Never redraw the logo. Headings in Instrument Sans, text in Inter Tight.
 - **Headlines state the finding**, not the topic. "Small firms are moving. Larger ones are still three times ahead", not "AI adoption in Singapore".
-- **At least one chart on every page that makes a factual claim.** Bars first. No 3D, no pie with more than three slices, no chart with two scales.
+- **A chart only where it proves a sentence.** Bars first. No 3D, no pie with more than three slices, no chart with two scales.
 - **Values sit on the bars.** Every chart has its source and date under it.
 - **No figure, no bar.** A missing number is shown as a labelled placeholder in drafts and cut before release.
 - **Professional, not borrowed.** It should feel like a bank's or a consulting firm's research, in our own design.
