@@ -987,5 +987,115 @@
   "fail_example": "A chart of a market nobody has mentioned yet.",
   "source": "Leon, 26 Dec, on the style he wants for the report",
   "date": "2026-12-26"
+ },
+ {
+  "id": "VOI-040",
+  "gate": "voice",
+  "kind": "judge",
+  "level": "block",
+  "applies": {
+   "place": [
+    "report"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "any"
+   ]
+  },
+  "question": "Set beside three paragraphs of his blog, does the report use his vocabulary: what is cheap, what is scarce, who carries the cost, landed on an ordinary day?",
+  "pass_example": "Printing got cheap, so the scarce thing is the person who can say no to a bad flyer on a Thursday night.",
+  "fail_example": "The machine is quick. The boss is slow. Things pile up.",
+  "source": "Leon, 26 Dec: \"it needs to be written in the same way as how my vocabulary would be on bridgebuilders\"",
+  "date": "2026-12-26"
+ },
+ {
+  "id": "VOI-041",
+  "gate": "voice",
+  "kind": "judge",
+  "level": "block",
+  "applies": {
+   "place": [
+    "report"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "any"
+   ]
+  },
+  "question": "Is it free of sentences lifted from the blog, and of the blog's myths, paintings and runs of questions?",
+  "pass_example": "Demand didn't grow just because the shop could bake faster.",
+  "fail_example": "Like Narcissus at the pool, today's firms must face themselves. Who are we? What do we want?",
+  "source": "Leon, 26 Dec: \"it needs to be written in the same way as how my vocabulary would be on bridgebuilders\". The limits are our reading",
+  "date": "2026-12-26"
+ },
+ {
+  "id": "VOI-042",
+  "gate": "voice",
+  "kind": "judge",
+  "level": "block",
+  "applies": {
+   "place": [
+    "report"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "any"
+   ]
+  },
+  "question": "Do the exhibits, read by title alone and in order, make one argument, with the same thing keeping its colour, name, unit and order throughout?",
+  "pass_example": "One order, then one week, then one month, with the baker's time in blue each time.",
+  "fail_example": "Hours in blue, then sales in blue, then a chart of another trade.",
+  "source": "Leon, 26 Dec: \"graphics gotta be more logically coherent and clearer (find best practices)\"",
+  "date": "2026-12-26"
+ },
+ {
+  "id": "VOI-043",
+  "gate": "voice",
+  "kind": "judge",
+  "level": "block",
+  "applies": {
+   "place": [
+    "report"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "any"
+   ]
+  },
+  "question": "Does each exhibit prove the sentence before it, on one scale, with one kind of thing on it?",
+  "pass_example": "Hours by hand beside hours with AI.",
+  "fail_example": "Size, number, time and tasks, all as percentages on one axis.",
+  "source": "Leon, 26 Dec: \"graphics gotta be more logically coherent and clearer (find best practices)\"",
+  "date": "2026-12-26"
+ },
+ {
+  "id": "VOI-044",
+  "gate": "voice",
+  "kind": "judge",
+  "level": "warn",
+  "applies": {
+   "place": [
+    "report"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "any"
+   ]
+  },
+  "question": "Was every exhibit looked at 343 pixels wide, with no text under 12 pixels?",
+  "pass_example": "Row labels sit above the bars, and all text is readable on a phone.",
+  "fail_example": "A wide chart shrunk until its labels are seven pixels high.",
+  "source": "Leon, 26 Dec: \"graphics gotta be more logically coherent and clearer (find best practices)\". The sizes come from the sources in craft/charts",
+  "date": "2026-12-26"
  }
 ]

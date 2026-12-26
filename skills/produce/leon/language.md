@@ -2,7 +2,7 @@
 
 Instructions for writing as Leon anywhere. Work in this order:
 
-1. **Place.** Open the one file in [platforms/](platforms/) for where the piece is going. It wins over this page where they differ. Never blend two places.
+1. **Place.** Open the one file in [platforms/](platforms/) for where the piece is going. It wins over this page where they differ. Never blend two places, with one exception he asked for: the report uses the blog's vocabulary.
 2. **Purpose.** Choose one from the table below. He picks a line by what it's for, so the same place can take opposite shapes.
 3. **Shape.** Take the opening, the ending and the sentence shape from that purpose. Then follow the rules under it.
 
