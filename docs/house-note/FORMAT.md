@@ -40,7 +40,7 @@ About 20 A4 pages. A reader can stop after page 2 and still have the point.
 | 6 | The real cost | One job over 12 months: build, upkeep, usage, staff time | 1 | Cost bars | To come |
 | 7 | Where it's going | Five dated calls we can be marked on | 1 | Timeline, then a scorecard from edition 2 | Our own calls |
 | 8 | This quarter | Five steps to print and pin up | 1 | None | The notes above |
-| 9 | How we know | Sources, credits, what we got wrong, and that Connective sells AI services | 1 | None | Source list |
+| 9 | How we know | Sources, credits, what we got wrong, and one short "About this report" | 1 | None | Source list |
 
 ## One research note, one page
 

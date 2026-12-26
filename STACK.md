@@ -10,7 +10,7 @@ The jobs stay the same. The tools doing them will change, so each job is one row
 | --- | --- | --- | --- | --- |
 | Hold the words, rules and plans | GitHub, this public repo | live | Every agent can read and write it | No reason in sight |
 | Test the code, and send approved posts to Buffer | GitHub Actions | built | Free for public repos | |
-| Hold drafts, past posts and private words | Claude Duet's project folder | live | A draft in a public repo is already published | It outgrows files |
+| Hold drafts, past posts and private words | Claude Duet's project folder, with a copy in Connective's private repo | live | A draft in a public repo is already published | It outgrows files |
 | Plan, write, check and build each week | Claude Duet | live | It hears Leon's go, and the private folder is there | It costs more than Leon wants to spend |
 | Gate every post | [Eight gates](skills/craft/gates/README.md), our own code, plus a fresh Claude session as judge | live | The same answer every time, with a report for each post | It passes something Leon turns down. Then a rule and a test are added |
 | Infographic video, captions, end cards | Remotion | built | Leon chose it. [Free while the whole company is three people or fewer](https://www.remotion.dev/docs/license/faq) | Connective passes three people. Next choice: HyperFrames |
