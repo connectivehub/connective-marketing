@@ -1,0 +1,22 @@
+{
+  "kind": "slope",
+  "number": 1,
+  "title": "Regulars stayed after the price went up. Visitors didn’t",
+  "measure": "Customers a week",
+  "from": "Before",
+  "to": "After",
+  "lines": [
+    {
+      "name": "Regulars",
+      "from": 80,
+      "to": 78
+    },
+    {
+      "name": "Visitors",
+      "from": 80,
+      "to": 45,
+      "main": true
+    }
+  ],
+  "source": "Made-up example."
+}

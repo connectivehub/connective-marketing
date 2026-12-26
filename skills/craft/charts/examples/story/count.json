@@ -1,0 +1,23 @@
+{
+  "kind": "count",
+  "number": 1,
+  "title": "However fast the oven bakes, 6 orders an hour get packed",
+  "measure": "Orders finished in an hour. One square is one order",
+  "wall": {
+    "at": 6,
+    "say": "All one packer can do"
+  },
+  "rows": [
+    {
+      "label": "Old oven",
+      "count": 4,
+      "say": "4 baked, 4 packed."
+    },
+    {
+      "label": "New oven",
+      "count": 10,
+      "say": "10 baked, 4 left on the counter."
+    }
+  ],
+  "source": "Made-up example."
+}

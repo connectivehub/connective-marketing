@@ -1,0 +1,42 @@
+{
+  "kind": "strip",
+  "number": 1,
+  "title": "A faster oven saved 30 minutes. The packing never moved",
+  "measure": "Time to fill one order",
+  "rows": [
+    {
+      "label": "Before",
+      "total": "60 minutes",
+      "parts": [
+        {
+          "name": "Packing",
+          "value": 20,
+          "tone": "lead"
+        },
+        {
+          "name": "Baking",
+          "value": 40,
+          "tone": "team"
+        }
+      ]
+    },
+    {
+      "label": "After",
+      "total": "30 minutes",
+      "parts": [
+        {
+          "name": "Packing",
+          "value": 20,
+          "tone": "lead"
+        },
+        {
+          "name": "Baking",
+          "value": 10,
+          "tone": "team"
+        }
+      ],
+      "say": "Only the baking got shorter."
+    }
+  ],
+  "source": "Made-up example."
+}
