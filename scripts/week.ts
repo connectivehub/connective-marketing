@@ -68,7 +68,7 @@ async function main([command, folder, target]: string[]): Promise<void> {
     case "frames":
       return prepareReview(folder, drama(folder)).forEach((sheet) => console.log(`frames   ${sheet}`));
     case "prompt": {
-      // Nothing is asked of Muse until the story has passed, because every clip uses the allowance.
+      // No clip is asked for until the story has passed, because every clip uses the allowance.
       const spec = drama(folder);
       const problems = problemsIn(checkWeek(folder, readWeek(folder), options));
       if (problems.length > 0) throw new WeekError(problems);

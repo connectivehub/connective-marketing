@@ -21,7 +21,7 @@ Take the first open line. Say so by pushing a branch named `take/<word>`, using 
 Not decided, so don't build on any of them. The full list, with dates, is in `START-HERE.md` in [the private half](AGENTS.md#two-repos).
 
 - The report. Nine of ten chapters are drafted, he's commenting on them, and none is approved to publish. Researching a topic for the next edition can go ahead, and drafting its chapters can't: [the steps](skills/research/SKILL.md).
-- A new round of Muse clips, starting with the hardest one.
+- A new round of drama clips, starting with the hardest one.
 - The trial posts going into Buffer as drafts.
 - TK Ong's look. He stays a drawn cartoon until Leon says otherwise.
 

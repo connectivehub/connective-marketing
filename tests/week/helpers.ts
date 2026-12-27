@@ -20,7 +20,7 @@ export const options = {
   rules: rules.filter((rule) => rule.kind === "code" && core.has(rule.id)),
 };
 
-export const dramaExample = (): DramaSpec => JSON.parse(readFileSync("skills/produce/muse/drama-example.json", "utf8")) as DramaSpec;
+export const dramaExample = (): DramaSpec => JSON.parse(readFileSync("skills/produce/clips/drama-example.json", "utf8")) as DramaSpec;
 
 export const words = {
   first: "One study of software teams found review time went up 91%.\n\nWho checks the work in your company?",

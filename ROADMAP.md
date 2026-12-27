@@ -14,7 +14,7 @@
 | Releasing and sending only what Leon approved | done, on a stand-in | `tests/week/send.test.ts` |
 | Infographic video | done, built once for the trial week | `video/src/Infographic.tsx` |
 | Drama video: clips, captions, end card | done | `video/src/Drama.tsx` |
-| Muse clips from a written spec | works, but the first three clips told no story. The format now tests the story first, and no clip has been made with it. A talking-to-camera clip hasn't been tried | [The spec format](skills/produce/muse/SKILL.md) |
+| Clips from a written spec | works, but the first three clips told no story. The format now tests the story first, and no clip has been made with it. A talking-to-camera clip hasn't been tried | [The spec format](skills/produce/clips/SKILL.md) |
 | Buffer, for real | waits on [Leon's ten minutes](TODO.md#only-leon) | |
 | Research: steps, templates, checks, and the list of sources | done. An AI that knew nothing about us took one topic to a view with them, twice. Its session couldn't download pages, so turning a figure into Source hasn't been tried yet | [skills/research](skills/research/SKILL.md) |
 | Report exhibits | done | `scripts/render-exhibit.ts`, `tests/exhibits/` |

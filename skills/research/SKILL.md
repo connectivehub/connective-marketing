@@ -16,6 +16,7 @@ Paths start at the private folder: `Connective Labs Overview/HQ - Marketing/Mark
 | --- | --- |
 | `research/sources.md` | **The list of sources to follow,** where Singapore's figures come from, and when each source was last read |
 | `research/notes/` | One note for each piece worth keeping |
+| `research/x/` | What came back from [reading X](x.md), one file each time |
 | `research/ideas.md` | Ideas that haven't found a home, and where each came from |
 | `report/<edition>/evidence/` | One evidence page for each chapter. `START-HERE.md` says which edition is current |
 | `research/topics/` | The evidence page for any topic that isn't a chapter |
@@ -35,7 +36,7 @@ Paths start at the private folder: `Connective Labs Overview/HQ - Marketing/Mark
 | 4 | **Find the facts.** Singapore first: the ministry, the regulator, the trade's own body. Read the two or three main studies in full. Then search on purpose for what's against us, and count one thing ourselves, such as nine price pages read and tallied | [Claims](templates.md#claim), each marked [Source or Summary](#earning-a-source-mark) | Each figure we'd print is marked Source, the strongest case against us is written down, and our own count says how it was made |
 | 5 | **Work out our view.** Close the notes. Answer the question for a small firm in Singapore, from Leon's view and the facts. Then ask what every source left out for a firm that size, because that's usually our part. Last, search once for someone who disagrees with what you wrote | [The view](templates.md#the-view) | It takes a side, somebody could argue with it, and it isn't any one source in new words |
 | 6 | **Check it** against the list below | Yes or no on each line, at the foot of the evidence page | All yes, or [handed on unfinished](#when-a-check-stays-no) |
-| 7 | **Hand it on** to whoever writes the chapter or post, which may be you. Leon comments on the draft. He doesn't approve lists of takes | At the foot of the evidence page: up to five positions he hasn't voiced. Claude Duet sends them to him with the draft. They stay out of the report | The page is on `main`, and it says whether it's ready to draft from |
+| 7 | **Hand it on** to whoever writes the chapter or post, which may be you. Leon comments on the draft. He doesn't approve lists of takes | At the foot of the evidence page: up to five positions he hasn't voiced. They go to him with the draft. They stay out of the report | The page is on `main`, and it says whether it's ready to draft from |
 | 8 | **Close it.** Move leftover ideas to `research/ideas.md`, and [push the round](../../AGENTS.md#end-every-round-by-pushing) | | Someone else could pick it up from the files alone |
 
 ## The short form
@@ -58,7 +59,7 @@ A tool that reads a page and answers questions about it can get a number wrong, 
 
 **The page won't open?** Look for the same study on its author's or publisher's own site. Still nothing? The figure stays Summary, and it isn't printed.
 
-**Your session can't download anything?** Try one page before you start step 4. If it's refused, don't hunt for copies: leave every figure Summary, copy the sentence your tool quoted, and put "needs a session that can download" in the status line. Claude Duet has a browser.
+**Your session can't download anything?** Try one page before you start step 4. If it's refused, don't hunt for copies: leave every figure Summary, copy the sentence your tool quoted, and put "needs a session that can download" in the status line.
 
 ## When a check stays no
 
@@ -73,15 +74,9 @@ Checks 1, 6 and 8 are absolute: stop until they're yes. For the others, try once
 - **Paid and private writing** never goes in this repo. No point of ours rests on it.
 - **A post on X** shows what somebody said. It never proves a fact.
 
-## Without X
+## X
 
-X opens only for a session where Leon has signed in. If yours can't open it:
-
-1. Read the same writer's blog or newsletter. The longer version is usually there.
-2. Search the web for the claim itself, and use what a page quotes in full.
-3. Still nothing? Write "X not read" on the evidence page and carry on. A topic never waits for X.
-
-Don't use mirror sites, and never write what a post says from a search preview.
+Reading X is a job of its own, so whichever AI is good at it can do it: [x.md](x.md) has what goes in, what comes back and how to check it. [STACK.md](../../STACK.md#who-does-what-today) says who does it today, and `research/sources.md` has the people to read. When nobody can, [use the other way](x.md#nobody-can-open-x). A topic never waits for X.
 
 ## Checks before drafting
 

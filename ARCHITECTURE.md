@@ -34,10 +34,10 @@ flowchart LR
 | How often | What | Steps |
 | --- | --- | --- |
 | Each quarter | Says yes to the report | 1 |
-| Each week | Answers one message in the main chat: "go", or "go, drop 3" | **1** |
+| Each week | Answers one message: "go", or "go, drop 3" | **1** |
 | Once | [One sitting](TODO.md#only-leon) to connect Buffer | 2 |
 
-Only five things ever reach him outside that: money, a change to positioning, a sensitive post, a new round of Muse clips while the free allowance is small, and an answer that only he has. Everything else, agents decide and write down.
+Only five things ever reach him outside that: money, a change to positioning, a sensitive post, a new round of clips while the free allowance is small, and an answer that only he has. Everything else, agents decide and write down.
 
 **His go is the approval for every post in that batch, and for nothing else.** A fingerprint of the exact words and videos is taken when the batch is shown. If one letter changes after that, it can't be released.
 
@@ -47,26 +47,28 @@ No clock. Each step starts because the one before it finished.
 
 | This happens | It starts |
 | --- | --- |
-| A quarter ends, or Leon names a topic | Claude Duet researches and drafts the next edition, and Leon comments |
-| Leon says yes to the report | Claude Duet plans the 13 weeks and makes week 1 |
-| A week passes its checks | Claude Duet shows him the whole week in one message |
-| Leon says go | Claude Duet releases those posts to this repo, then makes the next week |
+| A quarter ends, or Leon names a topic | The runner researches and drafts the next edition, and Leon comments |
+| Leon says yes to the report | The runner plans the 13 weeks and makes week 1 |
+| A week passes its checks | The runner shows him the whole week in one message |
+| Leon says go | The runner releases those posts to this repo, then makes the next week |
 | A release reaches `main` | GitHub Actions schedules it in Buffer |
 
 If he doesn't answer, nothing is posted and nothing nags. The posts go out in the next empty week, so answering late loses nothing.
 
 ## 4. A week
 
+**Runner**, **clip maker** and **judge** are jobs, not names. [STACK.md](STACK.md#who-does-what-today) says who does each one today.
+
 | # | Step | Who |
 | --- | --- | --- |
-| 1 | Read what was said in the last 90 days, the examples already used, and what Leon turned down | Claude Duet |
-| 2 | Take the next chapter, or a news slot when something that week changes what we think. Ten chapters, three slots | Claude Duet |
-| 3 | Open every source again. A source that won't open means the fact goes | Claude Duet |
-| 4 | Write the posts in [his voice](skills/produce/leon/SKILL.md), and the [Muse spec](skills/produce/muse/SKILL.md) for the drama | Claude Duet |
-| 5 | Make the clips, and post them back on Pachat | Muse |
-| 6 | Pass [eight gates](skills/craft/gates/README.md), build the videos, freeze the batch, then watch and read all of it | Claude Duet |
+| 1 | Read what was said in the last 90 days, the examples already used, and what Leon turned down | Runner |
+| 2 | Take the next chapter, or a news slot when something that week changes what we think. Ten chapters, three slots | Runner |
+| 3 | Open every source again. A source that won't open means the fact goes | Runner |
+| 4 | Write the posts in [his voice](skills/produce/leon/SKILL.md), and the [clip spec](skills/produce/clips/SKILL.md) for the drama | Runner |
+| 5 | Make the clips, and send them back | Clip maker |
+| 6 | Pass [eight gates](skills/craft/gates/README.md), build the videos, freeze the batch, then watch and read all of it | Runner |
 | 7 | **Go** | **Leon** |
-| 8 | Release what he approved, and add it to the past posts | Claude Duet |
+| 8 | Release what he approved, and add it to the past posts | Runner |
 | 9 | Schedule it | GitHub Actions |
 
 **What's in it**

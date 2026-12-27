@@ -3,7 +3,7 @@
 Writes the week's posts, one for each place they go.
 
 **Inputs:** the chapter or news item, the story if there is one, and the identity's files.
-**Outputs:** the text files, `week.json` and the drama's spec, laid out as in [SPEC.md](../../SPEC.md#a-week). For a video from Muse, follow [muse/SKILL.md](muse/SKILL.md).
+**Outputs:** the text files, `week.json` and the drama's spec, laid out as in [SPEC.md](../../SPEC.md#a-week). For video clips, follow [clips/SKILL.md](clips/SKILL.md).
 
 ## Propagate
 

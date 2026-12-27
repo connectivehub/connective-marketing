@@ -6,6 +6,9 @@ Newest first. Lines are never deleted. When a choice changes, add a new line and
 
 | Date | Choice | Why | Who | Replaced by |
 | --- | --- | --- | --- | --- |
+| 27 Dec 2026 | No step depends on one AI. Pages name the job, and one table says who does it today and who could instead | The best AI for a step may change within weeks. See [the table](STACK.md#who-does-what-today) | Leon for the aim, Claude for the shape | |
+| 27 Dec 2026 | Reading X is a job that any AI can take, with a list of people that grows | Some AIs open X far better than others. See [the job](skills/research/x.md) | Leon for the aim, Claude for the shape | |
+| 27 Dec 2026 | The clip skill is named for the job, `skills/produce/clips`, and Muse is one section of it | So another video AI can take over | Claude | |
 | 27 Dec 2026 | Every round of work ends by pushing all of it to the repos: what was made, what was decided and why, the steps and the design | Any AI should be able to carry on with no memory of what came before. See [the steps](AGENTS.md#end-every-round-by-pushing) | Leon | |
 | 27 Dec 2026 | The private repo is the master for private work. Claude Duet's own folder is only where it works during a round | One list that every agent can open | Claude, told to Leon | |
 | 27 Dec 2026 | Research has one set of steps, templates and checks, in [skills/research](skills/research/SKILL.md) | So any AI can run it | Leon for the aim, Claude for the shape | |
@@ -22,7 +25,7 @@ Newest first. Lines are never deleted. When a choice changes, add a new line and
 | 25 Dec 2026 | The report speaks as Connective's official view. No disclaimer, and one short "About this report" at the back | "representing our firm's view". See [the rules](skills/produce/leon/platforms/report.md) | Leon for the aim, Claude for the shape | |
 | 25 Dec 2026 | Every chapter needs more research: studies read in full, Singapore first, the best case against us, and something we counted ourselves | "more research is needed per report" | Leon for the aim, Claude for the four parts | |
 | 25 Dec 2026 | A chapter can't end on something a LinkedIn reader has seen before | "too stereotypical" | Leon | |
-| 25 Dec 2026 | A video has to make story sense. The story is tested with the sound off before any prompt is written | The first three clips told no story. See [the format](skills/produce/muse/SKILL.md) | Leon for the aim, Claude for the test | |
+| 25 Dec 2026 | A video has to make story sense. The story is tested with the sound off before any prompt is written | The first three clips told no story. See [the format](skills/produce/clips/SKILL.md) | Leon for the aim, Claude for the test | |
 | 25 Dec 2026 | Budget for Muse: 30 seconds of video uses about 15% of the free week. The hardest clip is made first, and each new round waits for Leon's yes | He measured it on three clips of 10 seconds | Leon for the figure, Claude for the order | |
 | 25 Dec 2026 | One person talking to the camera is a second mode of the Muse skill, not a new skill | Same tool, same checks. Not tried on Muse yet | Claude, asked by Leon | |
 | 25 Dec 2026 | A sharp line by itself isn't a post. It needs a reason, an example or a turn, or it goes inside a longer piece | Good but "half baked" | Leon for the verdict, Claude for the test | |

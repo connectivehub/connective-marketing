@@ -6,7 +6,7 @@
 
 | Place | Holds |
 | --- | --- |
-| The private folder, named in `PRIVATE_DIR` | `weeks/`, `past.jsonl`, private `gates/`, and `words.txt`, the names and phrases that must never appear. It's the Marketing System folder in [the private half](AGENTS.md#two-repos), or Claude Duet's own copy while it works |
+| The private folder, named in `PRIVATE_DIR` | `weeks/`, `past.jsonl`, private `gates/`, and `words.txt`, the names and phrases that must never appear. It's the Marketing System folder in [the private half](AGENTS.md#two-repos), or a working copy of it |
 | `posts/` in this repo | Only what Leon approved, one folder for each week |
 
 ## A week
@@ -17,14 +17,14 @@
 | --- | --- | --- |
 | `week.json` | The writer | The list of posts and where each one goes |
 | `<n>-<id>.txt` | The writer | The exact words of one post, and nothing else |
-| `drama.json` | The writer | The story, the beats and what Muse needs, if the week has a drama ([the format](skills/produce/muse/SKILL.md)) |
-| `clips/*.mp4` | Muse, saved by Claude Duet | The clips as they came |
+| `drama.json` | The writer | The story, the beats and what the clip maker needs, if the week has a drama ([the format](skills/produce/clips/SKILL.md)) |
+| `clips/*.mp4` | The clip maker, saved by the runner | The clips as they came |
 | `seen.json` | A session that looked at the frames | A yes or no for each beat of each clip |
 | `out/*.mp4` | `build` | The finished videos |
 | `judge.json` | A fresh session that didn't write the posts | Yes, no or unsure for each question, with the line that decided it |
 | `report.json` | `check` | Every rule's result for every post |
 | `batch.json` | `build` | The frozen batch, with a fingerprint |
-| `approval.json` | Claude Duet, after Leon's go | What he said, and which posts it covers |
+| `approval.json` | The [runner](STACK.md#who-does-what-today), after Leon's go | What he said, and which posts it covers |
 
 ### week.json
 
@@ -64,7 +64,7 @@ What a video needs in `props` is typed at the top of [Infographic.tsx](video/src
 - `start` is the Monday of the next week with nothing in it.
 - `"rehearsal": true` sends the posts to Buffer as drafts, which never post themselves.
 
-Only Claude Duet writes this file, and only from Leon's own message.
+Only the runner writes this file, and only from a message Leon sent it himself. A note from another agent that he agreed isn't one.
 
 ### past.jsonl
 
@@ -80,7 +80,7 @@ It matches on words, not on meaning. The writer reads `week -- past` before writ
 | `npm run week -- judge <week>` | Prints the questions for the judge, for posts whose words changed since they were last answered | |
 | `npm run week -- check <week>` | Runs [the eight gates](skills/craft/gates/README.md), saves `report.json`, and prints the batch as Leon will see it | Any rule fails, or the judge hasn't answered |
 | `npm run week -- cases` | Tests the checklist on lines Leon approved and turned down | One comes out wrong |
-| `npm run week -- silent`, `prompt` or `frames <week>` | For a drama: its pictures without the story, the prompt for Muse, and frames of what came back | `prompt` refuses until the checks pass, and until the hardest clip matches its beats |
+| `npm run week -- silent`, `prompt` or `frames <week>` | For a drama: its pictures without the story, the prompt for the clip maker, and frames of what came back | `prompt` refuses until the checks pass, and until the hardest clip matches its beats |
 | `npm run week -- build <week>` | Makes the videos and writes `batch.json` | The check fails, or a clip is missing or doesn't show its beats |
 | `npm run week -- show <week>` | Prints the message for Leon, and changes nothing | |
 | `npm run week -- release <week> posts/<edition>/w<NN>` | Copies what he approved to this repo | Anything in the next section |

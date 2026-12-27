@@ -1,4 +1,4 @@
-# Prompt: heat check (Opus, weekly)
+# Prompt: heat check (best model, weekly)
 
 Inputs: fresh takes, profile/leon.md, the three character bibles.
 

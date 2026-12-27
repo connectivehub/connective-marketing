@@ -4,13 +4,14 @@ Every job enters the marketing system through this file. Read the job, pick one 
 
 | If the job is… | Go to | Model |
 | --- | --- | --- |
-| Make this week's batch, start to finish | [ARCHITECTURE.md](../ARCHITECTURE.md#4-a-week), then the stages below as they come up | Claude Duet |
-| Write a video spec for Muse | [produce/muse/SKILL.md](produce/muse/SKILL.md) | Claude Duet |
+| Make this week's batch, start to finish | [ARCHITECTURE.md](../ARCHITECTURE.md#4-a-week), then the stages below as they come up | Best |
+| Write a spec for video clips | [produce/clips/SKILL.md](produce/clips/SKILL.md) | Best |
 | Research a chapter of the report or a news topic, add a source, or find where the source list is | [research/SKILL.md](research/SKILL.md) | Cheap to gather, best to conclude |
+| Read people on X, or grow the list of them | [research/x.md](research/x.md) | Any that can open X |
 | Find the week's news, or a story of his own | [capture/SKILL.md](capture/SKILL.md) | None or cheap |
 | Cut Leon's exact quotes out of sources into the Take Bank | [mine/SKILL.md](mine/SKILL.md) | Cheap |
-| Heat check, profile and positioning check, bible check, repeat check against history | [judge/SKILL.md](judge/SKILL.md) | Opus |
-| Turn an approved take into a version for every identity and channel it fits | [produce/SKILL.md](produce/SKILL.md) | Opus |
+| Heat check, profile and positioning check, bible check, repeat check against history | [judge/SKILL.md](judge/SKILL.md) | Best |
+| Turn an approved take into a version for every identity and channel it fits | [produce/SKILL.md](produce/SKILL.md) | Best |
 | Schedule the batch he said go to | [publish/SKILL.md](publish/SKILL.md) | None |
 | Results and peer study | [learn/SKILL.md](learn/SKILL.md) | Cheap |
 
@@ -24,7 +25,7 @@ Every job enters the marketing system through this file. Read the job, pick one 
 4. Leon approves every batch with one go. Only the posts in that exact batch are scheduled.
 5. Replies on X are drafted only. Leon sends them himself.
 6. TK Ong has a designed voice, never Leon's clone or anyone else's.
-7. Anything that repeats unchanged runs in the repo on a cheap model. Anything that needs taste goes to Opus.
+7. Anything that repeats unchanged runs in the repo on a cheap model. Anything that needs taste goes to the best one you have. Which AI that is today is in [STACK.md](../STACK.md#who-does-what-today).
 
 ## Leon's role
 
