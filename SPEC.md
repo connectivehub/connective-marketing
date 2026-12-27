@@ -24,6 +24,7 @@
 | `judge.json` | A fresh session that didn't write the posts | Yes, no or unsure for each question, with the line that decided it |
 | `report.json` | `check` | Every rule's result for every post |
 | `batch.json` | `build` | The frozen batch, with a fingerprint |
+| `dropped.json` | Whoever drops a post before the batch is shown | The dropped posts' entries, moved out of `week.json`, each with a `why`. Their folders stay. A post he drops at his go is recorded in `approval.json` instead |
 | `approval.json` | The [runner](STACK.md#who-does-what-today), after Leon's go | What he said, and which posts it covers |
 
 ### week.json

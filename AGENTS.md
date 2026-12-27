@@ -87,7 +87,7 @@ This one is public. The other half is private, on purpose, so nothing here is mi
 | --- | --- |
 | A choice, or something he turned down | [DECISIONS.md](DECISIONS.md) if a stranger may read it. His words and the private reasons go in `decisions.md` in the private half |
 | A way of working, a step, a rule | The skill or page that owns it, here |
-| A rejection of his | A rule in [the gates](skills/craft/gates/README.md) with a test |
+| A rejection of his | [Four places, in order](skills/craft/gates/README.md#when-he-turns-something-down): the piece, `decisions.md`, a rule with a test, and `past.jsonl` |
 | A tool or a design change | [STACK.md](STACK.md) or [ARCHITECTURE.md](ARCHITECTURE.md), and a line in DECISIONS.md |
 | What's built, next or waiting | [ROADMAP.md](ROADMAP.md) and [TODO.md](TODO.md). The full waiting list is in `START-HERE.md` |
 | Leon's yes to a report | His words, the time and the commit he read, in `decisions.md` in the private half |

@@ -77,7 +77,7 @@ Checks 1, 6 and 8 are absolute: stop until they're yes. For the others, try once
 
 ## X
 
-Reading X is a job of its own, so whichever AI is good at it can do it: [x.md](x.md) has what goes in, what comes back and how to check it. [STACK.md](../../STACK.md#who-does-what-today) says who does it today, and `research/sources.md` has the people to read. When nobody can, [use the other way](x.md#nobody-can-open-x). A topic never waits for X.
+Reading X is a job of its own, so whichever AI is good at it can do it: [x.md](x.md) has what goes in, what comes back and how to check it. [STACK.md](../../STACK.md#who-does-what-today) says who does it today, and `work/library/sources.md` has the people to read. When nobody can, [use the other way](x.md#nobody-can-open-x). A topic never waits for X.
 
 ## Checks before drafting
 

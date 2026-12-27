@@ -47,3 +47,14 @@ A **seed** is a good line that isn't a post yet. Use it as an opening, or as a p
 2. **One question.** If it holds an "and" that could fail by itself, split it.
 3. **Add the line that caused it** to the private test cases, with the rule that should catch it.
 4. **Run every approved line again.** If the new rule blocks one, the rule is wrong.
+
+## When he turns something down
+
+All four, the same day. Miss one and the next writer brings it back.
+
+1. **The piece.** Mark it turned down where it is, with why, as [the work folder's page](../../../AGENTS.md#where-the-work-goes) says. It doesn't move.
+2. **`decisions.md`** in the private half: what, his words, the time.
+3. **A rule and a test,** as above, in the private `gates/`. If a rule already covers it, add only the test. A reason too loose to check, such as "too soft", gets a warning and not a block, whatever line 1 above says. A piece in a format the tests don't name yet, such as an article, uses the nearest one, `blog`.
+4. **`past.jsonl`:** a row with the piece's id, state `rejected`, its point, and his words as `reason`. For a post dropped at his go, `release` adds it.
+
+He turned down one line, and not the piece? Fix the line and do 2 and 3.
