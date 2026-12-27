@@ -37,6 +37,7 @@ This one is public. The other half is private, on purpose, so nothing here is mi
 | --- | --- |
 | "Read the to-dos", or build something | [TODO.md](TODO.md). It is short on purpose |
 | Research a topic or a chapter, or add a source to follow | [skills/research/SKILL.md](skills/research/SKILL.md) |
+| Read X, or grow the list of people on it | [skills/research/x.md](skills/research/x.md), which stands alone |
 | Write or fix a chapter of the report | [skills/produce/leon/platforms/report.md](skills/produce/leon/platforms/report.md), with its evidence page from the private half |
 | Make a week of posts | [ARCHITECTURE.md](ARCHITECTURE.md#4-a-week), with the files in [SPEC.md](SPEC.md#a-week) |
 | Write, judge or grade anything else | [skills/router.md](skills/router.md), and only the stage it names |
@@ -48,7 +49,7 @@ This one is public. The other half is private, on purpose, so nothing here is mi
 | Who we're for and what marketing must achieve | [positioning.md](positioning.md) |
 | What Leon believes, and how he talks | [profile/leon.md](profile/leon.md) |
 | How content flows, the rhythm, the pillars, the identities | [ARCHITECTURE.md](ARCHITECTURE.md) |
-| Which tool does which job today, and what would make us switch | [STACK.md](STACK.md) |
+| Who and what does each job today, and what to use if it's gone | [STACK.md](STACK.md) |
 | What was chosen, when, and what replaced it | [DECISIONS.md](DECISIONS.md). The private half has the rest, with his words |
 | What is built, half built or missing | [ROADMAP.md](ROADMAP.md) |
 | What to build next, and what waits on Leon | [TODO.md](TODO.md) |
@@ -58,7 +59,8 @@ This one is public. The other half is private, on purpose, so nothing here is mi
 | Claims we checked in December, and ones never to make | [fact-checks.md](docs/house-note/v0.1/fact-checks.md) |
 | How Leon sounds in the report, the blog, LinkedIn, X and speech | [skills/produce/leon/SKILL.md](skills/produce/leon/SKILL.md), then one file in `skills/produce/leon/platforms/` |
 | How TK Ong, the cartoon towkay, sounds | [skills/produce/tk-ong/bible.md](skills/produce/tk-ong/bible.md) |
-| How to write a spec for Muse | [skills/produce/muse/SKILL.md](skills/produce/muse/SKILL.md) |
+| How to write a spec for a video clip | [skills/produce/clips/SKILL.md](skills/produce/clips/SKILL.md) |
+| How to read people on X, for any AI that can open it | [skills/research/x.md](skills/research/x.md) |
 | What every post has to pass | [skills/craft/gates/README.md](skills/craft/gates/README.md) |
 | How a draft is scored, and how X would weigh it | [docs/GRADE-CONTENT.md](docs/GRADE-CONTENT.md), [docs/SCORE-X.md](docs/SCORE-X.md) |
 | Posts Leon has approved | [posts/](posts/) |
@@ -67,8 +69,9 @@ This one is public. The other half is private, on purpose, so nothing here is mi
 
 ## Keeping it one home
 
+- **No step belongs to one AI.** Pages name the job, and [STACK.md](STACK.md#who-does-what-today) says who does it today and who could instead. Never write a step that needs one AI's memory, chat, folder, sign-in or hosted page without a second way beside it.
 - **A fact has one file.** Anywhere else, link to it. If you find a copy, replace the copy with a link.
-- **A tool changed?** Edit its row in STACK.md and add a line to DECISIONS.md.
+- **A tool or an AI changed?** Edit its one row in STACK.md, and add a line to DECISIONS.md.
 - **Two pages disagree?** The home in the table above wins. Fix the other page in the same pull request.
 - **You disagree with a choice?** Propose it as a pull request to the page that holds it. Don't start a second page.
 - **Keepers:** Kenji keeps STACK.md, as Leon agreed on 22 December. Until he takes it up, whoever changes a tool edits it. Leon settles positioning.md and profile/leon.md, so never edit those two unless his own words change them.

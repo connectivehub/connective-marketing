@@ -1,6 +1,6 @@
-# Write a spec for Muse
+# Write a spec for the clip maker
 
-Claude writes every word of the spec, and Muse turns it into clips. The spec has to say everything, because Muse only sees what's in the message.
+We write every word of the spec, and a video AI turns it into clips. The spec has to say everything, because the AI only sees what's in the message. Today it's Muse ([who does what](../../../STACK.md#who-does-what-today)). Only [the section on what it can do](#what-todays-clip-maker-can-do) is about Muse. The rest holds for any of them.
 
 Two kinds of clip:
 
@@ -11,7 +11,9 @@ Two kinds of clip:
 
 The spec stays in the week's private folder, as `drama.json` for a drama. A finished spec never goes in this repo.
 
-## What Muse can do
+## What today's clip maker can do
+
+**Muse.** Swapping it? Ask the new one the same things, make one clip, and rewrite this section. If its clips have other lengths, change the seconds in `drama.json`, and the limits in `lib/week/drama.ts` (30 seconds in all, 4 to 15 a clip).
 
 From Muse's own answer on 25 December 2026, [OpenArt's prompt guide](https://openart.ai/blog/post/muse-video-2-prompt-guide), and our first three clips.
 
@@ -67,7 +69,7 @@ Speech is a bonus. One line for each clip at most, about five words in 2.5 secon
 - **An ordinary room,** with two or three named objects. Phone video, not a studio.
 - **Real skin.** Ask for lines, pores and an uneven face. Rule out beauty filters.
 - **Name the failures:** a drifting face, extra fingers, robotic blinking, zooms, cuts, text, logos.
-- **The last line ranks what matters most,** so Muse knows what to give up first.
+- **The last line ranks what matters most,** so the clip maker knows what to give up first.
 - **Speech needs time.** One spoken line needs about 10 seconds, with a beat before it and after it.
 
 **The look is its own block.** Swap that block to change a character from drawn to lifelike, and leave the rest.
@@ -76,7 +78,7 @@ Speech is a bonus. One line for each clip at most, about five words in 2.5 secon
 
 **Leon:** real footage first. A made clip of him needs a photo he supplied for it, his yes to that clip, and the AI label.
 
-## Never ask Muse for
+## Never ask for
 
 - A logo, a brand, a caption or an end card. Remotion adds the words.
 - A real person, company, app or place name.
@@ -91,8 +93,8 @@ Speech is a bonus. One line for each clip at most, about five words in 2.5 secon
 
 ## Ask for the clips
 
-1. **Leon says yes first,** with the share of his allowance in the question.
-2. Post one message to Muse in Leon's Pachat group with the prompt for the hardest clip. Ask for one take, inside the free allowance, and to stop if anything would cost money. Muse waits for Leon's own yes too.
+1. **Leon says yes first,** with the share of the free allowance, or the cost, in the question.
+2. Send the clip maker one message with the prompt for the hardest clip. `START-HERE.md` in the private half says how to reach it. No way to reach it? The week goes without the drama. Ask for one take, inside the free allowance, and to stop if anything would cost money. Muse also waits for Leon's own yes.
 3. Save it as `clips/<number>.mp4` and check its frames. **Somebody has to listen to it as well.**
 4. If it's wrong, change only what failed and ask once more. After two bad tries, the week goes without the drama.
 5. When the hardest clip is right, ask for the others.

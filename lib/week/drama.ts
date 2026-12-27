@@ -1,4 +1,4 @@
-// The spec of a drama, and the prompts Muse gets from it. skills/produce/muse explains the format.
+// The spec of a drama, and the prompts the clip maker gets from it. skills/produce/clips explains the format.
 // The beats are written once, here, so the prompt, the checks and the frame review can't disagree.
 
 import { execFileSync } from "node:child_process";
@@ -41,7 +41,7 @@ export interface DramaSpec {
   story: { who: string; wants: string; obstacle: string; turn: string; last_picture: string };
   place: string;
   look: string;
-  /** By what they are, such as "the shopkeeper". Muse doesn't know names. */
+  /** By what they are, such as "the shopkeeper". The clip maker doesn't know names. */
   people: Record<string, string>;
   /** What each thing looks like, and which way it reads: "she is calling out", "its screen faces away". */
   things: Record<string, string>;

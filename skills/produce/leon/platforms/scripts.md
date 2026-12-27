@@ -16,7 +16,7 @@ Neither speaks as Leon. A drama speaks through its characters, and an infographi
 3. **Never make the owner look stupid.** The joke is on the situation.
 4. **No sales line.** The caption asks a question about their own shop.
 5. **Don't write that it's fiction** unless Leon asks for that. Never write that it happened or that the people are real. Realistic AI video still gets the platform's AI label.
-6. **For Muse:** one shot in a paragraph, three seconds or longer, with camera, light, action, words and sound. Describe each character in the same words every time. No logos, and no words drawn into the picture.
+6. **For the clip maker:** one shot in a paragraph, three seconds or longer, with camera, light, action, words and sound. Describe each character in the same words every time. No logos, and no words drawn into the picture.
 
 ## Infographic video
 

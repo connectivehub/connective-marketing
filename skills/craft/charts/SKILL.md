@@ -41,7 +41,7 @@ It refuses a title that isn't a finding, a missing source, a stack of more than 
 
 ## Pick the shape from the question
 
-Start with these. They're in `lib/exhibits/story.ts`, with an example of each in [examples/story](examples/story), and they come out as an SVG and as chart code for a Claude Doc.
+Start with these. They're in `lib/exhibits/story.ts`, with an example of each in [examples/story](examples/story), and they come out as an SVG, which opens anywhere, and as chart code for a Claude Doc, which you can ignore elsewhere.
 
 | The question | Shape | `kind` |
 |---|---|---|

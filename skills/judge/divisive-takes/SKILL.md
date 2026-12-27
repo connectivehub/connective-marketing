@@ -4,7 +4,7 @@ Turns a character's blind spot or strong belief into a take that splits the audi
 
 **Inputs:** the identity's bible (its "Blind spots" and "Hard opinions" sections), an approved take or a topic.
 **Outputs:** 1 to 3 divisive versions of the take, each with the split it expects.
-**Model:** Opus, inside the weekly judge session.
+**Model:** The best you have, inside the weekly judge session.
 
 ## Steps
 

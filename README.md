@@ -12,7 +12,7 @@ As of 27 December 2026, nothing has been posted, and no account is connected yet
 
 ## Run it
 
-Node 22 or newer, then `npm ci`. The checks are `npm run typecheck` and `npm test`.
+Node 22 or newer, then `npm ci`. Building a video also needs Chromium and ffmpeg. The checks are `npm run typecheck` and `npm test`.
 
 - `npm run week -- check <folder>` checks a week and shows its batch. All the commands are in [SPEC.md](SPEC.md#commands).
 - `npm run grade:cli` scores a draft: see [grade-content](docs/GRADE-CONTENT.md).

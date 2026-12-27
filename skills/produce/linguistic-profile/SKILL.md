@@ -4,7 +4,7 @@ How to build a language profile for any identity, so drafts sound like that voic
 
 **Inputs:** a corpus of the voice: posts the person wrote, transcripts of them speaking, and for a composite character, transcripts of the people it is drawn from.
 **Outputs:** `skills/produce/<identity>/language.md`.
-**Model:** Opus to build or revise a profile (rarely); cheap models only read it.
+**Model:** The best you have to build or revise a profile (rarely); cheap models only read it.
 
 ## The method (from forensic linguistics and sociolinguistics)
 

@@ -134,8 +134,12 @@ describe("the judge", () => {
     for (const part of [words.second, "Fine to print?", "he said it on 25 December", "the proof", "Answer: J-1"]) expect(brief).toContain(part);
     expect(brief.match(/Answer: J-1/g)).toHaveLength(1);
     const pieces = readWeek(folder).pieces;
-    writeFileSync(path.join(folder, "judge.json"), JSON.stringify({ [pieces[1]!.id]: { text_sha256: sha256(words.second), by: "j", answers: [] } }));
+    const answer = (answers: object[]) => writeFileSync(path.join(folder, "judge.json"), JSON.stringify({ [pieces[1]!.id]: { text_sha256: sha256(words.second), by: "j", answers } }));
+    answer([{ rule: "J-1", answer: "yes", line: "x" }]);
     expect(judgeBrief(folder, readWeek(folder), onlyX)).not.toContain(words.second);
+    // A rule added after the post was judged is asked by itself.
+    const later = { ...onlyX, rules: [...onlyX.rules, { ...onlyX.rules[0]!, id: "J-2" }] };
+    expect(judgeBrief(folder, readWeek(folder), later)).toMatch(/Answer: J-2$/m);
   });
 });
 

@@ -4,7 +4,7 @@ Decides what goes in the week's batch, so Leon only sees posts worth his one rea
 
 **Inputs:** the week's drafts and takes; [positioning.md](../../positioning.md); the past posts (`npm run week -- past`); [profile/leon.md](../../profile/leon.md); the character bibles under [produce/](../produce/).
 **Outputs:** pass or fail with a one-line reason. A fail is fixed or dropped before Leon sees the batch.
-**Model:** Opus. Prompt: [prompts/heat-check.md](../../prompts/heat-check.md).
+**Model:** The best you have. Prompt: [prompts/heat-check.md](../../prompts/heat-check.md).
 
 ## Checks, in order
 
