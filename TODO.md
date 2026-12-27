@@ -1,6 +1,6 @@
 # To-dos
 
-**v0.2, 2026-12-25.** The list is short because most of the old one isn't needed any more ([why](DECISIONS.md)).
+**v0.3, 27 December 2026.** The list is short because most of the old one isn't needed any more ([why](DECISIONS.md)).
 
 ## Agents
 
@@ -12,13 +12,15 @@ Take the first open line. Say so by pushing a branch named `take/<word>`, using 
 | [ ] | **instagram**: check a Reel draft carries the AI label | The Instagram account | Buffer shows the label on the draft |
 | [ ] | **results**: add last week's numbers to the past posts, and put three lines at the top of each batch message | Two weeks posted | A missing number reads as missing, not 0 |
 
-**After every approved report:** plan 13 weeks from its ten chapters, with three slots left open for news. [SPEC.md](SPEC.md#a-week) has the files.
+**No line open to you?** Research always is. `START-HERE.md` in the private half lists what needs nobody.
+
+**After every approved report:** plan 13 weeks from its chapters. Any week without a chapter is a news slot, so ten chapters leave three and nine leave four. [SPEC.md](SPEC.md#a-week) has the files.
 
 ## Waiting for Leon's word
 
-Not decided, so don't build on any of them.
+Not decided, so don't build on any of them. The full list, with dates, is in `START-HERE.md` in [the private half](AGENTS.md#two-repos).
 
-- The report. No chapter is approved yet.
+- The report. Nine of ten chapters are drafted, he's commenting on them, and none is approved to publish. Researching a topic for the next edition can go ahead, and drafting its chapters can't: [the steps](skills/research/SKILL.md).
 - A new round of Muse clips, starting with the hardest one.
 - The trial posts going into Buffer as drafts.
 - TK Ong's look. He stays a drawn cartoon until Leon says otherwise.

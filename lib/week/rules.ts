@@ -88,6 +88,8 @@ export function loadRules(folders: string[], functions: ReadonlySet<string>): Ru
           used.add(check.name);
           if (!functions.has(check.name)) bad(`has no function called "${check.name}"`);
         }
+        // A list is named from the folder its rule sits in, so the same rules work wherever the private folder is.
+        if (check?.type === "wordlist" || check?.type === "not_a_seed") check.file = path.resolve(folder, check.file);
         if ((check?.type === "wordlist" || check?.type === "not_a_seed") && !existsSync(check.file)) bad("has a list that isn't there");
         if (check?.type === "absent" || check?.type === "max_count") {
           try {

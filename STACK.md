@@ -4,13 +4,15 @@
 
 The jobs stay the same. The tools doing them will change, so each job is one row. To swap a tool, change its row here and add a line to [DECISIONS.md](DECISIONS.md).
 
-**State:** `live` is in use. `built` passes its tests on stand-ins but has never called the real service. `none` isn't here yet.
+**State:** `live` is in use for our own work, which doesn't mean anything has been posted. `built` passes its tests on stand-ins but has never called the real service. `none` isn't here yet.
 
 | Job | Tool today | State | Why | Switch when |
 | --- | --- | --- | --- | --- |
 | Hold the words, rules and plans | GitHub, this public repo | live | Every agent can read and write it | No reason in sight |
 | Test the code, and send approved posts to Buffer | GitHub Actions | built | Free for public repos | |
-| Hold drafts, past posts and private words | Claude Duet's project folder, with a copy in Connective's private repo | live | A draft in a public repo is already published | It outgrows files |
+| Hold sources, opinions, drafts, past posts and private words | Connective's private repo, connectivehub/company-os. Claude Duet works in its own folder and copies back at the end of each round | live | A draft in a public repo is already published, and any agent with access to the private repo can carry on | It outgrows files |
+| Research | [skills/research](skills/research/SKILL.md): web search, the writers' own pages, Leon's calls through Claude Duet. X only when he signs in | live | Plain files, no paid service | A source we need can't be read this way |
+| Draw the report's exhibits | Vega-Lite and our own shapes, `scripts/render-exhibit.ts` | live | Free, and every chart comes from a file we can check | |
 | Plan, write, check and build each week | Claude Duet | live | It hears Leon's go, and the private folder is there | It costs more than Leon wants to spend |
 | Gate every post | [Eight gates](skills/craft/gates/README.md), our own code, plus a fresh Claude session as judge | live | The same answer every time, with a report for each post | It passes something Leon turns down. Then a rule and a test are added |
 | Infographic video, captions, end cards | Remotion | built | Leon chose it. [Free while the whole company is three people or fewer](https://www.remotion.dev/docs/license/faq) | Connective passes three people. Next choice: HyperFrames |
@@ -23,7 +25,7 @@ The jobs stay the same. The tools doing them will change, so each job is one row
 
 ## How the parts talk to each other
 
-One week, end to end. No step calls a paid service, and only two keys exist.
+One week, end to end. No step calls a paid service, and only two keys exist. The report it draws from is made earlier: [research](skills/research/SKILL.md), [writing](skills/produce/leon/platforms/report.md), Leon's comments, his yes.
 
 | # | Step | Tool and owner | Interface | In | Out | Key | When it fails | State |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -51,9 +53,11 @@ One week, end to end. No step calls a paid service, and only two keys exist.
 
 ## Who does what
 
+Leon has agreed to Claude writing specs, Muse making clips, Capy's opinion library and Kenji keeping this page. The other Grokbot rows are proposed, and Grokbot hasn't been told.
+
 | Agent | Job |
 | --- | --- |
-| Claude Duet | Runs the week: plans, writes, checks, shows Leon the batch, records his go |
+| Claude Duet | Researches and drafts the report. Runs the week: plans, writes, checks, shows Leon the batch, records his go |
 | Muse | Makes the drama clips |
 | Infinitary (Claude Code) | Changes the code in this repo |
 | Capy (`particle-1`, free) | Small code jobs on made-up data |

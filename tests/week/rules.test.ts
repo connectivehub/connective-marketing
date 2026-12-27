@@ -1,6 +1,6 @@
 // The checklist itself: every rule can run, real verdicts come out right, and a judge can't be fooled.
 
-import { mkdtempSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
@@ -161,5 +161,19 @@ describe("the report", () => {
     const forAny = options.rules.filter(({ applies }) => applies.heat.includes("any") && !applies.video).map(({ id }) => id);
     expect(report!.results.map(({ rule }) => rule).sort()).toEqual(forAny.sort());
     expect(RULE_FUNCTIONS.size).toBeGreaterThan(0);
+  });
+});
+
+describe("a rule's list", () => {
+  it("is found from the rule's own folder, wherever the private folder sits", () => {
+    const root = mkdtempSync(path.join(tmpdir(), "private-"));
+    mkdirSync(path.join(root, "gates"));
+    writeFileSync(path.join(root, "words.txt"), "secret\n");
+    const rule = {
+      id: "T-1", gate: "company", kind: "code", level: "block", applies: { place: ["any"], purpose: ["any"], heat: ["any"] },
+      question: "?", source: "test", date: "2026-12-27", check: { type: "wordlist", file: "../words.txt" },
+    };
+    writeFileSync(path.join(root, "gates", "t.json"), JSON.stringify([rule]));
+    expect(loadRules([path.join(root, "gates")], new Set())[0]?.check).toMatchObject({ file: path.join(root, "words.txt") });
   });
 });

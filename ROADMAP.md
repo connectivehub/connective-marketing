@@ -1,6 +1,6 @@
 # Roadmap: what's built and what isn't
 
-**v0.2, 2026-12-25.** What to do next is in [TODO.md](TODO.md).
+**v0.3, 27 December 2026.** What to do next is in [TODO.md](TODO.md).
 
 **In one line:** a week can be written, checked, built, approved and released. Sending works on a stand-in for Buffer and has never touched the real one.
 
@@ -16,7 +16,9 @@
 | Drama video: clips, captions, end card | done | `video/src/Drama.tsx` |
 | Muse clips from a written spec | works, but the first three clips told no story. The format now tests the story first, and no clip has been made with it. A talking-to-camera clip hasn't been tried | [The spec format](skills/produce/muse/SKILL.md) |
 | Buffer, for real | waits on [Leon's ten minutes](TODO.md#only-leon) | |
-| The report | being written, and Leon hasn't approved it | [docs/house-note/v0.1](docs/house-note/v0.1/) |
+| Research: steps, templates, checks, and the list of sources | done. An AI that knew nothing about us took one topic to a view with them, twice. Its session couldn't download pages, so turning a figure into Source hasn't been tried yet | [skills/research](skills/research/SKILL.md) |
+| Report exhibits | done | `scripts/render-exhibit.ts`, `tests/exhibits/` |
+| The report | nine of ten chapters drafted in the private half. Leon is still commenting, and none is approved | [How it's laid out](docs/house-note/FORMAT.md) |
 | Opinion library | done on made-up data, not in the line | `npm run eval:opinions` |
 | Carousel slides | done, not used by a week yet | `tests/carousel/` |
 | The server: jobs, bot, database, connectors | removed on 25 December | [The last version with it](https://github.com/connectivehub/connective-marketing/tree/7fee726f39b5e4cebaf6100aa218d927f4f8089f) |

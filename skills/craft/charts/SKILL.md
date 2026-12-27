@@ -1,6 +1,6 @@
 # Charts for the report
 
-Use this for every exhibit in a report chapter. On 26 December Leon said that he was "reading smoothly and then i read the graph and i get totally confused as to what its trying to explain", and asked for charts that "show the important, not just display the data". So a chart has one job: to be understood in five seconds by somebody in the middle of a paragraph.
+Use this for every exhibit in a report chapter. On 27 December Leon said that he was "reading smoothly and then i read the graph and i get totally confused as to what its trying to explain", and asked for charts that "show the important, not just display the data". So a chart has one job: to be understood in five seconds by somebody in the middle of a paragraph.
 
 ## First, does it need a chart?
 

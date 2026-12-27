@@ -6,6 +6,19 @@ Newest first. Lines are never deleted. When a choice changes, add a new line and
 
 | Date | Choice | Why | Who | Replaced by |
 | --- | --- | --- | --- | --- |
+| 27 Dec 2026 | Every round of work ends by pushing all of it to the repos: what was made, what was decided and why, the steps and the design | Any AI should be able to carry on with no memory of what came before. See [the steps](AGENTS.md#end-every-round-by-pushing) | Leon | |
+| 27 Dec 2026 | The private repo is the master for private work. Claude Duet's own folder is only where it works during a round | One list that every agent can open | Claude, told to Leon | |
+| 27 Dec 2026 | Research has one set of steps, templates and checks, in [skills/research](skills/research/SKILL.md) | So any AI can run it | Leon for the aim, Claude for the shape | |
+| 27 Dec 2026 | The report is our own synthesis: read widely, take a view, write it in our own words and examples. Figures, findings and quotes link to their source | It's the firm's view, not a round-up | Leon for the aim, Claude for the limits | |
+| 27 Dec 2026 | Claude drafts and Leon comments. He doesn't approve lists of takes | His comments on drafts have fixed the most | Claude, told to Leon | |
+| 27 Dec 2026 | Charts show what matters, not all the data. Each one makes its own point | "show the important, not just display the data" | Leon | |
+| 27 Dec 2026 | The report opens with "Before you read" and goes straight to the chapters. No one-page summary, no guide to reading it | "this aint a TLDR" | Leon | |
+| 27 Dec 2026 | No section on where we could be wrong. The best case against us gets a fair paragraph inside the chapter | Too many of them made it hard to trust | Leon for the rule, Claude for the paragraph | |
+| 27 Dec 2026 | Tools are sorted by the job, with what to move from and to. Verdicts are Buy now, Pilot only, Replace and Skip | One maker sells many things | Leon, names by Claude | |
+| 27 Dec 2026 | The fine print is formal, at the very back, and a lawyer reads it first | | Leon | |
+| 26 Dec 2026 | Exhibits are drawn from a file with a chart library, in the style of a consulting firm or a bank | See [charts](skills/craft/charts/SKILL.md) | Leon | |
+| 26 Dec 2026 | The report uses the vocabulary of Leon's blog, in prose that follows one firm step by step | See [the report's rules](skills/produce/leon/platforms/report.md) | Leon | |
+| 26 Dec 2026 | No niche tool by itself in the report | "too specific a tool" | Leon | |
 | 25 Dec 2026 | The report speaks as Connective's official view. No disclaimer, and one short "About this report" at the back | "representing our firm's view". See [the rules](skills/produce/leon/platforms/report.md) | Leon for the aim, Claude for the shape | |
 | 25 Dec 2026 | Every chapter needs more research: studies read in full, Singapore first, the best case against us, and something we counted ourselves | "more research is needed per report" | Leon for the aim, Claude for the four parts | |
 | 25 Dec 2026 | A chapter can't end on something a LinkedIn reader has seen before | "too stereotypical" | Leon | |
@@ -22,7 +35,7 @@ Newest first. Lines are never deleted. When a choice changes, add a new line and
 | 25 Dec 2026 | Claude writes full specs and Muse makes the clips, asked on Pachat | Clear instructions make better clips. Muse says it can post the clip back itself | Leon | |
 | 25 Dec 2026 | Buffer channels: Leon's LinkedIn, Leon's X, then SG SME Stories on Instagram | His readers are on the first two. The third waits for a drama he likes | Proposed | |
 | 25 Dec 2026 | v2 and S3 wait until we edit real footage | Each clip is made once and is small, so git keeps the versions, and it's two fewer things to set up | Proposed | |
-| 25 Dec 2026 | Drafts stay in a private folder. Only posts Leon approved reach this repo | A draft in a public repo is published before he says yes | Leon for the limit, Claude for the shape | |
+| 25 Dec 2026 | Drafts stay in a private folder. Only posts Leon approved reach this repo | A draft in a public repo is published before he says yes | Leon for the limit, Claude for the shape | Still so. The folder's master copy is now the private repo, 27 Dec |
 | 25 Dec 2026 | Every post passes a checklist of eight gates, like code before it's merged. What Leon turns down becomes a rule with a test | A note is easy to forget, and a test isn't | Leon | |
 | 25 Dec 2026 | One file records every past post, and each new one is checked against it | So nothing repeats. A database service isn't needed for a few hundred rows | Leon for the idea, Claude for the shape | |
 | 25 Dec 2026 | This repo stays public | GitHub Actions is free for public repos | Leon | |
@@ -33,7 +46,7 @@ Newest first. Lines are never deleted. When a choice changes, add a new line and
 | 22 Dec 2026 | The X scorer follows X's published weights on links: adding one does not cost points | X weighs opening a link and publishes no penalty for carrying one | Proposed | |
 | 22 Dec 2026 | This repo is the one home. Docs, Notion and chats point to it | Copies drift apart | Leon | |
 | 22 Dec 2026 | Kenji keeps the stack page | One owner per page | Leon, agreeing to Claude's suggestion | |
-| 22 Dec 2026 | From writers Leon rates, keep only his take and a link | Their words are theirs, and Stratechery's terms don't allow sharing its emails or feeds | Proposed | |
+| 22 Dec 2026 | From writers Leon rates, keep only his take and a link | Their words are theirs, and Stratechery's terms don't allow sharing its emails or feeds | Proposed  | Our own synthesis, 27 Dec. Still true: nobody's words are copied, and paid writing stays out |
 | 22 Dec 2026 | All records sit in the same Turso database as the opinions, not in Notion | One database to run, back up and leave. | Proposed | No database, 25 Dec |
 | 22 Dec 2026 | No Notion databases for this system | Leon plans to leave Notion | Proposed | |
 | 22 Dec 2026 | The opinion database is on Turso, as long as it stays free | Search by meaning is built in. The free plan was checked that day; going over a limit blocks, it doesn't bill | Leon | A local file until it is needed, 25 Dec |

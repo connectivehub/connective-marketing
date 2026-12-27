@@ -10,8 +10,8 @@ Speaks as "we" to "you", as the firm's official view. On 26 December Leon chose 
 6. **Let the story show the idea.** Don't name it with a borrowed label like "limiting step", or with a stand-in like "slow step" or "bottleneck". Leave out where it came from too: no Goldratt, no factory story. Our own method names are fine. **Firm,** his words, 26 December.
 7. **Show the damage in the reader's own firm:** which quote, which person, for how long. **Firm.**
 8. **Give advice they can start alone,** with the reason beside it, and say when to stop and keep the money. Then say where it gets hard enough to pay for help. **Likely.**
-9. **Give the other side a fair paragraph, and move on.** Put it where the reader would raise it, answer it, and carry on. No section headed "where we could be wrong", and no chapter about our mistakes. **Firm,** his words, 26 December: "there are too many 'what we might get wrong'... it destroys every credibility".
-10. **No disclaimer in a chapter, and nothing that reads like one.** No run of caveats about our own sources. If a source sells something, say so in one clause where you first name it. The whole edition has one short block of fine print, at the very back, and a lawyer reads it before it goes out. **Firm,** his words, 25 and 26 December.
+9. **Give the other side a fair paragraph, and move on.** Put it where the reader would raise it, answer it, and carry on. No section headed "where we could be wrong", and no chapter about our mistakes. **Firm,** his words, 27 December: "there are too many 'what we might get wrong'... it destroys every credibility".
+10. **No disclaimer in a chapter, and nothing that reads like one.** No run of caveats about our own sources. If a source sells something, say so in one clause where you first name it. The whole edition has one short block of fine print, at the very back, and a lawyer reads it before it goes out. **Firm,** his words, 25 to 27 December.
 11. **End on something new.** It grows out of the chapter's own story and numbers and goes a step past the title. If a regular LinkedIn reader has seen it, find another. **Firm,** his words, 25 December. Close the way his March and July 2026 posts do: ask where the value goes, follow the economics from the one firm out to its market, say what we would do about it, and stop on a plain statement. No instruction with a twist, no "if they can't, then". **Our reading** of "the final conclusion still needs rework", 26 December.
 12. **One hot claim a chapter,** argued with its evidence. **Firm,** his words.
 13. **Keep niche tools out of the text.** Name a specialist tool only inside a table that ranks its whole group by the same score, with the date and the source. **Firm,** his words, 26 December.
@@ -19,7 +19,7 @@ Speaks as "we" to "you", as the firm's official view. On 26 December Leon chose 
 
 ## The edition around the chapters
 
-Leon asked for these on 26 December and corrected them on the 27th. The first and last are written once and used again every quarter.
+Leon asked for these on 27 December, just after midnight, and corrected them the same night. The first and last are written once and used again every quarter.
 
 1. **Before you read:** why we write this, and how we keep it honest. Nothing else. No "how it works", no list of labels. He loves it as it stands. **Reused.**
 2. **The chapters, straight after.** No one-page summary: "this aint a TLDR".
@@ -43,7 +43,7 @@ Leon explains work the way an economist would, then lands it on an ordinary day.
 2. **Say what changed in the economics,** then what it does to a person's week.
 3. **Use the business word when it's the exact one:** adopt, enquiry, client, quote, context, approve, supervise, own, in-house. Plain words around it.
 4. **Turn a thought in one step:** "That gain is genuine. But...", "On paper... In reality...", "There are, however, ...", "The natural reaction is to...".
-5. **Go back in history for one comparison,** and credit it.
+5. **Go back in history for one comparison,** and link the source for it.
 6. **Ask one real question in a heading** or at a turn, then answer it.
 7. **Come back to something you can see:** the quote, the desk, Friday, the wrong price.
 
@@ -51,11 +51,13 @@ Leave on the blog: myths, paintings, runs of questions, "It's not X. It's Y.", o
 
 **Test it.** Put three of our paragraphs beside three of his. If ours could be a manual or a leaflet, the words are still too plain. If you can't see anything in it, it's too abstract. Never lift a sentence of his.
 
-Link every outside figure, and credit any idea that isn't ours.
+Link every outside figure, finding and quote. Ideas are worked into our own view, in our own words ([how](../../../research/SKILL.md#words-ideas-and-facts)).
 
 Don't: jokes, emoji, slogans, paintings, myths, runs of questions, or short sentences in a row for drama.
 
 ## Research, for every chapter
+
+The steps, templates and checks are in [skills/research](../../../research/SKILL.md). This is what the brief needs from them.
 
 Before a line is written, the brief lists four things.
 

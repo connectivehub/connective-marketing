@@ -1,5 +1,7 @@
 # Capy goal: Leon's opinion map
 
+> **Finished.** The library is built, on made-up data ([how it works](../OPINIONS.md)). Work now comes from [TODO.md](../../TODO.md).
+
 **For:** Capy AI, as one Captain goal. **Models:** `particle-1` only, $0 spend. **Data:** made-up samples only.
 
 This page is everything the goal needs. It is separate from the other work in this repo: every new file sits in its own folder, so it can run beside other tickets without conflicts.

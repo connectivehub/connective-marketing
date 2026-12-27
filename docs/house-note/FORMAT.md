@@ -1,6 +1,6 @@
 # House note format
 
-**v0.1, draft, 2026-12-22.**
+**v0.2, 27 December 2026.**
 
 **Status:** agreed by Leon. Its readers are people who study AI properly for SME change. Items marked *proposed* aren't settled.
 
@@ -18,41 +18,37 @@ The house note is **The Connective Take: AI for Singapore SMEs** (working title)
 | **Policy and public research teams** | How the evidence was reached, and its limits |
 | **Not for** | Most traditional owners, who get the owner's page below, and anyone who wants model rankings |
 
+**How a chapter gets made:** [research](../../skills/research/SKILL.md), then [the report's writing rules](../../skills/produce/leon/platforms/report.md), then [exhibits](../../skills/craft/charts/SKILL.md), then Leon's comments.
+
 **The test for every page:** could an advisor defend it to an owner, and could a researcher check it?
 
 ### The owner's page
 
-One page in plain words for traditional owners, drawn from each note. It has three things to do, no charts and no model talk. It's made to be sent on WhatsApp by someone the owner already trusts. Sample wording is on the sample pages.
+One page in plain words for traditional owners, drawn from each note. It has three things to do, no charts and no model talk. It's made to be sent on WhatsApp by someone the owner already trusts. It hasn't been written for this edition. It's a separate piece for a different reader, and not a summary page inside the report.
 
 ## Pages, in order
 
-*The order of the pages is being reworked. The look, the sources and the rules below still hold.*
+Leon settled this on 26 and 27 December. The rules for each page are in [the report's writing rules](../../skills/produce/leon/platforms/report.md#the-edition-around-the-chapters).
 
-About 20 A4 pages. A reader can stop after page 2 and still have the point.
+| # | Page | New each quarter? |
+| --- | --- | --- |
+| 1 | Cover | Yes |
+| 2 | Before you read: why we write this, and how we keep it honest | No |
+| 3 | Chapters 1 to 9, straight after. One firm and one argument each, in prose | Yes |
+| 4 | Chapter 10: what to cancel, and what to add | Yes |
+| 5 | About this report, leading into the free first call | No |
+| 6 | The notice, in formal legal English | No, once a lawyer has read it |
 
-| # | Page | What it's for | Length | Chart | Numbers from |
-| --- | --- | --- | --- | --- | --- |
-| 1 | Cover | One striking fact about firms like theirs | 1 | 100 shophouses, lit by share using AI | IMDA |
-| 2 | The view on one page | The whole answer, plus a rating for each tool and what it rests on | 1 | Rating bars, from Use now to Wait | Leon's marked opinions |
-| 3 | What changed | Ratings that moved since last quarter, and why | 1 | Before and after ratings | Last edition and the live page |
-| 4 | Where firms stand | How many use AI, how deeply, and what stops them | 2 | SMEs against larger firms, then stage, industry and barriers | IMDA and the Ministry of Manpower, never mixed in one chart |
-| 5 | Research notes | The body. 12 notes, one position each | 11 to 12 | One chart in each note | Public source, named in the note |
-| 6 | The real cost | One job over 12 months: build, upkeep, usage, staff time | 1 | Cost bars | To come |
-| 7 | Where it's going | Five dated calls we can be marked on | 1 | Timeline, then a scorecard from edition 2 | Our own calls |
-| 8 | This quarter | Five steps to print and pin up | 1 | None | The notes above |
-| 9 | How we know | Sources, credits, what we got wrong, and one short "About this report" | 1 | None | Source list |
+There's no one-page summary, no page on how to read the report, and no section on where we could be wrong. The best case against us gets one fair paragraph inside the chapter.
 
-## One research note, one page
+**Connective's own methods come back every quarter,** so readers can see what changed. They're described in the private half until the first edition is out.
 
-Every note has the same seven parts, so all the notes read as one report and each can also travel alone.
+**Tool verdicts:** Buy now, Pilot only, Replace, Skip. Always for a job, never "best AI". Four rules outlast every tool:
 
-1. **The claim** as the headline, in plain words.
-2. **Our view** in a few plain sentences, in bold.
-3. **One chart** that proves the claim, after the words that lead up to it.
-4. **The source and date** directly under the chart.
-5. **What this means** for each reader: a design-led firm, an advisor, policy and research.
-6. **Where we could be wrong:** the best evidence against us, kept short.
-7. **What would change our view,** and when we look again.
+1. Test it on your own job, not on the demo.
+2. Write the rules so any tool can follow them.
+3. Assume your rival has it too. Your edge is what you feed it.
+4. One person's tool isn't a team's tool.
 
 ## Voice
 
@@ -89,19 +85,22 @@ The live page adds an opinion beside the [Model index](https://www.connective-la
 - **A rating changes:** the online note shows the new rating and its date, GroundLevel explains it that month, and the next edition prints it.
 - **Old copies:** every PDF page points to the live page.
 
-## Who gets what (*proposed*)
+## Who gets what (*proposed, waiting for Leon*)
 
 | Piece | Price | Why |
 | --- | --- | --- |
-| One-page view and live page | Open on the website | Owners, Google and AI assistants can read and quote it |
+| Live page | Open on the website | Owners, Google and AI assistants can read and quote it |
 | Single research notes and the owner's page | Free to pass on | An advisor can forward the right one to each person |
 | Full PDF | An email address | Joining GroundLevel is a separate, unticked box |
 
 ## Before it goes out
 
-1. Leon has marked every opinion used. Only kept or sharpened ones go in.
-2. Every fact has a public source, opened and dated in the week of release.
+In this order, so that what Leon approves is what gets published.
+
+1. Every fact has a public source, opened and dated, and marked Source [the way the research steps say](../../skills/research/SKILL.md#earning-a-source-mark). Open the ones that move, such as prices, again in the week of release.
+2. Every outside figure, finding and quote links to its source, and nobody else's sentences, structure or coined names are in it.
 3. No client, project, person or private figure. Every line passes [the reader test](../../skills/judge/SKILL.md#the-reader-test).
-4. Ideas from other writers are credited by name.
-5. No chapter carries a disclaimer or a run of caveats. One short "About this report" at the back of the edition says who Connective is, what it does and how the views are formed.
-6. Leon signs off the whole note.
+4. No chapter carries a disclaimer or a run of caveats. What the front and back pages say about how we work is true of this edition.
+5. A lawyer has read the notice, the registered company name is right, and we know whether any maker of a tool in it pays us.
+6. Leon has read the whole draft, and every position he hadn't voiced was marked to him. **He says yes to the whole report.** His words, the time and the commit he read go in `decisions.md` in the private half. A change of meaning after that goes back to him.
+7. It's published. Where, in what form and on which day are still open, and nothing is built for it yet.

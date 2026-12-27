@@ -9,7 +9,7 @@ Decides what goes in the week's batch, so Leon only sees posts worth his one rea
 ## Checks, in order
 
 1. **Heat check:** passes only with a real Singapore detail plus a stance someone could disagree with.
-2. **Profile check:** fails anything that clashes with `profile/leon.md` (values, no-go topics, voice). While the profile is empty, use Leon's draft column in the bible and flag it.
+2. **Profile check:** fails anything that clashes with `profile/leon.md` (values, no-go topics, voice).
 3. **Repeat check:** the same point rests for 90 days on the same channel unless it has a new example, an example is used once, and a line Leon turned down never comes back. The check compares words, so read the list for the same idea said differently.
 4. **Positioning check:** fail takes that pull against a line marked Agreed or Said in positioning.md. A clash with a Guess line is a flag for Leon, not a fail.
 5. **Follow check:** would a towkay follow him for this? Each take must be useful, relatable or divisive (the identity's "Why follow" section). If none, fail it.
@@ -55,4 +55,4 @@ To sharpen a take that's too safe, use [divisive-takes/SKILL.md](divisive-takes/
 
 ## What Leon sees
 
-Only posts that passed. A hot post is marked, with its proof and reply ready. A policy post is marked `sensitive`, and goes out only if he says yes to it by number. If he drops a post with a reason, the reason becomes a suggested line for `profile/leon.md`, added when he confirms it.
+Only posts that passed. A hot post is marked, with its proof and reply ready. A policy post is marked `sensitive`, and goes out only if he says yes to it by number. If he drops a post with a reason, the reason becomes a rule, the way [craft/edit](../craft/edit/SKILL.md) says. Tell him in one line, and don't ask him to confirm it.

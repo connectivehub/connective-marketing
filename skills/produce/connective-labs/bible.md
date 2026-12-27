@@ -8,7 +8,7 @@ Not confirmed by Leon. Each line says where it came from, as in [positioning.md]
 
 - **The one reason:** an owner finds out what happens after the AI is installed: what breaks, who fixes it and what it costs to keep. (Guess)
 - **Bio promise:** "AI for Singapore SMEs, looked after long after launch." (Guess)
-- **Weekly mix:** one clip a week at first, on upkeep or on looking after the team. (Guess. One clip a week is the target in [ROADMAP.md](../../../ROADMAP.md), phase 3)
+- **Weekly mix:** one clip a week at first, on upkeep or on looking after the team. (Guess. The account is parked for now)
 - **Before-and-after stories:** only with a case Leon has cleared, with nothing that points to a client.
 
 | Field | Connective Labs |
