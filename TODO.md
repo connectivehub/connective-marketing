@@ -4,7 +4,7 @@
 
 ## Agents
 
-Take the first open line. Say so by pushing a branch named `take/<word>`, using the word in bold. Follow the limits in [AGENTS.md](AGENTS.md). Tests run on stand-ins and never touch the network.
+Take the first open line whose **Needs** are met. Say so by pushing a branch named `take/<word>`, using the word in bold. Follow the limits in [AGENTS.md](AGENTS.md). Tests run on stand-ins and never touch the network.
 
 | | Item | Needs | Finished when |
 | --- | --- | --- | --- |
@@ -16,7 +16,7 @@ Take the first open line. Say so by pushing a branch named `take/<word>`, using 
 
 **No line open to you?** Research always is. `START-HERE.md` in the private half lists what needs nobody.
 
-**After every approved report:** plan 13 weeks from its chapters. Any week without a chapter is a news slot, so ten chapters leave three and nine leave four. [SPEC.md](SPEC.md#a-week) has the files.
+**After every approved report:** plan 13 weeks from its chapters. Any week without a chapter is a news slot, so ten chapters leave three and nine leave four. [SPEC.md](SPEC.md#the-quarters-plan) says where the plan goes.
 
 ## Waiting for Leon's word
 

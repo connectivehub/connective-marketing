@@ -102,5 +102,5 @@ In this order, so that what Leon approves is what gets published.
 3. No client, project, person or private figure. Every line passes [the reader test](../../skills/judge/SKILL.md#the-reader-test).
 4. No chapter carries a disclaimer or a run of caveats. What the front and back pages say about how we work is true of this edition.
 5. A lawyer has read the notice, the registered company name is right, and we know whether any maker of a tool in it pays us.
-6. Leon has read the whole draft, and every position he hadn't voiced was marked to him. **He says yes to the whole report.** His words, the time and the commit he read go in `decisions.md` in the private half. A change of meaning after that goes back to him.
+6. Leon has read the whole draft, and every position he hadn't voiced was marked to him. **He says yes to the whole report.** His words, the time and the commit he read go in `decisions.md` in the private half. A change of meaning after that goes back to him. **If his yes comes before steps 1 to 5 are done,** finish them, and show him only what changed.
 7. It's published. Where, in what form and on which day are still open, and nothing is built for it yet.
