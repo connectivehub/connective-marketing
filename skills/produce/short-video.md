@@ -1,0 +1,61 @@
+# Shape a short video
+
+For any video under two minutes: an infographic, a drama, a talk cut into clips, or somebody speaking to the camera. It comes before [the script rules](leon/platforms/scripts.md) and [the clip spec](clips/SKILL.md), which still apply. Any AI or person can follow it.
+
+**Everything here is a guess until our own numbers back it.** It comes from a handful of videos that did well for other people. The list of them, with links, is `research/formats/video.md` in the private half.
+
+## The shape
+
+1. **Show the finished thing in the first second.** The full chart, the pile on the desk, the face with the problem already in front of it. Explain it afterwards. An empty chart that fills up slowly is an explanation.
+2. **Keep one title on screen from the first frame,** up to eight words. It says what the viewer gets, and it stays until the first point has landed.
+3. **One spoken line, one picture.** If the picture doesn't show what the line says, change one of them.
+4. **Something changes every two or three seconds:** a new picture, a closer crop, a number. One change at a time. Plain cuts, not effects.
+5. **Number the parts** when there are three or more, and put the number on screen.
+6. **Captions for speech come two or three words at a time,** big, clear of the bottom fifth. Words that nobody speaks stay up long enough to be read twice.
+7. **The last picture answers the first one.**
+
+## Storyboard before you build
+
+A table, one row for each beat. It costs a few minutes, and a render costs far more.
+
+| Seconds | Said, or written on screen | Shown | What changed since the last row |
+| --- | --- | --- | --- |
+
+Somebody who didn't write it, or a fresh AI session, marks every row **keep**, **change** or **drop**, and says why. Cover the second column first: if the "Shown" column doesn't tell the story by itself, start there. Fix the rows, then build. Leon isn't asked. He sees the finished video in the week's batch.
+
+A drama has this already: its beats are in `drama.json`, and [the clip commands](clips/SKILL.md#the-commands) check them.
+
+## Cutting real footage
+
+For a recorded talk, or Leon speaking to the camera. **Not built yet.** The first real recording is the time to build it.
+
+1. **Get every word with its start and end time,** using a speech-to-text tool that runs on your own computer. Check the names and the Singapore words by ear, because those are what it gets wrong.
+2. **Cut on the words.** Take out gaps, false starts and fillers. When a line was said twice, keep the better one. Leave a breath where a point needs it.
+3. **Never change what was meant.** Two sentences joined by a cut must still say what the speaker said.
+4. **Storyboard the pictures** against the lines that are left.
+5. **Add captions from the same word times,** so they can't drift.
+6. **Listen to the whole thing once,** at normal speed.
+
+Keep footage in named folders: one for people speaking, one for pictures that can be used again, one for things that only belong to this video.
+
+**Music:** only tracks we have a licence for. A free downloader doesn't make the song free.
+
+## Before you take up a tool somebody recommends
+
+- Open its own page or licence. "Free" often means free for one person, or free until you add the account it runs on.
+- Does it do something [our tools](../../STACK.md) don't? A new name for the same job isn't a reason.
+- Is it only handed out in private messages? Then nobody has checked it, and we don't use it.
+- Never install it to find out. Write down what it would do for us first.
+
+## Learn from somebody else's video
+
+Follow [the format research steps](../research/formats.md). For a video, also do this:
+
+1. Open the public page. Don't sign in, comment or message anyone.
+2. Take a picture every two seconds, and every half second for the first three.
+3. Write one row: the link, date, likes and comments on the day you looked, what's on screen in the first three seconds, the order of the parts, how it ends, and one thing to try.
+4. **Find one by the same person on the same subject that did badly.** The difference between the two teaches more than either.
+5. **Don't count comments as interest** when the video asks people to comment a word to be sent something.
+6. Say what you couldn't see or hear.
+
+The pattern is fair to use. Their words, their pictures and their names for things are theirs, and none of it goes in this repo.
