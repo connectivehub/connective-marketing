@@ -1,10 +1,10 @@
 # Research templates
 
-Copy a block and fill it in. Leave out a line that has nothing in it. Filled copies stay in the private folder.
+Copy a block and fill it in, under [the four-line header](../../AGENTS.md#where-the-work-goes) that every page in `work/` starts with. Leave out a line that has nothing in it. Filled copies stay in the private folder.
 
 ## Source note
 
-`research/notes/<who>-<short title>.md`
+`work/library/reading/<day read>-<who>-<short-title>.md`
 
 ```markdown
 # <Who>, "<title>", <date published>
@@ -38,7 +38,7 @@ One row for each figure or finding, at the end of the evidence page.
 
 ## The view
 
-The top of `report/<edition>/evidence/chapter-<nn>.md`. The claims go under it, then the checks, then the note to Leon.
+The top of `work/<edition>/research/chapter-<nn>.md`. The claims go under it, then the checks, then the note to Leon.
 
 ```markdown
 # <The question>
@@ -57,7 +57,7 @@ The top of `report/<edition>/evidence/chapter-<nn>.md`. The claims go under it, 
 
 ## The short view
 
-`research/topics/<topic>.md`. `ai-meeting-notes.md` in that folder is a real one, honestly unfinished. `research/example/copilot-meter.md` is an older layout, and fully sourced.
+`work/library/topics/<topic>.md`. `ai-meeting-notes.md` in that folder is a real one, honestly unfinished. `copilot-meter.md` there is an older layout, and fully sourced.
 
 ```markdown
 # <The question>

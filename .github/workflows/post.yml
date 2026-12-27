@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       folder:
-        description: A release folder to send again after a break, like posts/q1-2027/w01
+        description: A release folder to send again after a break, like posts/2027-q1/w01
         required: true
 
 # One at a time, and never cut off halfway through sending.

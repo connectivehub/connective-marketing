@@ -55,7 +55,8 @@ This one is public. The other half is private, on purpose, so nothing here is mi
 | What is built, half built or missing | [ROADMAP.md](ROADMAP.md) |
 | What to build next, and what waits on Leon | [TODO.md](TODO.md) |
 | The files of a week, the commands, and how approval is enforced | [SPEC.md](SPEC.md) |
-| The list of sources to follow | `research/sources.md` in the private half. News feeds are in [config/feeds.json](config/feeds.json) |
+| **The work itself:** research, the report, clips, posts, articles, and what readers got | `work/INDEX.md` in the private half. [Where the work goes](#where-the-work-goes) |
+| The list of sources to follow | `work/library/sources.md` in the private half. News feeds are in [config/feeds.json](config/feeds.json) |
 | How the quarterly report is laid out | [docs/house-note/FORMAT.md](docs/house-note/FORMAT.md) |
 | Claims we checked in December, and ones never to make | [fact-checks.md](docs/house-note/v0.1/fact-checks.md) |
 | How Leon sounds in the report, the blog, LinkedIn, X and speech | [skills/produce/leon/SKILL.md](skills/produce/leon/SKILL.md), then one file in `skills/produce/leon/platforms/` |
@@ -90,7 +91,7 @@ This one is public. The other half is private, on purpose, so nothing here is mi
 | A tool or a design change | [STACK.md](STACK.md) or [ARCHITECTURE.md](ARCHITECTURE.md), and a line in DECISIONS.md |
 | What's built, next or waiting | [ROADMAP.md](ROADMAP.md) and [TODO.md](TODO.md). The full waiting list is in `START-HERE.md` |
 | Leon's yes to a report | His words, the time and the commit he read, in `decisions.md` in the private half |
-| A source, a note, an idea, evidence, a chapter, a chart, a draft, a week | The private half. Never here |
+| A source, a note, an idea, evidence, a chapter, a chart, a clip, a draft, a week | `work/` in the private half, [filed like this](#where-the-work-goes). Never here |
 | A post he said go to | [posts/](posts/), through `week -- release` only |
 
 Then:
@@ -100,6 +101,28 @@ Then:
 3. **Pull first** in both repos, so you don't write over someone.
 4. **Open a pull request, merge it once checks pass, and open one changed page on `main`.** Leon has said to merge here without asking.
 5. **Say what you left out,** and why.
+
+## Where the work goes
+
+Instructions and work are kept apart. This repo says how. `work/` in the private half holds what was made, and its `README.md` has the whole rule. In short, take the first line that fits:
+
+1. **Readers have it already:** `work/<edition>/published/`. Posts are the exception, and live in [posts/](posts/) here.
+2. **Something for readers, still being made:** `work/<edition>/pieces/w<NN>/<name>/`, with its clips, drafts and finished file together.
+3. **Part of the report:** `work/<edition>/report/`.
+4. **Research for one chapter:** `work/<edition>/research/`.
+5. **Anything else:** `work/library/`, for sources, reading, topics, formats and footage.
+
+Every page there starts with this header, because a folder can't show two topics or a change of status. Nothing moves once it's filed.
+
+```
+---
+made: 2027-01-14
+topics: checking, quotes
+status: draft
+---
+```
+
+Then `python3 work/index.py` rebuilds the index and says what's misfiled.
 
 ## Limits for every agent
 

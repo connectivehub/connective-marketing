@@ -6,21 +6,21 @@
 
 | Place | Holds |
 | --- | --- |
-| The private folder, named in `PRIVATE_DIR` | `weeks/`, `past.jsonl`, private `gates/`, and `words.txt`, the names and phrases that must never appear. It's the Marketing System folder in [the private half](AGENTS.md#two-repos), or a working copy of it |
+| The private folder, named in `PRIVATE_DIR` | `work/`, where [everything made is filed](AGENTS.md#where-the-work-goes), `past.jsonl`, private `gates/`, and `words.txt`, the names and phrases that must never appear. It's the Marketing System folder in [the private half](AGENTS.md#two-repos), or a working copy of it |
 | `posts/` in this repo | Only what Leon approved, one folder for each week |
 
 ## A week
 
-`<PRIVATE_DIR>/weeks/<edition>/w<NN>/`
+`<PRIVATE_DIR>/work/<edition>/pieces/w<NN>/`. An edition is named like `2027-q1`. The week's own files sit in it, and each post has a folder named after its `id`, so its words, clips and video stay together.
 
 | File | Written by | What it is |
 | --- | --- | --- |
 | `week.json` | The writer | The list of posts and where each one goes |
-| `<n>-<id>.txt` | The writer | The exact words of one post, and nothing else |
-| `drama.json` | The writer | The story, the beats and what the clip maker needs, if the week has a drama ([the format](skills/produce/clips/SKILL.md)) |
-| `clips/*.mp4` | The clip maker, saved by the runner | The clips as they came |
-| `seen.json` | A session that looked at the frames | A yes or no for each beat of each clip |
-| `out/*.mp4` | `build` | The finished videos |
+| `<id>/post.txt` | The writer | The exact words of one post, and nothing else |
+| `<id>/drama.json` | The writer | The story, the beats and what the clip maker needs, if the week has a drama ([the format](skills/produce/clips/SKILL.md)) |
+| `<id>/clips/*.mp4` | The clip maker, saved by the runner | The clips as they came |
+| `<id>/seen.json` | A session that looked at the frames | A yes or no for each beat of each clip |
+| `<id>/<id>.mp4` | `build` | The finished video. Two posts can share one: both name the same file |
 | `judge.json` | A fresh session that didn't write the posts | Yes, no or unsure for each question, with the line that decided it |
 | `report.json` | `check` | Every rule's result for every post |
 | `batch.json` | `build` | The frozen batch, with a fingerprint |
@@ -30,17 +30,19 @@
 
 ```jsonc
 {
-  "id": "q1-2027/w01",
+  "id": "2027-q1/w01",
+  "made": "2027-01-04",            // the day it was started, for the index
   "source": "chapter 4",
   "pieces": [{
     "id": "argument",
     "channel": "linkedin",         // linkedin | x | instagram
     "purpose": "instigate",        // from Leon's voice file
     "point": "…",                  // what it says, in one plain sentence
+    "topics": ["checking"],        // for the index of the work. Never published
     "example": "…",                // the one case it leans on, if any. Used once, ever
-    "text": "1-argument.txt",
+    "text": "argument/post.txt",
     "day": "tue", "time": "08:30", // Singapore time, in the week it goes out
-    "video": { "kind": "infographic", "file": "out/hours.mp4", "props": {} }, // or "drama"
+    "video": { "kind": "infographic", "file": "argument/argument.mp4", "props": {} }, // or "drama"
     "claims": [{ "text": "91%", "source": "https://…", "checked_on": "2026-12-25" }],
     "illustrative": false,         // true when the numbers are made up, and the post says so
     "story": false,                // a scripted story
@@ -51,7 +53,7 @@
 }
 ```
 
-What a video needs in `props` is typed at the top of [Infographic.tsx](video/src/Infographic.tsx) and [Drama.tsx](video/src/Drama.tsx). Posts are numbered in the order they're listed. That's the number Leon uses in "go, drop 3".
+What a video needs in `props` is typed at the top of [Infographic.tsx](video/src/Infographic.tsx) and [Drama.tsx](video/src/Drama.tsx). Paths in `week.json` start from the week's folder, so a drama's clip is `who-picks-up/clips/1.mp4`. Posts are numbered in the order they're listed. That's the number Leon uses in "go, drop 3".
 
 ### approval.json
 
@@ -74,18 +76,18 @@ It matches on words, not on meaning. The writer reads `week -- past` before writ
 
 ### The quarter's plan
 
-`<PRIVATE_DIR>/weeks/<edition>/plan.md`, written once Leon has said yes to the report. One row a week: the Monday, the chapter or "news", the GroundLevel article if it's that week, the videos, and anything it waits for. Take the chapters in the report's order, and move one back if a figure in it still has to be rechecked.
+`<PRIVATE_DIR>/work/<edition>/pieces/plan.md`, written once Leon has said yes to the report. One row a week: the Monday, the chapter or "news", the GroundLevel article if it's that week, the videos, and anything it waits for. Take the chapters in the report's order, and move one back if a figure in it still has to be rechecked.
 
 **Make week 1 as soon as he says yes. Post it from the day the report is published, not before,** because the posts send people to it. (Set by Claude, 27 December. Leon can overrule it.)
 
 ### Pieces sent by hand
 
-A GroundLevel article, the one-pager and a talk don't fit `week.json`, and the commands don't see them. They go in `by-hand/` in the week's folder, one markdown file each, with the sources at the foot.
+A GroundLevel article, the one-pager and a talk don't fit `week.json`, and the commands don't see them. Each gets a folder in the week's folder, such as `w02/groundlevel-<business>/`, with its words in one markdown file of the same name, under [the header](AGENTS.md#where-the-work-goes), and the sources at the foot.
 
-1. A session that didn't write it reads it against [the eight gates](skills/craft/gates/README.md), by eye, and writes yes or no for each one in `by-hand/checks.md`, with the line that decided it.
+1. A session that didn't write it reads it against [the eight gates](skills/craft/gates/README.md), by eye, and writes yes or no for each one in `checks.md` beside it, with the line that decided it.
 2. It's shown to Leon whole, in the same message as the batch, under its own name. **His go covers it only if his message names it,** such as "go, and the article".
-3. Write what he said, the time and the file's `sha256sum` in `by-hand/checks.md`. If the file changes after that, he sees it again.
-4. Somebody signed in posts the article. The one-pager goes to Leon as a file he can forward. Add a row to `past.jsonl` for each.
+3. Write what he said, the time and the file's `sha256sum` in `checks.md`. If the file changes after that, he sees it again.
+4. Somebody signed in posts the article. The one-pager goes to Leon as a file he can forward. Copy exactly what went out to `work/<edition>/published/<day>-<name>/`, with the link, and add a row to `past.jsonl` for each.
 
 ## Commands
 
@@ -98,7 +100,7 @@ A GroundLevel article, the one-pager and a talk don't fit `week.json`, and the c
 | `npm run week -- silent`, `prompt` or `frames <week>` | For a drama: its pictures without the story, the prompt for the clip maker, and frames of what came back | `prompt` refuses until the checks pass, and until the hardest clip matches its beats |
 | `npm run week -- build <week>` | Makes the videos and writes `batch.json` | The check fails, or a clip is missing or doesn't show its beats |
 | `npm run week -- show <week>` | Prints the message for Leon, and changes nothing | |
-| `npm run week -- release <week> posts/<edition>/w<NN>` | Copies what he approved to this repo | Anything in the next section |
+| `npm run week -- release <week> posts/<edition>/w<NN>` | Copies what he approved to this repo. An edition here has the same name as in the private folder | Anything in the next section |
 | `npm run week -- send posts/<edition>/w<NN>` | Puts a release in Buffer. GitHub Actions runs it | The same |
 
 ## How his go is enforced

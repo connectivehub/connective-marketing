@@ -9,7 +9,7 @@ Two kinds of clip:
 | A short drama, in one to three clips | [drama-example.json](drama-example.json) |
 | One person talking to the camera, in one shot | [talking-template.md](talking-template.md), with [a worked example](talking-example-tk-ong.md) |
 
-The spec stays in the week's private folder, as `drama.json` for a drama. A finished spec never goes in this repo.
+The spec stays in the week's private folder, as `drama.json` in the post's folder for a drama. A finished spec never goes in this repo.
 
 ## What today's clip maker can do
 
@@ -95,6 +95,6 @@ Speech is a bonus. One line for each clip at most, about five words in 2.5 secon
 
 1. **Leon says yes first,** with the share of the free allowance, or the cost, in the question.
 2. Send the clip maker one message with the prompt for the hardest clip. `START-HERE.md` in the private half says how to reach it. No way to reach it? The week goes without the drama. Ask for one take, inside the free allowance, and to stop if anything would cost money. Muse also waits for Leon's own yes.
-3. Save it as `clips/<number>.mp4` and check its frames. **Somebody has to listen to it as well.**
+3. Save it as `clips/<number>.mp4` beside `drama.json`, and check its frames. **Somebody has to listen to it as well.**
 4. If it's wrong, change only what failed and ask once more. After two bad tries, the week goes without the drama.
 5. When the hardest clip is right, ask for the others.
