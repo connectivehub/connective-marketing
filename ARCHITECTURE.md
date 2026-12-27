@@ -2,7 +2,7 @@
 
 **v0.3, 27 December 2026.**
 
-One approved report a quarter turns into one batch of posts a week. Leon says yes to the report, then "go" to each week's batch. Agents and GitHub Actions do everything else. What's built is in [ROADMAP.md](ROADMAP.md), the tools are in [STACK.md](STACK.md), and the files and commands are in [SPEC.md](SPEC.md).
+One approved report a quarter feeds everything else: an article every two weeks, videos, posts, clips and talks. Leon says yes to the report, then "go" to one batch a week. Agents and GitHub Actions do everything else. What's built is in [ROADMAP.md](ROADMAP.md), the tools are in [STACK.md](STACK.md), and the files and commands are in [SPEC.md](SPEC.md).
 
 **This repo is public.** It holds the rules, the tools and the posts Leon has approved. Sources, opinions, drafts, scripts and reasons stay in [the private half](AGENTS.md#two-repos).
 
@@ -26,6 +26,29 @@ flowchart LR
 ```
 
 **The goal** is in [positioning.md](positioning.md).
+
+### The paths
+
+Leon agreed this flow and its pace on 27 December 2026.
+
+| Path | How often | For | Made from | Its own research |
+| --- | --- | --- | --- | --- |
+| **The report** | Each quarter | People who study AI properly | Sources, and Leon's opinions | [The eight steps](skills/research/SKILL.md) |
+| **One-pager to forward** | With each report | An owner, sent by an advisor or an association on WhatsApp | The report | [One page for each format](skills/research/formats.md) |
+| **GroundLevel** | Every two weeks | Traditional owners | A chapter, told through one local business | A business to follow, and its public sources |
+| **Videos** | Two or three a week. Daily once those work | Owners | A chapter's number, or a short story | Openings that hold people, and prompts that work |
+| **X posts and clips** | Several a day | People who follow AI closely | Chapters, news, talks | First lines, and what gets replies |
+| **LinkedIn** | Every week, as posts of its own and never trimmed X posts | Referrers: advisors, associations, peers | The chapter's argument | What those readers share |
+| **Talks** | When one is booked | Rooms of owners | One chapter becomes one talk. The recording gives real clips | Which lines the room reacted to |
+| **The way back** | Each week, and before each report | Us | Results, and what owners ask us | [skills/learn](skills/learn/SKILL.md) |
+
+Research comes in at each path, because knowing what we think doesn't tell us how to open a video. The report needs none of the format research.
+
+**What this still needs,** before it can run at full pace:
+
+- **X several times a day is more than Buffer's free plan holds.** It takes ten scheduled posts on each channel, and `release` and `send` work on a whole week. Until [**refill**](TODO.md#agents) is built, X gets ten a week at most.
+- **A drama every day would use the whole free allowance** of today's clip maker: 30 seconds is about 15% of a week. Infographic videos cost nothing, so they fill the other days.
+- **GroundLevel and the one-pager aren't sent by Buffer.** They go in the week's batch message for his go, and then somebody signed in to Substack posts the article. Who that is hasn't been settled.
 
 **Before the report** comes research: many sources and Leon's own opinions, worked into one view for each chapter. The steps, templates and checks are in [skills/research/SKILL.md](skills/research/SKILL.md). The chapter is then written to [the report's rules](skills/produce/leon/platforms/report.md), Leon comments on the draft, and the whole edition waits for his yes.
 
@@ -75,10 +98,12 @@ If he doesn't answer, nothing is posted and nothing nags. The posts go out in th
 
 | Piece | Goes to |
 | --- | --- |
-| The chapter's argument | Leon LinkedIn |
-| Its strongest number, as a Remotion infographic of about 15 seconds | Leon LinkedIn, and Leon X when it adds something |
-| Two short takes. One of the week's posts may be [hot](skills/craft/edge/SKILL.md), and it's marked | Leon X |
-| One drama, about 30 seconds | SG SME Stories on Instagram, once that account exists |
+| The chapter's argument, written for LinkedIn | Leon LinkedIn |
+| Two or three videos. One or two are infographics of about 15 seconds on the chapter's strongest numbers. One can be a drama of about 30 seconds | Infographics: Leon LinkedIn, and Leon X when it adds something. Drama: SG SME Stories on Instagram, once that account exists |
+| Short takes and clips, up to ten for now. One of the week's posts may be [hot](skills/craft/edge/SKILL.md), and it's marked | Leon X |
+| Every second week, a GroundLevel article | Substack, posted by hand |
+
+A thin week is fine. A post that says nothing new is dropped, whatever the pace says.
 
 How each step talks to the next is in [STACK.md](STACK.md#how-the-parts-talk-to-each-other).
 

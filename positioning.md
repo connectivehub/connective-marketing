@@ -23,7 +23,7 @@
 | Who | What they get |
 | --- | --- |
 | Design-led firm leaders | The report, and Leon's LinkedIn and X |
-| Traditional owners | A one-page version in plain words, short clips, the cartoon, and one local business story a month |
+| Traditional owners | A one-page version in plain words, short clips, the cartoon, and one local business story every two weeks |
 | SME advisors and consultants | The report, plus the one-page version to pass on |
 | Leaders and AI champions in larger companies | The report |
 | Policymakers and public research agencies | The report |

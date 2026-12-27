@@ -6,6 +6,8 @@ Newest first. Lines are never deleted. When a choice changes, add a new line and
 
 | Date | Choice | Why | Who | Replaced by |
 | --- | --- | --- | --- | --- |
+| 27 Dec 2026 | The flow: a report each quarter, GroundLevel every two weeks, two or three videos a week and daily later, X posts and clips several times a day, each with research of its own | The report says what we think. Each format needs to know what works there. See [the paths](ARCHITECTURE.md#the-paths) | Leon | |
+| 27 Dec 2026 | Four more paths: a one-pager to forward, LinkedIn as its own path, talks made from chapters, and results and owners' questions feeding the next report | Referrers need something to pass on, and the line should run both ways | Suggested by Claude, agreed by Leon | |
 | 27 Dec 2026 | No step depends on one AI. Pages name the job, and one table says who does it today and who could instead | The best AI for a step may change within weeks. See [the table](STACK.md#who-does-what-today) | Leon for the aim, Claude for the shape | |
 | 27 Dec 2026 | Reading X is a job that any AI can take, with a list of people that grows | Some AIs open X far better than others. See [the job](skills/research/x.md) | Leon for the aim, Claude for the shape | |
 | 27 Dec 2026 | The clip skill is named for the job, `skills/produce/clips`, and Muse is one section of it | So another video AI can take over | Claude | |
@@ -58,7 +60,7 @@ Newest first. Lines are never deleted. When a choice changes, add a new line and
 | 22 Dec 2026 | Personas, AI video, SEO, ads and extra accounts are tactics at the edges | They can be swapped without touching what Connective thinks | Leon | |
 | 22 Dec 2026 | Tactics in this order: SEO and GEO, then personas and video, then ads | Cheapest and closest to the note first | Proposed | |
 | 22 Dec 2026 | Two weeks of posts by hand before a scheduler | Learn what lands first | Proposed | His go, then Buffer, 25 Dec |
-| 22 Dec 2026 | Quarterly note, monthly GroundLevel, weekly posts | "I guess so" | Leon, loosely | |
+| 22 Dec 2026 | Quarterly note, monthly GroundLevel, weekly posts | "I guess so" | Leon, loosely | The flow of 27 Dec |
 | 22 Dec 2026 | Four pillars: market, organisation, upkeep, shop | Drawn from his opinions | Proposed | |
 | 22 Dec 2026 | A separate voice for each place, with Leon's long-form writing as the model for the house note | Leon writes differently in each. See [language.md](skills/produce/leon/language.md) | Leon | |
 | 22 Dec 2026 | The marketing goal is more first calls with owners who already trust us | See [positioning.md](positioning.md) | Leon | |

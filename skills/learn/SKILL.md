@@ -10,8 +10,13 @@ Feeds results back into the next batch.
 - Add each post's link and numbers to the past posts, as a new row with the same id.
 - Conversations that started from a post come first. Keep who they were with in the private folder.
 - Then what was saved or sent on by DM, against followers. Likes come last.
+- Put what worked or failed on [the format's page](../research/formats.md).
 - A number we don't have reads as missing, never as 0.
 - **Learn his voice from what he does:** a post he drops or rewords is evidence for his [voice files](../produce/leon/language.md).
+
+## Before each report
+
+The next edition starts from two lists, so the line runs both ways: which chapters people answered, shared or booked a call over, and what owners have asked us since the last one, with nobody named. Each question that came up more than once is a candidate for a chapter.
 
 ## Peer study
 
