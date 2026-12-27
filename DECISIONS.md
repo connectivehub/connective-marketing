@@ -6,6 +6,8 @@ Newest first. Lines are never deleted. When a choice changes, add a new line and
 
 | Date | Choice | Why | Who | Replaced by |
 | --- | --- | --- | --- | --- |
+| 27 Dec 2026 | The work itself has one folder, `work/` in the private half, apart from the instructions. It's filed by edition and stage, with topics and status in each file's header and an index built from them | A folder should use facts that never change, so nothing has to move and no link breaks. See [where the work goes](AGENTS.md#where-the-work-goes) | Leon for the aim, Claude for the shape | |
+| 27 Dec 2026 | Each post has a folder of its own inside its week | Its words, raw clips and finished video stay together | Leon for the aim, Claude for the shape | |
 | 27 Dec 2026 | Articles, the one-pager and talks are checked and approved by hand, in the same message as the batch. His go covers one only if he names it | The commands only know LinkedIn, X and Instagram. See [the steps](SPEC.md#pieces-sent-by-hand) | Claude | |
 | 27 Dec 2026 | Week 1 is made on his yes, and goes out from the day the report is published | The posts send people to the report | Claude | |
 | 27 Dec 2026 | The flow: a report each quarter, GroundLevel every two weeks, two or three videos a week and daily later, X posts and clips several times a day, each with research of its own | The report says what we think. Each format needs to know what works there. See [the paths](ARCHITECTURE.md#the-paths) | Leon | |

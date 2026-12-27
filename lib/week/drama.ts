@@ -2,7 +2,7 @@
 // The beats are written once, here, so the prompt, the checks and the frame review can't disagree.
 
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { sha256, WeekError } from "./files.ts";
 
@@ -51,8 +51,14 @@ export interface DramaSpec {
   clips: Clip[];
 }
 
-export function readDrama(folder: string): DramaSpec | undefined {
-  const file = path.join(folder, "drama.json");
+/** Where drama.json, its clips and their reviews are: the drama's own folder inside the week, or the week's folder. */
+function dramaFolder(week: string): string {
+  const own = readdirSync(week, { withFileTypes: true }).find((entry) => entry.isDirectory() && existsSync(path.join(week, entry.name, "drama.json")));
+  return own ? path.join(week, own.name) : week;
+}
+
+export function readDrama(week: string): DramaSpec | undefined {
+  const file = path.join(dramaFolder(week), "drama.json");
   return existsSync(file) ? (JSON.parse(readFileSync(file, "utf8")) as DramaSpec) : undefined;
 }
 
@@ -173,7 +179,8 @@ const readSeen = (folder: string): Record<string, Seen> => {
 };
 
 /** Makes a sheet of frames for each clip, two a second, and a blank review for any clip that's new. */
-export function prepareReview(folder: string, spec: DramaSpec): string[] {
+export function prepareReview(week: string, spec: DramaSpec): string[] {
+  const folder = dramaFolder(week);
   const seen = readSeen(folder);
   mkdirSync(path.join(folder, "frames"), { recursive: true });
   const made = spec.clips.flatMap((clip, index) => {
@@ -193,7 +200,8 @@ export function prepareReview(folder: string, spec: DramaSpec): string[] {
 }
 
 /** Why these clips can't be joined yet. */
-export function clipProblems(folder: string, spec: DramaSpec): string[] {
+export function clipProblems(week: string, spec: DramaSpec): string[] {
+  const folder = dramaFolder(week);
   const seen = readSeen(folder);
   return spec.clips.flatMap((clip, index) => {
     const number = index + 1;

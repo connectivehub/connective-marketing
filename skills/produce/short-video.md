@@ -2,7 +2,7 @@
 
 For any video under two minutes: an infographic, a drama, a talk cut into clips, or somebody speaking to the camera. It comes before [the script rules](leon/platforms/scripts.md) and [the clip spec](clips/SKILL.md), which still apply. Any AI or person can follow it.
 
-**Everything here is a guess until our own numbers back it.** It comes from a handful of videos that did well for other people. The list of them, with links, is `research/formats/video.md` in the private half.
+**Everything here is a guess until our own numbers back it.** It comes from a handful of videos that did well for other people. The list of them, with links, is `work/library/formats/video.md` in the private half.
 
 ## The shape
 

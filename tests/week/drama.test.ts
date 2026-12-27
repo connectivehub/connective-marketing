@@ -4,7 +4,7 @@ import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { clipProblems, DRAMA_CHECKS, promptFor, silentReading, type DramaSpec } from "../../lib/week/drama.ts";
+import { clipProblems, DRAMA_CHECKS, promptFor, readDrama, silentReading, type DramaSpec } from "../../lib/week/drama.ts";
 import { sha256 } from "../../lib/week/files.ts";
 import { dramaExample } from "./helpers.ts";
 
@@ -13,6 +13,20 @@ const failing = (change: (spec: DramaSpec) => void): string => {
   change(spec);
   return Object.values(DRAMA_CHECKS).flatMap((check) => check(spec)).join("\n");
 };
+
+describe("a drama's folder", () => {
+  it("is found inside the week, with its clips beside it", () => {
+    const week = mkdtempSync(path.join(tmpdir(), "week-"));
+    const own = path.join(week, "who-picks-up");
+    mkdirSync(path.join(own, "clips"), { recursive: true });
+    mkdirSync(path.join(week, "another-post"));
+    writeFileSync(path.join(own, "drama.json"), JSON.stringify(dramaExample()));
+    expect(readDrama(week)?.story).toEqual(dramaExample().story);
+    expect(clipProblems(week, dramaExample())).toContain("clip 1 isn't there");
+    writeFileSync(path.join(own, "clips/1.mp4"), "a clip");
+    expect(clipProblems(week, dramaExample())).not.toContain("clip 1 isn't there");
+  });
+});
 
 describe("a drama's spec", () => {
   it("passes the example", () => expect(failing(() => {})).toBe(""));

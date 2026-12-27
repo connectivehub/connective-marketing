@@ -91,7 +91,7 @@ Open the link in a browser that isn't signed in: single posts usually show. X's 
 
 ## What happens to it next
 
-The file goes in `research/x/` in the private folder. The researcher treats each entry like any other thing read, in [step 3](SKILL.md#steps). It's a lead: a post never proves a fact, a figure still has to be [opened at its source](SKILL.md#earning-a-source-mark), and nothing in it counts as Leon's opinion until he says so.
+The file goes in `work/library/x/` in the private folder, under [the four-line header](../../AGENTS.md#where-the-work-goes). The researcher treats each entry like any other thing read, in [step 3](SKILL.md#steps). It's a lead: a post never proves a fact, a figure still has to be [opened at its source](SKILL.md#earning-a-source-mark), and nothing in it counts as Leon's opinion until he says so.
 
 ## Nobody can open X?
 
