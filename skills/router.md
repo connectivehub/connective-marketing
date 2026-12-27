@@ -5,6 +5,7 @@ Every job enters the marketing system through this file. Read the job, pick one 
 | If the job is… | Go to | Model |
 | --- | --- | --- |
 | Make this week's batch, start to finish | [ARCHITECTURE.md](../ARCHITECTURE.md#4-a-week), then the stages below as they come up | Best |
+| Shape a short video and storyboard it | [produce/short-video.md](produce/short-video.md) | Best |
 | Write a spec for video clips | [produce/clips/SKILL.md](produce/clips/SKILL.md) | Best |
 | Research a chapter of the report or a news topic, add a source, or find where the source list is | [research/SKILL.md](research/SKILL.md) | Cheap to gather, best to conclude |
 | Find out what works in one format, such as video openings or prompts | [research/formats.md](research/formats.md) | Cheap to gather, best to conclude |
