@@ -7,6 +7,7 @@ Every job enters the marketing system through this file. Read the job, pick one 
 | Make this week's batch, start to finish | [ARCHITECTURE.md](../ARCHITECTURE.md#4-a-week), then the stages below as they come up | Best |
 | Write a spec for video clips | [produce/clips/SKILL.md](produce/clips/SKILL.md) | Best |
 | Research a chapter of the report or a news topic, add a source, or find where the source list is | [research/SKILL.md](research/SKILL.md) | Cheap to gather, best to conclude |
+| Find out what works in one format, such as video openings or prompts | [research/formats.md](research/formats.md) | Cheap to gather, best to conclude |
 | Read people on X, or grow the list of them | [research/x.md](research/x.md) | Any that can open X |
 | Find the week's news, or a story of his own | [capture/SKILL.md](capture/SKILL.md) | None or cheap |
 | Cut Leon's exact quotes out of sources into the Take Bank | [mine/SKILL.md](mine/SKILL.md) | Cheap |

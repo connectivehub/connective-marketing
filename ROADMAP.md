@@ -19,6 +19,7 @@
 | Research: steps, templates, checks, and the list of sources | done. An AI that knew nothing about us took one topic to a view with them, twice. Its session couldn't download pages, so turning a figure into Source hasn't been tried yet | [skills/research](skills/research/SKILL.md) |
 | Report exhibits | done | `scripts/render-exhibit.ts`, `tests/exhibits/` |
 | The report | nine of ten chapters drafted in the private half. Leon is still commenting, and none is approved | [How it's laid out](docs/house-note/FORMAT.md) |
+| The paths and their pace | agreed on 27 December. Research for each format has its steps and no pages yet. More than ten X posts a week waits on **refill** | [The paths](ARCHITECTURE.md#the-paths) |
 | Opinion library | done on made-up data, not in the line | `npm run eval:opinions` |
 | Carousel slides | done, not used by a week yet | `tests/carousel/` |
 | The server: jobs, bot, database, connectors | removed on 25 December | [The last version with it](https://github.com/connectivehub/connective-marketing/tree/7fee726f39b5e4cebaf6100aa218d927f4f8089f) |

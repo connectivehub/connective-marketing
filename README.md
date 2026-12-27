@@ -1,6 +1,6 @@
 # connective-marketing
 
-The marketing system for Connective Labs. Research becomes one approved report a quarter, the report becomes one batch of posts a week, and Leon answers each batch with one word.
+The marketing system for Connective Labs. Research becomes one approved report a quarter, the report feeds one batch a week of posts, videos and articles, and Leon answers each batch with one word.
 
 This is the public half: how we work, and what's been approved. Sources, drafts and reasons are in a private repo, connectivehub/company-os.
 

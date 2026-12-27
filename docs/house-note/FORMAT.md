@@ -24,7 +24,7 @@ The house note is **The Connective Take: AI for Singapore SMEs** (working title)
 
 ### The owner's page
 
-One page in plain words for traditional owners, drawn from each note. It has three things to do, no charts and no model talk. It's made to be sent on WhatsApp by someone the owner already trusts. It hasn't been written for this edition. It's a separate piece for a different reader, and not a summary page inside the report.
+One page in plain words for traditional owners, drawn from each note. It has three things to do, no charts and no model talk. It's made to be sent on WhatsApp by someone the owner already trusts. One comes with every report (Leon, 27 December), and this edition's hasn't been written yet. It's a separate piece for a different reader, and not a summary page inside the report.
 
 ## Pages, in order
 
@@ -82,7 +82,7 @@ The live page adds an opinion beside the [Model index](https://www.connective-la
 **Example.** OpenAI released GPT-6.3 Astra on 11 December 2026 at the same price as the version before ([OpenAI](https://openai.com/index/introducing-gpt-6-3-astra/), [9to5Mac](https://9to5mac.com/2026/12/11/openai-gpt-6-3-astra-announcement/)).
 
 - **No change to a rating:** one line on the live page. The note isn't touched.
-- **A rating changes:** the online note shows the new rating and its date, GroundLevel explains it that month, and the next edition prints it.
+- **A rating changes:** the online note shows the new rating and its date, the next GroundLevel article explains it, and the next edition prints it.
 - **Old copies:** every PDF page points to the live page.
 
 ## Who gets what (*proposed, waiting for Leon*)

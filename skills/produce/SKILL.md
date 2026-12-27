@@ -7,7 +7,7 @@ Writes the week's posts, one for each place they go.
 
 ## Propagate
 
-One idea becomes a version for each place it fits, written to that identity's bible and platform. Never paste the same words in two places. Read `npm run week -- past` first, so nothing repeats.
+One idea becomes a version for each place it fits, written to that identity's bible and platform. Never paste the same words in two places. Read `npm run week -- past` first, so nothing repeats, and `research/formats/<format>.md` in the private folder for what works there. No page yet? [Make one](../research/formats.md).
 
 ## Pick the identity, then open its folder
 

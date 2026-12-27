@@ -10,7 +10,7 @@ Connective Labs is a Singapore firm that builds AI for small and mid-sized firms
 | --- | --- | --- | --- | --- |
 | 1 | Research | One Connective view for each chapter, with its evidence | Agents | [skills/research](skills/research/SKILL.md) |
 | 2 | Report, each quarter | The Connective Take, ten chapters | **Leon says yes** | [Layout](docs/house-note/FORMAT.md), [writing rules](skills/produce/leon/platforms/report.md), [charts](skills/craft/charts/SKILL.md) |
-| 3 | A batch, each week | LinkedIn, X and one short drama, from one chapter | Agents | [ARCHITECTURE.md](ARCHITECTURE.md#4-a-week), [the voices](skills/router.md) |
+| 3 | A batch, each week | From one chapter: LinkedIn, X, two or three videos, and a GroundLevel article every second week | Agents | [The paths and their pace](ARCHITECTURE.md#the-paths), [a week](ARCHITECTURE.md#4-a-week), [what works in each format](skills/research/formats.md), [the voices](skills/router.md) |
 | 4 | Checks | Eight gates passed, batch frozen | Code, and a second AI | [The gates](skills/craft/gates/README.md) |
 | 5 | Go | His word on that exact batch | **Leon says go** | [How it's enforced](SPEC.md#how-his-go-is-enforced) |
 | 6 | Post | The week scheduled in Buffer | GitHub Actions | [SPEC.md](SPEC.md#github-actions) |
@@ -37,6 +37,7 @@ This one is public. The other half is private, on purpose, so nothing here is mi
 | --- | --- |
 | "Read the to-dos", or build something | [TODO.md](TODO.md). It is short on purpose |
 | Research a topic or a chapter, or add a source to follow | [skills/research/SKILL.md](skills/research/SKILL.md) |
+| Find out what works in a format: hooks, prompts, length | [skills/research/formats.md](skills/research/formats.md), which stands alone |
 | Read X, or grow the list of people on it | [skills/research/x.md](skills/research/x.md), which stands alone |
 | Write or fix a chapter of the report | [skills/produce/leon/platforms/report.md](skills/produce/leon/platforms/report.md), with its evidence page from the private half |
 | Make a week of posts | [ARCHITECTURE.md](ARCHITECTURE.md#4-a-week), with the files in [SPEC.md](SPEC.md#a-week) |
