@@ -8,7 +8,7 @@ Each rule Leon has given is one row here, so a piece is checked the way code is.
 | --- | --- | --- |
 | 1. Complete | Is everything there, in the right shape for its place? | `core.json` |
 | 2. Safe | No names, no private words, labels where they're needed? | `core.json` |
-| 3. True | Does every figure have a source opened this week? | `core.json` |
+| 3. True | Does every figure have a source opened in the last 21 days? | `core.json` |
 | 4. Voice | Does it sound like Leon? | `voice.json` |
 | 5. Edge | Sharp at the right target? | `edge.json` |
 | 6. Company | Would it hurt us, or help a competitor? | private |

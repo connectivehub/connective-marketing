@@ -48,7 +48,7 @@ Research comes in at each path, because knowing what we think doesn't tell us ho
 
 - **X several times a day is more than Buffer's free plan holds.** It takes ten scheduled posts on each channel, and `release` and `send` work on a whole week. Until [**refill**](TODO.md#agents) is built, X gets ten a week at most.
 - **A drama every day would use the whole free allowance** of today's clip maker: 30 seconds is about 15% of a week. Infographic videos cost nothing, so they fill the other days.
-- **GroundLevel and the one-pager aren't sent by Buffer.** They go in the week's batch message for his go, and then somebody signed in to Substack posts the article. Who that is hasn't been settled.
+- **GroundLevel and the one-pager aren't sent by Buffer.** They're checked and shown to him [by hand](SPEC.md#pieces-sent-by-hand), in the same message as the batch, and then somebody signed in to Substack posts the article. Who that is hasn't been settled.
 
 **Before the report** comes research: many sources and Leon's own opinions, worked into one view for each chapter. The steps, templates and checks are in [skills/research/SKILL.md](skills/research/SKILL.md). The chapter is then written to [the report's rules](skills/produce/leon/platforms/report.md), Leon comments on the draft, and the whole edition waits for his yes.
 
@@ -71,7 +71,7 @@ No clock. Each step starts because the one before it finished.
 | This happens | It starts |
 | --- | --- |
 | A quarter ends, or Leon names a topic | The runner researches and drafts the next edition, and Leon comments |
-| Leon says yes to the report | The runner plans the 13 weeks and makes week 1 |
+| Leon says yes to the report | The runner [plans the 13 weeks](SPEC.md#the-quarters-plan) and makes week 1. It goes out from the day the report is published |
 | A week passes its checks | The runner shows him the whole week in one message |
 | Leon says go | The runner releases those posts to this repo, then makes the next week |
 | A release reaches `main` | GitHub Actions schedules it in Buffer |
@@ -101,7 +101,7 @@ If he doesn't answer, nothing is posted and nothing nags. The posts go out in th
 | The chapter's argument, written for LinkedIn | Leon LinkedIn |
 | Two or three videos. One or two are infographics of about 15 seconds on the chapter's strongest numbers. One can be a drama of about 30 seconds | Infographics: Leon LinkedIn, and Leon X when it adds something. Drama: SG SME Stories on Instagram, once that account exists |
 | Short takes and clips, up to ten for now. One of the week's posts may be [hot](skills/craft/edge/SKILL.md), and it's marked | Leon X |
-| Every second week, a GroundLevel article | Substack, posted by hand |
+| Every second week, a GroundLevel article. With week 1, the one-pager | Substack, and a file to forward. [Both by hand](SPEC.md#pieces-sent-by-hand) |
 
 A thin week is fine. A post that says nothing new is dropped, whatever the pace says.
 

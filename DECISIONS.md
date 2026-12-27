@@ -6,6 +6,8 @@ Newest first. Lines are never deleted. When a choice changes, add a new line and
 
 | Date | Choice | Why | Who | Replaced by |
 | --- | --- | --- | --- | --- |
+| 27 Dec 2026 | Articles, the one-pager and talks are checked and approved by hand, in the same message as the batch. His go covers one only if he names it | The commands only know LinkedIn, X and Instagram. See [the steps](SPEC.md#pieces-sent-by-hand) | Claude | |
+| 27 Dec 2026 | Week 1 is made on his yes, and goes out from the day the report is published | The posts send people to the report | Claude | |
 | 27 Dec 2026 | The flow: a report each quarter, GroundLevel every two weeks, two or three videos a week and daily later, X posts and clips several times a day, each with research of its own | The report says what we think. Each format needs to know what works there. See [the paths](ARCHITECTURE.md#the-paths) | Leon | |
 | 27 Dec 2026 | Four more paths: a one-pager to forward, LinkedIn as its own path, talks made from chapters, and results and owners' questions feeding the next report | Referrers need something to pass on, and the line should run both ways | Suggested by Claude, agreed by Leon | |
 | 27 Dec 2026 | No step depends on one AI. Pages name the job, and one table says who does it today and who could instead | The best AI for a step may change within weeks. See [the table](STACK.md#who-does-what-today) | Leon for the aim, Claude for the shape | |

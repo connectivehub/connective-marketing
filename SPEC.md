@@ -30,7 +30,7 @@
 
 ```jsonc
 {
-  "id": "2027-q1/w01",
+  "id": "q1-2027/w01",
   "source": "chapter 4",
   "pieces": [{
     "id": "argument",
@@ -71,6 +71,21 @@ Only the runner writes this file, and only from a message Leon sent it himself. 
 One row for each post, only ever added to. A later row with the same `id` updates the earlier one. `release` adds the week's rows. The shape is `PastRow` in [past.ts](lib/week/past.ts).
 
 It matches on words, not on meaning. The writer reads `week -- past` before writing, which catches the same idea in different words.
+
+### The quarter's plan
+
+`<PRIVATE_DIR>/weeks/<edition>/plan.md`, written once Leon has said yes to the report. One row a week: the Monday, the chapter or "news", the GroundLevel article if it's that week, the videos, and anything it waits for. Take the chapters in the report's order, and move one back if a figure in it still has to be rechecked.
+
+**Make week 1 as soon as he says yes. Post it from the day the report is published, not before,** because the posts send people to it. (Set by Claude, 27 December. Leon can overrule it.)
+
+### Pieces sent by hand
+
+A GroundLevel article, the one-pager and a talk don't fit `week.json`, and the commands don't see them. They go in `by-hand/` in the week's folder, one markdown file each, with the sources at the foot.
+
+1. A session that didn't write it reads it against [the eight gates](skills/craft/gates/README.md), by eye, and writes yes or no for each one in `by-hand/checks.md`, with the line that decided it.
+2. It's shown to Leon whole, in the same message as the batch, under its own name. **His go covers it only if his message names it,** such as "go, and the article".
+3. Write what he said, the time and the file's `sha256sum` in `by-hand/checks.md`. If the file changes after that, he sees it again.
+4. Somebody signed in posts the article. The one-pager goes to Leon as a file he can forward. Add a row to `past.jsonl` for each.
 
 ## Commands
 
