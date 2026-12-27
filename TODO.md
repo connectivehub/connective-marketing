@@ -10,7 +10,7 @@ Take the first open line whose **Needs** are met. Say so by pushing a branch nam
 | --- | --- | --- | --- |
 | [ ] | **rehearse**: release the trial week with `"rehearsal": true` | Leon's go on it, and his sitting below | Every post shows in Buffer as a draft with the right words and video. Correct `lib/week/buffer.ts` if a field differs from Buffer's pages |
 | [ ] | **refill**: let one go cover a week with more than ten posts on a channel. Release the whole week, and send the rest as slots free up | Nothing. Tests run on the stand-in | A week with 20 X posts goes out on one go, never more than ten waiting on a channel, and never a post twice |
-| [ ] | **formats**: a first page on video openings, then one on X | A session that can see how posts did | Each page passes [its own check](skills/research/formats.md#the-page) |
+| [ ] | **formats**: finish the page on short video, which has 5 of the 15 videos it needs, then start one on X | A session that can see how posts did | Each page passes [its own check](skills/research/formats.md#the-page) |
 | [ ] | **instagram**: check a Reel draft carries the AI label | The Instagram account | Buffer shows the label on the draft |
 | [ ] | **results**: add last week's numbers to the past posts, and put three lines at the top of each batch message | Two weeks posted | A missing number reads as missing, not 0 |
 
