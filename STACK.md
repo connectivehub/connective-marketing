@@ -4,7 +4,7 @@
 
 **No step belongs to one AI.** They improve so fast that next month's best one may be new to us. So every other page names the job, and only this page says who or what does it today.
 
-**To swap one,** change its row here and add a line to [DECISIONS.md](DECISIONS.md). If that means changing any other page or any code, that page or code is wrong: fix it in the same pull request.
+**To swap one,** change its row here and add a line to [DECISIONS.md](DECISIONS.md). A tool may also have one section on how to use it, such as [what today's clip maker can do](skills/produce/clips/SKILL.md#what-todays-clip-maker-can-do), and one line in the private `START-HERE.md` on how to reach it. If anything else has to change, that page or code is wrong: fix it in the same pull request.
 
 ## Who does what today
 
@@ -24,7 +24,7 @@ Leon agreed to Muse, Capy and Kenji in their rows. The runner took the weekly qu
 
 **What keeps a swap cheap**
 
-- Everything a job needs is in the two repos, as markdown, JSON, plain text and scripts that run on Node. An AI's memory, chat, project folder and hosted pages are working copies, and nothing may live only there.
+- Everything a job needs is in the two repos, as markdown, JSON, plain text and scripts that run on Node. An AI's memory, chat, project folder and hosted pages are working copies, and nothing that a step needs may live only there.
 - Instructions sit in ordinary pages. A file that one tool looks for, such as `CLAUDE.md`, only points to them.
 - Each job has a written input, a written output and a way to tell a good result from a bad one, so a new AI can be tried on one piece first.
 - Keep the old one until the new one has passed that check once.
@@ -58,7 +58,7 @@ One week, end to end. No step calls a paid service. The report it draws from is 
 | 2 | Write | Runner | The skills in this repo | Step 1 | Text files, `week.json`, the clip spec | none | | live |
 | 3 | Clips | Clip maker | One message with the prompt, one video back | The spec | `clips/*.mp4` | Whatever the clip maker needs. Today a Pachat token | It's made one clip at a time, hardest first. Two tries, then the week goes without the drama. It also waits for Leon's own yes | works. New story format not tried yet |
 | 4 | Check | [Eight gates](skills/craft/gates/README.md), our code, and the judge | `week -- check`, `week -- judge` | Text, sources, past posts, rules | `report.json` | none | Two rewrites, then the post is dropped | live |
-| 5 | Build | Remotion and ffmpeg, our code | `week -- build`, on any computer with Node and Chromium | `week.json`, clips | `out/*.mp4`, `batch.json` with the fingerprint | none | It stops, and nothing is shown to Leon | live |
+| 5 | Build | Remotion and ffmpeg, our code | `week -- build`, on any computer with Node, Chromium and ffmpeg | `week.json`, clips | `out/*.mp4`, `batch.json` with the fingerprint | none | It stops, and nothing is shown to Leon | live |
 | 6 | Go | Approver | A message to the runner | The whole batch | `approval.json` | none | No answer means nothing goes out | live |
 | 7 | Release | Our code, started by the runner | `week -- release`, then a git push | The batch and his go | `posts/<edition>/<week>/`, and new rows in the past posts | The runner's GitHub access | It refuses, and says which rule | built |
 | 8 | Send | GitHub Actions | `week -- send`, started by the push | The release | Buffer's web API: a file upload, then one call for each post | `BUFFER_API_KEY`, in this repo's Actions secrets | It stops, records what went, and never sends a post twice | built, never run on a real account |

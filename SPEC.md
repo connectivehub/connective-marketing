@@ -77,7 +77,7 @@ It matches on words, not on meaning. The writer reads `week -- past` before writ
 | Command | Does | Refuses when |
 | --- | --- | --- |
 | `npm run week -- past` | Prints what was said in the last 90 days, every example used, and what Leon turned down | |
-| `npm run week -- judge <week>` | Prints the questions for the judge, for posts whose words changed since they were last answered | |
+| `npm run week -- judge <week>` | Prints the questions for the judge: all of them for a post whose words changed, and only the new ones for a post judged before a rule was added. Add new answers to the ones already in `judge.json` | |
 | `npm run week -- check <week>` | Runs [the eight gates](skills/craft/gates/README.md), saves `report.json`, and prints the batch as Leon will see it | Any rule fails, or the judge hasn't answered |
 | `npm run week -- cases` | Tests the checklist on lines Leon approved and turned down | One comes out wrong |
 | `npm run week -- silent`, `prompt` or `frames <week>` | For a drama: its pictures without the story, the prompt for the clip maker, and frames of what came back | `prompt` refuses until the checks pass, and until the hardest clip matches its beats |

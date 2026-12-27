@@ -18,6 +18,8 @@ A job for any AI or person who can open X. This page and the message that sent y
 | @handle | Name | One line: what they know that others don't | What they sell, or "nothing found" | 2026-12-20 |
 ```
 
+**The list of who it follows won't open?** Say so and send nothing. Don't guess who it might follow.
+
 Following someone shows interest. It doesn't show agreement, so never write that the account's owner thinks what they say.
 
 ## Part 2: read the people on it
@@ -27,7 +29,7 @@ Following someone shows interest. It doesn't show agreement, so never write that
 | Input | Example |
 | --- | --- |
 | Handles | Up to 30 at a time |
-| From and to | 1 October to 27 December 2026, Singapore time |
+| From and to | 1 October to 27 December 2026, Singapore time. Never read this person before? The last 90 days |
 | Questions | Three to ten, in plain words. "What does AI cost to keep once it's running?" |
 | Where to put the file | A folder, or "send it back in this chat" |
 
@@ -48,7 +50,7 @@ Following someone shows interest. It doesn't show agreement, so never write that
 **Questions:** 1. <...> 2. <...>
 
 ## 1. <The idea in one sentence, in your own words>
-- **Post:** https://x.com/<handle>/status/<number>, <name>, <date and time, UTC>
+- **Post:** https://x.com/<handle>/status/<number>, <name>, <date and time in UTC, which is 8 hours behind Singapore>
 - **First words:** "<the first eight words, exactly>"
 - **Kind:** <opinion | saw it happen | points to a study, with the study's link>
 - **For a small Singapore firm:** <what they'd do or stop doing because of it>
@@ -67,10 +69,10 @@ The receiver checks this, and a different AI from the one that read is best. It 
 | --- | --- |
 | Every link has a handle and a long number, and [its date](#check-a-date) matches | A date that doesn't match, or a link to a profile |
 | Three posts, picked by you, open and start with the words it gives | Any one of the three doesn't exist. Then trust none of it |
-| It says who had nothing useful, and what it couldn't open | It found something from everybody |
+| It says who had nothing useful, and what it couldn't open | It read more than ten people and found something from every one |
 | People disagree somewhere | 25 posts that all say the same thing |
 | The line for a small firm names something to do | "This shows AI is moving fast" |
-| A figure comes with the study it's from | A figure with only the post behind it |
+| A figure comes with the study it's from, or the entry says there's none | A figure given as fact with only the post behind it |
 
 One bad result goes back once, with the line it failed. After a second, give the job to someone else.
 

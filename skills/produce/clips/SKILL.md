@@ -13,7 +13,7 @@ The spec stays in the week's private folder, as `drama.json` for a drama. A fini
 
 ## What today's clip maker can do
 
-**Muse.** Swapping it? Ask the new one the same things, make one clip, and rewrite this section. If its clips have other lengths, change the seconds in `drama.json` too.
+**Muse.** Swapping it? Ask the new one the same things, make one clip, and rewrite this section. If its clips have other lengths, change the seconds in `drama.json`, and the limits in `lib/week/drama.ts` (30 seconds in all, 4 to 15 a clip).
 
 From Muse's own answer on 25 December 2026, [OpenArt's prompt guide](https://openart.ai/blog/post/muse-video-2-prompt-guide), and our first three clips.
 
@@ -94,7 +94,7 @@ Speech is a bonus. One line for each clip at most, about five words in 2.5 secon
 ## Ask for the clips
 
 1. **Leon says yes first,** with the share of the free allowance, or the cost, in the question.
-2. Send the clip maker one message with the prompt for the hardest clip. Muse is reached in Leon's Pachat group, or Leon can paste the prompt into Muse himself. Ask for one take, inside the free allowance, and to stop if anything would cost money. Muse also waits for Leon's own yes.
+2. Send the clip maker one message with the prompt for the hardest clip. `START-HERE.md` in the private half says how to reach it. No way to reach it? The week goes without the drama. Ask for one take, inside the free allowance, and to stop if anything would cost money. Muse also waits for Leon's own yes.
 3. Save it as `clips/<number>.mp4` and check its frames. **Somebody has to listen to it as well.**
 4. If it's wrong, change only what failed and ask once more. After two bad tries, the week goes without the drama.
 5. When the hardest clip is right, ask for the others.

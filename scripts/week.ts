@@ -54,6 +54,7 @@ async function main([command, folder, target]: string[]): Promise<void> {
     const cases = loadCases(ruleFolders);
     const problems = cases.flatMap((given) => caseProblems(given, rules, options.guardrails));
     if (problems.length > 0) throw new WeekError(problems);
+    if (!PRIVATE_DIR) console.warn("warning  PRIVATE_DIR isn't set, so the private rules and most of Leon's verdicts weren't tested");
     return console.log(`passed   ${cases.length} cases against ${rules.length} rules`);
   }
   if (!command || !folder) throw new WeekError(["usage: npm run week -- <past|cases|check|judge|show|silent|prompt|frames|build|release|send> <folder>"]);

@@ -62,7 +62,7 @@ If he doesn't answer, nothing is posted and nothing nags. The posts go out in th
 | # | Step | Who |
 | --- | --- | --- |
 | 1 | Read what was said in the last 90 days, the examples already used, and what Leon turned down | Runner |
-| 2 | Take the next chapter, or a news slot when something that week changes what we think. Ten chapters, three slots | Runner |
+| 2 | Take the next chapter, or a news slot when something that week changes what we think. Of the 13 weeks, those without a chapter are news slots: three when there are ten chapters | Runner |
 | 3 | Open every source again. A source that won't open means the fact goes | Runner |
 | 4 | Write the posts in [his voice](skills/produce/leon/SKILL.md), and the [clip spec](skills/produce/clips/SKILL.md) for the drama | Runner |
 | 5 | Make the clips, and send them back | Clip maker |
