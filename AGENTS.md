@@ -1,18 +1,45 @@
 # Start here
 
-Every agent reads this page first. It says where each fact lives and how work gets picked up. The repo is the one home: Claude Docs, Notion pages and chats link here and don't repeat what is here. What is on `main` is current.
+Every agent reads this page first, with no memory of what came before. It says what we're making, where each fact lives, how work gets picked up and how a round ends. What is on `main` is current. Claude Docs, Notion pages and chats link here and don't repeat what is here.
 
-## Asked to "read the to-dos" or to build
+## The whole pipeline in one minute
 
-Open [TODO.md](TODO.md) and follow it. It is short on purpose.
+Connective Labs is a Singapore firm that builds AI for small and mid-sized firms and looks after it. Leon owns it and does its marketing alone. The goal is more first calls with owners who already trust him ([positioning.md](positioning.md)).
 
-## Asked to make a week of posts
+| # | Stage | What comes out | Who decides | How |
+| --- | --- | --- | --- | --- |
+| 1 | Research | One Connective view for each chapter, with its evidence | Agents | [skills/research](skills/research/SKILL.md) |
+| 2 | Report, each quarter | The Connective Take, ten chapters | **Leon says yes** | [Layout](docs/house-note/FORMAT.md), [writing rules](skills/produce/leon/platforms/report.md), [charts](skills/craft/charts/SKILL.md) |
+| 3 | A batch, each week | LinkedIn, X and one short drama, from one chapter | Agents | [ARCHITECTURE.md](ARCHITECTURE.md#4-a-week), [the voices](skills/router.md) |
+| 4 | Checks | Eight gates passed, batch frozen | Code, and a second AI | [The gates](skills/craft/gates/README.md) |
+| 5 | Go | His word on that exact batch | **Leon says go** | [How it's enforced](SPEC.md#how-his-go-is-enforced) |
+| 6 | Post | The week scheduled in Buffer | GitHub Actions | [SPEC.md](SPEC.md#github-actions) |
+| 7 | Learn | Results and his rejections, turned into rules | Agents | [skills/learn](skills/learn/SKILL.md). Rejections work today. Results aren't built yet |
 
-Follow [ARCHITECTURE.md](ARCHITECTURE.md#4-a-week), with the files in [SPEC.md](SPEC.md#a-week).
+**Today:** nine chapters are drafted, one trial week has been built, nothing has been posted and no account is connected. [ROADMAP.md](ROADMAP.md) has the detail.
 
-## Asked to write, judge or grade content
+**Words that mean the same thing:** the report, the house note and The Connective Take. **The private folder** is the Marketing System folder below, wherever you have it. A chapter was once called a research note.
 
-Open [skills/router.md](skills/router.md) and open only the stage it names.
+## Two repos
+
+This one is public. The other half is private, on purpose, so nothing here is missing by accident.
+
+| | Holds | Entry page |
+| --- | --- | --- |
+| **connectivehub/connective-marketing**, public | How we work: steps, skills, rules, code, decisions fit for anyone, and posts Leon approved | This page |
+| **connectivehub/company-os**, private | What we think and make: the list of sources, opinions, evidence, chapters, drafts, reasons, what's waiting on Leon | `Connective Labs Overview/HQ - Marketing/Marketing Initiatives/Marketing System/START-HERE.md` |
+
+**Read `START-HERE.md` next if you can open it.** It has what Leon has decided in his own words, what he turned down, and what to do next. If you can't open it, do only work that this repo covers by itself, and say what you couldn't see. Never guess Leon's view.
+
+## Your job, and the page for it
+
+| Asked to | Go to |
+| --- | --- |
+| "Read the to-dos", or build something | [TODO.md](TODO.md). It is short on purpose |
+| Research a topic or a chapter, or add a source to follow | [skills/research/SKILL.md](skills/research/SKILL.md) |
+| Write or fix a chapter of the report | [skills/produce/leon/platforms/report.md](skills/produce/leon/platforms/report.md), with its evidence page from the private half |
+| Make a week of posts | [ARCHITECTURE.md](ARCHITECTURE.md#4-a-week), with the files in [SPEC.md](SPEC.md#a-week) |
+| Write, judge or grade anything else | [skills/router.md](skills/router.md), and only the stage it names |
 
 ## Where things live
 
@@ -20,24 +47,23 @@ Open [skills/router.md](skills/router.md) and open only the stage it names.
 | --- | --- |
 | Who we're for and what marketing must achieve | [positioning.md](positioning.md) |
 | What Leon believes, and how he talks | [profile/leon.md](profile/leon.md) |
-| How content flows, the rhythm and the pillars | [ARCHITECTURE.md](ARCHITECTURE.md) |
+| How content flows, the rhythm, the pillars, the identities | [ARCHITECTURE.md](ARCHITECTURE.md) |
 | Which tool does which job today, and what would make us switch | [STACK.md](STACK.md) |
-| What was chosen, when, and what replaced it | [DECISIONS.md](DECISIONS.md) |
+| What was chosen, when, and what replaced it | [DECISIONS.md](DECISIONS.md). The private half has the rest, with his words |
 | What is built, half built or missing | [ROADMAP.md](ROADMAP.md) |
 | What to build next, and what waits on Leon | [TODO.md](TODO.md) |
 | The files of a week, the commands, and how approval is enforced | [SPEC.md](SPEC.md) |
-| Posts Leon has approved | [posts/](posts/) |
-| What every post has to pass | [skills/craft/gates/README.md](skills/craft/gates/README.md) |
+| The list of sources to follow | `research/sources.md` in the private half. News feeds are in [config/feeds.json](config/feeds.json) |
+| How the quarterly report is laid out | [docs/house-note/FORMAT.md](docs/house-note/FORMAT.md) |
+| Claims we checked in December, and ones never to make | [fact-checks.md](docs/house-note/v0.1/fact-checks.md) |
+| How Leon sounds in the report, the blog, LinkedIn, X and speech | [skills/produce/leon/SKILL.md](skills/produce/leon/SKILL.md), then one file in `skills/produce/leon/platforms/` |
+| How TK Ong, the cartoon towkay, sounds | [skills/produce/tk-ong/bible.md](skills/produce/tk-ong/bible.md) |
 | How to write a spec for Muse | [skills/produce/muse/SKILL.md](skills/produce/muse/SKILL.md) |
-| The first design, parked | [tickets/](tickets/) |
+| What every post has to pass | [skills/craft/gates/README.md](skills/craft/gates/README.md) |
+| How a draft is scored, and how X would weigh it | [docs/GRADE-CONTENT.md](docs/GRADE-CONTENT.md), [docs/SCORE-X.md](docs/SCORE-X.md) |
+| Posts Leon has approved | [posts/](posts/) |
 | Setting names (never values) | [.env.example](.env.example) |
-| How the quarterly house note is laid out | [docs/house-note/FORMAT.md](docs/house-note/FORMAT.md) |
-| The report's outline, positions and fact checks (v0.1) | [docs/house-note/v0.1/](docs/house-note/v0.1/) |
-| One topic worked from start to end | [docs/samples/end-to-end/](docs/samples/end-to-end/) |
-| How to write for each identity | [skills/](skills/) |
-| How Leon sounds in the report, the blog, LinkedIn and X | [skills/produce/leon/language.md](skills/produce/leon/language.md), then one file in `skills/produce/leon/platforms/` |
-| How a draft is scored | [docs/GRADE-CONTENT.md](docs/GRADE-CONTENT.md) |
-| How X's ranking would weigh a post | [docs/SCORE-X.md](docs/SCORE-X.md) |
+| History, not to work from | [tickets/](tickets/) and [docs/handoff/](docs/handoff/) |
 
 ## Keeping it one home
 
@@ -45,20 +71,42 @@ Open [skills/router.md](skills/router.md) and open only the stage it names.
 - **A tool changed?** Edit its row in STACK.md and add a line to DECISIONS.md.
 - **Two pages disagree?** The home in the table above wins. Fix the other page in the same pull request.
 - **You disagree with a choice?** Propose it as a pull request to the page that holds it. Don't start a second page.
-- **Keepers:** Kenji keeps STACK.md. Leon settles positioning.md and profile/leon.md, so never edit those two unless he asks.
+- **Keepers:** Kenji keeps STACK.md, as Leon agreed on 22 December. Until he takes it up, whoever changes a tool edits it. Leon settles positioning.md and profile/leon.md, so never edit those two unless his own words change them.
+
+## End every round by pushing
+
+**Work isn't finished until it's on `main`, in the right repo.** Leon asked for every artifact, decision, reason, design and process to be here, so that an AI with no memory can carry on. It applies to every agent and every round, however small.
+
+| You made or learned | It goes in |
+| --- | --- |
+| A choice, or something he turned down | [DECISIONS.md](DECISIONS.md) if a stranger may read it. His words and the private reasons go in `decisions.md` in the private half |
+| A way of working, a step, a rule | The skill or page that owns it, here |
+| A rejection of his | A rule in [the gates](skills/craft/gates/README.md) with a test |
+| A tool or a design change | [STACK.md](STACK.md) or [ARCHITECTURE.md](ARCHITECTURE.md), and a line in DECISIONS.md |
+| What's built, next or waiting | [ROADMAP.md](ROADMAP.md) and [TODO.md](TODO.md). The full waiting list is in `START-HERE.md` |
+| Leon's yes to a report | His words, the time and the commit he read, in `decisions.md` in the private half |
+| A source, a note, an idea, evidence, a chapter, a chart, a draft, a week | The private half. Never here |
+| A post he said go to | [posts/](posts/), through `week -- release` only |
+
+Then:
+
+1. **Mark what each thing is.** Decided by Leon, suggested, or turned down. A draft must never read as a decision.
+2. **Sort it with [the reader test](skills/judge/SKILL.md#the-reader-test).** If you're not sure a line is fit for strangers, it's private.
+3. **Pull first** in both repos, so you don't write over someone.
+4. **Open a pull request, merge it once checks pass, and open one changed page on `main`.** Leon has said to merge here without asking.
+5. **Say what you left out,** and why.
 
 ## Limits for every agent
 
 - Draft only. Nothing is scheduled without Leon's go on that exact batch. Only `week -- release` writes to `posts/`, and only the Post action sends it. Never post, send, or reply to anyone.
 - No live calls from a test. Only the Post action talks to Buffer.
-- Spend nothing. No paid model, service or compute without Leon's word.
-- Every line passes [the reader test](skills/judge/SKILL.md#the-reader-test) before it goes in this repo, which is public. If you're not sure, leave it out and say so.
-- Drafts, briefs, scripts and reasons never go in this repo. They live in the private folder. If you can open Connective's private repo, there's a copy in its Marketing System folder, and START-HERE.md there says what's decided and what's open.
+- Spend nothing. No paid model, service or compute without Leon's word. Use the smallest model that does the job properly.
+- Every line passes [the reader test](skills/judge/SKILL.md#the-reader-test) before it goes in this repo, which is public.
 - No client names or details that point to one, in code, tests, samples, pull requests or logs. No secrets either: names go in `.env.example`, values never.
 - A scripted story or a character never claims to be real. [The rule](ARCHITECTURE.md#5-rules-that-never-bend).
 
 ## Drafts are graded before they are handed back
 
-Every draft a worker writes is graded with grade-content before it is reported done. The procedure, the tool calls and the exit codes are in [.agents/skills/grade-content/SKILL.md](.agents/skills/grade-content/SKILL.md). Follow it for `/goal` and `/swarm` jobs alike.
+This is for a post drafted outside a weekly batch, such as a `/goal` or `/swarm` job. In a batch, the eight gates do this work. Every post a worker drafts is graded with grade-content before it is reported done. The procedure, the tool calls and the exit codes are in [.agents/skills/grade-content/SKILL.md](.agents/skills/grade-content/SKILL.md). Follow it for `/goal` and `/swarm` jobs alike.
 
 For a grading job, do not change code under `lib/` or `mcp/` for one: documentation and skill files only, unless the job says otherwise.

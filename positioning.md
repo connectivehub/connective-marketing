@@ -68,5 +68,5 @@ Every line passes [the reader test](skills/judge/SKILL.md#the-reader-test) befor
 - A client's name, or any detail that points to one. (Said)
 - A guaranteed result.
 - "Fire your staff" or "cut headcount" as the reason to buy. (Said)
-- Anything that runs down another vendor by name. (Said)
+- Anything that runs down another vendor by name, apart from the giants, as [the edge](#the-edge) says. (Said)
 - Silicon Valley talk about models and agents. (Said)

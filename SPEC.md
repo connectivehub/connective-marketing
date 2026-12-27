@@ -1,12 +1,12 @@
 # Build spec
 
-**v0.2, 2026-12-25.** The files of a week, the commands that act on them, and how Leon's go is enforced. Why it's shaped this way is in [ARCHITECTURE.md](ARCHITECTURE.md).
+**v0.3, 27 December 2026.** The files of a week, the commands that act on them, and how Leon's go is enforced. Why it's shaped this way is in [ARCHITECTURE.md](ARCHITECTURE.md).
 
 ## Two places
 
 | Place | Holds |
 | --- | --- |
-| The private folder, named in `PRIVATE_DIR` | `weeks/`, `past.jsonl`, private `gates/`, and `words.txt`, the names and phrases that must never appear |
+| The private folder, named in `PRIVATE_DIR` | `weeks/`, `past.jsonl`, private `gates/`, and `words.txt`, the names and phrases that must never appear. It's the Marketing System folder in [the private half](AGENTS.md#two-repos), or Claude Duet's own copy while it works |
 | `posts/` in this repo | Only what Leon approved, one folder for each week |
 
 ## A week
@@ -60,7 +60,7 @@ What a video needs in `props` is typed at the top of [Infographic.tsx](video/src
 ```
 
 - `fingerprint` is copied from the batch he was shown.
-- `sensitive` lists any sensitive post he said yes to by name. A bare "go" doesn't cover one.
+- `sensitive` lists any sensitive post he said yes to by its number or name. A bare "go" doesn't cover one.
 - `start` is the Monday of the next week with nothing in it.
 - `"rehearsal": true` sends the posts to Buffer as drafts, which never post themselves.
 

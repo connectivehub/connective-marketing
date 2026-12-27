@@ -9,7 +9,7 @@
 ## 1. Values
 
 - **He won't start** a project with no direct link to growth.
-- **He looks up to** Nate B. Jones and Ben Thompson (Stratechery) for their opinions on AI. Credit any idea that is theirs.
+- **He looks up to** Nate B. Jones and Ben Thompson (Stratechery) for their opinions on AI.
 
 ## 2. AI philosophy
 

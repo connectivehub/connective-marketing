@@ -1,16 +1,17 @@
 # Connective Labs Marketing Architecture
 
-**v0.2, 2026-12-25.**
+**v0.3, 27 December 2026.**
 
 One approved report a quarter turns into one batch of posts a week. Leon says yes to the report, then "go" to each week's batch. Agents and GitHub Actions do everything else. What's built is in [ROADMAP.md](ROADMAP.md), the tools are in [STACK.md](STACK.md), and the files and commands are in [SPEC.md](SPEC.md).
 
-**This repo is public.** It holds the rules, the tools and the posts Leon has approved. Drafts, briefs, scripts and reasons stay in a private folder.
+**This repo is public.** It holds the rules, the tools and the posts Leon has approved. Sources, opinions, drafts, scripts and reasons stay in [the private half](AGENTS.md#two-repos).
 
 ## 1. The line
 
 ```mermaid
 flowchart LR
   subgraph private [Private folder]
+    sources[Sources, and Leon's opinions] --> note
     note{{Report, each quarter}} --> batch[Next week's batch]
     past[Past posts] --> batch
     batch --> check[Checks and videos] --> go{{Leon: go}}
@@ -26,6 +27,8 @@ flowchart LR
 
 **The goal** is in [positioning.md](positioning.md).
 
+**Before the report** comes research: many sources and Leon's own opinions, worked into one view for each chapter. The steps, templates and checks are in [skills/research/SKILL.md](skills/research/SKILL.md). The chapter is then written to [the report's rules](skills/produce/leon/platforms/report.md), Leon comments on the draft, and the whole edition waits for his yes.
+
 ## 2. What Leon does
 
 | How often | What | Steps |
@@ -34,7 +37,7 @@ flowchart LR
 | Each week | Answers one message in the main chat: "go", or "go, drop 3" | **1** |
 | Once | [One sitting](TODO.md#only-leon) to connect Buffer | 2 |
 
-Only four things ever reach him outside that: money, a change to positioning, a post on policy, and an answer that only he has. Everything else, agents decide and write down.
+Only five things ever reach him outside that: money, a change to positioning, a sensitive post, a new round of Muse clips while the free allowance is small, and an answer that only he has. Everything else, agents decide and write down.
 
 **His go is the approval for every post in that batch, and for nothing else.** A fingerprint of the exact words and videos is taken when the batch is shown. If one letter changes after that, it can't be released.
 
@@ -44,6 +47,7 @@ No clock. Each step starts because the one before it finished.
 
 | This happens | It starts |
 | --- | --- |
+| A quarter ends, or Leon names a topic | Claude Duet researches and drafts the next edition, and Leon comments |
 | Leon says yes to the report | Claude Duet plans the 13 weeks and makes week 1 |
 | A week passes its checks | Claude Duet shows him the whole week in one message |
 | Leon says go | Claude Duet releases those posts to this repo, then makes the next week |
@@ -91,7 +95,7 @@ One private file has a row for every post: what it said, the example it leaned o
 - Nothing is scheduled without Leon's go on that exact batch. No setting skips it.
 - Every post passes all [eight gates](skills/craft/gates/README.md), and there is a report to show it.
 - Every line passes [the reader test](skills/judge/SKILL.md#the-reader-test) before it goes anywhere public, and merging here counts.
-- Only Leon's own views, in his own words. No client or person is named or traceable.
+- What goes out in Leon's name is a view he has voiced, or one he has seen marked as new. No client or person is named or traceable.
 - **A scripted story never claims that it happened,** that a character is a real person, or that one is a client. The page says who makes it: "By Connective Labs". If someone sincerely asks, tell them the truth.
 - Realistic AI video or voice carries the platform's AI label.
 - Replies on X are drafted, and Leon sends them himself.
@@ -106,10 +110,11 @@ One private file has a row for every post: what it said, the example it leaned o
 | Identity | Accounts | Format | Audience | Voice |
 | --- | --- | --- | --- | --- |
 | Leon | LinkedIn, X (Premium) | Written opinion posts, replies he sends himself | Referrers, peers | His own words |
+| SG SME Stories (by Connective Labs) | Instagram | One short scripted drama a week | Owners | No narrator. [How it's written](skills/produce/leon/platforms/scripts.md) |
 | Connective Labs | Instagram, Facebook, YouTube Shorts | Talking-head clips, talk footage | Owners | Leon’s voice clone (labelled) |
 | TK Ong (Kopi and Cashflow, working name) | Instagram, Threads, Facebook, X | Carousels, short Reels, text tips | Owners | Cartoon towkay, designed voice; Chinese posts signed 王叔 |
 
-Leon's LinkedIn and X run now. SG SME Stories comes next. The others wait until those two weeks have shown what works.
+Nothing is connected yet. Leon's LinkedIn and X go first, then SG SME Stories on Instagram. The others wait until those have shown what works.
 
 ### Pillars
 
@@ -129,11 +134,11 @@ TK Ong's staff, cashflow, rent and suppliers, customers and succession topics (a
 - **Takes** are his exact words, each with a date and a source.
 - **Positions** are what Connective thinks now: one view, public sources with dates, a prediction, and a date to check it again.
 
-**Writers he rates** (Nate B. Jones, and Ben Thompson's Stratechery) can start a thought. Only his take and a link are kept. Their words are never copied or lightly reworded, and an idea that is theirs is credited.
+**Outside writers** can start a thought. We read several, work out our own view, and write it in our own words. Nobody's sentences, structure or coined names are carried over, and every figure and quote links to its source. [The research steps](skills/research/SKILL.md) have the rest.
 
 ### The house note
 
-Its layout has [its own page](docs/house-note/FORMAT.md). Public sources and Leon's opinion only: no client, project or person. Each prediction is later marked held, missed or too early.
+Its layout has [its own page](docs/house-note/FORMAT.md). Public sources and Leon's opinion only: no client, project or person. Each prediction gets a date to check it.
 
 ## 7. Playbook: spin up a new identity
 
@@ -161,10 +166,10 @@ The template lives at `skills/produce/character-bible.md`. Each identity’s fol
 | Pet peeves | Jargon, monthly fees for things he never uses, “free trial” that asks for a card | AI shame, Silicon Valley model talk, “AI transformation” that is really ads | Builds with no one to maintain them, slides with no working demo |
 | Hard opinions he’ll argue | A tool that saves no hours in a month is a cost, not an investment | Building is cheap now, maintaining it is the real cost | Services is hospitality: the follow-up matters more than the launch |
 | Human contradiction | Says he hates technology, but checks his phone dashboard every night | Builds AI for a living, but says owners should trust people first | A tech company that talks more about people than tools |
-| Signature phrases | “Tell me the price first.” “Uncle ask you ah…” | Plain, short sentences; one strong line per post | “We’ll still pick up the phone.” |
+| Signature phrases | “Tell me the price first.” “No point.” | Plain, short sentences; one strong line per post | “We’ll still pick up the phone.” |
 | Never says | Real qualifications, real clients or results; client names; Silicon Valley terms | Hype words, posts that read as written by AI, client names | Promises of guaranteed results, client names |
 
-Leon’s column is a first draft. TK Ong’s signature phrases are placeholders for Leon to keep or change.
+Leon’s column is a first draft. TK Ong’s signature phrases and backstory are placeholders for Leon to keep or change.
 
 ## 9. What we know about the platforms
 

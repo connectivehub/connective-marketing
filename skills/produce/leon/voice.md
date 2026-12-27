@@ -21,4 +21,4 @@ One take per post, under the length limit. Replies are drafted only; Leon sends 
 
 ## Voice clone
 
-Leon's own ElevenLabs or HeyGen clone, for his own pages only (Connective Labs clips). Labelled as AI. Source audio: clean solo clips of Leon only, never client call recordings. Candidates are listed in ARCHITECTURE.md section 7.
+Leon's own ElevenLabs or HeyGen clone, for his own pages only (Connective Labs clips). Labelled as AI. Source audio: clean solo clips of Leon only, never client call recordings. Candidates are listed in `background.md` in the private half.

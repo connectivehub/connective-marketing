@@ -21,7 +21,7 @@ Each folder holds `bible.md` (who they are), `language.md` (how they talk), plus
 
 ## New identity
 
-Copy [character-bible.md](character-bible.md) into a new folder and follow the playbook in ARCHITECTURE.md section 6. Its first posts go in a weekly batch like any others.
+Copy [character-bible.md](character-bible.md) into a new folder and follow the playbook in [ARCHITECTURE.md](../../ARCHITECTURE.md#7-playbook-spin-up-a-new-identity). Its first posts go in a weekly batch like any others.
 
 ## Rules
 

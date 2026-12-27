@@ -6,6 +6,7 @@ Every job enters the marketing system through this file. Read the job, pick one 
 | --- | --- | --- |
 | Make this week's batch, start to finish | [ARCHITECTURE.md](../ARCHITECTURE.md#4-a-week), then the stages below as they come up | Claude Duet |
 | Write a video spec for Muse | [produce/muse/SKILL.md](produce/muse/SKILL.md) | Claude Duet |
+| Research a chapter of the report or a news topic, add a source, or find where the source list is | [research/SKILL.md](research/SKILL.md) | Cheap to gather, best to conclude |
 | Find the week's news, or a story of his own | [capture/SKILL.md](capture/SKILL.md) | None or cheap |
 | Cut Leon's exact quotes out of sources into the Take Bank | [mine/SKILL.md](mine/SKILL.md) | Cheap |
 | Heat check, profile and positioning check, bible check, repeat check against history | [judge/SKILL.md](judge/SKILL.md) | Opus |
@@ -17,7 +18,7 @@ Every job enters the marketing system through this file. Read the job, pick one 
 
 ## Rules every stage keeps
 
-1. Only Leon's own words from calls. No client, fund or person named or traceable.
+1. From calls, only Leon's own words. No client, fund or person named or traceable.
 2. A scripted story or a character never claims to be real: no real credentials, clients or results, and nobody in it is a client. The page says "By Connective Labs".
 3. Realistic AI video or voice gets the platform's AI label.
 4. Leon approves every batch with one go. Only the posts in that exact batch are scheduled.

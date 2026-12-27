@@ -20,7 +20,7 @@ The step before any draft. It keeps what Leon said apart from what we found and 
 ## Rules
 
 - **An example of his view is fine, and a new view isn't.** If someone could agree with him and still argue with the line, leave it out.
-- **No view from Leon, no piece.** Look for one in his calls and posts first. If there's none, choose another subject. Don't send him a list of questions.
+- **No view from Leon, no piece.** A position in the report he has said yes to counts as his view, because it was marked to him as new. Look for one in his calls and posts first. If there's none, choose another subject. Don't send him a list of questions.
 - **A missing fact** means the sentence is left out, not softened.
 - **An invented example** is called an example, with round numbers.
 - **One gap may go to him,** and only if it's about money, his positioning or something sensitive. Everything else is ours to settle.
