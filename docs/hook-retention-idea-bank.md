@@ -4,7 +4,7 @@
 **Compiled:** 28 December 2026 (SGT) from public OSINT research across Singapore and global non-AI-agency creators.
 **Companion rules:** Read [infographic-reels/hooks.md](../skills/produce/infographic-reels/hooks.md), [drama/SKILL.md](../skills/produce/drama/SKILL.md), [short-video.md](../skills/produce/short-video.md), and the voice files under [skills/produce/](../skills/produce/) before producing from any entry below.
 
-> **Research scope & platform note:** Every handle, video URL, metric, and transcript excerpt below was verified from live public reads (`yt-dlp` and web search) on 28 December 2026 (SGT) at $0 paid spend. Instagram profile pages (including `@dbrsystems`) currently require sign-in for full Reel listings, so Instagram-only accounts were audited via verified cross-platform mirrors (TikTok and YouTube Shorts) and flagged clearly where Instagram's login wall blocked direct scraping.
+> **Research scope & platform note:** Every handle, video URL, metric, and transcript excerpt below was verified from live public reads (`yt-dlp` and web search) on 28 December 2026 (SGT) at $0 paid spend. Instagram profile pages currently require sign-in for full Reel listings, so Instagram-only accounts were audited via verified cross-platform mirrors (TikTok and YouTube Shorts) and flagged clearly where Instagram's login wall blocked direct scraping.
 
 ---
 
@@ -12,76 +12,23 @@
 
 | # | Hook Archetype | Source Creator(s) | Best Format | Core Retention Loop | Best Topic Fit |
 | --- | --- | --- | --- | --- | --- |
-| 1 | High-Stakes Failure Scenario ("What Happens When Cheap Breaks?") | `@dbrsystems` (Anchor) | Infographic, Drama, TK Ong | Stakes escalation (normal office -> critical failure -> quiet safeguard) | AI upkeep, handover risk, TowkayAI |
-| 2 | Local Price-Guess Anchor ("How Much Would You Pay for This?") | `@CNAInsider` (SG) | Infographic, TK Ong, Leon | Guess-the-number quiz -> real SG cost -> "even smaller/tighter" escalation | SG SME rent/manpower/software cost reality |
-| 3 | Skeptic-vs-Boss Clash ("I Hate AI" vs. New Reality) | `@CNAInsider` (SG) | Drama, Leon | Blunt personal confession -> sudden boss pushback -> unresolved human tension | Staff adoption, 2nd-gen succession, Connective Consultation |
-| 4 | The Hidden-Math Trap ("Low PSF? Check the Total") | `@PropertyLimBrothers` (SG) | Infographic, TK Ong, Leon | Headline number debunked -> hidden carrying/maintenance cost revealed | Cheap AI pilots vs. upkeep cost, Connective Implementations |
-| 5 | Fee-Leak & Statutory Alert ("Stop Paying 3% / Don't Miss $2,000") | `@KelvinLearnsInvesting` (SG) | Infographic, TK Ong | Immediate money-on-the-table alert -> 3-step fix -> clean checklist | Grants, admin leaks, invoice/quoting waste |
-| 6 | Shocking Ratio + Historical Zoom-Out ("Under 50 to Over 900") | `@TheEconomist` | Infographic, Leon | 3-second before/after ratio -> "why?" question -> 3-beat cause chain | SG SME AI adoption gap, market shifts |
-| 7 | Paradox Reversal + "But It's Not That Simple" Reset | `@CleoAbram` | Infographic, Leon | Backwards-sounding question -> 95% anchor stat -> mid-video complication reset | Idle SME data, unused tools, automation myths |
-| 8 | Candid Margin Confession + Legacy-Industry Shift | `@BusinessInsider` | Drama, Leon, TK Ong | Disarming profit honesty -> historical turning point -> how survivors adapt | 2nd-gen manufacturing/trading heirs, legacy ops |
-| 9 | Boring-Business Margin Shock ("Portable Toilets Print Money?!") | `@UpFlip` | Infographic, TK Ong, Leon | Unsexy trade + huge number -> unit-economics breakdown -> operational rule | Trades, contractors, logistics, boring SG SMEs |
-| 10 | Rapid 3-Part Tactical Ladder in 24 Seconds ("More / Better / New") | `@AlexHormozi` | Infographic, Leon | 3-word framework in 5s -> everyday food analogy -> 1-question closer | Sales ops, quoting follow-ups, repeat orders |
-| 11 | Silent-Tension Workplace Micro-Drama ("Meeting the New CEO") | `@loewhaley` | Drama | Instant office tension -> deadpan reaction beat -> serialized Part 1 / Part 2 cliffhanger | Boss-staff handover friction, manual admin stress |
-| 12 | Brutal Receipt Audit & Owner Confession | `@CalebHammer`, `@CodieSanchezCT`, `@SimonSquibb` | Drama, Infographic, Leon | Real receipt/refusal on screen -> blunt owner question -> hard truth reveal | Cashflow leaks, hiring/firing, quoting errors |
+| 1 | Local Price-Guess Anchor ("How Much Would You Pay for This?") | `@CNAInsider` (SG) | Infographic, TK Ong, Leon | Guess-the-number quiz -> real SG cost -> "even smaller/tighter" escalation | SG SME rent/manpower/software cost reality |
+| 2 | Skeptic-vs-Boss Clash ("I Hate AI" vs. New Reality) | `@CNAInsider` (SG) | Drama, Leon | Blunt personal confession -> sudden boss pushback -> unresolved human tension | Staff adoption, 2nd-gen succession, Connective Consultation |
+| 3 | The Hidden-Math Trap ("Low PSF? Check the Total") | `@PropertyLimBrothers` (SG) | Infographic, TK Ong, Leon | Headline number debunked -> hidden carrying/maintenance cost revealed | Cheap AI pilots vs. upkeep cost, Connective Implementations |
+| 4 | Fee-Leak & Statutory Alert ("Stop Paying 3% / Don't Miss $2,000") | `@KelvinLearnsInvesting` (SG) | Infographic, TK Ong | Immediate money-on-the-table alert -> 3-step fix -> clean checklist | Grants, admin leaks, invoice/quoting waste |
+| 5 | Shocking Ratio + Historical Zoom-Out ("Under 50 to Over 900") | `@TheEconomist` | Infographic, Leon | 3-second before/after ratio -> "why?" question -> 3-beat cause chain | SG SME AI adoption gap, market shifts |
+| 6 | Paradox Reversal + "But It's Not That Simple" Reset | `@CleoAbram` | Infographic, Leon | Backwards-sounding question -> 95% anchor stat -> mid-video complication reset | Idle SME data, unused tools, automation myths |
+| 7 | Candid Margin Confession + Legacy-Industry Shift | `@BusinessInsider` | Drama, Leon, TK Ong | Disarming profit honesty -> historical turning point -> how survivors adapt | 2nd-gen manufacturing/trading heirs, legacy ops |
+| 8 | Boring-Business Margin Shock ("Portable Toilets Print Money?!") | `@UpFlip` | Infographic, TK Ong, Leon | Unsexy trade + huge number -> unit-economics breakdown -> operational rule | Trades, contractors, logistics, boring SG SMEs |
+| 9 | Rapid 3-Part Tactical Ladder in 24 Seconds ("More / Better / New") | `@AlexHormozi` | Infographic, Leon | 3-word framework in 5s -> everyday food analogy -> 1-question closer | Sales ops, quoting follow-ups, repeat orders |
+| 10 | Silent-Tension Workplace Micro-Drama ("Meeting the New CEO") | `@loewhaley` | Drama | Instant office tension -> deadpan reaction beat -> serialized Part 1 / Part 2 cliffhanger | Boss-staff handover friction, manual admin stress |
+| 11 | Brutal Receipt Audit & Owner Confession | `@CalebHammer`, `@CodieSanchezCT`, `@SimonSquibb` | Drama, Infographic, Leon | Real receipt/refusal on screen -> blunt owner question -> hard truth reveal | Cashflow leaks, hiring/firing, quoting errors |
 
 ---
 
-## 2. Anchor Deep-Dive: `@dbrsystems` (Seed Reference)
+## 2. Hook & Retention Archetypes (11 Entries)
 
-**Entity verified:** `@dbrsystems` (a Singapore SME supplying office printers, ink/toner, UPS power backup, and physical cybersecurity port blockers).
-
-**Verified public channels audited (28 Dec 2026 SGT):**
-- **TikTok:** `https://www.tiktok.com/@dbrsystems` (20 public videos indexed via `yt-dlp --flat-playlist`)
-- **YouTube:** 4 public product videos indexed (top video: `https://www.youtube.com/watch?v=dRZvGSWzMoE`, 166 views, 219s)
-- **Instagram:** `https://www.instagram.com/dbrsystems/` (blocked behind Instagram's login wall for signed-out reads; flagged for direct Reel audit once the dedicated research account clears mobile verification)
-
-### What `@dbrsystems` Actually Publishes (Verified Sample)
-
-| Video URL | Duration | Public Views | Opening Premise / Hook Pattern |
-| --- | --- | --- | --- |
-| `https://www.tiktok.com/@dbrsystems/video/7496117331563744530` | 68s | 175 | "What happens when you install a non-original ink or toner into a printer. What if this printer was used in critical places like shipping vessels." |
-| `https://www.tiktok.com/@dbrsystems/video/7503883094441708808` | 95s | 115 | "Introducing your router's new best friend, a mini UPS that quietly kicks in when the power drops. No drama. No disconnection." |
-| `https://www.tiktok.com/@dbrsystems/video/7453021526787362069` | 112s | 231 | "Santa's Cyber Nightmare: A Christmas to Remember" (narrative cautionary skit about a cyber incident) |
-| `https://www.tiktok.com/@dbrsystems/video/7451407944110853377` | 48s | 394 | Visual product showcase (thermal flask, shorter 48s runtime, highest view count in the recent batch) |
-| `https://www.tiktok.com/@dbrsystems/video/7444363279465581832` | 64s | 56 | "The Cost of Leaky Data" (mid-week educational sharing on office data security) |
-
-### Key Takeaways for Connective Labs
-1. **Strong raw SME instinct (the "cheap shortcut fails under load" premise):** Their sharpest conceptual hook (`7496117331563744530`) takes an ordinary office purchase (cheap ink) and immediately escalates the stakes to a high-consequence setting (a shipping vessel). Singapore SME owners immediately recognise this pattern: saving $20 today to lose $2,000 when a job stops.
-2. **Why brochure pacing caps retention (contrast lesson):** Videos opening with product-brochure framing ("Introducing your router's new best friend...") and running 68 to 112 seconds sit in the 50 to 230 view range, whereas tighter 40 to 48 second clips outperform them by 2x to 3x.
-3. **How to upgrade this mechanic for Connective Labs:** Keep the high-stakes operational failure premise, cut the runtime to 25 to 40 seconds, show the broken output in frame 0 (before naming any tool), and resolve the open loop in the final 5 seconds.
-
----
-
-## 3. Hook & Retention Archetypes (12 Entries)
-
-### Archetype 1: High-Stakes Failure Scenario ("What Happens When Cheap Breaks?")
-
-- **Source Creator & Verified URL(s):** `@dbrsystems` (TikTok & YouTube)
-  - `https://www.tiktok.com/@dbrsystems/video/7496117331563744530` (68s, 175 views)
-  - `https://www.youtube.com/watch?v=dRZvGSWzMoE` (219s, 166 views)
-  - *(Instagram `https://www.instagram.com/dbrsystems/` login-walled on 28 Dec 2026 SGT)*
-- **0-3s Hook Breakdown:**
-  - **Verbal:** "What happens when you install a non-original ink or toner into a printer. What if this printer was used in critical places like shipping vessels."
-  - **Visual:** Ordinary office hardware paired with a critical operational environment.
-  - **On-screen Text:** Short question naming the cheap shortcut and the place where failure hurts.
-- **Mid-Video Retention Device:** Stakes escalation. Starts with a small, familiar cost-saving choice, then moves to a failure scenario where downtime costs far more than the savings, then lands on the boring preventative fix.
-- **Why It Lands with SG SME Owners / Towkays / 2nd-Gen Heirs:** Owners constantly weigh cheaper quotes against reliability. Framing a technical decision as "what fails on a busy Friday afternoon" beats any feature list.
-- **Adapted Hooks:**
-  - **@connectivelabs Reels (Infographic / Remotion):**
-    - *Frame 0 Visual:* A split screen of a $0 DIY prompt on the left and a wrong customer quote highlighted in red on the right.
-    - *On-screen Title (7 words):* What happens when a free bot misquotes?
-    - *0-3s Verbal:* "What happens when a free AI tool reads last year's price sheet and sends a quote to your biggest buyer?"
-  - **@connectivelabs Reels (Short Drama / Muse Video 2):** *(Requires AI-generated scripted story label)*
-    - *Story:* A workshop boss who prides himself on never letting a regular customer down. A cheap unmaintained script sends the wrong delivery date, costing him his Sunday dinner with his family to fix the order by hand. A quiet check-in from a maintenance team catches the next mismatch before it leaves the office. Last picture: him serving soup to his daughter at the table while his phone stays face down.
-  - **TK Ong ("Kopi and Cashflow"):**
-    > A cheap system is often the most expensive thing in an office. One small error on a $15,000 quotation can wipe out the margin for the whole month. Before you ask how much the setup costs, ask who picks up the phone when it breaks on a Friday afternoon. Do you agree?
-  - **Leon (X):**
-    > saving money on a setup only works if nobody has to fix it at 7pm on a friday. cheap tools rarely fail on day one. they fail six months later when the person who built them has moved on.
-
----
-
-### Archetype 2: Local Price-Guess Anchor ("How Much Would You Pay for This?")
+### Archetype 1: Local Price-Guess Anchor ("How Much Would You Pay for This?")
 
 - **Source Creator & Verified URL(s):** `@CNAInsider` (YouTube Shorts, Singapore)
   - `https://www.youtube.com/watch?v=PZbIheMCvtM` (91s, 12,046 views in 24h, uploaded 27 Dec 2026)
@@ -105,7 +52,7 @@
 
 ---
 
-### Archetype 3: Skeptic-vs-Boss Clash ("I Hate AI" vs. New Reality)
+### Archetype 2: Skeptic-vs-Boss Clash ("I Hate AI" vs. New Reality)
 
 - **Source Creator & Verified URL(s):** `@CNAInsider` (YouTube Shorts, Singapore)
   - `https://www.youtube.com/watch?v=j7dxP9B9X8o` (117s, 856 views, uploaded 22 Dec 2026)
@@ -129,7 +76,7 @@
 
 ---
 
-### Archetype 4: The Hidden-Math Trap ("Low PSF? Check the Total")
+### Archetype 3: The Hidden-Math Trap ("Low PSF? Check the Total")
 
 - **Source Creator & Verified URL(s):** `@PropertyLimBrothers` (YouTube Shorts, Singapore)
   - `https://www.youtube.com/shorts/C9XLFvdnfa0` ("Low PSF? Check the total | Zoe")
@@ -155,7 +102,7 @@
 
 ---
 
-### Archetype 5: Fee-Leak & Statutory Alert ("Stop Paying 3% / Don't Miss $2,000")
+### Archetype 4: Fee-Leak & Statutory Alert ("Stop Paying 3% / Don't Miss $2,000")
 
 - **Source Creator & Verified URL(s):** `@KelvinLearnsInvesting` (YouTube Shorts, Singapore)
   - `https://www.youtube.com/shorts/iz6Jw8bRl_4` ("Stop Paying 3% to Send Money Overseas | Here's What to Use Instead")
@@ -180,7 +127,7 @@
 
 ---
 
-### Archetype 6: Shocking Ratio + Historical Zoom-Out ("Under 50 to Over 900")
+### Archetype 5: Shocking Ratio + Historical Zoom-Out ("Under 50 to Over 900")
 
 - **Source Creator & Verified URL(s):** `@TheEconomist` (YouTube Shorts)
   - `https://www.youtube.com/watch?v=Dbe74IWj4U0` (113s, 36,302 views, 885 likes, uploaded 23 Dec 2026)
@@ -204,7 +151,7 @@
 
 ---
 
-### Archetype 7: Paradox Reversal + "But It's Not That Simple" Reset
+### Archetype 6: Paradox Reversal + "But It's Not That Simple" Reset
 
 - **Source Creator & Verified URL(s):** `@CleoAbram` (YouTube Shorts)
   - `https://www.youtube.com/watch?v=uNtsjIUVz-I` (73s, 149,066 views, 8,106 likes, uploaded 21 Dec 2026)
@@ -228,7 +175,7 @@
 
 ---
 
-### Archetype 8: Candid Margin Confession + Legacy-Industry Shift
+### Archetype 7: Candid Margin Confession + Legacy-Industry Shift
 
 - **Source Creator & Verified URL(s):** `@BusinessInsider` (YouTube Shorts)
   - `https://www.youtube.com/watch?v=xrdwAw8lbME` (82s, 7,187 views, 104 likes, uploaded 26 Dec 2026)
@@ -252,7 +199,7 @@
 
 ---
 
-### Archetype 9: Boring-Business Margin Shock ("Portable Toilets Print Money?!")
+### Archetype 8: Boring-Business Margin Shock ("Portable Toilets Print Money?!")
 
 - **Source Creator & Verified URL(s):** `@UpFlip` (YouTube Shorts)
   - `https://www.youtube.com/shorts/-mQLzB_QlZg` ("Portable Toilets Print REAL Money?!")
@@ -278,7 +225,7 @@
 
 ---
 
-### Archetype 10: Rapid 3-Part Tactical Ladder in 24 Seconds ("More / Better / New")
+### Archetype 9: Rapid 3-Part Tactical Ladder in 24 Seconds ("More / Better / New")
 
 - **Source Creator & Verified URL(s):** `@AlexHormozi` (YouTube Shorts)
   - `https://www.youtube.com/watch?v=hCJDudPaqCA` (24s, 846 views on upload day 28 Dec 2026)
@@ -302,7 +249,7 @@
 
 ---
 
-### Archetype 11: Silent-Tension Workplace Micro-Drama ("Meeting the New CEO")
+### Archetype 10: Silent-Tension Workplace Micro-Drama ("Meeting the New CEO")
 
 - **Source Creator & Verified URL(s):** `@loewhaley` (YouTube Shorts)
   - `https://www.youtube.com/shorts/MTfdNUHObiY` ("Part 1: Meeting the New CEO")
@@ -328,7 +275,7 @@
 
 ---
 
-### Archetype 12: Brutal Receipt Audit & Owner Confession
+### Archetype 11: Brutal Receipt Audit & Owner Confession
 
 - **Source Creator & Verified URL(s):** `@CalebHammer`, `@CodieSanchezCT`, `@SimonSquibb` (YouTube Shorts)
   - `https://www.youtube.com/shorts/r56Yhg5lKpw` ("Financial Audit Guest REFUSES To Show Bank Account" by `@CalebHammer`)
@@ -355,7 +302,7 @@
 
 ---
 
-## 4. Gate & Voice Compliance Note
+## 3. Gate & Voice Compliance Note
 
 Every adapted hook in this bank was checked against [skills/craft/gates/README.md](../skills/craft/gates/README.md) (`core.json`, `voice.json`, and public repo hygiene rules):
 - **Zero private or sensitive data (Gate 2 / Gate 6):** No client names, no internal prices or margins, no internal plans, no emails, phone numbers, keys, or private blocklist terms.
