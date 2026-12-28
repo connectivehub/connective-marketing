@@ -6,6 +6,8 @@ Newest first. Lines are never deleted. When a choice changes, add a new line and
 
 | Date | Choice | Why | Who | Replaced by |
 | --- | --- | --- | --- | --- |
+| 28 Dec 2026 | A Reel can also be drawn by `video/reel/reel.py`, which needs only Python, Pillow and ffmpeg. Remotion stays the first choice, and still does dramas and cut footage | The first batch was made on a computer with no Remotion and no browser. A piece says which one it used, and `week -- build` runs the right one | Claude | |
+| 28 Dec 2026 | A Reel opens on its finished picture, names the problem by its proper term, then explains it | An empty chart that fills up is an explanation. See [the shape](skills/produce/short-video.md) | Leon for the term, Claude for the rest | |
 | 27 Dec 2026 | The work itself has one folder, `work/` in the private half, apart from the instructions. It's filed by edition and stage, with topics and status in each file's header and an index built from them | A folder should use facts that never change, so nothing has to move and no link breaks. See [where the work goes](AGENTS.md#where-the-work-goes) | Leon for the aim, Claude for the shape | |
 | 27 Dec 2026 | Each post has a folder of its own inside its week | Its words, raw clips and finished video stay together | Leon for the aim, Claude for the shape | |
 | 27 Dec 2026 | Articles, the one-pager and talks are checked and approved by hand, in the same message as the batch. His go covers one only if he names it | The commands only know LinkedIn, X and Instagram. See [the steps](SPEC.md#pieces-sent-by-hand) | Claude | |

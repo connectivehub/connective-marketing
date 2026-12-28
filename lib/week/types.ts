@@ -18,6 +18,8 @@ export interface VideoSpec {
   kind: "infographic" | "drama";
   /** Where the finished video goes, inside the week's folder. */
   file: string;
+  /** A reel.py inside the week's folder. When it's there, video/reel/reel.py draws the video and Remotion isn't used. */
+  script?: string;
   /** What the Remotion composition needs. Every string in it is treated as published text. */
   props: Record<string, unknown>;
 }
