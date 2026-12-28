@@ -11,7 +11,7 @@ Any AI or person can do it. Do it before the first piece in a format, and again 
 | --- | --- | --- |
 | GroundLevel article | Which Singapore business to follow, with 5 to 10 public sources. Which past articles were read most | `work/library/formats/groundlevel.md` in the private folder. It's written, and it links to the article's own manual |
 | Video | The first two seconds of what does well. Length, captions, sound. How the last picture pays off | [short-video.md](../produce/short-video.md) for its shape, [infographic Reels](../produce/infographic-reels/SKILL.md) for that line, which has been researched on its own |
-| Clips from a video AI | The prompts that gave a usable clip, word for word, and the ones that failed | [clips](../produce/drama/spec.md) |
+| Clips from a video AI | The prompts that gave a usable clip, word for word, and the ones that failed | [the drama folder](../produce/drama/SKILL.md) |
 | Clips from a talk | Which lines the room reacted to, and where to cut | [speech.md](../produce/leon/platforms/speech.md) |
 | X | First lines, length, what gets replies from people who run firms | [x.md](../produce/leon/platforms/x.md), [the scorer](../../docs/SCORE-X.md) |
 | LinkedIn | What advisors and association people share or comment on | [linkedin.md](../produce/leon/platforms/linkedin.md) |

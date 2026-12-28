@@ -8,7 +8,7 @@ Every job enters the marketing system through this file. Read the job, pick one 
 | Shape a short video and storyboard it | [produce/short-video.md](produce/short-video.md) | Best |
 | Find talking points in the report, and write the hook and storyboard of an infographic Reel | [produce/infographic-reels/SKILL.md](produce/infographic-reels/SKILL.md) | Best |
 | Build an infographic Reel from its storyboard | [produce/infographic-reels/build.md](produce/infographic-reels/build.md) | Best to draw, cheap for the plumbing |
-| Write a short AI drama, or a spec for any AI video clip | [produce/drama/SKILL.md](produce/drama/SKILL.md) | Best |
+| Make a short AI drama, or a clip of one person talking | [produce/drama/SKILL.md](produce/drama/SKILL.md) | Best |
 | Research a chapter of the report or a news topic, add a source, or find where the source list is | [research/SKILL.md](research/SKILL.md) | Cheap to gather, best to conclude |
 | Find out what works in one format, such as video openings or prompts | [research/formats.md](research/formats.md) | Cheap to gather, best to conclude |
 | Read people on X, or grow the list of them | [research/x.md](research/x.md) | Any that can open X |

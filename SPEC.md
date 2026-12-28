@@ -17,7 +17,7 @@
 | --- | --- | --- |
 | `week.json` | The writer | The list of posts and where each one goes |
 | `<id>/post.txt` | The writer | The exact words of one post, and nothing else |
-| `<id>/drama.json` | The writer | The story, the beats and what the clip maker needs, if the week has a drama ([the format](skills/produce/drama/spec.md)) |
+| `<id>/drama.json` | The writer | The story, the brief and the scenes, if the week has a drama ([the method](skills/produce/drama/SKILL.md), [an example](skills/produce/drama/drama-example.json)) |
 | `<id>/clips/*.mp4` | The clip maker, saved by the runner | The clips as they came |
 | `<id>/seen.json` | A session that looked at the frames | A yes or no for each beat of each clip |
 | `<id>/<id>.mp4` | `build` | The finished video. Two posts can share one: both name the same file |
@@ -98,8 +98,8 @@ A GroundLevel article, the one-pager and a talk don't fit `week.json`, and the c
 | `npm run week -- judge <week>` | Prints the questions for the judge: all of them for a post whose words changed, and only the new ones for a post judged before a rule was added. Add new answers to the ones already in `judge.json` | |
 | `npm run week -- check <week>` | Runs [the eight gates](skills/craft/gates/README.md), saves `report.json`, and prints the batch as Leon will see it | Any rule fails, or the judge hasn't answered |
 | `npm run week -- cases` | Tests the checklist on lines Leon approved and turned down | One comes out wrong |
-| `npm run week -- silent`, `prompt` or `frames <week>` | For a drama: its pictures without the story, the prompt for the clip maker, and frames of what came back | `prompt` refuses until the checks pass, and until the hardest clip matches its beats |
-| `npm run week -- build <week>` | Makes the videos and writes `batch.json` | The check fails, or a clip is missing or doesn't show its beats |
+| `npm run week -- silent`, `prompt` or `frames <week>` | For a drama: its scenes without the story, the brief for the clip maker, and frames of the film that came back | `prompt` refuses until the code checks pass, and `silent` until the scenes are written |
+| `npm run week -- build <week>` | Makes the videos and writes `batch.json` | The check fails, or nobody has reviewed the film, or it isn't as good as our best |
 | `npm run week -- show <week>` | Prints the message for Leon, and changes nothing | |
 | `npm run week -- release <week> posts/<edition>/w<NN>` | Copies what he approved to this repo. An edition here has the same name as in the private folder | Anything in the next section |
 | `npm run week -- send posts/<edition>/w<NN>` | Puts a release in Buffer. GitHub Actions runs it | The same |

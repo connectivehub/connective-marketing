@@ -37,7 +37,7 @@ Leon agreed this flow and its pace on 27 December 2026.
 | **One-pager to forward** | With each report | An owner, sent by an advisor or an association on WhatsApp | The report | [One page for each format](skills/research/formats.md) |
 | **GroundLevel** | Every two weeks | Traditional owners | A chapter, told through one local business | A business to follow, and its public sources |
 | **Infographic Reels** | Two or three videos a week, dramas included. Daily once those work | Owners | Talking points from the report, rebuilt around a hook. A chapter turned straight into a Reel doesn't work | [Its own folder](skills/produce/infographic-reels/SKILL.md), from research into what does well on Instagram and TikTok |
-| **AI drama** | Inside the same count | Owners | A short story | [Its own folder](skills/produce/drama/SKILL.md), with what's missing |
+| **AI drama** | Inside the same count | Owners | A short story | [Its own folder](skills/produce/drama/SKILL.md), with what isn't known yet |
 | **X posts and clips** | Several a day | People who follow AI closely | Chapters, news, talks | First lines, and what gets replies |
 | **LinkedIn** | Every week, as posts of its own and never trimmed X posts | Referrers: advisors, associations, peers | The chapter's argument | What those readers share |
 | **Talks** | When one is booked | Rooms of owners | One chapter becomes one talk. The recording gives real clips | Which lines the room reacted to |
@@ -88,8 +88,8 @@ If he doesn't answer, nothing is posted and nothing nags. The posts go out in th
 | 1 | Read what was said in the last 90 days, the examples already used, and what Leon turned down | Runner |
 | 2 | Take the next chapter, or a news slot when something that week changes what we think. Of the 13 weeks, those without a chapter are news slots: three when there are ten chapters | Runner |
 | 3 | Open every source again. A source that won't open means the fact goes | Runner |
-| 4 | Write the posts in [his voice](skills/produce/leon/SKILL.md), and the [clip spec](skills/produce/drama/spec.md) for the drama | Runner |
-| 5 | Make the clips, and send them back | Clip maker |
+| 4 | Write the posts in [his voice](skills/produce/leon/SKILL.md), and [the brief](skills/produce/drama/brief.md) for the drama | Runner |
+| 5 | Send the drama's story in words, then film it | Clip maker |
 | 6 | Pass [eight gates](skills/craft/gates/README.md), build the videos, freeze the batch, then watch and read all of it | Runner |
 | 7 | **Go** | **Leon** |
 | 8 | Release what he approved, and add it to the past posts | Runner |
@@ -100,7 +100,7 @@ If he doesn't answer, nothing is posted and nothing nags. The posts go out in th
 | Piece | Goes to |
 | --- | --- |
 | The chapter's argument, written for LinkedIn | Leon LinkedIn |
-| Two or three videos. One or two are infographic Reels of 20 to 45 seconds, each from [one talking point](skills/produce/infographic-reels/SKILL.md) in the chapter. One can be a drama of about 30 seconds | Infographics: Reels on the Connective Labs Instagram, and the same Reels on TikTok once that account is in Buffer. Drama: SG SME Stories on Instagram, once that account exists |
+| Two or three videos. One or two are infographic Reels of 20 to 45 seconds, each from [one talking point](skills/produce/infographic-reels/SKILL.md) in the chapter. One can be a drama of 30 to 60 seconds | Infographics: Reels on the Connective Labs Instagram, and the same Reels on TikTok once that account is in Buffer. Drama: SG SME Stories on Instagram, once that account exists |
 | Short takes and clips, up to ten for now. One of the week's posts may be [hot](skills/craft/edge/SKILL.md), and it's marked. The [X writer](STACK.md#who-does-what-today) makes these | Leon X |
 | Every second week, a GroundLevel article. With week 1, the one-pager | Substack, and a file to forward. [Both by hand](SPEC.md#pieces-sent-by-hand) |
 

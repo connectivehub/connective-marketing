@@ -65,7 +65,7 @@ This one is public. The other half is private, on purpose, so nothing here is mi
 | How TK Ong, the cartoon towkay, sounds | [skills/produce/tk-ong/bible.md](skills/produce/tk-ong/bible.md) |
 | How to shape a short video, before its script or spec | [skills/produce/short-video.md](skills/produce/short-video.md) |
 | How to turn the report into an infographic Reel, check it, and build it | [skills/produce/infographic-reels/SKILL.md](skills/produce/infographic-reels/SKILL.md) |
-| How to write an AI drama, and the spec for any AI video clip | [skills/produce/drama/SKILL.md](skills/produce/drama/SKILL.md) |
+| How to make an AI drama: the story, the brief, and how a film is judged | [skills/produce/drama/SKILL.md](skills/produce/drama/SKILL.md) |
 | How to read people on X, for any AI that can open it | [skills/research/x.md](skills/research/x.md) |
 | What every post has to pass | [skills/craft/gates/README.md](skills/craft/gates/README.md) |
 | How a draft is scored, and how X would weigh it | [docs/GRADE-CONTENT.md](docs/GRADE-CONTENT.md), [docs/SCORE-X.md](docs/SCORE-X.md) |
