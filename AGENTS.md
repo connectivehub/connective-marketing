@@ -128,7 +128,7 @@ Then `python3 work/index.py` rebuilds the index and says what's misfiled.
 ## Limits for every agent
 
 - Draft only. Nothing is scheduled without Leon's go on that exact batch. Only `week -- release` writes to `posts/`, and only the Post action sends it. Never post, send, or reply to anyone.
-- No live calls from a test. Only the Post action talks to Buffer.
+- No live calls from a test. Only the Post action schedules or publishes through Buffer, and only after Leon's go. One exception: the [Instagram lead](STACK.md#who-does-what-today) may load Instagram Reels into Buffer as drafts before his go. A draft never posts itself.
 - Spend nothing. No paid model, service or compute without Leon's word. Use the smallest model that does the job properly.
 - Every line passes [the reader test](skills/judge/SKILL.md#the-reader-test) before it goes in this repo, which is public.
 - No client names or details that point to one, in code, tests, samples, pull requests or logs. No secrets either: names go in `.env.example`, values never.
