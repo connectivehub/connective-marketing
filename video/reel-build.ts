@@ -71,7 +71,7 @@ export async function render(folder: string, out?: string): Promise<void> {
   const raw = path.join(os.tmpdir(), `${board.id}-raw.mp4`);
   await renderMedia({ serveUrl, composition, inputProps, codec: "h264", crf: 16, outputLocation: raw, browserExecutable, colorSpace: "bt709", enforceAudioTrack: true, concurrency: 1 });
   mkdirSync(path.dirname(file), { recursive: true });
-  ffmpeg("-i", raw, "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "48000", "-ac", "2", "-c:a", "aac", "-b:a", "160k",
+  ffmpeg("-i", raw, "-af", "loudnorm=I=-14:TP=-2:LRA=11,aresample=48000,alimiter=limit=0.7:level=false", "-ar", "48000", "-ac", "2", "-c:a", "aac", "-b:a", "160k",
     "-vf", "scale=in_range=auto:out_range=tv,format=yuv420p", "-c:v", "libx264", "-profile:v", "high", "-crf", "18",
     "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", "-movflags", "+faststart", file);
   await renderStill({ serveUrl, composition, frame: 20, output: path.join(path.dirname(file), "cover.png"), inputProps, browserExecutable });
