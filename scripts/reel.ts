@@ -4,16 +4,27 @@
 //   node scripts/reel.ts questions                        the rules, as questions
 //   npm run reel -- look <folder> [--box]                 stills of a built Reel on one page
 //   npm run reel -- render <folder>                       the video and its cover
+//   npm run reel -- voice <folder>                        voice.wav, by the model on skills/media/voice/vits.md
 //
 // Needs Node 22.18 or later and nothing installed. A file may hold one storyboard, or a list of them.
 
+import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { checkReel, passes, RULES, type Storyboard } from "../lib/reels/check.ts";
 
 const files = process.argv.slice(2);
 if (files.length === 0) {
   console.error("usage: node scripts/reel.ts <storyboard.json> [more.json] | questions");
   process.exit(2);
+}
+if (files[0] === "voice") {
+  if (!files[1]) {
+    console.error("usage: npm run reel -- voice <folder>");
+    process.exit(2);
+  }
+  execFileSync("python3", [fileURLToPath(new URL("../video/reel-voice.py", import.meta.url)), files[1]], { stdio: "inherit" });
+  process.exit(0);
 }
 // Loaded only here, so the check still runs with nothing installed.
 if (files[0] === "look" || files[0] === "render") {
