@@ -1,0 +1,47 @@
+The Instagram content-QA tools in this repo are adapted from instagram-agent-skill,
+https://github.com/Jakeschincariol/instagram-agent-skill, at commit
+d03c56bb598be770c60b201f94237e5d1a4268a6, under the MIT license below.
+
+What came from where
+  skills/ig-reel/beats.py        lib/ig-tools/beats.ts, scripts/ig-tools/beats.ts
+  skills/ig-caption/caption.py   lib/ig-tools/caption.ts, scripts/ig-tools/caption.ts
+  skills/ig-viral/swipe.py       lib/ig-tools/swipe.ts, scripts/ig-tools/swipe.ts
+  skills/ig-human/slop.json      the invisible characters and odd spaces in lib/guardrails/text.ts,
+                                 and the reel and caption filler in lib/grade/rubrics/default.ts
+  skills/ig-human/humanize.py    scripts/ig-tools/strip.ts, the first of its three passes
+
+What's different here
+  Rewritten in TypeScript, the language of this repo, with nothing to install.
+  beats: 150 words a minute, not 165. The last beat is END, not CTA.
+  beats and caption: a capitalised word that only opens a sentence isn't taken for a name.
+  beats: a loop still counts when the word comes back as "meter's".
+  caption: no ask is fine, a list of emoji bullets and hidden characters are flagged, and
+  stacked hashtags are counted. Only a FAIL gives a non-zero exit code.
+  swipe: "48k" and "1.2M" are read, unreadable rows are named, and rows ranked on followers
+  sit below rows ranked on usual views.
+  Not taken: the /ig-* skills, the hook formulas and hook scorer (ig-reel/hooks.json and
+  hookscore.py), and the dash, quote and word replacements.
+
+----
+
+MIT License
+
+Copyright (c) 2026 Jake Schincariol
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

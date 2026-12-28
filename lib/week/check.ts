@@ -5,7 +5,7 @@ import path from "node:path";
 import { gradeContent } from "../grade/index.ts";
 import { POLICY_KEYWORDS } from "../guardrails/config.ts";
 import { runGuardrails, type CheckName, type GuardrailConfig } from "../guardrails/index.ts";
-import { containsPhrase, tokenize } from "../guardrails/text.ts";
+import { containsPhrase, invisibleIn, readings, tokenize } from "../guardrails/text.ts";
 import { DRAMA_CHECKS, dramaForJudge, readDrama, type DramaSpec } from "./drama.ts";
 import { readText, sha256 } from "./files.ts";
 import { reelWords } from "./reel.ts";
@@ -125,9 +125,13 @@ const FUNCTIONS: Record<string, (context: Context) => string[]> = {
   private_words: (context) => guardrail(context, "client_name"),
   story_claims: (context) => guardrail(context, "story_claims"),
   ai_label: (context) => guardrail(context, "ai_label"),
+  invisible_characters: ({ body, onScreen }) => {
+    const found = invisibleIn([body, ...onScreen].join("\n"));
+    return found.length > 0 ? [`it has ${found.join(", ")}`] : [];
+  },
   policy_marked: ({ piece, all }) => {
-    const tokens = tokenize(all);
-    const word = piece.sensitive === true ? undefined : POLICY_KEYWORDS.find((keyword) => containsPhrase(tokens, keyword));
+    const each = readings(all).map(tokenize);
+    const word = piece.sensitive === true ? undefined : POLICY_KEYWORDS.find((keyword) => each.some((tokens) => containsPhrase(tokens, keyword)));
     return word ? [`it says "${word}", so mark it sensitive if it's about policy, or reword it`] : [];
   },
   grader_hard_fails: ({ piece, body, options }) =>

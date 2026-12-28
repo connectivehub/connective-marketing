@@ -25,6 +25,38 @@ Somebody who didn't write it, or a fresh AI session, marks every row **keep**, *
 
 An infographic Reel has a format of its own, with a script that checks it: [its folder](infographic-reels/SKILL.md#6-storyboard-it).
 
+## Check the words before you build
+
+Three small scripts, [adapted from another project](../../scripts/ig-tools/NOTICE). Run them from the top of this repo with Node 22.18 or later: nothing to install, no sign-in, no model and no network. Each takes a plain text file.
+
+| To | Run | It tells you |
+| --- | --- | --- |
+| Time a script, one spoken line a row | `node scripts/ig-tools/beats.ts script.txt --target 30` | When each line starts and how long it takes, a hook past 3 seconds, a line past 4, and whether the end echoes the start |
+| Read a caption as the feed shows it | `node scripts/ig-tools/caption.ts caption.txt --keywords "quote,invoice"` | What shows before "... more" (the first 125 characters), more than 5 hashtags, more than one ask, and which search terms are missing |
+| Clean text pasted out of an AI tool | `node scripts/ig-tools/strip.ts draft.txt --write` | Which invisible characters and odd spaces it took out |
+
+- **The times come from a word count,** at 150 words a minute unless you give `--wpm`. Time the real voice before you cut to it.
+- **Fix every FAIL** from the caption script. A WARN, or a note under the beat sheet, is something to look at.
+- **Add `--json`** to the first two for another script to read.
+- **Hooks and retention patterns** (drafting only): [docs/hook-retention-idea-bank.md](../../docs/hook-retention-idea-bank.md). Still follow [infographic hooks](infographic-reels/hooks.md) and voice bibles for anything we post.
+
+## Pre-publish checklist (short-form & Instagram)
+
+Run these in order from the repo root. Needs **Node 22.18+** and **ffmpeg/ffprobe on PATH** for the last step. No API spend.
+
+| When | Do | Command or rule |
+| --- | --- | --- |
+| Before first render | Time the script | `node scripts/ig-tools/beats.ts script.txt --target 30` |
+| Before first render | Lint the caption | `node scripts/ig-tools/caption.ts caption.txt --keywords "<search terms>"` |
+| After pasting AI text | Strip invisible characters | `node scripts/ig-tools/strip.ts draft.txt --write` |
+| Research / hook drafting | Retention idea bank | [docs/hook-retention-idea-bank.md](../../docs/hook-retention-idea-bank.md) |
+| After any render (infographic Remotion or Muse Video 2 clip), **before v2 or Buffer draft packaging** | L1 video QA | `npm run qa:video -- <file.mp4> --vertical` (add `--min-duration` / `--max-duration` if the storyboard sets length; `--json` for scripts). Fix **fail**; treat **warn** like a note to inspect. |
+| Only if L1 flags timestamps | L2 spot-check ($0) | Contact sheet or waveform at those times — not the whole file again |
+
+**9:16 Reels / TikTok / Shorts safe zone (1080×1920):** keep captions, titles and story-critical graphics **out of the top 14%** (above y 269), **out of the bottom 26%** (below y 1421), and leave **right-edge clearance** for in-app buttons (TikTok’s lower-right stack is the tightest; full pixel box in [platforms.md](infographic-reels/platforms.md#safe-areas), bottom edge y 1420). Pictures may bleed to every edge; readable words may not.
+
+Infographic builders: same checklist plus [build.md](infographic-reels/build.md#look-at-it) (sheet, loop, storyboard sign-off). **QA ladder:** L1 `ffmpeg`/`ffprobe` → targeted stills or audio inspection only where L1 warned or failed.
+
 ## Cutting real footage
 
 For a recorded talk, or Leon speaking to the camera. **Not built yet.** The first real recording is the time to build it.
@@ -57,5 +89,7 @@ Follow [the format research steps](../research/formats.md). For a video, also do
 4. **Find one by the same person on the same subject that did badly.** The difference between the two teaches more than either.
 5. **Don't count comments as interest** when the video asks people to comment a word to be sent something.
 6. Say what you couldn't see or hear.
+
+**To compare a batch,** put one Reel a row in a tab-separated file under the headings `account`, `followers`, `median`, `views` and `hook`, where `median` is that account's usual recent views. `node scripts/ig-tools/swipe.ts reels.tsv` ranks them by how many times each beat its own account, and `--out <page.md>` saves the ranking. Keep both files in the private half, under `work/library/formats/`, and give the page [its header](../../AGENTS.md#where-the-work-goes).
 
 The pattern is fair to use. Their words, their pictures and their names for things are theirs, and none of it goes in this repo.

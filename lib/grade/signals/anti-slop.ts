@@ -16,7 +16,7 @@ function hasSentenceStack(sentences: readonly string[]): boolean {
   return false;
 }
 
-export function antiSlopSignals({ text, tokens, sentences, rubric, persona }: SignalContext): Evaluation[] {
+export function antiSlopSignals({ text, invisible, tokens, sentences, rubric, persona }: SignalContext): Evaluation[] {
   const { cliches, clichePatterns, broOpeners, buzzwords } = rubric.antiSlop;
   const cliched = [
     ...phraseHits(tokens, cliches),
@@ -58,6 +58,12 @@ export function antiSlopSignals({ text, tokens, sentences, rubric, persona }: Si
       Math.min(1, hollow.length / FULL_PENALTY_HITS),
       hollow.length > 0 ? `Buzzwords: ${hollow.join(", ")}.` : "No buzzwords.",
       `Replace ${hollow.join(", ")} with what actually happens.`,
+    ),
+    reading(
+      "slop.invisible",
+      invisible.length > 0 ? 1 : 0,
+      invisible.length > 0 ? `Invisible characters or odd spaces: ${invisible.join(", ")}.` : "No invisible characters.",
+      "Take them out: `node scripts/ig-tools/strip.ts <file> --write`.",
     ),
   ];
 }

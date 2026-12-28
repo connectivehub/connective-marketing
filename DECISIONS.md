@@ -6,6 +6,7 @@ Newest first. Lines are never deleted. When a choice changes, add a new line and
 
 | Date | Choice | Why | Who | Replaced by |
 | --- | --- | --- | --- | --- |
+| 28 Dec 2026 | Three Instagram text checks from instagram-agent-skill (MIT) are ported into `scripts/ig-tools/`, and its filler phrases and invisible characters are checked by the grader. Its thirteen skills aren't installed | A script gives the same answer every run, and costs nothing | Leon for the port. The 150 words a minute, and allowing a caption no ask, are Claude's | |
 | 28 Dec 2026 | A hook says a situation an owner knows, then asks one plain question. No riddles. See [the pattern](skills/produce/infographic-reels/hooks.md#start-here-say-what-an-owner-would-say) | Earlier hooks didn't "make common sense" | Leon approved the five examples. The rule is Claude's wording | |
 | 28 Dec 2026 | A hook needn't be short. It has to make the viewer curious at once. The check now allows 18 words | Leon doesn't think it "necessarily needs to be short like 10 words" | Leon. The number 18 is Claude's | |
 | 28 Dec 2026 | Each infographic Reel starts with its hook. Leon picks from a batch before anything else is written | "lets start each reel w the hook first" | Leon | |

@@ -3,7 +3,7 @@
 import { writeFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { checkWeek, problemsIn, showWeek, shownText } from "../../lib/week/check.ts";
+import { checkWeek, problemsIn, showWeek, shownText, warningsIn } from "../../lib/week/check.ts";
 import { freeze, readWeek, WeekError } from "../../lib/week/files.ts";
 import { dramaExample, makeWeek, options, words } from "./helpers.ts";
 
@@ -71,6 +71,21 @@ describe("a week's check", () => {
   it("refuses a file outside the week's folder", () => {
     const folder = makeWeek((week) => (week.pieces[1]!.text = "../../etc/passwd"));
     expect(() => readWeek(folder)).toThrow(WeekError);
+  });
+});
+
+// Intent: invisible-character stripping in the weekly gates, as a warning that doesn't stop a post.
+describe("a character nobody can see", () => {
+  it("warns, and doesn't stop the post", () => {
+    const folder = makeWeek(() => {}, { second: "a wrong quote goes out and you find out months\u200B later" });
+    const report = checkWeek(folder, readWeek(folder), options);
+
+    expect(warningsIn(report).join("\n")).toContain("it has U+200B x1");
+    expect(problemsIn(report)).toEqual([]);
+  });
+
+  it("still finds a policy word split by one", () => {
+    expect(problems(makeWeek(undefined, { second: "the gov\u200Bernment should drop this rule" }))).toContain("mark it sensitive");
   });
 });
 

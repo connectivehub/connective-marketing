@@ -22,7 +22,7 @@ const SUBSTACK: PlatformRules = { idealChars: { min: 1200, max: 12000 }, maxHash
 
 export const DEFAULT_RUBRIC: Rubric = {
   name: "default",
-  version: "1.0.0",
+  version: "1.1.0",
   description: "SG SME posts for every identity, with TK Ong's written register and limits.",
   weights: {
     "x.reply_chain": xPoints("x.reply_chain"),
@@ -49,6 +49,7 @@ export const DEFAULT_RUBRIC: Rubric = {
     "slop.bro_opener": -15,
     "slop.sentence_stack": -10,
     "slop.buzzwords": -18,
+    "slop.invisible": -10,
     "repeat.history": -20,
     "compliance.tk_ong_disclosure": 0,
   },
@@ -98,14 +99,46 @@ export const DEFAULT_RUBRIC: Rubric = {
       "empower",
       "empowering",
       "look no further",
+      // Reel and caption filler, from instagram-agent-skill's lexicon (MIT): see scripts/ig-tools/NOTICE.
+      "effortlessly",
+      "captivating",
+      "stunning",
+      "breathtaking",
+      "no-brainer",
+      "hidden gem",
+      "secret sauce",
+      "ultimate guide",
+      "level up",
+      "watch till the end",
+      "you won't believe",
+      "nobody is talking about this",
+      "no one is talking about this",
+      "this changed everything",
+      "this is your sign to",
+      "little did i know",
+      "fast forward to today",
+      "and just like that",
+      "the rest is history",
+      "run don't walk",
+      "trust me on this one",
+      "don't sleep on this",
+      "beat the algorithm",
+      "the algorithm loves",
+      "go viral overnight",
     ],
     clichePatterns: [
       /\b(?:it|this|that)(?:['’]s| is) not (?:just|only|about|simply)\b[^.!?\n]{1,80}[,;.:-]\s*(?:it|this|that)(?:['’]s| is)\b/i,
       /\bnot just\b[^.!?\n]{1,60},\s*but\b/i,
+      // A pattern, not a phrase: a phrase would also match "we must have it by Friday".
+      /\bmust-haves?\b/i,
     ],
     broOpeners: [
       /^(?:i(?:['’]m| am) )?(?:so )?(?:humbled|thrilled|excited|proud|delighted|honou?red|pleased) to (?:announce|share)\b/im,
       /^\s*agree\?\s*$/im,
+      // Also from instagram-agent-skill: asking for attention, and announcing the video.
+      // Line starts only, so "the man in this video" in mid-sentence is left alone.
+      /^\s*(?:stop scrolling|don['’]?t scroll|wait[,.]? don['’]?t scroll)\b/im,
+      /^\s*(?:in (?:this|today['’]?s) (?:video|reel|post)|today,? i(?:['’]?m| am) going to show you|i(?:['’]?m| am) going to (?:show|teach) you how)\b/im,
     ],
     buzzwords: [
       "innovative",
@@ -141,6 +174,8 @@ export const DEFAULT_RUBRIC: Rubric = {
     /\blike and (?:share|follow|subscribe|retweet|repost)\b/i,
     /\bdrop (?:a|an|your) [^.!?\n]{0,20}\bbelow\b/i,
     /\b(?:double tap|smash (?:that )?like)\b/i,
+    /\blet me know in the comments\b/i,
+    /\bshare this with someone who needs it\b/i,
   ],
   grounding: {
     localTerms: [

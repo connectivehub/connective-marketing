@@ -73,6 +73,9 @@ describe("X ranking signals", () => {
     "Tag a friend who pays late.",
     "Follow for follow, fellow owners.",
     "STOP PAYING SUPPLIERS LATE today.",
+    // Instagram filler, from instagram-agent-skill's slop.json (scripts/ig-tools/NOTICE).
+    "Let me know in the comments.",
+    "Share this with someone who needs it.",
   ])("takes points off engagement bait: %s", (text) => {
     expect(signal(grade(text), "x.engagement_bait").score).toBe(PENALTY["x.engagement_bait"]);
   });
@@ -97,8 +100,34 @@ describe("anti-slop", () => {
     ["slop.bro_opener", "Pay on time.\n\nAgree?"],
     ["slop.sentence_stack", "Speed. Focus. Grit."],
     ["slop.buzzwords", "An innovative, scalable ecosystem."],
+    // Instagram filler, from instagram-agent-skill's slop.json (scripts/ig-tools/NOTICE).
+    ["slop.cliche", "Here is the ultimate guide to quoting."],
+    ["slop.cliche", "Watch till the end."],
+    ["slop.cliche", "Three quoting must-haves for a small firm."],
+    ["slop.bro_opener", "Stop scrolling. Your quotes are late."],
+    ["slop.bro_opener", "In this video, I'm going to show you how we quote."],
   ])("takes points off %s for: %s", (id, text) => {
     expect(signal(grade(text), id).score).toBeLessThan(0);
+  });
+
+  it("does not read 'we must have' as the filler word must-have", () => {
+    expect(signal(grade("We must have a second pair of eyes on every quote."), "slop.cliche").score).toBe(0);
+  });
+
+  it("takes points off a character nobody can see, and says which", () => {
+    const hidden = signal(grade("Pay on\u200B time."), "slop.invisible");
+
+    expect(hidden.score).toBe(PENALTY["slop.invisible"]);
+    expect(hidden.reason).toContain("U+200B x1");
+    expect(signal(grade("Pay on time."), "slop.invisible").score).toBe(0);
+  });
+
+  it("counts the length of a draft as it would be sent, hidden characters included", () => {
+    // 279 characters to read, and 281 to send on X, whose limit is 280.
+    const result = grade(`${"Ask who fixes it. ".repeat(15)}Then ask.\u200B\u200B`, { platform: "x" });
+
+    expect(failedChecks(result)).toContain("platform_length");
+    expect(result.layer1.fixes[0]!.instruction).toContain("Cut at least 1 characters");
   });
 
   it("leaves a plain closing question alone", () => {

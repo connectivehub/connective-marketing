@@ -68,6 +68,15 @@ describe("each kind of check", () => {
     expect(run(bad)).toHaveLength(1);
   });
 
+  // Intent: invisible-character stripping merged into the existing pattern checks.
+  it.each<[Check, string]>([
+    [{ type: "absent", pattern: "\\blah\\b", flags: "i" }, "it works l\u200Bah"],
+    [{ type: "max_count", pattern: "\\bwe think\\b", max: 1 }, "we think so, and we th\u00ADink again"],
+    [{ type: "not_a_seed", file: seeds, states: ["seed"] }, "ask wh\u2060o fixes it"],
+  ])("$type reads past a character nobody can see", (check, hidden) => {
+    expect(checkProblems(check as never, { text: hidden, fields: {}, batch: [] })).toHaveLength(1);
+  });
+
   it("reads fields on the post, and counts across the week", () => {
     const hot = { heat: "hot", hot: { reply: "One. Two. Three.", proof: " " } };
     const other = { heat: "hot" };
