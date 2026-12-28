@@ -137,7 +137,7 @@ What's reusable is public. What's in one Reel is private, because nothing Leon h
 4. **`video.storyboard`** in `lib/week/types.ts`, the path to the storyboard, beside today's `script`. With it set, `week -- build` uses `Reel`, and `week -- check` runs `checkReel` and hands every word said or shown to the gates.
 5. **`npm run reel -- look <piece>`**, which renders the sheet (`--box` draws the safe box), and **`npm run reel -- render <piece>`**, the video and cover.
 
-**Built on 28 December.** Beside `storyboard.json`, a piece holds `scenes.tsx` (exports `Scene`, and `dark` and `captionTop` if needed), `cues.json` for [the effects](../../../lib/reels/sound.ts), and `voice.wav` with `voice.json` (seconds each beat's line runs, keyed by the beat's index, counting from 0) once there's a voice. `scenes.tsx` imports the shared moves from `reel-kit/moves.ts`. Set `REEL_BROWSER` to use a Chromium you already have.
+**Built on 28 December.** Beside `storyboard.json`, a piece holds `scenes.tsx` (exports `Scene`, and `dark` and `captionTop` if needed), `cues.json` for [the built-in effects](../../../lib/reels/sound.ts), optional `sfx-cues.json` for Earshot or other `.wav` files ([how](media/audio/sound-effects.md)), and `voice.wav` with `voice.json` (seconds each beat's line runs, keyed by the beat's index, counting from 0) once there's a voice. `scenes.tsx` imports the shared moves from `reel-kit/moves.ts`. Set `REEL_BROWSER` to use a Chromium you already have.
 
 **What `Scene` is given:** `index`, the beat, counting from 0. `frame`, which **starts again at 0 in every beat**, at 30 a second. `length`, the beat in frames.
 
@@ -202,8 +202,11 @@ A phone shows it about 390 points wide, so divide by 2.8 to feel the size in you
 ## Sound
 
 - **Voice first.** Everything else sits well under it.
-- **Effects for things you can see:** a clunk, a tick, a page. Make them with ffmpeg or a synth, or use CC0 files and keep each one's link in the folder.
-- **No music,** until there's a licence that covers a business on both apps. Neither app's own library covers the other.
+- **Effects for things you can see:** ticks, pops, clunks, whooshes. Default set from [`lib/reels/sound.ts`](../../../lib/reels/sound.ts) via `cues.json`; richer one-shots from [Earshot](media/README.md#earshot-procedural-sfx) when a Reel needs more polish. CC0 files are allowed if each link stays in the folder.
+- **No music in the master `.mp4`.** Render **voice + SFX only** so the same file can crosspost without baking in one app's unlicensed bed. Never download random tracks into the file.
+- **Music in Buffer, not in Remotion:**
+  - **Instagram Reels:** In Buffer's Reel composer (web or mobile), choose **commercially cleared instrumental** audio from Instagram's library, adjust music vs. voice levels, then schedule or auto-publish. Requires the IG Business channel connected through Facebook.
+  - **TikTok:** Buffer has no API access to TikTok's native audio library. For TikTok library music, use Buffer **Notify Me** and attach the track in the TikTok mobile app when the alert arrives.
 - **The voice is [Gemini TTS](media/voice/gemini-tts.md).** It's a made voice, so say so when you hand the file over, because the post then needs the AI label on both apps. Leon's cloned voice is for his own pages only, and never without his word. `GEMINI_API_KEY=... npm run reel -- voice <folder>` makes the take, cuts it and places each line at its beat.
 - About -14 LUFS overall, with peaks under -1 dB. That's a common habit, and we found no page of either app that asks for it.
 
