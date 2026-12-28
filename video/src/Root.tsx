@@ -1,6 +1,7 @@
 import { Composition } from "remotion";
 import { FPS } from "./brand.ts";
 import { Drama, dramaFrames, type DramaProps } from "./Drama.tsx";
+import { Reel, reelFrames, type ReelProps } from "./Reel.tsx";
 import { Infographic, infographicFrames, type InfographicProps } from "./Infographic.tsx";
 
 const infographic: InfographicProps = {
@@ -12,6 +13,7 @@ const infographic: InfographicProps = {
   ending: "Ending",
   note: "Illustrative figures",
 };
+const reel: ReelProps = { board: null, audio: [], spoken: {} };
 const drama: DramaProps = { clips: [], end: { line: "Ending", by: "By Connective Labs" } };
 
 export const Root = () => (
@@ -25,6 +27,16 @@ export const Root = () => (
       durationInFrames={300}
       defaultProps={infographic}
       calculateMetadata={({ props }) => ({ durationInFrames: infographicFrames(props) })}
+    />
+    <Composition
+      id="Reel"
+      component={Reel}
+      width={1080}
+      height={1920}
+      fps={FPS}
+      durationInFrames={300}
+      defaultProps={reel}
+      calculateMetadata={({ props }) => ({ durationInFrames: reelFrames(props) })}
     />
     <Composition
       id="Drama"

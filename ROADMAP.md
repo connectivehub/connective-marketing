@@ -13,7 +13,7 @@
 | Past posts, and the check against them | done. It matches on words, and the writer reads the list for meaning | `tests/week/past.test.ts` |
 | Releasing and sending only what Leon approved | done, on a stand-in | `tests/week/send.test.ts` |
 | Infographic video | done, built once for the trial week | `video/src/Infographic.tsx` |
-| Infographic Reels, 9:16 | the first five were turned down on 28 December, and none was posted. The drawing code works. How to write one now has [rules, a check that runs, and a build brief](skills/produce/infographic-reels/SKILL.md). None has been made with them yet | `lib/reels/check.ts` |
+| Infographic Reels, 9:16 | the first five were turned down on 28 December, and none was posted. The drawing code works. How to write one now has [rules, a check that runs, and a build brief](skills/produce/infographic-reels/SKILL.md). One has been built with them, without a voice, and Leon hasn't seen it | `lib/reels/check.ts` |
 | Drama video: clips, captions, end card | done | `video/src/Drama.tsx` |
 | Films from a brief | The method and its checks are new on 28 December, after two shot-by-shot scripts were turned down. No film has been made with it yet. A talking-to-camera clip hasn't been tried | [The drama folder](skills/produce/drama/SKILL.md) |
 | Buffer, for real | waits on [Leon's ten minutes](TODO.md#only-leon) | |

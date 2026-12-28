@@ -62,7 +62,9 @@ What's reusable is public. What's in one Reel is private, because nothing Leon h
 2. **`video/src/reel/`**, the parts any Reel can use, one file each: the hook line, captions, source line, the "example" tag, the safe-box overlay, and the moves below. Build a part the second time you need it.
 3. **`scenes.tsx` in the piece's private folder** draws that Reel. `video/build.ts` already bundles with the week's folder as its public folder. Point an alias at the piece's folder there too, so the composition can load it.
 4. **`video.storyboard`** in `lib/week/types.ts`, the path to the storyboard, beside today's `script`. With it set, `week -- build` uses `Reel`, and `week -- check` runs `checkReel` and hands every word said or shown to the gates.
-5. **`npm run reel -- look <piece>`**, which renders the sheet.
+5. **`npm run reel -- look <piece>`**, which renders the sheet (`--box` draws the safe box), and **`npm run reel -- render <piece>`**, the video and cover.
+
+**Built on 28 December.** Beside `storyboard.json`, a piece holds `scenes.tsx` (exports `Scene`, and `dark` and `captionTop` if needed), `cues.json` for [the effects](../../../lib/reels/sound.ts), and `voice.wav` with `voice.json` (seconds each beat's line runs, by beat number) once there's a voice. `scenes.tsx` imports the shared moves from `reel-kit/moves.ts`. Set `REEL_BROWSER` to use a Chromium you already have.
 
 Drive everything from the frame number. No CSS transitions, no timers, no unseeded random numbers, or two renders won't match.
 

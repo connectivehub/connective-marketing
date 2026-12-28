@@ -8,6 +8,7 @@ import { runGuardrails, type CheckName, type GuardrailConfig } from "../guardrai
 import { containsPhrase, tokenize } from "../guardrails/text.ts";
 import { DRAMA_CHECKS, dramaForJudge, readDrama, type DramaSpec } from "./drama.ts";
 import { readText, sha256 } from "./files.ts";
+import { reelWords } from "./reel.ts";
 import { exampleProblems, pointProblems, rejectedProblems, type PastRow } from "./past.ts";
 import { checkProblems, GATES, ruleApplies, type Case, type Gate, type Rule } from "./rules.ts";
 import type { Piece, Week } from "./types.ts";
@@ -80,7 +81,7 @@ interface Context {
 
 function contextOf(folder: string, week: Week, piece: Piece, options: CheckOptions): Context {
   const body = readText(folder, piece.text);
-  const onScreen = piece.video === undefined ? [] : shownText(piece.video.props);
+  const onScreen = piece.video === undefined ? [] : [...shownText(piece.video.props), ...reelWords(folder, piece)];
   const drama = piece.video?.kind === "drama" ? readDrama(folder) : undefined;
   const all = [body, ...onScreen, ...(drama ? [dramaForJudge(drama)] : [])].join("\n");
   return { piece, week, body, onScreen, all, options, ...(drama ? { drama } : {}) };

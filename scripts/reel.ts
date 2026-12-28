@@ -2,6 +2,8 @@
 //
 //   node scripts/reel.ts <storyboard.json> [more.json]    every rule, with what to fix
 //   node scripts/reel.ts questions                        the rules, as questions
+//   npm run reel -- look <folder> [--box]                 stills of a built Reel on one page
+//   npm run reel -- render <folder>                       the video and its cover
 //
 // Needs Node 22.18 or later and nothing installed. A file may hold one storyboard, or a list of them.
 
@@ -12,6 +14,17 @@ const files = process.argv.slice(2);
 if (files.length === 0) {
   console.error("usage: node scripts/reel.ts <storyboard.json> [more.json] | questions");
   process.exit(2);
+}
+// Loaded only here, so the check still runs with nothing installed.
+if (files[0] === "look" || files[0] === "render") {
+  if (!files[1]) {
+    console.error(`usage: npm run reel -- ${files[0]} <folder>`);
+    process.exit(2);
+  }
+  const build = await import("../video/reel-build.ts");
+  if (files[0] === "look") await build.look(files[1], files.includes("--box"));
+  else await build.render(files[1]);
+  process.exit(0);
 }
 if (files[0] === "questions") {
   for (const [rule, { asks }] of Object.entries(RULES)) console.log(`${rule.padEnd(14)} ${asks}`);
