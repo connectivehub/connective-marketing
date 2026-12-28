@@ -122,6 +122,8 @@ A release holds the approved words, videos and times, and no trace of the posts 
 
 A channel that isn't connected is skipped and reported, and the other posts still go. A post already in `sent.json`, or already scheduled in Buffer with the same words, isn't sent twice, so a run that broke halfway can run again.
 
+**Keep a video where `build` left it, or in git.** Some storage adds a note to a video when it's saved, such as who or what made it. Every frame stays the same, but the file's hash changes, so `release` refuses it.
+
 **What this can't catch:** anyone who can push to this repo could write a false release. The guard protects against mistakes, not against someone with Leon's access.
 
 ## GitHub Actions
