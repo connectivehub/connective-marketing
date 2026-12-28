@@ -6,6 +6,11 @@ Newest first. Lines are never deleted. When a choice changes, add a new line and
 
 | Date | Choice | Why | Who | Replaced by |
 | --- | --- | --- | --- | --- |
+| 28 Dec 2026 | Instagram Reels may be loaded into Buffer as drafts before Leon's go. Scheduling or publishing anything still waits for it | He can see each one where it will be posted from, and a draft never posts itself | Proposed. Claude Duet's call on a small step, and Leon hasn't said it | |
+| 28 Dec 2026 | One table says who has each job, where the work lands and who picks it up next. It marks what Leon has said and what is only how things run now | "we're starting to identify specialization". See [the table](STACK.md#who-does-what-today) | Leon for the aim, Claude for the shape | |
+| 28 Dec 2026 | Grokbot writes X from now on. Claude Duet works on the Reels, infographics and clips. The trial week is closed with nothing posted | See [the X writer's row](STACK.md#who-does-what-today) | Leon | |
+| 28 Dec 2026 | "It's not this, it's that" is never written, in any wording or place, the blog included | "NEVER write like this". See [the rule](skills/produce/leon/language.md#dont) | Leon | |
+| 28 Dec 2026 | No closing question about the reader's own firm, and a kind of problem gets its proper name before it's explained | A post should never read as a pitch | Leon, worded as rules by Claude | |
 | 28 Dec 2026 | A Reel can also be drawn by `video/reel/reel.py`, which needs only Python, Pillow and ffmpeg. Remotion stays the first choice, and still does dramas and cut footage | The first batch was made on a computer with no Remotion and no browser. A piece says which one it used, and `week -- build` runs the right one | Claude | |
 | 28 Dec 2026 | A Reel opens on its finished picture, names the problem by its proper term, then explains it | An empty chart that fills up is an explanation. See [the shape](skills/produce/short-video.md) | Leon for the term, Claude for the rest | |
 | 27 Dec 2026 | The work itself has one folder, `work/` in the private half, apart from the instructions. It's filed by edition and stage, with topics and status in each file's header and an index built from them | A folder should use facts that never change, so nothing has to move and no link breaks. See [where the work goes](AGENTS.md#where-the-work-goes) | Leon for the aim, Claude for the shape | |

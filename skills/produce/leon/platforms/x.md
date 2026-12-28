@@ -19,6 +19,8 @@ Speaks as "i", to nobody in particular. Direct, curious, and often laughing at h
 - most run 25 to 45 words, so give the thought its reason instead of stopping at the line
 - most end with a full stop or a question mark
 
-Don't: "the problem isn't X. it's Y" (18B), hooks, hashtags, em dashes, a polished punchline aimed at the reader, "But the real lesson?".
+10. **Explain the point plainly.** Name the problem by its proper term, then say what it means. Don't walk the reader through a scene. Evidence: he liked an idea and turned down the scene it was told in, 28 December. That the scene was the fault is our reading. **Likely.**
+
+Don't: "it's not this, it's that" in any wording, a closing question about the reader's own firm, hooks, hashtags, em dashes, a polished punchline aimed at the reader, "But the real lesson?".
 
 Leon posts replies himself. Draft them only.

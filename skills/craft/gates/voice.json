@@ -56,14 +56,10 @@
   "id": "VOI-003",
   "gate": "voice",
   "kind": "code",
-  "level": "warn",
+  "level": "block",
   "applies": {
    "place": [
-    "report",
-    "linkedin",
-    "x",
-    "instagram",
-    "messages"
+    "any"
    ],
    "purpose": [
     "any"
@@ -72,44 +68,16 @@
     "any"
    ]
   },
-  "question": "Is it free of the \"X isn't Y. It's Z\" shape?",
+  "question": "Is it free of \"it's not this, it's that\", in the wordings a script can find?",
   "check": {
    "type": "absent",
-   "pattern": "\\b(isn['’]t|is not|aren['’]t|wasn['’]t)\\b[^.!?\\n]{1,60}[.!?,]\\s*(it|they|that)(['’]s|['’]re| is| are)\\b",
+   "pattern": "\\b(isn['’]t|is not|aren['’]t|wasn['’]t|weren['’]t|(it|that|this)['’]s not)\\b[^.!?\\n]{1,60}([.!?,;]\\s*(it|they|that|this)(['’]s|['’]re| is| are| was| were)\\b|, but (the|a|an)\\b)|\\b(did|do|does|is|are|was|were|have|has)(n['’]t| not)\\b[^.!?\\n]{1,60}[.!?,;]\\s*(i|we|you|he|she|it|they|this|that)(['’](s|re|m|ve))? (just|simply|actually)\\b",
    "flags": "i"
   },
   "pass_example": "The tool is fine, but nobody has time to learn it.",
   "fail_example": "The tool isn't the problem. It's the training.",
-  "source": "Leon's picks, rounds 1 and 2",
-  "date": "2026-12-25"
- },
- {
-  "id": "VOI-004",
-  "gate": "voice",
-  "kind": "code",
-  "level": "warn",
-  "applies": {
-   "place": [
-    "blog"
-   ],
-   "purpose": [
-    "any"
-   ],
-   "heat": [
-    "any"
-   ]
-  },
-  "question": "In the blog, is that shape used once at most?",
-  "check": {
-   "type": "max_count",
-   "pattern": "\\b(isn['’]t|is not|aren['’]t|wasn['’]t)\\b[^.!?\\n]{1,60}[.!?,]\\s*(it|they|that|but)\\b",
-   "max": 1,
-   "flags": "i"
-  },
-  "pass_example": "One use in the whole post.",
-  "fail_example": "Two or more uses.",
-  "source": "Leon's picks, round 1",
-  "date": "2026-12-25"
+  "source": "Leon's picks, rounds 1 and 2. Raised to a block in every place on 28 Dec: \"NEVER write like this\"",
+  "date": "2026-12-28"
  },
  {
   "id": "VOI-005",
@@ -1300,5 +1268,79 @@
   "fail_example": "AI helps us draft, and a person decides what we say.",
   "source": "Leon, 27 Dec: \"such an AI sentence\"",
   "date": "2026-12-27"
+ },
+ {
+  "id": "VOI-054",
+  "gate": "voice",
+  "kind": "code",
+  "level": "block",
+  "applies": {
+   "place": [
+    "x",
+    "linkedin",
+    "instagram"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "any"
+   ]
+  },
+  "question": "Does it end without asking the reader about their own office, team or firm, the way a pitch opens?",
+  "check": {
+   "type": "absent",
+   "pattern": "[^.?!\\n]*\\byour (own )?(office|team|staff|firm|company|business|shop)\\b[^.?!\\n]*\\?\\s*$",
+   "flags": "i"
+  },
+  "pass_example": "i got the bot to file my receipts. now i check its filing",
+  "fail_example": "The bot files the receipts and somebody checks them. Who checks them at your company?",
+  "source": "Leon, 28 Dec: \"way too sales-y\"",
+  "date": "2026-12-28"
+ },
+ {
+  "id": "VOI-055",
+  "gate": "voice",
+  "kind": "judge",
+  "level": "warn",
+  "applies": {
+   "place": [
+    "x",
+    "linkedin"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "any"
+   ]
+  },
+  "question": "If the post is about a kind of problem, does it give that problem its proper name, an engineering one where there is one, before explaining it in plain words?",
+  "pass_example": "there's a name for this, scope creep. the job keeps growing and the price doesn't",
+  "fail_example": "the job keeps growing and the price doesn't, and it happens every time",
+  "source": "Leon, 28 Dec: \"i'd usually have labelled it with some kind of terminology proper\"",
+  "date": "2026-12-28"
+ },
+ {
+  "id": "VOI-056",
+  "gate": "voice",
+  "kind": "judge",
+  "level": "block",
+  "applies": {
+   "place": [
+    "any"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "any"
+   ]
+  },
+  "question": "Is it free of \"it's not this, it's that\" in any wording, where one thing is denied or waved away only to set up the next? Two facts joined because both matter are fine.",
+  "pass_example": "the invoice went out twice, so now i check the sent folder",
+  "fail_example": "everyone worries about the first invoice. i worry about the second",
+  "source": "Leon, 28 Dec: \"this is a typical its not this, its that. NEVER write like this\"",
+  "date": "2026-12-28"
  }
 ]
