@@ -24,7 +24,7 @@
 | **Clip maker:** films from [our written spec](skills/produce/clips/SKILL.md) | Muse, on Leon's free plan. Each new round needs his yes | 25 Dec | `<post>/clips/` in that week | Reels maker, who adds captions and the end card | Turn a text prompt into an upright mp4 of 4 to 30 seconds with sound. Or the week goes without a drama |
 | **Judge:** answers the yes-or-no questions on work it didn't write | A second Claude, started fresh | Not confirmed | `judge.json` in the week | Runner | Read one printed checklist and give back JSON. An AI from another maker is better, or a person |
 | **Runner:** checks the week, shows Leon the batch, records his go and releases it | Claude Duet | Not confirmed | `report.json` and `batch.json`, then [posts/](posts/) after his go | GitHub Actions, which sends to Buffer | Open both repos, run Node, and hear from Leon directly |
-| **Instagram lead:** writes the brief, and loads finished Reels into Buffer as drafts | Camille (Grokbot) | Not confirmed | Buffer, drafts only | Leon, for his go | Reach Buffer, and stop at a draft |
+| **Instagram lead:** writes the brief, and loads finished Reels into Buffer as drafts, which may happen before Leon's go | Camille (Grokbot) | Not confirmed | Buffer, drafts only. Nothing is scheduled or published before his go | Leon, for his go | Reach Buffer, and stop at a draft |
 | **LinkedIn** | Open | | | | [Its rules](skills/produce/leon/platforms/linkedin.md) are written |
 | **GroundLevel** | Open | | | | [How it's sent](SPEC.md#pieces-sent-by-hand) is written |
 | **Facebook** | Open | | | | |

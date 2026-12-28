@@ -6,6 +6,7 @@ Newest first. Lines are never deleted. When a choice changes, add a new line and
 
 | Date | Choice | Why | Who | Replaced by |
 | --- | --- | --- | --- | --- |
+| 28 Dec 2026 | Instagram Reels may be loaded into Buffer as drafts before Leon's go. Scheduling or publishing anything still waits for it | He can see each one where it will be posted from, and a draft never posts itself | Proposed. Claude Duet's call on a small step, and Leon hasn't said it | |
 | 28 Dec 2026 | One table says who has each job, where the work lands and who picks it up next. It marks what Leon has said and what is only how things run now | "we're starting to identify specialization". See [the table](STACK.md#who-does-what-today) | Leon for the aim, Claude for the shape | |
 | 28 Dec 2026 | Grokbot writes X from now on. Claude Duet works on the Reels, infographics and clips. The trial week is closed with nothing posted | See [the X writer's row](STACK.md#who-does-what-today) | Leon | |
 | 28 Dec 2026 | "It's not this, it's that" is never written, in any wording or place, the blog included | "NEVER write like this". See [the rule](skills/produce/leon/language.md#dont) | Leon | |
