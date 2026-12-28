@@ -2,6 +2,8 @@
 
 A line of work of its own: short scripted stories, filmed by a video AI. Leon set it apart from infographic Reels on 28 December 2026, because it "requires its own scriptwriting resources and rules". Who does each job is in [STACK.md](../../../STACK.md#who-does-what-today). Nothing in this folder applies to infographic Reels, and their rules don't apply here.
 
+**Where it stands:** both of our scripts have been turned down, the second on 28 December. The shot-by-shot method in [spec.md](spec.md) is **under review**. An open brief that Leon gave the clip maker himself did better. It's in `work/library/formats/drama-prompts.md` in the private half, word for word. The vidgen-pipeline channel does the research and the new rules, starting from that brief. No more clips until they exist.
+
 ## Open what you need
 
 | Job | Page |
@@ -19,8 +21,9 @@ A line of work of its own: short scripted stories, filmed by a video AI. Leon se
 
 ## What's missing
 
-Listed on 28 December 2026. None of it is written yet, so don't treat a guess as a rule.
+Listed on 28 December 2026, for the vidgen-pipeline channel. None of it is written yet, so don't treat a guess as a rule.
 
+- **How open the prompt should be.** A shot list came out worse than a brief about somebody's life. We don't know yet how much of that was the story and how much was the method.
 - **Research on dramas.** The videos we've studied are about editing and prompts. None is a scripted drama. Start with [the steps](../../research/formats.md).
 - **Openings:** what a drama shows in its first two seconds to stop somebody scrolling.
 - **Story shapes** that work in 15 to 30 seconds, and how much one clip can carry.

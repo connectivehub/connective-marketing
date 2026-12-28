@@ -1,5 +1,7 @@
 # Write a spec for the clip maker
 
+> **Under review since 28 December 2026.** Leon turned down the script written this way, and an open brief of his own came out better: a person, a place and a feeling, with the shots left to the clip maker. The vidgen-pipeline channel is rewriting these rules. Until it has, don't start a new drama from this page.
+
 Part of [the drama folder](SKILL.md). The story comes from [the script](script.md) first.
 
 We write every word of the spec, and a video AI turns it into clips. The spec has to say everything, because the AI only sees what's in the message. Today it's Muse ([who does what](../../../STACK.md#who-does-what-today)). Only [the section on what it can do](#what-todays-clip-maker-can-do) is about Muse. The rest holds for any of them.

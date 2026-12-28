@@ -1,5 +1,7 @@
 # Write a drama's script
 
+> **Under review since 28 December 2026.** Leon turned down the script written this way, and an open brief of his own came out better: a person, a place and a feeling, with the shots left to the clip maker. The vidgen-pipeline channel is rewriting these rules. Until it has, don't start a new drama from this page.
+
 Moved here on 28 December 2026 from the page it shared with infographic videos. It holds what we had. [What's missing](SKILL.md#whats-missing) is longer than what's here, and every rule is a **guess** until Leon has approved or changed a few.
 
 1. **One thing to think after,** taken from the brief. If a scene doesn't lead there, cut it.
