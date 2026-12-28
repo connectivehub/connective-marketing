@@ -38,9 +38,10 @@ From [Google's guide](https://ai.google.dev/gemini-api/docs/speech-generation), 
 - An unknown voice name is refused with HTTP 400, so a take that succeeds used the voice you asked for.
 
 ## Fitting a take to the picture
-- About 42 words ran 16.3 seconds. Sped up 1.15 times with ffmpeg's `atempo`, Leon accepted it in a 15 second video.
-- One take comes back as one file. [The Reel](../../build.md#the-voice) plays `voice.wav` from second 0, so cut the take at its pauses and place each line at its beat's `from`.
+`npm run reel -- voice <folder>` does this for a storyboard: it asks for one take with `<long pause>` between lines, cuts at the pauses that best match where each line should end, speeds a line up by at most 1.15 times to fit its beat, and places it at the beat's `from`. A line it reports as `long` needs a longer beat.
+
+- About 42 words ran 16.3 seconds.
 - Cut at measured silences. Word times from speech recognition ran up to 0.4 seconds short and clipped a syllable.
-- Making one take for each line would skip the cutting. **Not tried**, and the delivery may differ between lines.
+- The `<long pause>` mark isn't always obeyed, so listen for a word on the wrong side of a cut. Each take differs.
 
 A voice made this way is AI sound, so [the post needs the AI label](../../platforms.md#what-the-platforms-say).

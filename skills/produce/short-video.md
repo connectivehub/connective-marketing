@@ -23,7 +23,7 @@ A table, one row for each beat. It costs a few minutes, and a render costs far m
 
 Somebody who didn't write it, or a fresh AI session, marks every row **keep**, **change** or **drop**, and says why. Cover the second column first: if the "Shown" column doesn't tell the story by itself, start there. Fix the rows, then build. Leon isn't asked. He sees the finished video in the week's batch.
 
-An infographic Reel has a format of its own, with a script that checks it: [its folder](infographic-reels/SKILL.md#3-storyboard-it).
+An infographic Reel has a format of its own, with a script that checks it: [its folder](infographic-reels/SKILL.md#6-storyboard-it).
 
 ## Cutting real footage
 

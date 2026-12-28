@@ -7,7 +7,7 @@ Who does each job is in [STACK.md](../../../../STACK.md#who-does-what-today). Wh
 | You want to control | Page |
 | --- | --- |
 | **The voice** | [voice/gemini-tts.md](voice/gemini-tts.md) |
-| The voice used before, kept as a backup | [voice/vits-backup](voice/vits-backup/README.md) |
+| The retired voice, kept as a record | [voice/vits-backup](voice/vits-backup/README.md) |
 | Loudness, ducking, clipping | [audio/mixing.md](audio/mixing.md) |
 | Music made in code | [audio/music.md](audio/music.md) |
 | Sound effects | [audio/sound-effects.md](audio/sound-effects.md) |
