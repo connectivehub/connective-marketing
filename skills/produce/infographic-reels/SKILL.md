@@ -97,7 +97,7 @@ One file, `storyboard.json`, in the piece's folder. A row begins whenever someth
 
 ### 8. Hand it to the builder
 
-The storyboard, the voice file if there is one, and nothing else. [The brief](build.md) covers the rest. Then [the gates](../../craft/gates/README.md), and Leon's go.
+The storyboard, the voice file if there is one, and nothing else. [The brief](build.md) covers the rest: [design before code](build.md#design-before-code-0), [motion references and style tags](build.md#motion-and-visual-references-0), the [reference-first iteration loop](build.md#reference-first-iteration), and when the channel needs it, [progressive architecture](build.md#progressive-architecture-connectivelabs-remotion). Then [the gates](../../craft/gates/README.md), and Leon's go.
 
 ## A worked example
 
