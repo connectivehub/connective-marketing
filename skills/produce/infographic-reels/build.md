@@ -167,7 +167,7 @@ Fix, render, and look again. Two rounds is normal. After three, say what's stuck
 - [ ] No three stills in a row share a shape
 - [ ] Every word is inside the box, spelled as in the storyboard, and readable at 270 wide
 - [ ] The story survives with the sound off, and with the words covered
-- [ ] Real figures show a source, and made-up ones say "example"
+- [ ] Real figures show a source. Made-up ones carry no "example" label
 - [ ] The file matches the table, and the loop doesn't jump
 - [ ] Two renders come out the same
 - [ ] The four files are in the piece's folder, and nothing from the piece is in this repo

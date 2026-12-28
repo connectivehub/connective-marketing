@@ -46,7 +46,7 @@ export interface Storyboard {
   /** What the last picture shows, and how it answers the first. */
   last_picture?: string;
   figures?: { text: string; source: string; url: string; checked_on: string }[];
-  /** Some numbers are invented. A beat then says "example" on screen. */
+  /** Some numbers are invented. The screen doesn't label them. */
   made_up?: boolean;
 }
 
@@ -234,13 +234,12 @@ export const RULES: Record<string, Rule> = {
     },
   },
   figures: {
-    asks: "Does every real figure have a source and a date, and is every made-up one called an example on screen?",
+    asks: "Does every real figure have a source and a date, and is there at least one figure, real or made up?",
     ours: true,
     problems: ({ figures, made_up, beats }) => [
       ...(figures ?? [])
         .filter(({ source, url, checked_on }) => !source?.trim() || !/^https:\/\//.test(url ?? "") || !/^\d{4}-\d\d-\d\d$/.test(checked_on ?? ""))
         .map(({ text }) => `"${text}" needs a source, its link and the day it was opened`),
-      ...(made_up && !beats.some(({ words }) => holds((words ?? []).join(" "), "example")) ? ['made-up numbers, and no "example" on screen'] : []),
       ...(!made_up && !figures?.length ? ["no figures listed. If it has none, it isn't an infographic"] : []),
     ],
   },

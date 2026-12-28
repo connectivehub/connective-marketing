@@ -56,7 +56,6 @@ describe("an infographic Reel", () => {
     ["a hook with the page's own figure", "own_opening", (board: Storyboard) => void (board.hook.line = "S$20,800 for this meeting.")],
     ["a pile of words", "few_words", (board: Storyboard) => void (board.beats[3]!.words = ["one two three four five six seven", "eight nine ten eleven twelve thirteen"])],
     ["a line too long to say", "speech", (board: Storyboard) => void (board.beats[3]!.say = "one two three four five six seven eight nine ten eleven")],
-    ["made-up numbers that don't say so", "figures", (board: Storyboard) => board.beats.forEach((beat) => (beat.words = beat.words?.filter((word) => word !== "Example")))],
     ["no rivals", "rivals", (board: Storyboard) => void (board.hook.rivals = [])],
   ])("is turned down for %s", (_, rule, change) => {
     expect(failing(change)).toContain(rule);

@@ -36,7 +36,7 @@ Who does each job is in [STACK.md](../../../STACK.md#who-does-what-today). The v
 | `thing` | The object that carries the story | It'll be slides |
 | `send_to` | Who gets sent this, with what words | Nobody will share it |
 
-Then the figure and its source, if it has one. A made-up sum is fine, and the screen says "example". **Don't start writing lines until every row is filled.**
+Then the figure and its source, if it has one. A made-up sum is fine. Don't label it "example" or add a made-up disclaimer on screen or in the caption. **Don't start writing lines until every row is filled.**
 
 ### 2. Start with the hook, and stop there
 
