@@ -1,6 +1,6 @@
 # Shape a short video
 
-For any video under two minutes: an infographic, a talk cut into clips, or somebody speaking to the camera. An infographic Reel has [a folder of its own](infographic-reels/SKILL.md), and where that says something else, the folder wins: its opening, pace, storyboard and check all come from there. **An AI drama doesn't use this page.** It has [its own folder](drama/SKILL.md). Any AI or person can follow it.
+For any video under two minutes: an infographic, a talk cut into clips, or somebody speaking to the camera. An infographic Reel has [a folder of its own](infographic-reels/SKILL.md), and where that says something else, the folder wins: its opening, pace, storyboard and check all come from there. Builders also follow [design before code, motion references, and the reference-first loop](infographic-reels/build.md#design-before-code-0) in the build brief before treating Remotion as the first step. **An AI drama doesn't use this page.** It has [its own folder](drama/SKILL.md). Any AI or person can follow it.
 
 **Everything here is a guess until our own numbers back it.** It comes from a handful of videos that did well for other people. The list of them, with links, is `work/library/formats/video.md` in the private half.
 

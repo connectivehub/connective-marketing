@@ -52,6 +52,78 @@ And three lines in your pull request or message: what you changed from the story
 
 Add nothing else without saying why in the pull request. No paid service, and no video AI.
 
+Pair Remotion with the free skill docs that ship with Anthropic's agent stack when you can load them at no cost. Official Remotion skills cover composition and timing. The ones below cover taste before pixels land in `scenes.tsx`.
+
+## Design before code ($0)
+
+**Lock look-and-feel before you write Remotion scenes.** Generic boilerplate usually means type, colour and layout were decided inside the first commit.
+
+| Step | Skill | What to settle |
+| --- | --- | --- |
+| 1 | **Frontend Design** (Anthropic, free) | Hierarchy, spacing, one unexpected layout choice, and how busy frames still read on a phone |
+| 2 | **Theme Factory** (Anthropic, free) | A tight palette and type pairing on top of [brand.ts](../../../video/src/brand.ts), with paper and navy grounds and orange reserved for the one thing to look at |
+| 3 | One-page mood | Three stills worth copying for *framing*, not for their words. Note ground colour, shadow depth and where the eye goes first |
+
+Hand the builder (or your next session) a short design note: font roles, hex values that aren't already in `brand.ts`, corner radii, and one layout rule (for example: "numbers bleed past the safe box, labels never do"). **Then** open `scenes.tsx`. If the note is missing, write it first.
+
+## Motion and visual references ($0)
+
+**The motion pack:** free reference libraries and six style tags below, used beside Remotion skills and [shared moves](#the-code). They name *how* things move and look, not what the story says.
+
+| Source | Good for |
+| --- | --- |
+| **HyperFrames** | Web-page-based video: cards, charts, moving type, UI-like layers that still feel designed |
+| **Animation Styles** | Thirty-nine drawn looks to borrow for stroke weight, easing personality and colour restraint |
+| **Herk Edit Kit** | Four hundred six motion-graphic styles as reference, not as a paste-in library |
+
+**Six style tags** (pick one per Reel, declare it in the PR note so reviewers know what you aimed at):
+
+| Tag | Use when the story needs |
+| --- | --- |
+| `Glass-edit` | Frosted panels, soft depth, numbers floating on a busy ground |
+| `Split-card` | Two truths side by side, or before and after in one frame |
+| `Split-journal` | Handwritten margin, stamp, receipt energy on one half |
+| `UGC girl` | Imperfect phone framing on the *idea*, still drawn in our palette (not a real person's face) |
+| `AnimateEdit` | Fast cuts, punchy type pops, kinetic lists that never become a slide grid |
+| `Motion-studio` | Cleaner studio lighting, one hero object, camera push as the main move |
+
+Never copy a reference's words, logo, character or watermark. Borrow rhythm, framing and motion only.
+
+## Reference-first iteration
+
+**Plan for several tight passes after v1, not a single hero render.** A workflow that works well in the wild (see [Valerie's Claude Code Reels pattern](https://www.instagram.com/reel/Dg73jJYA4TX/)) pairs a reference breakdown with Remotion:
+
+1. **Pick one reference Reel** that matches the hook shape (not our script). Log link, date, and what happens in the first three seconds in the piece folder's private notes.
+2. **Break it down** with a `rea-video`-style pass: still every half second for the opening three seconds, then every two seconds. One column for what's on screen, one for motion, one for sound.
+3. **Build v1** in Remotion from the approved storyboard, aiming at one style tag above.
+4. **Review on the sheet**, not only the mp4. Write **five to nine concrete notes** (frame numbers, beats, or still indices). Examples: "beat 2 hook line lands two frames late", "three stills in a row are the same split layout", "turn beat needs half a second of hold and a quieter ground".
+5. **Fix only what's listed**, render v2, repeat. Two rounds is normal; three means say what's stuck.
+
+Do not ship v1 to Leon. The storyboard writer answers [the reader's questions](check.md#what-only-a-reader-can-answer) only after the iteration loop slows down.
+
+## Progressive architecture (@connectivelabs Remotion)
+
+For Connective Labs channel Reels that explain *how* something is built, not only *what* went wrong in one firm, use this spine on top of the normal [story shape](SKILL.md#the-shape-of-one-reel). Target **45 to 90 seconds**, voice-led, with tight SFX pops on every reveal.
+
+| Phase | Time | Job |
+| --- | --- | --- |
+| **Cold open screw-up** | 0 to ~10 s | A **concrete** Singapore SME failure on screen: wrong quote sent, stock counted twice, grant form missed. Name the trade or place generically ("a 30-person wholesaler in the west"), never a client. **Not** abstract "AI employees" or bot hype |
+| **Naive fix** | next beat | What the owner tries first (another spreadsheet tab, a Monday rollout, a free trial) |
+| **Break** | each ~8 to 15 s | Show why that fix fails in one visible way. **Only then** reveal the next architecture block (ingest, check, human sign-off, audit log, etc.) |
+| **Stack** | to ~75 s | Each block earns its place because the last shortcut broke. One term per block, plain after the picture |
+| **Land** | last 5 s | One action someone could take this week, loop optional |
+
+Sound: a short pop or tick when a block appears or when a number lands (see [Sound](#sound)). Hold half a second before each "break" frame so the failure reads.
+
+## Out of scope ($0)
+
+Do **not** spend or wire these into the pipeline unless Leon asks:
+
+| Tool | Why it's skipped |
+| --- | --- |
+| **Beeble** | Paid background and relighting. Our Reels are drawn; grounds live in Remotion |
+| **Facecammaxxing** | Talking-head background cutout. Deferred until Leon films facecam Reels himself |
+
 **`video/reel/reel.py` is retired for new Reels.** It can't carry a voice, it redraws flat shapes with no timeline to scrub, its shared parts *are* the page that got turned down, and its margins put words under both apps' buttons. It stays in the repo until the first Reel from this brief is approved, because the old pieces still name it. Then delete it, its branch in `build.ts` and its line in SPEC.md. What's worth keeping is its idea of printing stills from the command line, which is [below](#look-at-it).
 
 ## The code
