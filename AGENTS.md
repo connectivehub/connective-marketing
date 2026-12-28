@@ -40,6 +40,7 @@ This one is public. The other half is private, on purpose, so nothing here is mi
 | Find out what works in a format: hooks, prompts, length | [skills/research/formats.md](skills/research/formats.md), which stands alone |
 | Read X, or grow the list of people on it | [skills/research/x.md](skills/research/x.md), which stands alone |
 | Write or fix a chapter of the report | [skills/produce/leon/platforms/report.md](skills/produce/leon/platforms/report.md), with its evidence page from the private half |
+| Write or build an infographic Reel | [skills/produce/infographic-reels/SKILL.md](skills/produce/infographic-reels/SKILL.md). Building one only? [build.md](skills/produce/infographic-reels/build.md), which stands alone |
 | Make a week of posts | [ARCHITECTURE.md](ARCHITECTURE.md#4-a-week), with the files in [SPEC.md](SPEC.md#a-week) |
 | Write, judge or grade anything else | [skills/router.md](skills/router.md), and only the stage it names |
 
@@ -63,6 +64,7 @@ This one is public. The other half is private, on purpose, so nothing here is mi
 | How Leon sounds in the report, the blog, LinkedIn, X and speech | [skills/produce/leon/SKILL.md](skills/produce/leon/SKILL.md), then one file in `skills/produce/leon/platforms/` |
 | How TK Ong, the cartoon towkay, sounds | [skills/produce/tk-ong/bible.md](skills/produce/tk-ong/bible.md) |
 | How to shape a short video, before its script or spec | [skills/produce/short-video.md](skills/produce/short-video.md) |
+| How to turn the report into an infographic Reel, check it, and build it | [skills/produce/infographic-reels/SKILL.md](skills/produce/infographic-reels/SKILL.md) |
 | How to make an AI drama: the story, the brief, and how a film is judged | [skills/produce/drama/SKILL.md](skills/produce/drama/SKILL.md) |
 | How to read people on X, for any AI that can open it | [skills/research/x.md](skills/research/x.md) |
 | What every post has to pass | [skills/craft/gates/README.md](skills/craft/gates/README.md) |

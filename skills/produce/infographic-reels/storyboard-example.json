@@ -1,0 +1,44 @@
+{
+  "id": "example-meeting-meter",
+  "ours": true,
+  "seconds": 31,
+  "point": {
+    "who": "Somebody who runs a 30-person firm",
+    "moment": "Monday, 9 AM, eight people sitting down for the weekly meeting",
+    "thinks": "The meeting is free, because nobody sends a bill for it",
+    "turns_out": "At the example rate it's S$20,800 a year, and half the room is there to listen",
+    "thing": "A taxi meter hanging over the meeting table",
+    "send_to": "Whoever set the meeting up, with \"look at the meter\""
+  },
+  "report_says": "Opportunity cost. A weekly one-hour meeting of eight people costs a firm S$20,800 a year.",
+  "hook": {
+    "line": "This meeting has a meter.",
+    "family": "object in the wrong place",
+    "question": "What will the meter say at the end?",
+    "rivals": [
+      { "line": "A weekly meeting costs S$20,800 a year.", "family": "the finding", "why_not": "It's the report's headline. Once you've read it there's nothing to stay for" },
+      { "line": "Guess what this meeting costs.", "family": "guess the number", "why_not": "Close second. A guess holds for one beat, and the meter keeps asking until the end" },
+      { "line": "Eight people. One hour. Every week.", "family": "count up", "why_not": "Nothing has gone wrong yet, and no picture comes with it" },
+      { "line": "Opportunity cost, explained in 30 seconds.", "family": "lesson", "why_not": "It's a label for a class. Nobody scrolling asked for one" }
+    ]
+  },
+  "answer_from": 17,
+  "term": "Opportunity cost",
+  "sound": { "voice": "One calm speaker, 70 words", "effects": "The tick of the meter, a coin for each person, a stop when it freezes" },
+  "beats": [
+    { "from": 0, "to": 2, "say": "This meeting has a meter.", "words": ["This meeting has a meter."], "see": "From above: a table, eight people, and a red taxi meter already running over it", "layout": "table from above", "moving": true },
+    { "from": 2, "to": 4.5, "say": "It started when the first person sat down.", "words": ["S$18"], "see": "Fast push in to the meter. The numbers roll", "layout": "meter close up", "moving": true },
+    { "from": 4.5, "to": 7, "say": "Say everybody here costs fifty dollars an hour.", "words": ["Example", "S$50 an hour each"], "see": "A price tag drops onto each of the eight chairs, one after the other", "layout": "table from above", "moving": true },
+    { "from": 7, "to": 10, "say": "Sam came for one slide.", "words": ["Sam: 1 slide"], "see": "One chair lights up. Everything else goes dark", "layout": "one chair" },
+    { "from": 10, "to": 13, "say": "These four came to listen.", "words": ["4 listening"], "see": "Four chairs slide out of the dark, all still ticking", "layout": "row of chairs", "moving": true },
+    { "from": 13, "to": 15, "say": "One hour: four hundred dollars.", "words": ["S$400"], "see": "The meter stops with a clunk", "layout": "meter close up" },
+    { "from": 15, "to": 17, "say": "Then it's Monday again.", "see": "A calendar flips a page, and another, faster and faster", "layout": "calendar", "moving": true },
+    { "from": 17, "to": 20, "say": "Twenty thousand, eight hundred. Every year.", "words": ["S$20,800"], "see": "The meter spins through a year and lands. It fills the frame", "layout": "meter close up", "moving": true },
+    { "from": 20, "to": 23, "say": "Economists call it opportunity cost.", "words": ["Opportunity cost"], "see": "The number folds into an empty desk with a \"part-timer\" name card: what the money could have been", "layout": "empty desk" },
+    { "from": 23, "to": 26, "say": "So the listeners get the notes instead.", "words": ["4 people", "S$10,400"], "see": "Four chairs roll out of the door. The meter drops by half", "layout": "table from above", "moving": true },
+    { "from": 26, "to": 29, "say": "Keep the ones who have to decide something.", "words": ["Example"], "see": "Four people left at the table, close together, talking", "layout": "table from above" },
+    { "from": 29, "to": 31, "say": "The meter's still running.", "see": "The opening shot again with half the chairs, and the meter ticking at half the speed", "layout": "table and meter", "moving": true }
+  ],
+  "last_picture": "The first frame with four chairs gone. It cuts straight back to the start",
+  "made_up": true
+}

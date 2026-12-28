@@ -54,7 +54,7 @@
 }
 ```
 
-What a video needs in `props` is typed at the top of [Infographic.tsx](video/src/Infographic.tsx) and [Drama.tsx](video/src/Drama.tsx). A Reel drawn by [reel.py](video/reel/reel.py) has `script`, the path of its own `reel.py`, and `props.words`, every word it shows, from the `words` command at the top of that file. Paths in `week.json` start from the week's folder, so a drama's clip is `who-picks-up/clips/1.mp4`. Posts are numbered in the order they're listed. That's the number Leon uses in "go, drop 3".
+What a video needs in `props` is typed at the top of [Infographic.tsx](video/src/Infographic.tsx) and [Drama.tsx](video/src/Drama.tsx). A Reel drawn by [reel.py](video/reel/reel.py) has `script`, the path of its own `reel.py`, and `props.words`, every word it shows, from the `words` command at the top of that file. That route is [retired for new Reels](skills/produce/infographic-reels/build.md#tools), which will name a `storyboard` instead. The builder adds that field. Paths in `week.json` start from the week's folder, so a drama's clip is `who-picks-up/clips/1.mp4`. Posts are numbered in the order they're listed. That's the number Leon uses in "go, drop 3".
 
 ### approval.json
 

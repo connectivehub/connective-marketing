@@ -16,7 +16,7 @@ One job, one place at a time. Each file in [platforms/](platforms/) is a separat
 | LinkedIn | [linkedin.md](platforms/linkedin.md) |
 | X | [x.md](platforms/x.md) |
 | A talk or a clip | [speech.md](platforms/speech.md) |
-| An infographic video | [scripts.md](platforms/scripts.md) |
+| An infographic Reel | [Its own folder](../infographic-reels/SKILL.md). It never speaks as Leon |
 | A short drama | [Its own folder](../drama/SKILL.md). It never speaks as Leon |
 
 Email and WhatsApp rules, the report's methods and unapproved chapters are kept in the private project folder. Ask for them there, and don't copy them here.

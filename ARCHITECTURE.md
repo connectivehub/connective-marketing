@@ -36,7 +36,7 @@ Leon agreed this flow and its pace on 27 December 2026.
 | **The report** | Each quarter | People who study AI properly | Sources, and Leon's opinions | [The eight steps](skills/research/SKILL.md) |
 | **One-pager to forward** | With each report | An owner, sent by an advisor or an association on WhatsApp | The report | [One page for each format](skills/research/formats.md) |
 | **GroundLevel** | Every two weeks | Traditional owners | A chapter, told through one local business | A business to follow, and its public sources |
-| **Infographic Reels** | Two or three videos a week, dramas included. Daily once those work | Owners | Talking points from the report, rebuilt around a hook. A chapter turned straight into a Reel doesn't work | What does well on Instagram and TikTok. Research is under way |
+| **Infographic Reels** | Two or three videos a week, dramas included. Daily once those work | Owners | Talking points from the report, rebuilt around a hook. A chapter turned straight into a Reel doesn't work | [Its own folder](skills/produce/infographic-reels/SKILL.md), from research into what does well on Instagram and TikTok |
 | **AI drama** | Inside the same count | Owners | A short story | [Its own folder](skills/produce/drama/SKILL.md), with what isn't known yet |
 | **X posts and clips** | Several a day | People who follow AI closely | Chapters, news, talks | First lines, and what gets replies |
 | **LinkedIn** | Every week, as posts of its own and never trimmed X posts | Referrers: advisors, associations, peers | The chapter's argument | What those readers share |
@@ -100,7 +100,7 @@ If he doesn't answer, nothing is posted and nothing nags. The posts go out in th
 | Piece | Goes to |
 | --- | --- |
 | The chapter's argument, written for LinkedIn | Leon LinkedIn |
-| Two or three videos. One or two are infographics of about 15 seconds on the chapter's strongest numbers. One can be a drama of 30 to 60 seconds | Infographics: Reels on the Connective Labs Instagram, and the same Reels on TikTok once that account is in Buffer. Drama: SG SME Stories on Instagram, once that account exists |
+| Two or three videos. One or two are infographic Reels of 20 to 45 seconds, each from [one talking point](skills/produce/infographic-reels/SKILL.md) in the chapter. One can be a drama of 30 to 60 seconds | Infographics: Reels on the Connective Labs Instagram, and the same Reels on TikTok once that account is in Buffer. Drama: SG SME Stories on Instagram, once that account exists |
 | Short takes and clips, up to ten for now. One of the week's posts may be [hot](skills/craft/edge/SKILL.md), and it's marked. The [X writer](STACK.md#who-does-what-today) makes these | Leon X |
 | Every second week, a GroundLevel article. With week 1, the one-pager | Substack, and a file to forward. [Both by hand](SPEC.md#pieces-sent-by-hand) |
 
