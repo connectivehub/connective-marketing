@@ -1,6 +1,6 @@
 # Shape a short video
 
-For any video under two minutes: an infographic, a drama, a talk cut into clips, or somebody speaking to the camera. It comes before the rules of its own line, which still apply: [infographics](leon/platforms/scripts.md) for now, or [the drama folder](drama/SKILL.md). Any AI or person can follow it.
+For any video under two minutes: an infographic, a drama, a talk cut into clips, or somebody speaking to the camera. It comes before the rules of its own line, which still apply: [infographic Reels](infographic-reels/SKILL.md) or [the drama folder](drama/SKILL.md). **Where a line's own folder says something else, the folder wins.** An infographic Reel takes its opening, pace, storyboard and check from its folder, and nothing below replaces them. Any AI or person can follow it.
 
 **Everything here is a guess until our own numbers back it.** It comes from a handful of videos that did well for other people. The list of them, with links, is `work/library/formats/video.md` in the private half.
 
@@ -23,7 +23,7 @@ A table, one row for each beat. It costs a few minutes, and a render costs far m
 
 Somebody who didn't write it, or a fresh AI session, marks every row **keep**, **change** or **drop**, and says why. Cover the second column first: if the "Shown" column doesn't tell the story by itself, start there. Fix the rows, then build. Leon isn't asked. He sees the finished video in the week's batch.
 
-**Write the beats straight into code?** For a silent Reel, [reel.py](../../video/reel/reel.py) prints stills at any second. Show those to somebody who hasn't read a word about it, before the caption, and ask what they had to read twice.
+An infographic Reel has a format of its own, with a script that checks it: [its folder](infographic-reels/SKILL.md#3-storyboard-it).
 
 A drama has this already: its beats are in `drama.json`, and [the clip commands](drama/spec.md#the-commands) check them.
 

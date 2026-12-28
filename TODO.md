@@ -10,7 +10,8 @@ Take the first open line whose **Needs** are met. Say so by pushing a branch nam
 | --- | --- | --- | --- |
 | [ ] | **rehearse**: release the first real week with `"rehearsal": true` | Leon's go on it, and his sitting below | Every post shows in Buffer as a draft with the right words and video. Correct `lib/week/buffer.ts` if a field differs from Buffer's pages |
 | [ ] | **refill**: let one go cover a week with more than ten posts on a channel. Release the whole week, and send the rest as slots free up | Nothing. Tests run on the stand-in | A week with 20 X posts goes out on one go, never more than ten waiting on a channel, and never a post twice |
-| [ ] | **formats**: finish the page on short video, which has 5 of the 15 videos it needs, then start one on X | A session that can see how posts did | Each page passes [its own check](skills/research/formats.md#the-page) |
+| [ ] | **first-reel**: build the example storyboard, following [the brief](skills/produce/infographic-reels/build.md), and stop there | Nothing. It's made-up content and won't be posted | Every line under "It's done when" is ticked, and the storyboard writer has answered the reader's questions |
+| [ ] | **formats**: start a page on X. The one on infographic Reels is written, and gets our own numbers once ten are out | A session that can see how posts did | Each page passes [its own check](skills/research/formats.md#the-page) |
 | [ ] | **instagram**: check a Reel draft carries the AI label | The Instagram account | Buffer shows the label on the draft |
 | [ ] | **results**: add last week's numbers to the past posts, and put three lines at the top of each batch message | Two weeks posted | A missing number reads as missing, not 0 |
 

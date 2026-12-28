@@ -3,7 +3,7 @@
 Writes the week's posts, one for each place they go.
 
 **Inputs:** the chapter or news item, the story if there is one, and the identity's files.
-**Outputs:** the text files, `week.json` and the drama's spec, laid out as in [SPEC.md](../../SPEC.md#a-week). For any short video, start with [short-video.md](short-video.md). For video clips, follow [clips/SKILL.md](drama/spec.md) after it.
+**Outputs:** the text files, `week.json` and the drama's spec, laid out as in [SPEC.md](../../SPEC.md#a-week). For any short video, start with [short-video.md](short-video.md). For an infographic Reel, go on to [its folder](infographic-reels/SKILL.md). For video clips, follow [the clip spec](drama/spec.md) after it.
 
 ## Propagate
 
