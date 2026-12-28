@@ -50,7 +50,8 @@ This one is public. The other half is private, on purpose, so nothing here is mi
 | Who we're for and what marketing must achieve | [positioning.md](positioning.md) |
 | What Leon believes, and how he talks | [profile/leon.md](profile/leon.md) |
 | How content flows, the rhythm, the pillars, the identities | [ARCHITECTURE.md](ARCHITECTURE.md) |
-| Who and what does each job today, and what to use if it's gone | [STACK.md](STACK.md) |
+| Who does each job today, where the work lands, and who picks it up next | [The one table](STACK.md#who-does-what-today) |
+| Which tools we use, and what to switch to | [STACK.md](STACK.md#tools) |
 | What was chosen, when, and what replaced it | [DECISIONS.md](DECISIONS.md). The private half has the rest, with his words |
 | What is built, half built or missing | [ROADMAP.md](ROADMAP.md) |
 | What to build next, and what waits on Leon | [TODO.md](TODO.md) |
@@ -77,7 +78,7 @@ This one is public. The other half is private, on purpose, so nothing here is mi
 - **A tool or an AI changed?** Edit its one row in STACK.md, and add a line to DECISIONS.md.
 - **Two pages disagree?** The home in the table above wins. Fix the other page in the same pull request.
 - **You disagree with a choice?** Propose it as a pull request to the page that holds it. Don't start a second page.
-- **Keepers:** Kenji keeps STACK.md, as Leon agreed on 22 December. Until he takes it up, whoever changes a tool edits it. Leon settles positioning.md and profile/leon.md, so never edit those two unless his own words change them.
+- **Keepers:** the [stack keeper](STACK.md#who-does-what-today) keeps STACK.md. Leon settles positioning.md and profile/leon.md, so never edit those two unless his own words change them.
 
 ## End every round by pushing
 

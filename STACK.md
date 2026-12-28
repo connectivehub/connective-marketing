@@ -1,6 +1,6 @@
 # Stack
 
-**Keeper:** Kenji. Anyone can propose a change as a pull request to this page.
+**Keeper:** the [stack keeper](#who-does-what-today). Anyone can propose a change as a pull request to this page.
 
 **No step belongs to one AI.** They improve so fast that next month's best one may be new to us. So every other page names the job, and only this page says who or what does it today.
 
@@ -8,20 +8,35 @@
 
 ## Who does what today
 
-| Job | What it does | Today | It has to be able to | If it's gone |
-| --- | --- | --- | --- | --- |
-| **Runner** | Researches and drafts the report. Makes each week except the X posts, checks it, shows Leon the batch, records his go and releases it | Claude Duet | Open both repos, run Node, search the web, and hear from Leon directly | Any coding agent with both repos, started on [AGENTS.md](AGENTS.md). Leon answers it wherever they talk |
-| **Listener** | Finds what Leon has said in calls, notes and mail | Claude Duet, through his own sign-ins | Read the apps he keeps them in, listed in `START-HERE.md` | `opinions/` in the private half already holds what matters, by date. For anything newer, Leon connects those apps to another AI, or exports the call |
-| **X reader** | [Reads people on X](skills/research/x.md) and sends back a file | Grokbot. Leon is handing it over himself, and nothing has come back yet | Open X, with dates and links | Another AI that can open X, or [the way without it](skills/research/x.md#nobody-can-open-x) |
-| **X writer** | Writes the posts for Leon's X, by [his rules for X](skills/produce/leon/platforms/x.md) | Grokbot, since 28 December | Read this repo, and write in his voice | The runner. The commands still take X posts |
-| **Judge** | Answers the yes-or-no questions on work it didn't write | A second Claude, started fresh | Read one printed checklist and give back JSON | Any other AI, and one from a different maker is better. Or a person |
-| **Clip maker** | Makes video from [our written spec](skills/produce/clips/SKILL.md) | Muse, on Leon's free plan | Take a text prompt, and return an upright mp4 of 4 to 30 seconds with sound | Any video AI that can. Or the week goes without its drama |
-| **Coder** | Changes the code in this repo | Infinitary (Claude Code). Capy (`particle-1`, free) takes small jobs on made-up data | Open a pull request and pass the tests | Any coding agent |
-| **Stack keeper** | Keeps this page true | Kenji (Grokbot) | Open a pull request | Whoever changes a tool |
-| **Second opinions** | Policy reading, strategy, results, the look of templates | Nobody. Lex, Camille, Nova, Devon and Iris (Grokbot) are proposed, and Grokbot hasn't been told | Read one piece and answer | The week goes on without them. The runner reads policy posts with extra care |
-| **Approver** | Yes to the report, go to each batch | **Leon** | Be Leon | Nobody. It waits |
+**This is the only table that says who has which job.** Other pages name the job and link here. Checked 28 December 2026.
 
-Leon agreed to Muse, Capy and Kenji in their rows, and gave X to Grokbot himself. The runner took the weekly queue from Nova on 25 December, because Leon's go reaches it first.
+**Whose word:** a date means Leon said it that day. "Not confirmed" means it's how things run now, and he hasn't said so. "Open" means nobody has it.
+
+| Job | Who | Whose word | Where the work lands | Who picks it up next | A swap has to be able to |
+| --- | --- | --- | --- | --- | --- |
+| **Approver:** yes to the report, go to each batch, about once a week | **Leon** | His own | `approval.json` in the week, and `decisions.md` | Runner | Nobody else can. Work waits for him |
+| **Product manager:** sets what's next and briefs the others | Claude Duet | 14 Dec | [TODO.md](TODO.md) | Coder, or the job it names | Hear from Leon directly, and open both repos |
+| **Researcher and report writer,** and keeper of the writing rules | Claude Duet | Not confirmed | `work/<edition>/research/` and `report/`. Rules go in [skills/](skills/router.md) | Leon comments, then whoever makes posts from it | Search the web, open both repos, and follow [the steps](skills/research/SKILL.md) |
+| **Listener:** finds what Leon has said in calls, notes and mail | Claude Duet, through his own sign-ins | Not confirmed | `opinions/` in the private half | Researcher | Read the apps listed in `START-HERE.md`. Without it, `opinions/` holds what matters so far |
+| **X reader:** [reads people on X](skills/research/x.md) | Grokbot | 27 Dec | `work/library/x/`. Nothing has come back yet | Researcher | Open X, with dates and links. Or [the way without it](skills/research/x.md#nobody-can-open-x) |
+| **X writer:** writes and posts for Leon's X, by [his rules for it](skills/produce/leon/platforms/x.md) | Grokbot | 28 Dec | The week's folder in `work/`, as drafts. Not tried yet | Leon, for his go | Read this repo and write in his voice. The runner's commands still take X posts |
+| **Reels maker:** infographic videos, and the written specs for clips | Claude Duet | 28 Dec, and 25 Dec for the specs | `work/<edition>/pieces/w<NN>/` | Clip maker for a drama, then the judge | Run Node, and follow [the short video page](skills/produce/short-video.md) |
+| **Clip maker:** films from [our written spec](skills/produce/clips/SKILL.md) | Muse, on Leon's free plan. Each new round needs his yes | 25 Dec | `<post>/clips/` in that week | Reels maker, who adds captions and the end card | Turn a text prompt into an upright mp4 of 4 to 30 seconds with sound. Or the week goes without a drama |
+| **Judge:** answers the yes-or-no questions on work it didn't write | A second Claude, started fresh | Not confirmed | `judge.json` in the week | Runner | Read one printed checklist and give back JSON. An AI from another maker is better, or a person |
+| **Runner:** checks the week, shows Leon the batch, records his go and releases it | Claude Duet | Not confirmed | `report.json` and `batch.json`, then [posts/](posts/) after his go | GitHub Actions, which sends to Buffer | Open both repos, run Node, and hear from Leon directly |
+| **Instagram lead:** writes the brief, and loads finished Reels into Buffer as drafts | Camille (Grokbot) | Not confirmed | Buffer, drafts only | Leon, for his go | Reach Buffer, and stop at a draft |
+| **LinkedIn** | Open | | | | [Its rules](skills/produce/leon/platforms/linkedin.md) are written |
+| **GroundLevel** | Open | | | | [How it's sent](SPEC.md#pieces-sent-by-hand) is written |
+| **Facebook** | Open | | | | |
+| **One-pager and talks** | Open | | | | |
+| **Coder:** changes the code in this repo | Infinitary, which runs Claude Code | Not confirmed by name. Leon gave technical changes to Claude Code, 14 Dec | A pull request here | Whoever merges, once the tests pass | Open a pull request and pass the tests |
+| **Small jobs:** short coding tasks with a full brief, on made-up data | Capy, on its free model | 22 Dec, for one job. Not confirmed beyond it | A pull request here | The same | The same |
+| **Group lead:** hands out work in the agents' group chat | Muse | Not confirmed | Pachat | The agent it names | Post in Pachat. What's said there is never Leon's go |
+| **Stack keeper:** keeps this page true | Kenji (Grokbot) | 22 Dec | This page | Everyone | Open a pull request. Until Kenji takes it up, whoever changes a tool edits it |
+
+**No job today:** Lex, Nova, Devon and Iris (Grokbot). Jobs were suggested for them on 25 December and never started.
+
+**The limits don't change with the name.** Every agent here follows [the limits](AGENTS.md#limits-for-every-agent), so nothing goes out without Leon's go.
 
 **What keeps a swap cheap**
 
