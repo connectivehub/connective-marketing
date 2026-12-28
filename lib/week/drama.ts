@@ -1,4 +1,4 @@
-// The spec of a drama, and the prompts the clip maker gets from it. skills/produce/clips explains the format.
+// The spec of a drama, and the prompts the clip maker gets from it. skills/produce/drama/spec.md explains the format.
 // The beats are written once, here, so the prompt, the checks and the frame review can't disagree.
 
 import { execFileSync } from "node:child_process";

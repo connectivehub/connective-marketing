@@ -1,6 +1,6 @@
 # Shape a short video
 
-For any video under two minutes: an infographic, a drama, a talk cut into clips, or somebody speaking to the camera. It comes before [the script rules](leon/platforms/scripts.md) and [the clip spec](clips/SKILL.md), which still apply. Any AI or person can follow it.
+For any video under two minutes: an infographic, a drama, a talk cut into clips, or somebody speaking to the camera. It comes before the rules of its own line, which still apply: [infographics](leon/platforms/scripts.md) for now, or [the drama folder](drama/SKILL.md). Any AI or person can follow it.
 
 **Everything here is a guess until our own numbers back it.** It comes from a handful of videos that did well for other people. The list of them, with links, is `work/library/formats/video.md` in the private half.
 
@@ -25,7 +25,7 @@ Somebody who didn't write it, or a fresh AI session, marks every row **keep**, *
 
 **Write the beats straight into code?** For a silent Reel, [reel.py](../../video/reel/reel.py) prints stills at any second. Show those to somebody who hasn't read a word about it, before the caption, and ask what they had to read twice.
 
-A drama has this already: its beats are in `drama.json`, and [the clip commands](clips/SKILL.md#the-commands) check them.
+A drama has this already: its beats are in `drama.json`, and [the clip commands](drama/spec.md#the-commands) check them.
 
 ## Cutting real footage
 

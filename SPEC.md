@@ -17,7 +17,7 @@
 | --- | --- | --- |
 | `week.json` | The writer | The list of posts and where each one goes |
 | `<id>/post.txt` | The writer | The exact words of one post, and nothing else |
-| `<id>/drama.json` | The writer | The story, the beats and what the clip maker needs, if the week has a drama ([the format](skills/produce/clips/SKILL.md)) |
+| `<id>/drama.json` | The writer | The story, the beats and what the clip maker needs, if the week has a drama ([the format](skills/produce/drama/spec.md)) |
 | `<id>/clips/*.mp4` | The clip maker, saved by the runner | The clips as they came |
 | `<id>/seen.json` | A session that looked at the frames | A yes or no for each beat of each clip |
 | `<id>/<id>.mp4` | `build` | The finished video. Two posts can share one: both name the same file |

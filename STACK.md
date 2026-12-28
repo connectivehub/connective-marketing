@@ -4,7 +4,7 @@
 
 **No step belongs to one AI.** They improve so fast that next month's best one may be new to us. So every other page names the job, and only this page says who or what does it today.
 
-**To swap one,** change its row here and add a line to [DECISIONS.md](DECISIONS.md). A tool may also have one section on how to use it, such as [what today's clip maker can do](skills/produce/clips/SKILL.md#what-todays-clip-maker-can-do), and one line in the private `START-HERE.md` on how to reach it. If anything else has to change, that page or code is wrong: fix it in the same pull request.
+**To swap one,** change its row here and add a line to [DECISIONS.md](DECISIONS.md). A tool may also have one section on how to use it, such as [what today's clip maker can do](skills/produce/drama/spec.md#what-todays-clip-maker-can-do), and one line in the private `START-HERE.md` on how to reach it. If anything else has to change, that page or code is wrong: fix it in the same pull request.
 
 ## Who does what today
 
@@ -20,13 +20,16 @@
 | **Listener:** finds what Leon has said in calls, notes and mail | Claude Duet, through his own sign-ins | Not confirmed | `opinions/` in the private half | Researcher | Read the apps listed in `START-HERE.md`. Without it, `opinions/` holds what matters so far |
 | **X reader:** [reads people on X](skills/research/x.md) | Grokbot | 27 Dec | `work/library/x/`. Nothing has come back yet | Researcher | Open X, with dates and links. Or [the way without it](skills/research/x.md#nobody-can-open-x) |
 | **X writer:** writes and posts for Leon's X, by [his rules for it](skills/produce/leon/platforms/x.md) | Grokbot | 28 Dec | The week's folder in `work/`, as drafts. Not tried yet | Leon, for his go | Read this repo and write in his voice. The runner's commands still take X posts |
-| **Reels maker:** infographic videos, and the written specs for clips | Claude Duet | 28 Dec, and 25 Dec for the specs | `work/<edition>/pieces/w<NN>/` | Clip maker for a drama, then the judge | Run Node, and follow [the short video page](skills/produce/short-video.md) |
-| **Clip maker:** films from [our written spec](skills/produce/clips/SKILL.md) | Muse, on Leon's free plan. Each new round needs his yes | 25 Dec | `<post>/clips/` in that week | Reels maker, who adds captions and the end card | Turn a text prompt into an upright mp4 of 4 to 30 seconds with sound. Or the week goes without a drama |
+| **Infographic Reels, the thinking:** research, talking points, hooks and the brief | Claude Duet, in the infographic-reels channel | Not confirmed | The rules folder that channel is making, and the brief in `work/<edition>/pieces/w<NN>/` | Infographic Reels, the build | Watch what does well on Instagram and TikTok, and open both repos |
+| **Infographic Reels, the build:** the video itself, from the brief | Claude Code. Not briefed yet | 28 Dec, as "i think" | `work/<edition>/pieces/w<NN>/` | Judge, then the Instagram lead | Run Node or Python, and hand back an upright mp4 |
+| **AI drama:** the script, the written spec, captions and the end card | Claude Duet | 25 Dec for the specs. The rest not confirmed | `work/<edition>/pieces/w<NN>/` | Clip maker, then the judge | Follow [the drama folder](skills/produce/drama/SKILL.md), which is separate from the infographic rules |
+| **Clip maker:** films from [our written spec](skills/produce/drama/spec.md) | Muse, on Leon's free plan. Each new round needs his yes | 25 Dec | `<post>/clips/` in that week | AI drama, which adds captions and the end card | Turn a text prompt into an upright mp4 of 4 to 30 seconds with sound. Or the week goes without a drama |
 | **Judge:** answers the yes-or-no questions on work it didn't write | A second Claude, started fresh | Not confirmed | `judge.json` in the week | Runner | Read one printed checklist and give back JSON. An AI from another maker is better, or a person |
 | **Runner:** checks the week, shows Leon the batch, records his go and releases it | Claude Duet | Not confirmed | `report.json` and `batch.json`, then [posts/](posts/) after his go | GitHub Actions, which sends to Buffer | Open both repos, run Node, and hear from Leon directly |
 | **Instagram lead:** writes the brief, and loads finished Reels into Buffer as drafts, which may happen before Leon's go | Camille (Grokbot) | Not confirmed | Buffer, drafts only. Nothing is scheduled or published before his go | Leon, for his go | Reach Buffer, and stop at a draft |
 | **LinkedIn** | Open | | | | [Its rules](skills/produce/leon/platforms/linkedin.md) are written |
 | **GroundLevel** | Open | | | | [How it's sent](SPEC.md#pieces-sent-by-hand) is written |
+| **TikTok:** the same Reels, posted there too | Open. No TikTok account is in Buffer yet | 28 Dec for posting there | | | Leon's sign-in to an account, then a place among Buffer's three free channels |
 | **Facebook** | Open | | | | |
 | **One-pager and talks** | Open | | | | |
 | **Coder:** changes the code in this repo | Infinitary, which runs Claude Code | Not confirmed by name. Leon gave technical changes to Claude Code, 14 Dec | A pull request here | Whoever merges, once the tests pass | Open a pull request and pass the tests |

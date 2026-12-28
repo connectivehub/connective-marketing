@@ -1,5 +1,7 @@
 # Write a spec for the clip maker
 
+Part of [the drama folder](SKILL.md). The story comes from [the script](script.md) first.
+
 We write every word of the spec, and a video AI turns it into clips. The spec has to say everything, because the AI only sees what's in the message. Today it's Muse ([who does what](../../../STACK.md#who-does-what-today)). Only [the section on what it can do](#what-todays-clip-maker-can-do) is about Muse. The rest holds for any of them.
 
 Two kinds of clip:
@@ -21,6 +23,13 @@ From Muse's own answer on 25 December 2026, [OpenArt's prompt guide](https://ope
 - Faces, clothes and the room stayed the same across three clips when the same words described them.
 - It fills in whatever the spec leaves out, and may fill it in against the story.
 - **30 seconds uses about 15% of a week's free allowance** (Leon, 25 December 2026). So 10 seconds is about 5%, if it scales evenly.
+
+**What the first new-format clip taught us, 28 December 2026.** It followed eight of its nine beats, and faces and clothes held. Shown to somebody with no story and no sound, the main point was lost: they couldn't tell that the woman on the phone was calling the man outside. So:
+
+- Two people on two phones don't read as one call. Show the link in the picture before the call, or put it in words on screen.
+- "Points at the phone at her ear" came out as a finger near her chin. Ask for big gestures, away from the face.
+- "Lights up his face" came out as an unnatural blue glow in daylight. Leave it out.
+- Test each clip alone as well as in order. A clip that only makes sense after another one needs that one kept beside it.
 
 ## A drama: the story comes first
 
