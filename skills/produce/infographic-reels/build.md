@@ -130,7 +130,7 @@ Inside x 120 to 900 (850 below y 840), y 270 to 1250. [Where that comes from](pl
 
 - **Voice first.** Everything else sits well under it.
 - **Effects for things you can see:** a clunk, a tick, a page. Make them with ffmpeg or a synth, or use CC0 files and keep each one's link in the folder.
-- **No music,** until there's a licence that covers a business on both apps. Neither app's own library covers the other.
+- **Music is a bed we make ourselves,** baked into the file, about 17 dB under the voice and whole bars long so it loops. Neither app's own library covers the other, so none of it is used. Leon asked for music on 28 December.
 - **The voice is [Gemini TTS](media/voice/gemini-tts.md).** It's a made voice, so say so when you hand the file over, because the post then needs the AI label on both apps. Leon's cloned voice is for his own pages only, and never without his word. `GEMINI_API_KEY=... npm run reel -- voice <folder>` makes the take, cuts it and places each line at its beat.
 - About -14 LUFS overall, with peaks under -1 dB. That's a common habit, and we found no page of either app that asks for it.
 

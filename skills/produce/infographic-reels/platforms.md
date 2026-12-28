@@ -54,7 +54,7 @@ Nobody shows numbers for these. Use them as things to try.
 | Pace | Three a week to start, on both apps. Leon agreed to two or three videos a week on 27 December | He changes it |
 | Hashtags | Up to three, or none | |
 | Asking for something | Never in the video | |
-| Music | None, until there's a licence for both apps | |
+| Music | Our own synthesized bed, baked in | |
 
 ## What changes on TikTok
 
@@ -80,5 +80,7 @@ The frame is 1080 x 1920. **Words and anything the story needs stay inside this 
 | Top to bottom | 270 | 1250 |
 
 Pictures can and should run past it to every edge.
+
+YouTube Shorts fits inside it too, to within 2 pixels at the bottom: third-party guides give 288 off the top, 672 off the bottom and 192 off the right, and we found no Google page for it. Keep the top of any words at 290 or lower.
 
 It's the strictest edge of two sets of numbers, both second-hand. For Instagram adverts, [as Strike Social gives them](https://strikesocial.com/blog/maximize-ad-visibility-and-cut-through-the-noise-with-safe-zone-guides): 14% off the top, 35% off the bottom, 6% off each side. For TikTok, from a design firm that measured the template in November 2026: 240 pixels off the top, 660 off the bottom, 120 off each side, and a column 180 wide and 1,080 tall at the lower right. An ordinary post is probably covered less than an advert, so the box is on the careful side. Check it against the first real post on a phone, and correct it here.
