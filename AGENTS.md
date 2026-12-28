@@ -63,7 +63,7 @@ This one is public. The other half is private, on purpose, so nothing here is mi
 | How Leon sounds in the report, the blog, LinkedIn, X and speech | [skills/produce/leon/SKILL.md](skills/produce/leon/SKILL.md), then one file in `skills/produce/leon/platforms/` |
 | How TK Ong, the cartoon towkay, sounds | [skills/produce/tk-ong/bible.md](skills/produce/tk-ong/bible.md) |
 | How to shape a short video, before its script or spec | [skills/produce/short-video.md](skills/produce/short-video.md) |
-| How to write a spec for a video clip | [skills/produce/clips/SKILL.md](skills/produce/clips/SKILL.md) |
+| How to write an AI drama, and the spec for any AI video clip | [skills/produce/drama/SKILL.md](skills/produce/drama/SKILL.md) |
 | How to read people on X, for any AI that can open it | [skills/research/x.md](skills/research/x.md) |
 | What every post has to pass | [skills/craft/gates/README.md](skills/craft/gates/README.md) |
 | How a draft is scored, and how X would weigh it | [docs/GRADE-CONTENT.md](docs/GRADE-CONTENT.md), [docs/SCORE-X.md](docs/SCORE-X.md) |
