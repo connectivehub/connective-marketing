@@ -43,6 +43,18 @@ Run on Linux and Windows. `setup.sh` itself has run on Linux only. On Windows, s
 | So (opening a line) | `and so,` | Bare `so` was mangled. `soh` is second choice |
 | overtime | `over time` | Lost its ending |
 
+## In a Reel
+`VITS_CODE=<setup folder> VOICE_DIR=<model folder> npm run reel -- voice <piece folder>` reads each beat's line with the settings above and writes `voice.wav`. The piece's `say.json` holds respellings and stressed words.
+
+Found with a speech-to-text model (`whisper-small`), **so not yet judged by ear:**
+
+| Word or line | Came out clearly | What didn't |
+| --- | --- | --- |
+| caterer | `cook` | `caterer`, however spelled |
+| stale | `stayl` | `stale` heard as "still" or "daily" |
+| Tuesday | `and then on Tuesday night` | `And Tuesday night` heard as "you stay night" |
+| a line starting "It", "Box" or "Send" | start it with `And` or `And then` | the first sound is swallowed |
+
 A word can come out differently inside a sentence than alone, so listen to it in place. For a new doubtful word, put spellings in [audition.py](audition.py), send the audio to whoever is judging, and add the pick to this table.
 
 ## What to listen for

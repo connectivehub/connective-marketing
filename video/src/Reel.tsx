@@ -34,7 +34,8 @@ export const Reel = ({ board, audio, spoken, safeBox }: ReelProps) => {
       })}
       {frame < Math.round(board.beats[0]!.to * FPS) ? <HookLine text={board.hook.line} frame={frame} /> : null}
       {audio.map((file) => (
-        <Audio key={file} src={staticFile(file)} />
+        // Effects sit under the voice.
+        <Audio key={file} src={staticFile(file)} volume={file === "effects.wav" && audio.includes("voice.wav") ? 0.35 : 1} />
       ))}
       {safeBox ? <SafeBox /> : null}
     </AbsoluteFill>
