@@ -4,7 +4,7 @@
 
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
-import { containsName, tokenize } from "../guardrails/text.ts";
+import { containsName, readings, stripInvisible, tokenize } from "../guardrails/text.ts";
 
 export const GATES = ["complete", "safe", "true", "voice", "edge", "company", "fresh"] as const;
 export type Gate = (typeof GATES)[number];
@@ -140,12 +140,15 @@ export function checkProblems(check: Exclude<Check, { type: "guardrail" | "funct
   const over = (count: number, max: number, what: string): string[] => (count > max ? [`${count} ${what}, over ${max}`] : []);
   switch (check.type) {
     case "absent": {
-      const match = new RegExp(check.pattern, check.flags ?? "").exec(text);
-      return match ? [`it has "${match[0].trim()}"`] : [];
+      for (const reading of readings(text)) {
+        const match = new RegExp(check.pattern, check.flags ?? "").exec(reading);
+        if (match) return [`it has "${match[0].trim()}"`];
+      }
+      return [];
     }
     case "max_count": {
       const flags = check.flags ?? "";
-      return over([...text.matchAll(new RegExp(check.pattern, flags.includes("g") ? flags : `${flags}g`))].length, check.max, `of "${check.pattern}"`);
+      return over([...stripInvisible(text).matchAll(new RegExp(check.pattern, flags.includes("g") ? flags : `${flags}g`))].length, check.max, `of "${check.pattern}"`);
     }
     case "starts_lower":
       return wordsIn(text).length <= check.max_words && /^\p{Lu}/u.test(text) && !/^I\b/.test(text) ? [`a short one that starts with "${wordsIn(text)[0]}"`] : [];
@@ -167,7 +170,7 @@ export function checkProblems(check: Exclude<Check, { type: "guardrail" | "funct
       return names.filter((name) => containsName(tokens, name)).map((name) => `it has "${name}"`);
     }
     case "not_a_seed": {
-      const plain = (line: string): string => line.toLowerCase().replace(/[^a-z0-9$]+/g, " ").trim();
+      const plain = (line: string): string => stripInvisible(line).toLowerCase().replace(/[^a-z0-9$]+/g, " ").trim();
       const seeds = readFileSync(check.file, "utf8").split("\n").filter((line) => line.trim()).map((line) => JSON.parse(line) as { text: string; state: string });
       return seeds.some((seed) => check.states.includes(seed.state) && plain(seed.text) === plain(text)) ? ["it's one saved line and nothing else"] : [];
     }

@@ -104,6 +104,8 @@ A GroundLevel article, the one-pager and a talk don't fit `week.json`, and the c
 | `npm run week -- release <week> posts/<edition>/w<NN>` | Copies what he approved to this repo. An edition here has the same name as in the private folder | Anything in the next section |
 | `npm run week -- send posts/<edition>/w<NN>` | Puts a release in Buffer. GitHub Actions runs it | The same |
 
+The scripts that time a Reel script, preview a caption, rank collected Reels and clean pasted text run straight with `node`: [how](skills/produce/short-video.md#check-the-words-before-you-build).
+
 ## How his go is enforced
 
 **`release` runs in private,** and writes nothing if:

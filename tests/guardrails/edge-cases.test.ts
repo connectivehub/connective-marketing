@@ -138,6 +138,15 @@ describe("guardrails: client-name leak traps", () => {
   });
 });
 
+// Intent: merging invisible-character stripping into the existing checks. A character nobody
+// sees must not carry a banned word past them.
+describe("guardrails: hidden characters", () => {
+  it("blocks a banned word split by one", () => {
+    const report = run({ draft: draft({ body: "We lever\u200Bage the plan." }) });
+    expect(resultFor(report, "banned_word").pass).toBe(false);
+  });
+});
+
 // Ticket: "per-platform character limits (put the limits in one config file so
 // they can be corrected later)". Limits come from that config, never retyped.
 describe("guardrails: platform length limits", () => {

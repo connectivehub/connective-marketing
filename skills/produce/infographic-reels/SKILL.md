@@ -15,7 +15,7 @@ Upright videos of 20 to 45 seconds, drawn and animated, for Instagram and TikTok
 | [build.md](build.md) | Build it. This page is the whole brief for the builder |
 | [storyboard-example.json](storyboard-example.json) | Copy the format |
 
-Who does each job is in [STACK.md](../../../STACK.md#who-does-what-today). The videos we studied, with links and counts, are in the private half: `work/library/formats/infographic-reels.md`. So are worked examples from the report.
+Who does each job is in [STACK.md](../../../STACK.md#who-does-what-today). The videos we studied, with links and counts, are in the private half: `work/library/formats/infographic-reels.md`. So are worked examples from the report. To rank a new batch against each account's usual views, [use the swipe script](../short-video.md#learn-from-somebody-elses-video).
 
 ## The shape of one Reel
 
@@ -79,6 +79,7 @@ Do these on the script alone, before any storyboard.
 - **Read it to somebody and stop after beat 1.** If they don't ask what happened, rewrite beat 1.
 - **Read them the whole thing.** They should tell it back in one sentence that matches `turns_out`.
 - **Say it aloud.** A line you stumble on, the voice will too.
+- **Time it.** `node scripts/ig-tools/beats.ts script.txt --target 30`, one line of the script a row. It flags a hook past 3 seconds, a line past 4, and an ending that doesn't echo the start. [More on the script](../short-video.md#check-the-words-before-you-build).
 
 ### 6. Storyboard it
 
@@ -130,6 +131,7 @@ It has no person, nothing goes wrong, every line could move, and the answer is i
 ## The post around it
 
 - **Caption:** two to four short lines. The first says what the video is about in the words an owner would search. Then the one thing worth knowing that the video left out, then the source. Up to three hashtags, or none.
+- **Read the caption as the feed shows it:** `node scripts/ig-tools/caption.ts caption.txt --keywords "<the words an owner would search>"`. It shows what comes before "... more" and fails more than Instagram's 5 hashtags. The limit here is still 3.
 - **Cover:** a frame from the Reel with the hook line on it, inside the middle 1080 x 1440, which is what a profile shows.
 - **Both apps get the same clean file,** uploaded to each. Never a download from the other one. [What else changes](platforms.md#what-changes-on-tiktok).
 

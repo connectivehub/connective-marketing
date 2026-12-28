@@ -16,9 +16,9 @@ const INSTRUCTIONS: Record<CheckName, (result: CheckResult, context: SignalConte
   client_name: () => "Remove the client's name; describe the business by its trade instead.",
   banned_word: (result) => `Replace the banned word "${quoted(result.reason)}" with plain wording.`,
   em_dash: () => "Replace every em dash with a comma, a full stop or a colon.",
-  platform_length: (_, { text, input }) => {
+  platform_length: (_, { draft, input }) => {
     const limit = PLATFORM_CHAR_LIMITS[input.platform] ?? 0;
-    return `Cut at least ${[...text].length - limit} characters to fit the ${input.platform} limit of ${limit}.`;
+    return `Cut at least ${[...draft.body].length - limit} characters to fit the ${input.platform} limit of ${limit}.`;
   },
   never_says: (result) => `Remove "${quoted(result.reason)}"; this character never says it.`,
   ai_label: () => "Set the AI label on the draft before it can be published.",

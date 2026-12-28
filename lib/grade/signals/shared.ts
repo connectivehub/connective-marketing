@@ -2,7 +2,7 @@
 // and rubric always give the same answer.
 
 import { isPolicyPost, type GuardrailDraft } from "../../guardrails/checks.ts";
-import { containsPhrase, tokenize } from "../../guardrails/text.ts";
+import { containsPhrase, invisibleIn, stripInvisible, tokenize } from "../../guardrails/text.ts";
 import type { PersonaRules, PlatformRules, Rubric, SignalId } from "../rubrics/index.ts";
 import type { GradeInput, HardFail, SignalGroup } from "../types.ts";
 
@@ -27,8 +27,10 @@ export interface SignalContext {
   rubric: Rubric;
   platform: PlatformRules;
   persona: PersonaRules | undefined;
-  /** The draft with LF line endings, trimmed. */
+  /** The draft with LF line endings, trimmed, and without its invisible characters. */
   text: string;
+  /** What that took out, as `invisibleIn` names it. */
+  invisible: string[];
   /** Non-empty lines, trimmed. */
   lines: string[];
   /** Blocks separated by a blank line. */
@@ -107,12 +109,14 @@ export function phraseHits(tokens: readonly string[], phrases: readonly string[]
 }
 
 export function buildContext(input: GradeInput, rubric: Rubric): SignalContext {
-  const text = input.text.replace(/\r\n?/g, "\n").trim();
+  // The guardrails and the length limit get the draft as it would be published.
+  const published = input.text.replace(/\r\n?/g, "\n").trim();
+  const text = stripInvisible(published).trim();
   const links = (text.match(LINK) ?? []).map((link) => link.replace(/[.,!?;:]+$/, ""));
   const draft: GuardrailDraft = {
     identity: input.identity,
     platform: input.platform,
-    body: text,
+    body: published,
     ai_label_required: false,
     notes: (input.links ?? []).map((link) => `Source: ${link}`).join("\n"),
   };
@@ -123,6 +127,8 @@ export function buildContext(input: GradeInput, rubric: Rubric): SignalContext {
     platform: rubric.platforms[input.platform],
     persona: rubric.personas[input.identity],
     text,
+    // The draft as sent, so a byte-order mark the trim removed is still counted.
+    invisible: invisibleIn(input.text),
     lines: text.split("\n").map((line) => line.trim()).filter((line) => line.length > 0),
     paragraphs: text.split(/\n\s*\n/).map((block) => block.trim()).filter((block) => block.length > 0),
     sentences: sentencesOf(text),

@@ -562,6 +562,32 @@
   "date": "2026-12-25"
  },
  {
+  "id": "SAF-009",
+  "gate": "safe",
+  "kind": "code",
+  "level": "warn",
+  "applies": {
+   "place": [
+    "any"
+   ],
+   "purpose": [
+    "any"
+   ],
+   "heat": [
+    "any"
+   ]
+  },
+  "question": "Is it free of invisible characters and odd spaces?",
+  "check": {
+   "type": "function",
+   "name": "invisible_characters"
+  },
+  "pass_example": "Check the total before you send.",
+  "fail_example": "Check the to\u200btal before you send.",
+  "source": "scripts/ig-tools/NOTICE, the character list",
+  "date": "2026-12-28"
+ },
+ {
   "id": "TRU-001",
   "gate": "true",
   "kind": "code",

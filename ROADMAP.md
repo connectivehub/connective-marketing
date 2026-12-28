@@ -23,6 +23,7 @@
 | The paths and their pace | agreed on 27 December. Research for each format has its steps and no pages yet. More than ten X posts a week waits on **refill** | [The paths](ARCHITECTURE.md#the-paths) |
 | Opinion library | done on made-up data, not in the line | `npm run eval:opinions` |
 | Carousel slides | done, not used by a week yet | `tests/carousel/` |
+| Instagram script, caption, swipe and clean-up scripts | done, not used on a real piece yet | `tests/ig-tools/` |
 | The server: jobs, bot, database, connectors | removed on 25 December | [The last version with it](https://github.com/connectivehub/connective-marketing/tree/7fee726f39b5e4cebaf6100aa218d927f4f8089f) |
 
 ## When each stage is over

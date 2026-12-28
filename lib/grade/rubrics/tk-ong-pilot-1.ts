@@ -37,7 +37,7 @@ const FACEBOOK: PlatformRules = {
 export const TK_ONG_PILOT_1: Rubric = {
   ...DEFAULT_RUBRIC,
   name: "tk-ong-pilot-1",
-  version: "1.0.0",
+  version: "1.1.0",
   description:
     "Kopi and Cashflow pilot: TK Ong's written register and per-platform formats, a bio that says who makes the page, and no policy or divisive posts until their category is approved.",
   platforms: { ...DEFAULT_RUBRIC.platforms, x: X, threads: THREADS, instagram: INSTAGRAM, facebook: FACEBOOK },

@@ -14,7 +14,7 @@ import {
   TK_ONG_SHOP_RULE,
   type GuardrailConfig,
 } from "./config.ts";
-import { containsName, containsPhrase, tokenize } from "./text.ts";
+import { containsName, containsPhrase, readings, tokenize } from "./text.ts";
 
 export type CheckName =
   | "client_name"
@@ -42,13 +42,13 @@ export type GuardrailDraft = Pick<
   "identity" | "platform" | "body" | "script" | "slides" | "ai_label_required"
 > & { notes?: string };
 
-/** Every piece of text that would be published for the draft. */
+/** Every piece of text that would be published for the draft, in each of its `readings`. */
 export function publishedTexts(draft: GuardrailDraft): string[] {
   const slideTexts = (draft.slides ?? []).flatMap((slide: DraftSlide) => [
     slide.heading,
     slide.text,
   ]);
-  return [draft.body, draft.script ?? "", ...slideTexts].filter((text) => text.length > 0);
+  return [draft.body, draft.script ?? "", ...slideTexts].filter((text) => text.length > 0).flatMap(readings);
 }
 
 export function checkClientName(texts: string[], blocklist: string[]): CheckResult {

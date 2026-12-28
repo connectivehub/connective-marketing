@@ -67,7 +67,7 @@ CLI exit code: `0` every draft passed, `1` at least one hard fail, `2` invalid i
 ```jsonc
 {
   "rubric": "default",
-  "rubricVersion": "1.0.0",
+  "rubricVersion": "1.1.0",
   "layer1": {
     "score": 0,          // 0 to 100; any hard fail makes it 0
     "passed": false,
@@ -94,7 +94,7 @@ These are flags for a person to review, not legal advice.
 
 The policy check works on keywords, with one exception for TK Ong's own shop rules. In a `tk_ong` draft the words "My policy is" do not make a post a policy post. Every other policy or government word in the draft still does, as do `isPolicyPost: true` and a statement about an official body. So "our policy", "the new policy" and "My policy: ..." are still flagged, and so is "My policy is" from another identity. A view on government policy worded "My policy is ..." with no other such word needs `isPolicyPost: true`.
 
-Scored signals cover X ranking traits, Singapore SME grounding, platform habits, TK Ong's written register, AI-sounding wording and closeness to past posts. Every weight and word list is this team's heuristic. `lib/grade/rubrics/x-weights.ts` records the figures X has published beside each X signal, with their source. X publishes them as weights on predicted actions, not as points for wording; its current file has no bookmark weight and no penalty for links.
+Scored signals cover X ranking traits, Singapore SME grounding, platform habits, TK Ong's written register, AI-sounding wording and closeness to past posts. Every weight and word list is this team's heuristic. AI-sounding wording includes stock Reel and caption filler, and invisible characters or odd spaces, which `node scripts/ig-tools/strip.ts <file> --write` takes out. Every word check reads a draft both with and without them, so a hidden character can't carry a banned word or a client's name past it. `lib/grade/rubrics/x-weights.ts` records the figures X has published beside each X signal, with their source. X publishes them as weights on predicted actions, not as points for wording; its current file has no bookmark weight and no penalty for links.
 
 ### Tuning and new rubrics
 

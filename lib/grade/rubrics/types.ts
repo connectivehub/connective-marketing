@@ -19,6 +19,7 @@ export type SignalId =
   | "slop.bro_opener"
   | "slop.sentence_stack"
   | "slop.buzzwords"
+  | "slop.invisible"
   | "repeat.history"
   | "compliance.tk_ong_disclosure";
 

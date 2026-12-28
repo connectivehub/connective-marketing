@@ -90,8 +90,8 @@ describe("tool errors", () => {
     const outcome = await callTool("list_rubrics", {}, context);
 
     expect(outcome.payload.rubrics).toMatchObject([
-      { name: "default", version: "1.0.0" },
-      { name: "tk-ong-pilot-1", version: "1.0.0" },
+      { name: "default", version: "1.1.0" },
+      { name: "tk-ong-pilot-1", version: "1.1.0" },
     ]);
   });
 });
