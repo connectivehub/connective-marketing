@@ -6,6 +6,7 @@ Newest first. Lines are never deleted. When a choice changes, add a new line and
 
 | Date | Choice | Why | Who | Replaced by |
 | --- | --- | --- | --- | --- |
+| 28 Dec 2026 | A hook needn't be short. It has to make the viewer curious at once. The check now allows 18 words | Leon doesn't think it "necessarily needs to be short like 10 words" | Leon. The number 18 is Claude's | |
 | 28 Dec 2026 | Each infographic Reel starts with its hook. Leon picks from a batch before anything else is written | "lets start each reel w the hook first" | Leon | |
 | 28 Dec 2026 | An infographic Reel is written on one spine: one person, one thing that goes wrong, one fix, with each line joined by "but" or "so". A list of tips isn't a Reel. See [the shape](skills/produce/infographic-reels/SKILL.md#the-shape-of-one-reel) | A Reel with no structure to its content doesn't hold anyone | Leon asked for the structure. The spine is Claude's | |
 | 28 Dec 2026 | The VITS voice is retired. Nothing is voiced with it, and `reel voice` uses Gemini | "nobody should be using the old voice anymore" | Leon | |

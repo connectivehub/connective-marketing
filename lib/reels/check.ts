@@ -53,7 +53,7 @@ export interface Storyboard {
 export const LIMITS = {
   /** Instagram counts a skip in the first three seconds. */
   opening: 3,
-  hookWords: 10,
+  hookWords: 18,
   /** The answer can't arrive before this share of the video. */
   answerShare: 0.4,
   layouts: 3,

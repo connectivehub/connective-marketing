@@ -16,7 +16,7 @@ It needs Node 22.18 or later, and nothing installed. The limits are at the top o
 | `open_question` | The answer comes before 40% of the way in | A finding at second 0 leaves nothing to stay for |
 | `term_late` | A term or a definition shows up before second 3 | It reads as a lesson |
 | `opening` | One picture for the first three seconds | That's when people leave |
-| `hook_line` | More than 10 words, or later than second 2 | It has to be read at a glance |
+| `hook_line` | More than 18 words, or later than second 2 | Curiosity matters more than length, and it still has to start at once |
 | `layouts` | Fewer than three ways of framing it, or one that fills over half | A page with moving parts is still a page |
 | `pace` | Nothing new for 3 seconds, or 5 while the picture keeps moving | |
 | `sound` | It's silent | Instagram [says](platforms.md#what-the-platforms-say) it shows muted Reels to fewer people |

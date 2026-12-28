@@ -48,7 +48,7 @@ The hook asks something and the ending answers it. Write at least five hooks of 
 
 | Beat | When | Its job | Starts like |
 | --- | --- | --- | --- |
-| **1. Trouble** | 0 to 3 s | The thing, already going wrong. Ten words at most | "This [thing] [went wrong]." |
+| **1. Trouble** | 0 to 3 s | The thing, already going wrong. It makes the viewer curious at once | "This [thing] [went wrong]." |
 | **2. The easy job** | to 20% | What should have happened, so the viewer can see the gap | "All [who] had to do was…" |
 | **3. It gets worse** | to 55% | Two or three steps, each caused by the one before | "But… so… so…" |
 | **4. The turn** | 40% to 65% | The one line that changes what the viewer believed | "Turns out…" |

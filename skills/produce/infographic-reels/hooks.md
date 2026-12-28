@@ -9,7 +9,7 @@ Taken apart from the videos that did well, frame by frame:
 | Second | What happens | What the viewer is thinking |
 | --- | --- | --- |
 | **0** | A picture that is already happening: a full wall, a bill, a thing in the wrong place. It moves in the first frame. No title page, no fade in | "What's that?" |
-| **0 to 1** | One line, ten words or fewer, in big type. It says what this is, and leaves out how it turns out | "Is this for me?" |
+| **0 to 1** | One line in big type. It can run past ten words if the curiosity is there from the first few. It says what this is, and leaves out how it turns out | "Is this for me?" |
 | **1 to 3** | The proof drops in: a real bill, a real count, a second thing that doesn't match the first | "Hang on, really?" |
 | **3** | There is a question in their head that they'd have to stay to settle | "So what happened?" |
 
