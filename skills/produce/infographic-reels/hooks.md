@@ -2,6 +2,25 @@
 
 Instagram counts a **skip** when somebody leaves within three seconds. In [one count of brand accounts](https://socialinsider.io/blog/instagram-reels-statistics/), the ones with 1,000 to 5,000 followers lost about 65 in 100 viewers there. So this page matters more than the rest of the folder put together.
 
+## Start here: say what an owner would say
+
+Leon approved these on 28 December 2026. **Write every new hook to this pattern.**
+
+| Hook | The answer in the video |
+| --- | --- |
+| You had the cheaper price. So why did the customer go with someone else? | They replied first |
+| You started using AI to save time. So why are you still working till 11pm? | It writes faster, but you're the only one checking |
+| Your AI just sent a customer last year's price. What do you do now? | Own up fast, then check prices before anything goes out |
+| Your most experienced staff just resigned. Who knows how to do their job? | Let someone new do it while they're still there to correct them |
+| You pay for AI every month. So why is your team still doing it by hand? | Nobody was shown which job to give it |
+
+1. **Put the viewer in it:** "you" or "your".
+2. **First sentence, a situation they know.** Plain fact, no scene-setting.
+3. **Second sentence, one plain question** that the situation raises.
+4. **It makes sense cold.** Read it to somebody who knows nothing. If they need the story to follow it, it's a riddle, and it's out.
+
+"Two customers fighting over one generator" failed that last test. So did most lines that hide who is speaking or what happened. The picture still has to show the situation with the sound off.
+
 ## What a hook does, beat by beat
 
 Taken apart from the videos that did well, frame by frame:
@@ -9,7 +28,7 @@ Taken apart from the videos that did well, frame by frame:
 | Second | What happens | What the viewer is thinking |
 | --- | --- | --- |
 | **0** | A picture that is already happening: a full wall, a bill, a thing in the wrong place. It moves in the first frame. No title page, no fade in | "What's that?" |
-| **0 to 1** | One line, ten words or fewer, in big type. It says what this is, and leaves out how it turns out | "Is this for me?" |
+| **0 to 1** | One line in big type. It can run past ten words if the curiosity is there from the first few. It says what this is, and leaves out how it turns out | "Is this for me?" |
 | **1 to 3** | The proof drops in: a real bill, a real count, a second thing that doesn't match the first | "Hang on, really?" |
 | **3** | There is a question in their head that they'd have to stay to settle | "So what happened?" |
 

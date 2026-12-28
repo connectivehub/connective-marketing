@@ -6,6 +6,11 @@ Newest first. Lines are never deleted. When a choice changes, add a new line and
 
 | Date | Choice | Why | Who | Replaced by |
 | --- | --- | --- | --- | --- |
+| 28 Dec 2026 | A hook says a situation an owner knows, then asks one plain question. No riddles. See [the pattern](skills/produce/infographic-reels/hooks.md#start-here-say-what-an-owner-would-say) | Earlier hooks didn't "make common sense" | Leon approved the five examples. The rule is Claude's wording | |
+| 28 Dec 2026 | A hook needn't be short. It has to make the viewer curious at once. The check now allows 18 words | Leon doesn't think it "necessarily needs to be short like 10 words" | Leon. The number 18 is Claude's | |
+| 28 Dec 2026 | Each infographic Reel starts with its hook. Leon picks from a batch before anything else is written | "lets start each reel w the hook first" | Leon | |
+| 28 Dec 2026 | An infographic Reel is written on one spine: one person, one thing that goes wrong, one fix, with each line joined by "but" or "so". A list of tips isn't a Reel. See [the shape](skills/produce/infographic-reels/SKILL.md#the-shape-of-one-reel) | A Reel with no structure to its content doesn't hold anyone | Leon asked for the structure. The spine is Claude's | |
+| 28 Dec 2026 | The VITS voice is retired. Nothing is voiced with it, and `reel voice` uses Gemini | "nobody should be using the old voice anymore" | Leon | |
 | 28 Dec 2026 | The voice for infographic Reels is Gemini 3.8 Flash TTS, voice Veda. VITS is kept as a backup | He heard the take and said it works | Leon | |
 | 28 Dec 2026 | The media pages are infographic Reel tools, and live in [that folder](skills/produce/infographic-reels/media/README.md). AI dramas don't use them | Leon said they're infographic infrastructure, and asked whether to file them by type of content | Leon for the scope. Claude for the layout | |
 | 28 Dec 2026 | How to control the voice, audio, animation and export tools lives in [skills/media](skills/produce/infographic-reels/media/README.md), apart from the writing rules | Leon asked for a folder on tactical control of each tool | Leon for the folder. The settings are from his notes on one test video | The folder moved, 28 Dec |

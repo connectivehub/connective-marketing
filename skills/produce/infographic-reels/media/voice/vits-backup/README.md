@@ -1,6 +1,6 @@
-# Backup voice: Singlish newsreader (VITS female-singlish)
+# Retired voice: Singlish newsreader (VITS female-singlish)
 
-**Not the current voice.** [Gemini TTS](../gemini-tts.md) replaced it on 28 December 2026. Kept in case we need control over each word, or a voice that runs on our own computer.
+**Retired on 28 December 2026. Don't voice anything with it.** Use [Gemini TTS](../gemini-tts.md). These files are kept only as a record.
 
 A free model that runs on your own computer, with control over each word. Picked by Leon on 28 December 2026, after a Kokoro voice.
 
@@ -44,8 +44,6 @@ Run on Linux and Windows. `setup.sh` itself has run on Linux only. On Windows, s
 | overtime | `over time` | Lost its ending |
 
 ## In a Reel
-`VITS_CODE=<setup folder> VOICE_DIR=<model folder> npm run reel -- voice <piece folder>` reads each beat's line with the settings above and writes `voice.wav`. The piece's `say.json` holds respellings and stressed words.
-
 Found with a speech-to-text model (`whisper-small`), **so not yet judged by ear:**
 
 | Word or line | Came out clearly | What didn't |

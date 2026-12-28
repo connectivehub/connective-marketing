@@ -4,7 +4,7 @@
 //   node scripts/reel.ts questions                        the rules, as questions
 //   npm run reel -- look <folder> [--box]                 stills of a built Reel on one page
 //   npm run reel -- render <folder>                       the video and its cover
-//   npm run reel -- voice <folder>                        voice.wav, in the backup VITS voice
+//   npm run reel -- voice <folder>                        voice.wav from Gemini, needs GEMINI_API_KEY
 //
 // Needs Node 22.18 or later and nothing installed. A file may hold one storyboard, or a list of them.
 
@@ -23,7 +23,7 @@ if (files[0] === "voice") {
     console.error("usage: npm run reel -- voice <folder>");
     process.exit(2);
   }
-  execFileSync("python3", [fileURLToPath(new URL("../video/reel-voice.py", import.meta.url)), files[1]], { stdio: "inherit" });
+  execFileSync(process.platform === "win32" ? "python" : "python3", [fileURLToPath(new URL("../video/reel-voice.py", import.meta.url)), files[1]], { stdio: "inherit" });
   process.exit(0);
 }
 // Loaded only here, so the check still runs with nothing installed.

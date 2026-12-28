@@ -17,65 +17,106 @@ Upright videos of 20 to 45 seconds, drawn and animated, for Instagram and TikTok
 
 Who does each job is in [STACK.md](../../../STACK.md#who-does-what-today). The videos we studied, with links and counts, are in the private half: `work/library/formats/infographic-reels.md`. So are worked examples from the report.
 
-## From the report to a storyboard
+## The shape of one Reel
 
-### 1. Find talking points
+**One person, one thing that goes wrong, one thing they do about it.** A list of tips has no story, so nothing makes anybody stay for the second one. Three tips are three Reels.
 
-Read the chapter once, close it, and write down what you'd tell a friend who runs a firm. Look for four things:
+### 1. Fill in the card
 
-- **Something you could photograph.** A quote, a van at a gate, a desk with a pile on it.
-- **A number that people guess wrong.**
-- **Two things that should match and don't.**
-- **A habit that costs something without anybody noticing.**
-
-Write three to six of them as cards. **A card with a hole in it isn't ready,** because the hole is where the lecture comes from.
-
-| On the card | It answers |
-| --- | --- |
-| `who` | Whose day is this? One person with a job, never "firms" |
-| `moment` | When does it happen? A day and an hour |
-| `thinks` | What do they believe just before? |
-| `turns_out` | What do they find out? |
-| `thing` | What can we draw that carries the whole story? |
-| `send_to` | Who gets this sent to them, and with what words? |
-
-Then the figure and its source, if it has one. A made-up sum is fine, and the screen says "example".
+**Start from a talking point in the report.** Read the chapter once, close it, and write what you'd tell a friend who runs a firm. Look for something you could photograph, a number people guess wrong, two things that should match and don't, or a habit that costs something without anybody noticing.
 
 **Leave out** the chapter's title, its bold paragraph, its chart and its order. If the card reads like one of those, it isn't a talking point yet.
 
-### 2. Write rival hooks
-
-Take the best card. Write at least five hooks for it, of three kinds or more, and pick one. [How](hooks.md).
-
-### 3. Storyboard it
-
-One file, `storyboard.json`, in the piece's folder. A row begins whenever something new is seen or said.
-
-| Part | Rough share | Its job |
+| On the card | It answers | A hole here means |
 | --- | --- | --- |
-| **Hook** | 0 to 3 seconds | A thing in trouble, one line, a question the viewer now has |
-| **Raise it** | to about a quarter | Why the easy answer is wrong, or how much worse it gets |
-| **Small loops** | to about 60% | Each beat settles one small thing and opens the next |
-| **Turn** | around 60% | What they believed stops being true. The answer arrives here, at the earliest at 40% |
-| **Use** | the rest | What somebody does about it, shown happening |
-| **Last picture** | 2 seconds | The first picture again, changed. It runs back into the start |
+| `who` | One person with a job, never "firms" | It'll sound like a brochure |
+| `moment` | A day and an hour | There's nothing to draw |
+| `thinks` | What they believe just before | There's no turn |
+| `turns_out` | What they find out | There's no ending |
+| `thing` | The object that carries the story | It'll be slides |
+| `send_to` | Who gets sent this, with what words | Nobody will share it |
 
-- **Say it out loud.** A voice carries the story, about 2.5 words a second, so 30 seconds is 75 words. Captions show the same words.
+Then the figure and its source, if it has one. A made-up sum is fine, and the screen says "example". **Don't start writing lines until every row is filled.**
+
+### 2. Start with the hook, and stop there
+
+**Show Leon a batch of hooks before writing anything else.** Take them from several talking points, each with its picture in a few words, and let him pick. Write no script, storyboard or voice until he has.
+
+The hook asks something and the ending answers it. Write at least five hooks of three kinds or more for a talking point, and once one is picked, write its last line straight away. [How to write a hook](hooks.md), starting with [the pattern Leon approved](hooks.md#start-here-say-what-an-owner-would-say). A hook the ending can't pay off is thrown out.
+
+### 3. Fill the spine
+
+| Beat | When | Its job | Starts like |
+| --- | --- | --- | --- |
+| **1. Trouble** | 0 to 3 s | The thing, already going wrong. It makes the viewer curious at once | "This [thing] [went wrong]." |
+| **2. The easy job** | to 20% | What should have happened, so the viewer can see the gap | "All [who] had to do was…" |
+| **3. It gets worse** | to 55% | Two or three steps, each caused by the one before | "But… so… so…" |
+| **4. The turn** | 40% to 65% | The one line that changes what the viewer believed | "Turns out…" |
+| **5. The fix** | to 90% | One action, shown being done | "Now…" |
+| **6. The loop** | last 2 s | The first picture again, changed | The same words or hour as beat 1 |
+
+**Join every line with "but" or "so".** If two lines only join with "and then", one of them is a list item. Cut it.
+
+**Words:** about 2.5 a second. 20 seconds is 50 words, 30 seconds is 75. One sentence a beat, said the way you'd say it across a table.
+
+**Name the problem properly.** The proper term comes after the hook, and before its explanation. Leon wants a concept named properly. A viewer wants a reason to care first. So: picture, then term, then what it means. One term in a Reel, or none if the problem has no proper name.
+
+### 4. Pick how it runs
+
+The spine stays. What changes is where the tension comes from.
+
+| Shape | Use when the point is | Beat 3 is |
+| --- | --- | --- |
+| **What happened** | A mistake or a loss | Following one job as it slips |
+| **The race** | Two ways of doing one job | Two clocks, and one falls behind |
+| **The bill** | A cost nobody adds up | Lines landing on a total that keeps growing |
+
+### 5. Cut
+
+Do these on the script alone, before any storyboard.
+
+- **Delete each line in turn.** If the story still works, leave it deleted.
+- **Read it to somebody and stop after beat 1.** If they don't ask what happened, rewrite beat 1.
+- **Read them the whole thing.** They should tell it back in one sentence that matches `turns_out`.
+- **Say it aloud.** A line you stumble on, the voice will too.
+
+### 6. Storyboard it
+
+One file, `storyboard.json`, in the piece's folder. A row begins whenever something new is seen or said, so one beat of the spine may be two or three rows.
+
 - **The picture does the work.** Cover the words. If the story is gone, change the picture and leave the words alone.
 - **Change the frame, and not only its contents:** from above, close up, split in two, one thing alone in the dark.
-- **The proper term comes after the hook, and before its explanation.** Leon wants a concept named properly. A viewer wants a reason to care first. So: picture, then term, then what it means. One term in a Reel, or none.
 - **Twelve words on screen at most,** besides captions and the source.
-- **Break the pattern once.** One beat that nobody would expect in a video from an AI firm.
+- **Break the pattern once.** One beat nobody would expect in a video from an AI firm.
 - **Our name is small and early,** or in the last picture. No card at the end with a slogan on it.
 - **No ask.** Nothing about calling us, and no "comment a word and I'll send it".
 
-### 4. Check it
+### 7. Check it
 
 `node scripts/reel.ts <piece>/storyboard.json`, then [the reader's questions](check.md#what-only-a-reader-can-answer), answered by somebody who didn't write it. Two rewrites at most, then take the next card.
 
-### 5. Hand it to the builder
+### 8. Hand it to the builder
 
 The storyboard, the voice file if there is one, and nothing else. [The brief](build.md) covers the rest. Then [the gates](../../craft/gates/README.md), and Leon's go.
+
+## A worked example
+
+Made-up numbers. **The first try** is a list, and it's how most first tries come out:
+
+> Meetings cost more than you think. Eight people for an hour is four hundred dollars. Here are three ways to fix it. Shorter meetings, fewer people, and written updates.
+
+It has no person, nothing goes wrong, every line could move, and the answer is in line one.
+
+**On the spine:**
+
+| Beat | Line |
+| --- | --- |
+| Trouble | This meeting has a meter. |
+| The easy job | Sam only had to hear one slide. |
+| It gets worse | But the slide is last, so Sam sits for an hour. So do four others who came to listen. |
+| Turn | Turns out the free meeting costs twenty thousand a year. |
+| Fix | So now the listeners get the notes, and four chairs leave. |
+| Loop | The meter's still running, at half the speed. |
 
 ## Rules that hold in every one
 
