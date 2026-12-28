@@ -1,27 +1,39 @@
-// Makes a week's videos with Remotion. Runs wherever the private folder is, so nothing Leon
+// Makes a week's videos: with video/reel/reel.py where a piece has a script, and with Remotion for the rest. Runs wherever the private folder is, so nothing Leon
 // hasn't approved ever reaches GitHub.
 
+import { execFileSync } from "node:child_process";
 import { mkdirSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { bundle } from "@remotion/bundler";
-import { renderMedia, selectComposition } from "@remotion/renderer";
-import chromium from "@sparticuz/chromium";
 import { inside } from "../lib/week/files.ts";
-import type { Week } from "../lib/week/types.ts";
+import type { Piece, Week } from "../lib/week/types.ts";
 
-const entryPoint = path.join(path.dirname(fileURLToPath(import.meta.url)), "src/index.ts");
+const here = path.dirname(fileURLToPath(import.meta.url));
+const entryPoint = path.join(here, "src/index.ts");
 const COMPOSITIONS = { infographic: "Infographic", drama: "Drama" } as const;
 
 /** Remotion fetches its own browser, except on Linux, where one comes with npm. */
-const browser = async (): Promise<string | null> => (process.platform === "linux" ? await chromium.executablePath() : null);
+const browser = async (): Promise<string | null> =>
+  process.platform === "linux" ? await (await import("@sparticuz/chromium")).default.executablePath() : null;
 
 export async function buildVideos(folder: string, week: Week): Promise<void> {
   // Two posts can share a video. It's made once.
   const pieces = week.pieces.filter(
     ({ video }, index, all) => video !== undefined && all.findIndex((other) => other.video?.file === video.file) === index,
   );
+  for (const { video } of pieces.filter(({ video }) => video!.script !== undefined)) {
+    const out = inside(folder, video!.file);
+    mkdirSync(path.dirname(out), { recursive: true });
+    execFileSync("python3", [path.join(here, "reel/reel.py"), inside(folder, video!.script!), out], { stdio: "inherit" });
+  }
+  await buildWithRemotion(folder, pieces.filter(({ video }) => video!.script === undefined));
+}
+
+// Loaded only when a piece needs it, so a week of scripts builds with nothing installed.
+async function buildWithRemotion(folder: string, pieces: Piece[]): Promise<void> {
   if (pieces.length === 0) return;
+  const { bundle } = await import("@remotion/bundler");
+  const { renderMedia, selectComposition } = await import("@remotion/renderer");
   // The week's folder is the public folder of the bundle, so a drama can name its clips.
   const serveUrl = await bundle({ entryPoint, publicDir: path.resolve(folder), webpackOverride: (config) => config });
   const browserExecutable = await browser();

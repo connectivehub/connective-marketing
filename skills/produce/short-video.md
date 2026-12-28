@@ -23,6 +23,8 @@ A table, one row for each beat. It costs a few minutes, and a render costs far m
 
 Somebody who didn't write it, or a fresh AI session, marks every row **keep**, **change** or **drop**, and says why. Cover the second column first: if the "Shown" column doesn't tell the story by itself, start there. Fix the rows, then build. Leon isn't asked. He sees the finished video in the week's batch.
 
+**Write the beats straight into code?** For a silent Reel, [reel.py](../../video/reel/reel.py) prints stills at any second. Show those to somebody who hasn't read a word about it, before the caption, and ask what they had to read twice.
+
 A drama has this already: its beats are in `drama.json`, and [the clip commands](clips/SKILL.md#the-commands) check them.
 
 ## Cutting real footage

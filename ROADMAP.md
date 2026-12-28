@@ -13,6 +13,7 @@
 | Past posts, and the check against them | done. It matches on words, and the writer reads the list for meaning | `tests/week/past.test.ts` |
 | Releasing and sending only what Leon approved | done, on a stand-in | `tests/week/send.test.ts` |
 | Infographic video | done, built once for the trial week | `video/src/Infographic.tsx` |
+| Reels, 9:16 | built once, five of them, and none posted | `video/reel/reel.py` |
 | Drama video: clips, captions, end card | done | `video/src/Drama.tsx` |
 | Clips from a written spec | works, but the first three clips told no story. The format now tests the story first, and no clip has been made with it. A talking-to-camera clip hasn't been tried | [The spec format](skills/produce/clips/SKILL.md) |
 | Buffer, for real | waits on [Leon's ten minutes](TODO.md#only-leon) | |
