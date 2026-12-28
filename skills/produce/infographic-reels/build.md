@@ -11,7 +11,7 @@
 | Talking point, hook, words, figures and sources | **Yes** | No. Found a mistake? Say so, and don't fix it quietly |
 | What each beat shows, and how it's framed | **Yes**, in `see` and `layout` | Draws it. May propose a better picture for the same words |
 | How it looks and moves: composition, easing, timing within a beat, effects | No | **Yes. This is your half, so take it** |
-| The voice | Writes the lines. Leon settles whose voice | Fits the picture to the recording |
+| The voice | Writes the lines and sets each beat's times. Leon settles whose voice | Makes the take, and places each line at its beat's time. [How](#the-voice) |
 | The code, and the parts that get used again | No | **Yes** |
 | Looking at the result | Reads the sheet and answers the reader's questions | Looks first, and fixes what's below before handing over |
 | Caption, cover choice, gates, showing Leon | **Yes** | No |
@@ -47,7 +47,7 @@ And three lines in your pull request or message: what you changed from the story
 | Drawing and rendering | **Remotion**, already in `package.json` at 4.0.551 | Leon chose it. It has a timeline, sound, real type and SVG, and it can be looked at in a browser while you work. [Free while the whole company is three people or fewer](https://www.remotion.dev/docs/license/faq) |
 | Shapes | SVG and CSS in React | Sharp at any size, and every part can move by itself |
 | Type | Inter Tight, already installed | Our site's face |
-| Word times for captions | Whisper through `@huggingface/transformers`, already in `package.json`, on your own computer | Free, with nothing sent anywhere. **We haven't tried it.** If it can't give a time for each word, spread each line's words evenly across that line and move on |
+| Captions | `Caption` in `video/src/reel/Text.tsx` | Two or three words at a time, spread over the line's length by character count. No word timing |
 | Loudness, checks, stills | ffmpeg | |
 
 Add nothing else without saying why in the pull request. No paid service, and no video AI.
@@ -64,7 +64,11 @@ What's reusable is public. What's in one Reel is private, because nothing Leon h
 4. **`video.storyboard`** in `lib/week/types.ts`, the path to the storyboard, beside today's `script`. With it set, `week -- build` uses `Reel`, and `week -- check` runs `checkReel` and hands every word said or shown to the gates.
 5. **`npm run reel -- look <piece>`**, which renders the sheet (`--box` draws the safe box), and **`npm run reel -- render <piece>`**, the video and cover.
 
-**Built on 28 December.** Beside `storyboard.json`, a piece holds `scenes.tsx` (exports `Scene`, and `dark` and `captionTop` if needed), `cues.json` for [the effects](../../../lib/reels/sound.ts), and `voice.wav` with `voice.json` (seconds each beat's line runs, by beat number) once there's a voice. `scenes.tsx` imports the shared moves from `reel-kit/moves.ts`. Set `REEL_BROWSER` to use a Chromium you already have.
+**Built on 28 December.** Beside `storyboard.json`, a piece holds `scenes.tsx` (exports `Scene`, and `dark` and `captionTop` if needed), `cues.json` for [the effects](../../../lib/reels/sound.ts), and `voice.wav` with `voice.json` (seconds each beat's line runs, keyed by the beat's index, counting from 0) once there's a voice. `scenes.tsx` imports the shared moves from `reel-kit/moves.ts`. Set `REEL_BROWSER` to use a Chromium you already have.
+
+**What `Scene` is given:** `index`, the beat, counting from 0. `frame`, which **starts again at 0 in every beat**, at 30 a second. `length`, the beat in frames.
+
+**What the shared code draws:** the hook line during the first beat, the captions, and the source or "example" tag. **It doesn't draw a beat's `words`. `scenes.tsx` does.** The first beat gets captions only if its `say` differs from the hook line. A beat shows the source of each figure whose number is in its `say` or `words`. A figure that matches no beat is sourced on every beat.
 
 Drive everything from the frame number. No CSS transitions, no timers, no unseeded random numbers, or two renders won't match.
 
@@ -118,12 +122,16 @@ Inside x 120 to 900 (850 below y 840), y 270 to 1250. [Where that comes from](pl
 - Hold still for about half a second before the turn. It's the only rest in the video.
 - The last frame matches the first closely enough that the loop doesn't jump.
 
+## The voice
+
+`voice.wav` plays from second 0 as one track, and each caption starts at its beat's `from`. So **each line must already sit at its beat's `from` in the file**, with silence between lines. Put each line's length in `voice.json`. If a line can't fit its beat, ask the storyboard writer to change the times. [Making and cutting a take](media/voice/gemini-tts.md#fitting-a-take-to-the-picture).
+
 ## Sound
 
 - **Voice first.** Everything else sits well under it.
 - **Effects for things you can see:** a clunk, a tick, a page. Make them with ffmpeg or a synth, or use CC0 files and keep each one's link in the folder.
 - **No music,** until there's a licence that covers a business on both apps. Neither app's own library covers the other.
-- **A made voice is fine for timing.** If one is in the finished file, say so when you hand it over, because the post then needs the AI label on both apps. [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) is free, Apache-licensed and runs on your own computer. One test used it and then moved to [a Singapore voice](../../media/voice/vits.md) with control over each word. `npm run reel -- voice <folder>` reads a storyboard with it, and a line longer than its beat means lengthening the beat. Leon's cloned voice is for his own pages only, and never without his word.
+- **The voice is [Gemini TTS](media/voice/gemini-tts.md).** It's a made voice, so say so when you hand the file over, because the post then needs the AI label on both apps. Leon's cloned voice is for his own pages only, and never without his word. `npm run reel -- voice <folder>` still reads a storyboard with the [backup VITS voice](media/voice/vits-backup/README.md#in-a-reel), so it isn't the current voice.
 - About -14 LUFS overall, with peaks under -1 dB. That's a common habit, and we found no page of either app that asks for it.
 
 ## The file
@@ -167,6 +175,4 @@ Fix, render, and look again. Two rounds is normal. After three, say what's stuck
 
 ## Start with this
 
-**The first job is one Reel, and only one.** Build the example storyboard, the meeting with the meter. It's safe to build in the open, because it isn't approved content and won't be posted. Write only the shared parts it needs. Show the sheet and the video, and wait. The storyboard writer answers [the reader's questions](check.md#what-only-a-reader-can-answer), and only then does a real one start.
-
-Use the smallest model that does it well for the plumbing, and the best one you have for the drawing. Spend nothing beyond the plan you're on.
+**One Reel at a time, built from a real talking point.** Write only the shared parts it needs. Show the sheet and the video, and wait. The storyboard writer answers [the reader's questions](check.md#what-only-a-reader-can-answer), and only then does the next one start.

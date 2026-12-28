@@ -1,6 +1,6 @@
 # Sound effects
 
-For things you can see. The shared set and its WAV writer are in [lib/reels/sound.ts](../../../lib/reels/sound.ts): a piece lists them in `cues.json`. Add there before writing a new one elsewhere.
+For things you can see. The shared set and its WAV writer are in [lib/reels/sound.ts](../../../../../lib/reels/sound.ts): a piece lists them in `cues.json`. Add there before writing a new one elsewhere.
 
 More recipes, from the canvas test:
 

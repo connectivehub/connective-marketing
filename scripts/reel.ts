@@ -4,7 +4,7 @@
 //   node scripts/reel.ts questions                        the rules, as questions
 //   npm run reel -- look <folder> [--box]                 stills of a built Reel on one page
 //   npm run reel -- render <folder>                       the video and its cover
-//   npm run reel -- voice <folder>                        voice.wav, by the model on skills/media/voice/vits.md
+//   npm run reel -- voice <folder>                        voice.wav, in the backup VITS voice
 //
 // Needs Node 22.18 or later and nothing installed. A file may hold one storyboard, or a list of them.
 

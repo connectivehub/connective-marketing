@@ -24,4 +24,4 @@ const spring = (t, w = 15, z = 0.58) => {            // 0 to 1 with overshoot
 | Stagger | 0.1 to 0.2 s between siblings |
 | Counter | Ease out over about 1.3 s, then a ding |
 
-Safe areas are in [platforms.md](../../produce/infographic-reels/platforms.md#safe-areas). Check them by drawing each frame without the background and measuring the box around what's left.
+Safe areas are in [platforms.md](../../platforms.md#safe-areas). Check them by drawing each frame without the background and measuring the box around what's left.

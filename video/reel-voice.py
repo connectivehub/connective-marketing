@@ -1,4 +1,4 @@
-# A Reel's voice, read by the model on skills/media/voice/vits.md and placed at each beat's start.
+# A Reel's voice, read by the backup VITS voice (skills/produce/infographic-reels/media/voice/vits-backup) and placed at each beat's start.
 #   VITS_CODE=<setup folder> VOICE_DIR=<model folder> python3 video/reel-voice.py <piece folder>
 # Writes voice.wav, and voice.json with how long each line runs. say.json in the piece holds what the model needs
 # spelled differently, and which words to lean on: {"say": {"<beat>": "..."}, "stress": {"word": [5 numbers]}}.
@@ -14,7 +14,7 @@ for i, text in spoken.items():
     if any(c.isdigit() for c in text):
         sys.exit(f"beat {i}: the model drops digits without a word, so write them out in say.json")
 
-perform = Path(__file__).resolve().parent.parent / "skills/media/voice/perform.py"
+perform = Path(__file__).resolve().parent.parent / "skills/produce/infographic-reels/media/voice/vits-backup/perform.py"
 with tempfile.TemporaryDirectory() as scratch:
     # The settings are the ones picked by ear, in score.example.py. Each line gets room to run at its own pace.
     example = (perform.parent / "score.example.py").read_text()
