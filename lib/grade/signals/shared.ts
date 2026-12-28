@@ -22,6 +22,11 @@ export interface Violation extends HardFail {
   instruction: string;
 }
 
+/** Leon's personal X is AI-native, not Singapore SME marketing. See skills/produce/leon/TRACKS.md. */
+export function isLeonPersonalX(input: Pick<GradeInput, "identity" | "platform">): boolean {
+  return input.identity === "leon" && input.platform === "x";
+}
+
 export interface SignalContext {
   input: GradeInput;
   rubric: Rubric;

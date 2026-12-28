@@ -13,7 +13,7 @@ One idea becomes a version for each place it fits, written to that identity's bi
 
 | Identity | Folder | Accounts | Format |
 | --- | --- | --- | --- |
-| Leon | [leon/](leon/) | LinkedIn, X (Premium) | Written opinion posts; X replies drafted for him to send |
+| Leon | [leon/](leon/) (see [TRACKS.md](leon/TRACKS.md)) | LinkedIn; personal X `@leonleehx` | LinkedIn for referrers/SME-adjacent readers; X for AI-native credibility, not SME marketing |
 | Connective Labs | [connective-labs/](connective-labs/) | Instagram, Facebook, YouTube Shorts | Talking-head clips in Leon's labelled voice clone, talk footage |
 | TK Ong (Kopi and Cashflow, working name) | [tk-ong/](tk-ong/) | Instagram, Threads, Facebook, X | Carousels, short Reels, text tips |
 

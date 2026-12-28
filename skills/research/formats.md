@@ -13,7 +13,7 @@ Any AI or person can do it. Do it before the first piece in a format, and again 
 | Video | The first two seconds of what does well. Length, captions, sound. How the last picture pays off | [short-video.md](../produce/short-video.md) for its shape, [infographic Reels](../produce/infographic-reels/SKILL.md) for that line, which has been researched on its own |
 | Clips from a video AI | The prompts that gave a usable clip, word for word, and the ones that failed | [the drama folder](../produce/drama/SKILL.md) |
 | Clips from a talk | Which lines the room reacted to, and where to cut | [speech.md](../produce/leon/platforms/speech.md) |
-| X | First lines, length, what gets replies from people who run firms | [x.md](../produce/leon/platforms/x.md), [the scorer](../../docs/SCORE-X.md) |
+| Leon's X (`@leonleehx`) | First lines, length, what gets replies from people who follow AI closely | [x.md](../produce/leon/platforms/x.md), [TRACKS.md](../produce/leon/TRACKS.md), [the scorer](../../docs/SCORE-X.md) |
 | LinkedIn | What advisors and association people share or comment on | [linkedin.md](../produce/leon/platforms/linkedin.md) |
 | One-pager to forward | What people pass on in WhatsApp: length, first line, how it looks on a phone | [The owner's page](../../docs/house-note/FORMAT.md#the-owners-page) |
 

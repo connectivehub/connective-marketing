@@ -28,13 +28,15 @@ describe("X ranking signals", () => {
   });
 
   it("scores a numbered checklist as worth saving", () => {
-    const result = grade("Before you sign:\n\n1. The price in year two\n2. The person who answers the phone");
+    const result = grade("Before you sign:\n\n1. The price in year two\n2. The person who answers the phone", {
+      platform: "x",
+    });
 
     expect(full(result, "x.save")).toBe(true);
   });
 
   it("gives no reply or save points to a flat announcement", () => {
-    const result = grade("We opened a second shop.");
+    const result = grade("We opened a second shop.", { platform: "x" });
 
     expect(signal(result, "x.reply_chain").score).toBe(0);
     expect(signal(result, "x.reply_prompt").score).toBe(0);
@@ -42,10 +44,11 @@ describe("X ranking signals", () => {
   });
 
   it("prefers a short concrete first line to a wind-up", () => {
-    const hook = signal(grade("S$40,000 sat unpaid for 90 days."), "x.dwell_hook").score;
+    const hook = signal(grade("S$40,000 sat unpaid for 90 days.", { platform: "x" }), "x.dwell_hook").score;
     const windUp = signal(
       grade(
         "In today's market there are many things that a business owner might want to think about when it comes to the way that money moves.",
+        { platform: "x" },
       ),
       "x.dwell_hook",
     ).score;
@@ -56,12 +59,14 @@ describe("X ranking signals", () => {
   it("takes points off a link in the post, but not on Substack", () => {
     const text = "Our price list is at https://example.com/prices today.";
 
-    expect(signal(grade(text), "x.external_link").score).toBe(PENALTY["x.external_link"]);
-    expect(signal(grade(text, { platform: "substack" }), "x.external_link").score).toBe(0);
+    expect(signal(grade(text, { platform: "x" }), "x.external_link").score).toBe(PENALTY["x.external_link"]);
+    expect(
+      grade(text, { platform: "substack" }).layer1.signals.some((entry) => entry.group === "x_ranking"),
+    ).toBe(false);
   });
 
   it("takes points off hashtag stuffing", () => {
-    const result = grade("Rent is due. #sme #rent #singapore #business", { platform: "instagram" });
+    const result = grade("Rent is due. #sme #rent #singapore #business", { platform: "x" });
 
     expect(signal(result, "x.hashtag_stuffing").score).toBe(PENALTY["x.hashtag_stuffing"]);
   });
@@ -74,11 +79,22 @@ describe("X ranking signals", () => {
     "Follow for follow, fellow owners.",
     "STOP PAYING SUPPLIERS LATE today.",
   ])("takes points off engagement bait: %s", (text) => {
-    expect(signal(grade(text), "x.engagement_bait").score).toBe(PENALTY["x.engagement_bait"]);
+    expect(signal(grade(text, { platform: "x" }), "x.engagement_bait").score).toBe(PENALTY["x.engagement_bait"]);
   });
 
   it("does not read a row of acronyms as shouting", () => {
-    expect(signal(grade("Payroll week means CPF GST MOM forms."), "x.engagement_bait").score).toBe(0);
+    expect(signal(grade("Payroll week means CPF GST MOM forms.", { platform: "x" }), "x.engagement_bait").score).toBe(
+      0,
+    );
+  });
+
+  it("runs only on platform x", () => {
+    const text = "I think grants are a trap. Do you agree?";
+
+    expect(grade(text, { platform: "linkedin" }).layer1.signals.some((entry) => entry.group === "x_ranking")).toBe(
+      false,
+    );
+    expect(grade(text, { platform: "x" }).layer1.signals.some((entry) => entry.group === "x_ranking")).toBe(true);
   });
 
   it("names a source or calls itself a heuristic for every weight in the table", () => {
@@ -115,6 +131,24 @@ describe("Singapore SME grounding", () => {
 
     expect(full(result, "sme.concrete_number")).toBe(true);
     expect(full(result, "sme.local_context")).toBe(true);
+  });
+
+  it("does not run for Leon's personal X", () => {
+    const result = grade("Successful leaders focus on growth and set goals for their teams.", {
+      identity: "leon",
+      platform: "x",
+    });
+
+    expect(result.layer1.signals.filter((entry) => entry.group === "sme_grounding")).toEqual([]);
+  });
+
+  it("still runs SME grounding for Leon on LinkedIn", () => {
+    const result = grade("Successful leaders focus on growth and set goals for their teams.", {
+      identity: "leon",
+      platform: "linkedin",
+    });
+
+    expect(signal(result, "sme.generic_advice").score).toBe(PENALTY["sme.generic_advice"]);
   });
 
   it("penalises advice that could be posted anywhere", () => {
@@ -276,7 +310,7 @@ describe("the score as a whole", () => {
   });
 
   it("lists fixes in priority order", () => {
-    const { fixes } = grade("We opened a second shop.").layer1;
+    const { fixes } = grade("We opened a second shop.", { platform: "x" }).layer1;
 
     expect(fixes.length).toBeGreaterThan(3);
     expect(fixes.map((fix) => fix.priority)).toEqual([...fixes.map((fix) => fix.priority)].sort());

@@ -1,6 +1,6 @@
 # Leon: core voice
 
-Instructions for writing as Leon anywhere. Work in this order:
+Instructions for writing as Leon anywhere. **LinkedIn and personal X (`@leonleehx`) serve different readers;** see [TRACKS.md](TRACKS.md). Work in this order:
 
 1. **Place.** Open the one file in [platforms/](platforms/) for where the piece is going. It wins over this page where they differ. Never blend two places, with one exception he asked for: the report uses the blog's vocabulary.
 2. **Purpose.** Choose one from the table below. He picks a line by what it's for, so the same place can take opposite shapes.

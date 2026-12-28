@@ -62,7 +62,7 @@ This one is public. The other half is private, on purpose, so nothing here is mi
 | The list of sources to follow | `work/library/sources.md` in the private half. News feeds are in [config/feeds.json](config/feeds.json) |
 | How the quarterly report is laid out | [docs/house-note/FORMAT.md](docs/house-note/FORMAT.md) |
 | Claims we checked in December, and ones never to make | [fact-checks.md](docs/house-note/v0.1/fact-checks.md) |
-| How Leon sounds in the report, the blog, LinkedIn, X and speech | [skills/produce/leon/SKILL.md](skills/produce/leon/SKILL.md), then one file in `skills/produce/leon/platforms/` |
+| How Leon sounds in the report, the blog, LinkedIn, personal X and speech | [skills/produce/leon/SKILL.md](skills/produce/leon/SKILL.md), [TRACKS.md](skills/produce/leon/TRACKS.md) for LinkedIn vs X, then one file in `skills/produce/leon/platforms/` |
 | How TK Ong, the cartoon towkay, sounds | [skills/produce/tk-ong/bible.md](skills/produce/tk-ong/bible.md) |
 | How to shape a short video, before its script or spec | [skills/produce/short-video.md](skills/produce/short-video.md) |
 | How to turn the report into an infographic Reel, check it, and build it | [skills/produce/infographic-reels/SKILL.md](skills/produce/infographic-reels/SKILL.md) |

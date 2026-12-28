@@ -235,7 +235,11 @@
   "level": "block",
   "applies": {
    "place": [
-    "any"
+    "report",
+    "blog",
+    "linkedin",
+    "instagram",
+    "messages"
    ],
    "purpose": [
     "any"
@@ -257,7 +261,11 @@
   "level": "block",
   "applies": {
    "place": [
-    "any"
+    "report",
+    "blog",
+    "linkedin",
+    "instagram",
+    "messages"
    ],
    "purpose": [
     "any"
@@ -279,7 +287,11 @@
   "level": "block",
   "applies": {
    "place": [
-    "any"
+    "report",
+    "blog",
+    "linkedin",
+    "instagram",
+    "messages"
    ],
    "purpose": [
     "any"
@@ -367,7 +379,11 @@
   "level": "warn",
   "applies": {
    "place": [
-    "any"
+    "report",
+    "blog",
+    "linkedin",
+    "instagram",
+    "messages"
    ],
    "purpose": [
     "any"

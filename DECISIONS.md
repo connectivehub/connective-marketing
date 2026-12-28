@@ -6,6 +6,7 @@ Newest first. Lines are never deleted. When a choice changes, add a new line and
 
 | Date | Choice | Why | Who | Replaced by |
 | --- | --- | --- | --- | --- |
+| 28 Dec 2026 | Leon's personal X (`@leonleehx`) is a separate track from SME marketing: AI-native audience, hands-on founder credibility, engineering terms and model talk allowed; LinkedIn and Connective owner channels keep SME grounding and no Silicon Valley model talk | He said the X audience is different and not SMEs | Leon | |
 | 28 Dec 2026 | How to control the voice, audio, animation and export tools lives in [skills/media](skills/media/README.md), apart from the writing rules | Leon asked for a folder on tactical control of each tool | Leon for the folder. The settings are from his notes on one test video | |
 | 28 Dec 2026 | The test video's voice is VITS female-singlish, in place of Kokoro | He asked for that voice. See [the voice page](skills/media/voice/vits.md) | Leon | |
 | 28 Dec 2026 | Infographic Reels have a rules folder: report, talking point, rival hooks, storyboard, check. The check runs on the storyboard before anything is built, and turns down all five of the first Reels | "we need new rules folder for infographic reels". See [the folder](skills/produce/infographic-reels/SKILL.md) | Leon for the folder and the aim. The rules are Claude's, from research, and are guesses until our own numbers back them | |

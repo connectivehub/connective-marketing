@@ -22,8 +22,9 @@ const SUBSTACK: PlatformRules = { idealChars: { min: 1200, max: 12000 }, maxHash
 
 export const DEFAULT_RUBRIC: Rubric = {
   name: "default",
-  version: "1.0.0",
-  description: "SG SME posts for every identity, with TK Ong's written register and limits.",
+  version: "1.1.0",
+  description:
+    "SG SME grounding for owner-facing posts; Leon's personal X skips SME signals. TK Ong's written register and platform limits.",
   weights: {
     "x.reply_chain": xPoints("x.reply_chain"),
     "x.reply_prompt": xPoints("x.reply_prompt"),

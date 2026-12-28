@@ -1,8 +1,9 @@
 // Is this about a Singapore owner's actual week, or advice that could be posted anywhere?
 
-import { numbersIn, phraseHits, type Evaluation, type SignalContext } from "./shared.ts";
+import { isLeonPersonalX, numbersIn, phraseHits, type Evaluation, type SignalContext } from "./shared.ts";
 
-export function smeGroundingSignals({ text, tokens, words, rubric }: SignalContext): Evaluation[] {
+export function smeGroundingSignals({ input, text, tokens, words, rubric }: SignalContext): Evaluation[] {
+  if (isLeonPersonalX(input)) return [];
   const { figures, worded } = numbersIn(text);
   const local = [
     ...phraseHits(tokens, rubric.grounding.localTerms),

@@ -1,6 +1,6 @@
 # Leon: character bible (draft)
 
-**Accounts:** LinkedIn, X (Premium). **Audience:** consultants, advisors and peers. **Voice:** his own words.
+**Accounts:** LinkedIn (referrers and SME-adjacent readers) and personal X `@leonleehx` (AI-native followers). **Two tracks:** [TRACKS.md](TRACKS.md). **Voice:** his own words.
 
 > This column is a first draft from his own words. His own answers in the [profile](../../../profile/leon.md) replace it.
 
@@ -18,7 +18,7 @@ Not confirmed by Leon. Each line says where it came from, as in [positioning.md]
 | Want | Get Singapore SMEs to use AI properly, with their own judgement intact |
 | Obstacle | Owners are too busy with operations to think about AI, and vendors oversell |
 | Tactics | Starts with a human, slightly silly moment, lands a take as the punchline |
-| Pet peeves | AI shame, Silicon Valley model talk, "AI transformation" that is really ads |
+| Pet peeves | AI shame, Silicon Valley model talk on SME-facing pieces, "AI transformation" that is really ads (on X, model talk from his own use is fine) |
 | Hard opinions he'll argue | Building is cheap now, maintaining it is the real cost |
 | Human contradiction | Builds AI for a living, but says owners should trust people first |
 | Signature phrases | Plain, short sentences; one strong line per post |

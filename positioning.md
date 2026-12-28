@@ -22,7 +22,8 @@
 
 | Who | What they get |
 | --- | --- |
-| Design-led firm leaders | The report, and Leon's LinkedIn and X |
+| Design-led firm leaders | The report and Leon's LinkedIn |
+| People who follow AI closely (models, agents, builder tools) | Leon's personal X (`@leonleehx`): his hands-on usage and takes as an AI founder, not SME marketing |
 | Traditional owners | A one-page version in plain words, short clips, the cartoon, and one local business story every two weeks |
 | SME advisors and consultants | The report, plus the one-page version to pass on |
 | Leaders and AI champions in larger companies | The report |
@@ -69,4 +70,4 @@ Every line passes [the reader test](skills/judge/SKILL.md#the-reader-test) befor
 - A guaranteed result.
 - "Fire your staff" or "cut headcount" as the reason to buy. (Said)
 - Anything that runs down another vendor by name, apart from the giants, as [the edge](#the-edge) says. (Said)
-- Silicon Valley talk about models and agents. (Said)
+- Silicon Valley talk about models and agents on **SME-facing** pieces: the report, owner clips, TK Ong, Leon's LinkedIn, and Connective Labs social. Not on Leon's personal X (`@leonleehx`), where that audience expects it. (Said, scoped 28 Dec 2026)

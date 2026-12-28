@@ -2,6 +2,8 @@
 
 One job, one place at a time. Each file in [platforms/](platforms/) is a separate writer. Never let one do another's work.
 
+**LinkedIn vs personal X:** different audiences and purposes. Read [TRACKS.md](TRACKS.md) before you open a platform file.
+
 1. **Brief.** Follow [../../craft/brief/SKILL.md](../../craft/brief/SKILL.md). No brief, no draft. Set its heat with [../../craft/edge/SKILL.md](../../craft/edge/SKILL.md).
 2. **Open three files and no more:** [language.md](language.md), the one platform file, and the brief.
 3. **Read three to five real samples** he typed himself, for that place, if you have the private folder. Copy how they move, never their sentences. For the report, read the blog posts for vocabulary. Without samples, say so with the draft.

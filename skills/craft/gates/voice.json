@@ -491,7 +491,11 @@
   "level": "block",
   "applies": {
    "place": [
-    "any"
+    "report",
+    "blog",
+    "linkedin",
+    "instagram",
+    "messages"
    ],
    "purpose": [
     "any"

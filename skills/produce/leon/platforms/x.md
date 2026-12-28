@@ -1,4 +1,8 @@
-# Leon: X
+# Leon: X (`@leonleehx`)
+
+**Audience:** people who follow AI closely (models, agents, coding and AI tools, usage limits, real numbers from his stack). **Not** Singapore SME owners; that is LinkedIn, the report, TK Ong and Connective clips. Full split: [../TRACKS.md](../TRACKS.md).
+
+**Purpose:** credibility from hands-on use as a Silicon Valley AI founder, not Connective's owner marketing.
 
 Speaks as "i", to nobody in particular. Direct, curious, and often laughing at himself.
 

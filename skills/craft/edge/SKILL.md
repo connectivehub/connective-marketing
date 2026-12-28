@@ -43,6 +43,8 @@ If you can't tell hot from too hot, it's too hot.
 
 Use scenes a firm of 20 people would know: a chat group, an Excel file, a supplier on the phone. If they'd have to guess what a line means, rewrite it.
 
+**Exception:** Leon's personal X (`@leonleehx`) is for people who follow AI closely, not SME owners. Edge gates that ask for an owner scene or owner-forwarding (EDG-010, EDG-011, EDG-012, EDG-016) do not apply to `place: x` in the weekly batch. See [TRACKS.md](../../produce/leon/TRACKS.md).
+
 ## The right heat
 
 Made-up examples, not quotes:

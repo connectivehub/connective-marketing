@@ -159,6 +159,7 @@ function engagementBait({ text, rubric }: SignalContext): Evaluation {
 }
 
 export function xRankingSignals(context: SignalContext): Evaluation[] {
+  if (context.input.platform !== "x") return [];
   return [replyChain, replyPrompt, share, save, dwellHook, externalLink, hashtagStuffing, engagementBait].map(
     (signal) => signal(context),
   );

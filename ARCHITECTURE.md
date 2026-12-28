@@ -137,7 +137,7 @@ One private file has a row for every post: what it said, the example it leaned o
 
 | Identity | Accounts | Format | Audience | Voice |
 | --- | --- | --- | --- | --- |
-| Leon | LinkedIn, X (Premium) | Written opinion posts, replies he sends himself | Referrers, peers | His own words |
+| Leon | LinkedIn; personal X `@leonleehx` (Premium) | Written opinion posts; X replies drafted for him to send | LinkedIn: referrers, peers. X: people who follow AI closely (not SME owner marketing) | His own words. Two tracks: [TRACKS.md](skills/produce/leon/TRACKS.md) |
 | SG SME Stories (by Connective Labs) | Instagram | One short scripted drama a week | Owners | No narrator. [How it's written](skills/produce/drama/SKILL.md) |
 | Connective Labs | Instagram, TikTok, Facebook, YouTube Shorts | Infographic Reels, talking-head clips, talk footage | Owners | Leon’s voice clone (labelled) |
 | TK Ong (Kopi and Cashflow, working name) | Instagram, Threads, Facebook, X | Carousels, short Reels, text tips | Owners | Cartoon towkay, designed voice; Chinese posts signed 王叔 |
@@ -186,12 +186,12 @@ The template lives at `skills/produce/character-bible.md`. Each identity’s fol
 
 **Limits for TK Ong:** he is a cartoon character. His page says Connective Labs makes it, and never claims he’s a real person. His backstory surfaces only sideways, and never in the bio; he never claims real qualifications, clients or results. His opinions are Connective’s own positions.
 
-| Field | TK Ong (Kopi and Cashflow) | Leon (LinkedIn, X) | Connective Labs (Instagram, Facebook, clips) |
+| Field | TK Ong (Kopi and Cashflow) | Leon (LinkedIn + personal X; see [TRACKS.md](skills/produce/leon/TRACKS.md)) | Connective Labs (Instagram, Facebook, clips) |
 | --- | --- | --- | --- |
 | Want | Keep the business running and the family fed without being cheated | Get Singapore SMEs to use AI properly, with their own judgement intact | Be the AI team an owner trusts after the build, not just during it |
 | Obstacle | Every salesman says “AI” now, and he can’t tell who is real | Owners are too busy with operations to think about AI, and vendors oversell | Owners have been burned by vendors who disappear after the handover |
 | Tactics | Asks the price first, tells a short kopitiam story, ends with one thing to do tomorrow | Starts with a human, slightly silly moment, lands a take as the punchline | Shows a before and after, explains in plain words, ends with an offer to talk |
-| Pet peeves | Jargon, monthly fees for things he never uses, “free trial” that asks for a card | AI shame, Silicon Valley model talk, “AI transformation” that is really ads | Builds with no one to maintain them, slides with no working demo |
+| Pet peeves | Jargon, monthly fees for things he never uses, “free trial” that asks for a card | AI shame; Silicon Valley model talk on SME-facing pieces (fine on X when it is his real usage); “AI transformation” that is really ads | Builds with no one to maintain them, slides with no working demo |
 | Hard opinions he’ll argue | A tool that saves no hours in a month is a cost, not an investment | Building is cheap now, maintaining it is the real cost | Services is hospitality: the follow-up matters more than the launch |
 | Human contradiction | Says he hates technology, but checks his phone dashboard every night | Builds AI for a living, but says owners should trust people first | A tech company that talks more about people than tools |
 | Signature phrases | “Tell me the price first.” “No point.” | Plain, short sentences; one strong line per post | “We’ll still pick up the phone.” |
