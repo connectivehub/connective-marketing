@@ -48,7 +48,7 @@ And three lines in your pull request or message: what you changed from the story
 | Shapes | SVG and CSS in React | Sharp at any size, and every part can move by itself |
 | Type | Inter Tight, already installed | Our site's face |
 | Captions | `Caption` in `video/src/reel/Text.tsx` | Two or three words at a time, spread over the line's length by character count. No word timing |
-| Loudness, checks, stills | ffmpeg | |
+| Loudness, checks, stills | ffmpeg; L1 gate `npm run qa:video` | [Pre-publish checklist](../short-video.md#pre-publish-checklist-short-form--instagram) |
 
 Add nothing else without saying why in the pull request. No paid service, and no video AI.
 
@@ -98,6 +98,7 @@ Never copy a reference's words, logo, character or watermark. Borrow rhythm, fra
 3. **Build v1** in Remotion from the approved storyboard, aiming at one style tag above.
 4. **Review on the sheet**, not only the mp4. Write **five to nine concrete notes** (frame numbers, beats, or still indices). Examples: "beat 2 hook line lands two frames late", "three stills in a row are the same split layout", "turn beat needs half a second of hold and a quieter ground".
 5. **Fix only what's listed**, render v2, repeat. Two rounds is normal; three means say what's stuck.
+6. **After every render, before v2 or Buffer draft packaging:** `npm run qa:video -- <id>.mp4 --vertical` from the repo root (see [pre-publish checklist](../short-video.md#pre-publish-checklist-short-form--instagram)). Do not package a **fail**.
 
 Do not ship v1 to Leon. The storyboard writer answers [the reader's questions](check.md#what-only-a-reader-can-answer) only after the iteration loop slows down.
 
@@ -182,7 +183,7 @@ A phone shows it about 390 points wide, so divide by 2.8 to feel the size in you
 
 ### Where words can go
 
-Inside x 120 to 900 (850 below y 840), y 270 to 1250. [Where that comes from](platforms.md#safe-areas). Captions sit around y 1080 to 1180. Pictures go everywhere.
+**Rule of thumb:** no captions, titles or key graphics in the **top 14%** or **bottom 26%** of a 1080×1920 frame; keep the **right edge** clear for buttons. **Pixel box** (stricter, both apps): inside x 120–900 (850 below y 840), y 270–1250. [Where that comes from](platforms.md#safe-areas). Captions sit around y 1080 to 1180. Pictures go everywhere.
 
 ## Motion and pace
 
@@ -227,8 +228,10 @@ A render that finishes isn't a render that works. **Open the pictures and look.*
 4. **With the safe box drawn on.** Every word is inside.
 5. **On its own, sound off, once through.** Then sound on. Then twice in a row, for the loop.
 6. **Every word on screen against the storyboard,** letter by letter. Every figure against its source line.
-7. **`ffprobe`** for the table above, and listen for clipping.
+7. **L1 video QA:** `npm run qa:video -- <id>.mp4 --vertical` — stream spec, black/freeze frames, silence, integrated loudness (~−14 LUFS) and true peak (under −1 dBTP). On **warn**, spot-check those timestamps only (contact sheet or waveform); don't re-scan the whole file by hand.
 8. **Ask somebody who hasn't seen the storyboard** what happened in it, a fresh AI session with only the sheet if there's nobody else. Write down what they said.
+
+Words-and-caption checks before build: [short-video.md#check-the-words-before-you-build](../short-video.md#check-the-words-before-you-build). Full agent checklist: [short-video.md#pre-publish-checklist-short-form--instagram](../short-video.md#pre-publish-checklist-short-form--instagram).
 
 Fix, render, and look again. Two rounds is normal. After three, say what's stuck and hand it back.
 
@@ -241,6 +244,7 @@ Fix, render, and look again. Two rounds is normal. After three, say what's stuck
 - [ ] The story survives with the sound off, and with the words covered
 - [ ] Real figures show a source, and made-up ones say "example"
 - [ ] The file matches the table, and the loop doesn't jump
+- [ ] `npm run qa:video -- <id>.mp4 --vertical` is not **fail**
 - [ ] Two renders come out the same
 - [ ] The four files are in the piece's folder, and nothing from the piece is in this repo
 - [ ] `npm run typecheck` and `npm test` pass, if you changed code here

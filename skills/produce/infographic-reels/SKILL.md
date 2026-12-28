@@ -12,7 +12,7 @@ Upright videos of 20 to 45 seconds, drawn and animated, for Instagram and TikTok
 | [hooks.md](hooks.md) | Write and choose the first three seconds, with a worked example |
 | [check.md](check.md) | Find out whether it's still a slice of the report |
 | [platforms.md](platforms.md) | See what Instagram and TikTok say, what studies show, and what changes between the two |
-| [build.md](build.md) | Build it. This page is the whole brief for the builder |
+| [build.md](build.md) | Build it, render, and run [pre-publish QA](../short-video.md#pre-publish-checklist-short-form--instagram) before v2 / Buffer drafts |
 | [storyboard-example.json](storyboard-example.json) | Copy the format |
 
 Who does each job is in [STACK.md](../../../STACK.md#who-does-what-today). The videos we studied, with links and counts, are in the private half: `work/library/formats/infographic-reels.md`. So are worked examples from the report. To rank a new batch against each account's usual views, [use the swipe script](../short-video.md#learn-from-somebody-elses-video).
