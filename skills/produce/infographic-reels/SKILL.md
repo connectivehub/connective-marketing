@@ -42,7 +42,7 @@ Then the figure and its source, if it has one. A made-up sum is fine, and the sc
 
 **Show Leon a batch of hooks before writing anything else.** Take them from several talking points, each with its picture in a few words, and let him pick. Write no script, storyboard or voice until he has.
 
-The hook asks something and the ending answers it. Write at least five hooks of three kinds or more for a talking point, and once one is picked, write its last line straight away. [How to write a hook](hooks.md). A hook the ending can't pay off is thrown out.
+The hook asks something and the ending answers it. Write at least five hooks of three kinds or more for a talking point, and once one is picked, write its last line straight away. [How to write a hook](hooks.md), starting with [the pattern Leon approved](hooks.md#start-here-say-what-an-owner-would-say). A hook the ending can't pay off is thrown out.
 
 ### 3. Fill the spine
 
