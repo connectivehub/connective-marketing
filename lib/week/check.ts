@@ -72,7 +72,7 @@ interface Context {
   week: Week;
   body: string;
   onScreen: string[];
-  /** The post, everything its video shows, and a drama's story and beats. */
+  /** The post, everything its video shows, and a drama's story, brief and scenes. */
   all: string;
   drama?: DramaSpec;
   options: CheckOptions;

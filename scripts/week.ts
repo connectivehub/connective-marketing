@@ -5,7 +5,7 @@ import path from "node:path";
 import { loadGuardrailConfig } from "../lib/guardrails/index.ts";
 import { createBufferPublisher } from "../lib/week/buffer.ts";
 import { caseProblems, checkWeek, judgeBrief, problemsIn, RULE_FUNCTIONS, showWeek, warningsIn, type CheckOptions } from "../lib/week/check.ts";
-import { clipProblems, prepareReview, promptFor, readDrama, SHARE_PER_SECOND, silentReading, type DramaSpec } from "../lib/week/drama.ts";
+import { filmProblems, prepareReview, readDrama, SHARE_PER_SECOND, silentReading, type DramaSpec } from "../lib/week/drama.ts";
 import { freeze, readApproval, readWeek, WeekError } from "../lib/week/files.ts";
 import { appendPast, pastBrief, readPast, rowsFromGo } from "../lib/week/past.ts";
 import { loadCases, loadRules } from "../lib/week/rules.ts";
@@ -67,17 +67,14 @@ async function main([command, folder, target]: string[]): Promise<void> {
     case "silent":
       return console.log(silentReading(drama(folder)));
     case "frames":
-      return prepareReview(folder, drama(folder)).forEach((sheet) => console.log(`frames   ${sheet}`));
+      return prepareReview(folder).forEach((sheet) => console.log(`frames   ${sheet}`));
     case "prompt": {
-      // No clip is asked for until the story has passed, because every clip uses the allowance.
+      // The code rules only. The judge reads the scenes, and the clip maker writes those from this brief.
       const spec = drama(folder);
-      const problems = problemsIn(checkWeek(folder, readWeek(folder), options));
+      const problems = problemsIn(checkWeek(folder, readWeek(folder), { ...options, rules: rules.filter(({ kind }) => kind === "code") }));
       if (problems.length > 0) throw new WeekError(problems);
-      const number = Number(target ?? spec.make_first);
-      const first = clipProblems(folder, spec).filter((line) => line.startsWith(`clip ${spec.make_first}`));
-      if (number !== spec.make_first && first.length > 0) throw new WeekError([`clip ${spec.make_first} is the hardest, so it comes first`, ...first]);
-      console.log(promptFor(spec, number));
-      return console.warn(`note     about ${spec.clips[number - 1]!.seconds * SHARE_PER_SECOND}% of a week's free allowance`);
+      console.log(spec.brief);
+      return console.warn(`note     about ${Math.round(spec.seconds * SHARE_PER_SECOND)}% of a week's free allowance, and it needs Leon's yes first`);
     }
     case "check":
     case "build": {
@@ -92,7 +89,7 @@ async function main([command, folder, target]: string[]): Promise<void> {
       }
       if (command === "check") return console.log(showWeek(folder, week));
       if (week.pieces.some(({ video }) => video?.kind === "drama")) {
-        const wrong = clipProblems(folder, drama(folder));
+        const wrong = filmProblems(folder, drama(folder));
         if (wrong.length > 0) throw new WeekError(wrong);
       }
       const { buildVideos } = await import("../video/build.ts");
