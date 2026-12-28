@@ -14,7 +14,7 @@ One idea becomes a version for each place it fits, written to that identity's bi
 | Identity | Folder | Accounts | Format |
 | --- | --- | --- | --- |
 | Leon | [leon/](leon/) | LinkedIn, X (Premium) | Written opinion posts; X replies drafted for him to send |
-| Connective Labs | [connective-labs/](connective-labs/) | Instagram, Facebook, YouTube Shorts | Talking-head clips in Leon's labelled voice clone, talk footage |
+| Connective Labs | [connective-labs/bible.md](connective-labs/bible.md) | Instagram, Facebook, YouTube Shorts | Talking-head clips in Leon's labelled voice clone, talk footage |
 | TK Ong (Kopi and Cashflow, working name) | [tk-ong/](tk-ong/) | Instagram, Threads, Facebook, X | Carousels, short Reels, text tips |
 
 Each folder holds `bible.md` (who they are), `language.md` (how they talk), plus voice, look and format files. Read the bible and the language profile before writing anything. New profiles follow [linguistic-profile/SKILL.md](linguistic-profile/SKILL.md).

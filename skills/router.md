@@ -1,6 +1,6 @@
 # Router: start here
 
-Every job enters the marketing system through this file. Read the job, pick one stage, open that stage's `SKILL.md`, and follow it. Each stage may send you one level deeper (for example `produce/` → `produce/tk-ong/`). Never load more files than the job needs.
+This file is the **stage router** that [AGENTS.md](../AGENTS.md) points to after its own entry table: read the job, pick one stage, open that stage's `SKILL.md`, and follow it. Each stage may send you one level deeper (for example `produce/` → `produce/tk-ong/`). Never load more files than the job needs.
 
 | If the job is… | Go to | Model |
 | --- | --- | --- |

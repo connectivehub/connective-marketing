@@ -8,7 +8,7 @@ This is the public half: how we work, and what's been approved. Sources, drafts 
 
 **People:** [how it works](ARCHITECTURE.md), [what's built](ROADMAP.md), [the tools](STACK.md), [what was decided](DECISIONS.md).
 
-As of 27 December 2026, nothing has been posted, and no account is connected yet.
+As of 28 December 2026, nothing has been posted yet. Only the Connective Labs Instagram is connected in Buffer (draft Reels may load before Leon's go; nothing schedules without it).
 
 ## Run it
 

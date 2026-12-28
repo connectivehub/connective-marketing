@@ -21,4 +21,11 @@ One job, one place at a time. Each file in [platforms/](platforms/) is a separat
 
 Email and WhatsApp rules, the report's methods and unapproved chapters are kept in the private project folder. Ask for them there, and don't copy them here.
 
-[voice.md](voice.md) covers formats and approval. [bible.md](bible.md) covers who he is.
+| File | Use |
+| --- | --- |
+| [language.md](language.md) | Wording and the last check (always open with the platform file) |
+| [voice.md](voice.md) | Formats, approval, LinkedIn hook structure, voice clone |
+| [profile.md](profile.md) | Pointer to [profile/leon.md](../../../profile/leon.md), the canonical who-he-is |
+| [bible.md](bible.md) | Draft character framing for produce checks; Leon's confirmed answers in the profile win |
+
+Platform writers live in [platforms/](platforms/). X bans hooks ([platforms/x.md](platforms/x.md)); LinkedIn hook rules sit in [voice.md](voice.md#linkedin).

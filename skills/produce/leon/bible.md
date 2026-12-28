@@ -2,7 +2,7 @@
 
 **Accounts:** LinkedIn, X (Premium). **Audience:** consultants, advisors and peers. **Voice:** his own words.
 
-> This column is a first draft from his own words. His own answers in the [profile](../../../profile/leon.md) replace it.
+> Draft only for produce checks. Load [profile/leon.md](../../../profile/leon.md) for who he is ([pointer](profile.md)); this file is superseded wherever the profile answers.
 
 ## Why follow him (draft)
 

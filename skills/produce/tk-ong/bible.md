@@ -4,6 +4,8 @@ Name history: Uncle Raymond (working name) → CS Goh → TK Ong (21 Dec 2026, L
 
 **Page:** Kopi and Cashflow (working name; Instagram handle unchecked). **Accounts:** Instagram, Threads, cross-posted to Facebook and X. **Audience:** SME owners. **Format:** carousels, short Reels, text tips.
 
+**Voice and wording:** [voice.md](voice.md) (spoken delivery and ElevenLabs), [language.md](language.md) (written register for captions and text posts).
+
 ## Backstory (draft, pending Leon's confirmation)
 
 TK Ong, 67.

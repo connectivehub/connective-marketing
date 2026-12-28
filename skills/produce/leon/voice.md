@@ -6,7 +6,6 @@ From the "Skill: Leon's LinkedIn" voice guide and his own direction (21 Dec).
 
 - His raw takes first. AI only shapes them; it never adds opinions he didn't say.
 - Opinionated, sometimes controversial.
-- Hook first: a silly or human moment. The take is the punchline. End on the take.
 - Low-tech language. No Silicon Valley model talk. Practical SME uses, relatable.
 - No em dashes. No emoji on serious posts.
 - Referrers are the LinkedIn audience.
@@ -15,9 +14,11 @@ From the "Skill: Leon's LinkedIn" voice guide and his own direction (21 Dec).
 
 3 to 6 short paragraphs, one idea each. Leon on stage with owners does well, and so does news with an opinion published first. Skip reposts and one-line philosophy.
 
+**Hook first on LinkedIn:** a silly or human moment. The take is the punchline. End on the take. (X does not use hooks; follow [platforms/x.md](platforms/x.md).)
+
 ## X
 
-One take per post, under the length limit. Replies are drafted only; Leon sends them himself. No bots.
+One take per post, under the length limit. No hooks. Replies are drafted only; Leon sends them himself. No bots. Platform rules: [platforms/x.md](platforms/x.md).
 
 ## Voice clone
 
