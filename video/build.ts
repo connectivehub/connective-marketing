@@ -26,7 +26,11 @@ export async function buildVideos(folder: string, week: Week): Promise<void> {
     mkdirSync(path.dirname(out), { recursive: true });
     execFileSync("python3", [path.join(here, "reel/reel.py"), inside(folder, video!.script!), out], { stdio: "inherit" });
   }
-  await buildWithRemotion(folder, pieces.filter(({ video }) => video!.script === undefined));
+  for (const { video } of pieces.filter(({ video }) => video!.storyboard !== undefined)) {
+    const { render } = await import("./reel-build.ts");
+    await render(path.dirname(inside(folder, video!.storyboard!)), inside(folder, video!.file));
+  }
+  await buildWithRemotion(folder, pieces.filter(({ video }) => video!.script === undefined && video!.storyboard === undefined));
 }
 
 // Loaded only when a piece needs it, so a week of scripts builds with nothing installed.

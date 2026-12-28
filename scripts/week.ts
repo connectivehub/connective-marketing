@@ -3,6 +3,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { loadGuardrailConfig } from "../lib/guardrails/index.ts";
+import { reelProblems } from "../lib/week/reel.ts";
 import { createBufferPublisher } from "../lib/week/buffer.ts";
 import { caseProblems, checkWeek, judgeBrief, problemsIn, RULE_FUNCTIONS, showWeek, warningsIn, type CheckOptions } from "../lib/week/check.ts";
 import { filmProblems, prepareReview, readDrama, SHARE_PER_SECOND, silentReading, type DramaSpec } from "../lib/week/drama.ts";
@@ -82,7 +83,7 @@ async function main([command, folder, target]: string[]): Promise<void> {
       const reports = checkWeek(folder, week, options);
       save(folder, "report.json", reports);
       for (const line of warningsIn(reports)) console.warn(`warning  ${line}`);
-      const problems = problemsIn(reports);
+      const problems = [...problemsIn(reports), ...reelProblems(folder, week)];
       if (problems.length > 0) throw new WeekError(problems);
       if (options.guardrails.clientBlocklist.length === 0) {
         console.warn("note     PRIVATE_DIR isn't set, so private names and past posts weren't checked");

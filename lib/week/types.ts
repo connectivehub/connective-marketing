@@ -20,6 +20,8 @@ export interface VideoSpec {
   file: string;
   /** A reel.py inside the week's folder. When it's there, video/reel/reel.py draws the video and Remotion isn't used. */
   script?: string;
+  /** A storyboard.json inside the week's folder, with its scenes.tsx beside it. Remotion draws it as a Reel. */
+  storyboard?: string;
   /** What the Remotion composition needs. Every string in it is treated as published text. */
   props: Record<string, unknown>;
 }
