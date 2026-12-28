@@ -42,6 +42,7 @@ This one is public. The other half is private, on purpose, so nothing here is mi
 | Write or fix a chapter of the report | [skills/produce/leon/platforms/report.md](skills/produce/leon/platforms/report.md), with its evidence page from the private half |
 | Write or build an infographic Reel | [skills/produce/infographic-reels/SKILL.md](skills/produce/infographic-reels/SKILL.md). Building one only? [build.md](skills/produce/infographic-reels/build.md), which stands alone |
 | Make a week of posts | [ARCHITECTURE.md](ARCHITECTURE.md#4-a-week), with the files in [SPEC.md](SPEC.md#a-week) |
+| Make or tune a voice, music, sound effects, animation or a video file | [skills/media/README.md](skills/media/README.md) |
 | Write, judge or grade anything else | [skills/router.md](skills/router.md), and only the stage it names |
 
 ## Where things live

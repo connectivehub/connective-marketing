@@ -61,6 +61,8 @@
 | Draw the report's exhibits | Vega-Lite and our own shapes, `scripts/render-exhibit.ts` | live | Free, and every chart comes from a file we can check. Comes out as SVG, which opens anywhere | |
 | Show Leon a draft | A private page in his Claude account | live | He comments there | The chapters are markdown in the private half, so any page, doc or PDF made from them. His comments are written back there |
 | Gate every post | [Eight gates](skills/craft/gates/README.md), our own code, plus the judge | live | The same answer every time, with a report for each post | It passes something Leon turns down. Then a rule and a test are added |
+| Voice for video | [VITS female-singlish](skills/media/voice/vits.md), on our own computer | built | Leon asked for it. Free, with word-by-word control. No licence stated | Before commercial use, if no licence turns up. To try: [Gemini TTS](skills/media/voice/gemini-tts.md) |
+| Music and sound effects | [Made in code](skills/media/README.md) | built | Nothing borrowed | |
 | Infographic video, captions, end cards | Remotion | built | Leon chose it. `video/reel/reel.py` is [retired for new Reels](skills/produce/infographic-reels/build.md#tools). [Free while the whole company is three people or fewer](https://www.remotion.dev/docs/license/faq) | Connective passes three people. Next choice: HyperFrames |
 | Keep approved videos | This repo, in `posts/` | built | Small files, and git remembers every version | The repo passes 500 MB. Then IONOS S3 |
 | Versions of video being edited | git now, v2 later | none | v2 earns its place once we cut real footage over several rounds. It needs S3 first, because it doesn't bring its own | The first piece made from Leon's own footage |

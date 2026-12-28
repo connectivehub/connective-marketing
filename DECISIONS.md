@@ -6,6 +6,8 @@ Newest first. Lines are never deleted. When a choice changes, add a new line and
 
 | Date | Choice | Why | Who | Replaced by |
 | --- | --- | --- | --- | --- |
+| 28 Dec 2026 | How to control the voice, audio, animation and export tools lives in [skills/media](skills/media/README.md), apart from the writing rules | Leon asked for a folder on tactical control of each tool | Leon for the folder. The settings are from his notes on one test video | |
+| 28 Dec 2026 | The test video's voice is VITS female-singlish, in place of Kokoro | He asked for that voice. See [the voice page](skills/media/voice/vits.md) | Leon | |
 | 28 Dec 2026 | Infographic Reels have a rules folder: report, talking point, rival hooks, storyboard, check. The check runs on the storyboard before anything is built, and turns down all five of the first Reels | "we need new rules folder for infographic reels". See [the folder](skills/produce/infographic-reels/SKILL.md) | Leon for the folder and the aim. The rules are Claude's, from research, and are guesses until our own numbers back them | |
 | 28 Dec 2026 | An infographic Reel holds its answer back until at least 40% of the way in, carries a voice or made sound, and ends on its first picture changed. The proper term comes after the hook and before its explanation | The first five gave the finding at second 0, were silent and ended on a logo card. See [the check](skills/produce/infographic-reels/check.md) | Claude | |
 | 28 Dec 2026 | The first build from the brief is a real talking point from the report, and takes the place of the made-up meeting test | Leon asked for a Reel, so the test might as well be one he can use. See [the build brief](skills/produce/infographic-reels/build.md) | Claude | |

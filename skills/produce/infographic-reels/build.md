@@ -123,7 +123,7 @@ Inside x 120 to 900 (850 below y 840), y 270 to 1250. [Where that comes from](pl
 - **Voice first.** Everything else sits well under it.
 - **Effects for things you can see:** a clunk, a tick, a page. Make them with ffmpeg or a synth, or use CC0 files and keep each one's link in the folder.
 - **No music,** until there's a licence that covers a business on both apps. Neither app's own library covers the other.
-- **A made voice is fine for timing.** If one is in the finished file, say so when you hand it over, because the post then needs the AI label on both apps. [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) is free, Apache-licensed and runs on your own computer. We haven't tried it. Leon's cloned voice is for his own pages only, and never without his word.
+- **A made voice is fine for timing.** If one is in the finished file, say so when you hand it over, because the post then needs the AI label on both apps. [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) is free, Apache-licensed and runs on your own computer. One test used it and then moved to [a Singapore voice](../../media/voice/vits.md) with control over each word. Leon's cloned voice is for his own pages only, and never without his word.
 - About -14 LUFS overall, with peaks under -1 dB. That's a common habit, and we found no page of either app that asks for it.
 
 ## The file
