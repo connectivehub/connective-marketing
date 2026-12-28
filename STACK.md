@@ -69,6 +69,7 @@
 | Post | Buffer, free plan | built | Three channels, ten scheduled posts on each | A fourth channel earns its price. If Buffer stops, Leon can post by hand from `posts/`, where the words and videos are |
 | Carousel slides | Our own template | built | Free | |
 | Time a Reel script, read a caption as the feed shows it, rank collected Reels, clean pasted text | Our own scripts in `scripts/ig-tools/`, [adapted under MIT](scripts/ig-tools/NOTICE) | built | Free, no model, and any agent with Node can run them | |
+| L1 video QA on a rendered mp4/mov (ffprobe + ffmpeg filters) | `npm run qa:video` → `lib/video-qa/l1.ts` | built | Free; needs ffmpeg on PATH. When: [short-video.md](skills/produce/short-video.md#pre-publish-checklist-short-form--instagram) | |
 
 ## How the parts talk to each other
 

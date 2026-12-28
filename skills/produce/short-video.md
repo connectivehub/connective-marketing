@@ -38,6 +38,24 @@ Three small scripts, [adapted from another project](../../scripts/ig-tools/NOTIC
 - **The times come from a word count,** at 150 words a minute unless you give `--wpm`. Time the real voice before you cut to it.
 - **Fix every FAIL** from the caption script. A WARN, or a note under the beat sheet, is something to look at.
 - **Add `--json`** to the first two for another script to read.
+- **Hooks and retention patterns** (drafting only): [docs/hook-retention-idea-bank.md](../../docs/hook-retention-idea-bank.md). Still follow [infographic hooks](infographic-reels/hooks.md) and voice bibles for anything we post.
+
+## Pre-publish checklist (short-form & Instagram)
+
+Run these in order from the repo root. Needs **Node 22.18+** and **ffmpeg/ffprobe on PATH** for the last step. No API spend.
+
+| When | Do | Command or rule |
+| --- | --- | --- |
+| Before first render | Time the script | `node scripts/ig-tools/beats.ts script.txt --target 30` |
+| Before first render | Lint the caption | `node scripts/ig-tools/caption.ts caption.txt --keywords "<search terms>"` |
+| After pasting AI text | Strip invisible characters | `node scripts/ig-tools/strip.ts draft.txt --write` |
+| Research / hook drafting | Retention idea bank | [docs/hook-retention-idea-bank.md](../../docs/hook-retention-idea-bank.md) |
+| After any render (infographic Remotion or Muse Video 2 clip), **before v2 or Buffer draft packaging** | L1 video QA | `npm run qa:video -- <file.mp4> --vertical` (add `--min-duration` / `--max-duration` if the storyboard sets length; `--json` for scripts). Fix **fail**; treat **warn** like a note to inspect. |
+| Only if L1 flags timestamps | L2 spot-check ($0) | Contact sheet or waveform at those times — not the whole file again |
+
+**9:16 Reels / TikTok / Shorts safe zone (1080×1920):** keep captions, titles and story-critical graphics **out of the top 14%** (above y 269), **out of the bottom 26%** (below y 1421), and leave **right-edge clearance** for in-app buttons (TikTok’s lower-right stack is the tightest; full pixel box in [platforms.md](infographic-reels/platforms.md#safe-areas)). Pictures may bleed to every edge; readable words may not.
+
+Infographic builders: same checklist plus [build.md](infographic-reels/build.md#look-at-it) (sheet, loop, storyboard sign-off). **QA ladder:** L1 `ffmpeg`/`ffprobe` → targeted stills or audio inspection only where L1 warned or failed.
 
 ## Cutting real footage
 
