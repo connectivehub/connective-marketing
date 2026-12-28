@@ -76,8 +76,8 @@ The frame is 1080 x 1920. **Words and anything the story needs stay inside this 
 
 | | From | To |
 | --- | --- | --- |
-| Left to right | 120 | 900, and 850 below y 840 |
-| Top to bottom | 270 | 1250 |
+| Left to right | 60 | 1020, and 900 below y 840 |
+| Top to bottom | 270 | 1480 |
 
 Pictures can and should run past it to every edge.
 

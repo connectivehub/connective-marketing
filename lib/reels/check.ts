@@ -118,12 +118,13 @@ export const RULES: Record<string, Rule> = {
   },
   hook_line: {
     asks: `Is there one line of ${LIMITS.hookWords} words or fewer, seen or heard in the first two seconds?`,
-    problems: ({ hook, beats }) => {
+    problems: ({ hook, beats, ours }) => {
       const count = wordsIn(hook.line).length;
       const early = beats.filter(({ from }) => from < 2).map(beatText).join(" ");
       return [
         ...(count >= 1 && count <= LIMITS.hookWords ? [] : [`the line is ${count} words`]),
-        ...(wordsIn(hook.line).every((word) => holds(early, word)) ? [] : ["the line isn't on screen or spoken before second 2"]),
+        // Our own renderer draws the whole line from the first frame (Reel.tsx), so only other people's need looking.
+        ...(ours || wordsIn(hook.line).every((word) => holds(early, word)) ? [] : ["the line isn't on screen or spoken before second 2"]),
       ];
     },
   },

@@ -3,7 +3,7 @@ import { FONT, MUTED, NAVY, ORANGE, PAPER } from "../brand.ts";
 import { chunks, land, mix } from "./moves.ts";
 
 /** Words and anything the story needs stay inside this. platforms.md says where it comes from. */
-export const SAFE = { left: 120, right: 900, lowRight: 850, lowFrom: 840, top: 270, bottom: 1250 } as const;
+export const SAFE = { left: 60, right: 1020, lowRight: 900, lowFrom: 840, top: 270, bottom: 1480 } as const;
 
 /** Readable by frame 15, and already there on frame 0, so the first frame works as a photo. */
 export const HookLine = ({ text, frame }: { text: string; frame: number }) => (
@@ -29,7 +29,7 @@ export const HookLine = ({ text, frame }: { text: string; frame: number }) => (
   </div>
 );
 
-export const Caption = ({ line, frame, length, top = 1100 }: { line: string; frame: number; length: number; top?: number }) => {
+export const Caption = ({ line, frame, length, top = 1360 }: { line: string; frame: number; length: number; top?: number }) => {
   const parts = chunks(line);
   const weights = parts.map((part) => part.length);
   const total = weights.reduce((a, b) => a + b, 0);
@@ -46,7 +46,7 @@ export const Caption = ({ line, frame, length, top = 1100 }: { line: string; fra
 };
 
 export const Tag = ({ text, dark }: { text: string; dark?: boolean }) => (
-  <div style={{ position: "absolute", left: SAFE.left, top: 1208, fontFamily: FONT, fontSize: 34, fontWeight: 600, color: dark ? PAPER : MUTED, background: dark ? "rgba(255,255,255,.12)" : "rgba(255,255,255,.85)", borderRadius: 10, padding: "0 14px", lineHeight: "40px" }}>
+  <div style={{ position: "absolute", left: SAFE.left, top: 1430, fontFamily: FONT, fontSize: 34, fontWeight: 600, color: dark ? PAPER : MUTED, background: dark ? "rgba(255,255,255,.12)" : "rgba(255,255,255,.85)", borderRadius: 10, padding: "0 14px", lineHeight: "40px" }}>
     {text}
   </div>
 );

@@ -182,7 +182,7 @@ A phone shows it about 390 points wide, so divide by 2.8 to feel the size in you
 
 ### Where words can go
 
-Inside x 120 to 900 (850 below y 840), y 270 to 1250. [Where that comes from](platforms.md#safe-areas). Captions sit around y 1080 to 1180. Pictures go everywhere.
+Inside x 60 to 1020 (900 below y 840), y 270 to 1480. The box is for words. Art fills the whole 1080 by 1920. [Where that comes from](platforms.md#safe-areas). Captions sit around y 1360. Pictures go everywhere.
 
 ## Motion and pace
 

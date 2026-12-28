@@ -1,0 +1,21 @@
+# One command from a storyboard and scenes.tsx to a checked draft with stills. Each step also runs alone.
+#   python video/reel-draft.py <piece folder> [--keep-voice]
+# --keep-voice skips the placeholder take and retimes the v<beat>.wav already there.
+# npm and ffmpeg must be on PATH, and reel-placeholder.py needs VOICE_DIR and VITS_CODE.
+import shutil, subprocess, sys
+from pathlib import Path
+
+here = Path(__file__).resolve().parent
+folder = str(Path(sys.argv[1]).resolve())
+npm = shutil.which("npm") or sys.exit("npm is not on PATH")
+python = lambda name: [sys.executable, str(here / name), folder]
+steps = [] if "--keep-voice" in sys.argv else [python("reel-placeholder.py")]
+steps += [
+    python("reel-time.py"),
+    python("reel-music.py"),
+    [shutil.which("node") or "node", str(here.parent / "scripts/reel.ts"), str(Path(folder) / "storyboard.json")],
+    [npm, "run", "reel", "--", "render", folder],
+    [npm, "run", "reel", "--", "look", folder, "--box"],
+]
+for step in steps:
+    subprocess.run(step, cwd=here.parent, check=True)
