@@ -3,6 +3,7 @@
 import * as scenes from "reel-scenes";
 import { AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame } from "remotion";
 import type { Storyboard } from "../../lib/reels/check.ts";
+import { tagFor } from "../../lib/reels/tag.ts";
 import { FPS, PAPER } from "./brand.ts";
 import { Caption, HookLine, SafeBox, Tag } from "./reel/Text.tsx";
 
@@ -43,12 +44,12 @@ export const Reel = ({ board, audio, spoken, safeBox }: ReelProps) => {
 const Beat = ({ board, index, length, spoken }: { board: Storyboard; index: number; length: number; spoken?: number }) => {
   const frame = useCurrentFrame();
   const beat = board.beats[index]!;
-  const tag = board.figures?.length ? `Source: ${board.figures[0]!.source}` : board.made_up ? "Example" : "";
+  const tag = tagFor(board, index);
   return (
     <AbsoluteFill>
       <scenes.Scene index={index} frame={frame} length={length} />
-      {/* The first beat says the hook line, which is already on screen. */}
-      {beat.say && index > 0 ? <Caption line={beat.say} frame={frame} length={spoken ? Math.round(spoken * FPS) : length} top={scenes.captionTop?.[index]} /> : null}
+      {/* The hook line is already on screen, so the first beat is captioned only if it says something else. */}
+      {beat.say && (index > 0 || beat.say !== board.hook.line) ? <Caption line={beat.say} frame={frame} length={spoken ? Math.round(spoken * FPS) : length} top={scenes.captionTop?.[index]} /> : null}
       {tag ? <Tag text={tag} dark={scenes.dark?.includes(index)} /> : null}
     </AbsoluteFill>
   );

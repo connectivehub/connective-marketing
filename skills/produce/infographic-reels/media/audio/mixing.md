@@ -1,6 +1,6 @@
 # Mixing voice, music and effects
 
-Loudness and peak targets are in [the Reel build brief](../../produce/infographic-reels/build.md#sound). [mix.js](mix.js) does steps 2 to 4.
+Loudness and peak targets are in [the Reel build brief](../../build.md#sound). [mix.js](mix.js) does steps 2 to 4.
 
 1. **Level each voice line first, then apply per-word volume.** The other way round cancels the emphasis.
 2. **Duck the bed under speech** by about 90%. Look 40 ms ahead, release over 250 ms. Lowering the music everywhere is not the same thing, and Leon asked for ducking.

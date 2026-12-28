@@ -1,18 +1,18 @@
-# Media production
+# Media for infographic Reels
 
-Tactical control of the tools that make sound and moving pictures. **For words, voice and what to say, use [the writing side](../router.md).** Nothing here replaces it.
+The tools that make sound and moving pictures for infographic Reels. AI dramas don't use these pages. Theirs are in [the drama folder](../../drama/SKILL.md). **For words and what to say, use [the writing side](../../../router.md).**
 
-Who does each job is in [STACK.md](../../STACK.md#who-does-what-today). Which tool is in use is in [STACK.md's tools table](../../STACK.md#tools).
+Who does each job is in [STACK.md](../../../../STACK.md#who-does-what-today). Which tool is in use is in [STACK.md's tools table](../../../../STACK.md#tools).
 
 | You want to control | Page |
 | --- | --- |
-| A spoken voice, word by word (Singapore newsreader voice) | [voice/vits.md](voice/vits.md) |
-| A hosted voice with style directions | [voice/gemini-tts.md](voice/gemini-tts.md), not tried yet |
+| **The voice** | [voice/gemini-tts.md](voice/gemini-tts.md) |
+| The voice used before, kept as a backup | [voice/vits-backup](voice/vits-backup/README.md) |
 | Loudness, ducking, clipping | [audio/mixing.md](audio/mixing.md) |
 | Music made in code | [audio/music.md](audio/music.md) |
 | Sound effects | [audio/sound-effects.md](audio/sound-effects.md) |
+| Animation in Remotion, which builds the Reels | [animation/remotion.md](animation/remotion.md) |
 | Animation on an HTML canvas | [animation/canvas.md](animation/canvas.md) |
-| Animation in Remotion | [animation/remotion.md](animation/remotion.md) |
 | MP4 files and an in-page download button | [export/video.md](export/video.md) |
 
 **Where this came from:** one 15 second test video made on 28 December 2026, with Leon giving notes on each take. None of it has been posted. Treat settings as starting points.

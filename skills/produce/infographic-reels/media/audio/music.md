@@ -1,6 +1,6 @@
 # Music made in code
 
-Original notes from oscillators and seeded noise, so no track is borrowed. [The Reel brief](../../produce/infographic-reels/build.md#sound) still says no music in infographic Reels. This was used on the 15 second test only, and whether made music is allowed in Reels is Leon's call.
+Original notes from oscillators and seeded noise, so no track is borrowed. [The Reel brief](../../build.md#sound) still says no music in infographic Reels. This was used on the 15 second test only, and whether made music is allowed in Reels is Leon's call.
 
 | Part | How it's made | Level |
 | --- | --- | --- |

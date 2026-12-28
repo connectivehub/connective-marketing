@@ -1,4 +1,6 @@
-# Singlish newsreader voice (VITS female-singlish)
+# Backup voice: Singlish newsreader (VITS female-singlish)
+
+**Not the current voice.** [Gemini TTS](../gemini-tts.md) replaced it on 28 December 2026. Kept in case we need control over each word, or a voice that runs on our own computer.
 
 A free model that runs on your own computer, with control over each word. Picked by Leon on 28 December 2026, after a Kokoro voice.
 
@@ -11,12 +13,12 @@ A free model that runs on your own computer, with control over each word. Picked
 - It sounds like a news reader, so news phrasing suits it.
 
 ## Run it
-1. `sh skills/media/voice/setup.sh <empty folder>` builds the model code from the `malaya-speech` package.
+1. `sh skills/produce/infographic-reels/media/voice/vits-backup/setup.sh <empty folder>` builds the model code from the `malaya-speech` package.
 2. Copy [score.example.py](score.example.py) to a working folder as `score.py`, and edit it.
-3. From that folder: `VITS_CODE=<setup folder> VOICE_DIR=<model folder> python3 <repo>/skills/media/voice/perform.py`
+3. From that folder: `VITS_CODE=<setup folder> VOICE_DIR=<model folder> python3 <repo>/skills/produce/infographic-reels/media/voice/vits-backup/perform.py`
 4. It writes `v0.wav`, `v1.wav` and so on, one per line, and prints where each ends and the `global` speed it needed.
 
-Tested on Linux only. On Windows, set `PYTHONUTF8=1`.
+Run on Linux and Windows. `setup.sh` itself has run on Linux only. On Windows, set `PYTHONUTF8=1`.
 
 ## Controls
 | Setting | Does | Leon's result |
