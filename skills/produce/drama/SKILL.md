@@ -1,36 +1,39 @@
 # AI drama
 
-A line of work of its own: short scripted stories, filmed by a video AI. Leon set it apart from infographic Reels on 28 December 2026, because it "requires its own scriptwriting resources and rules". Who does each job is in [STACK.md](../../../STACK.md#who-does-what-today). Nothing in this folder applies to infographic Reels, and their rules don't apply here.
+Short films about one person's life, made by a video AI. Leon set them apart from infographic Reels on 28 December 2026, because they need "scriptwriting resources and rules" of their own. Who does each job is in [STACK.md](../../../STACK.md#who-does-what-today). Nothing in this folder applies to infographic Reels, and their rules don't apply here.
 
-**Where it stands:** both of our scripts have been turned down, the second on 28 December. The shot-by-shot method in [spec.md](spec.md) is **under review**. An open brief that Leon gave the clip maker himself did better. It's in `work/library/formats/drama-prompts.md` in the private half, word for word. The vidgen-pipeline channel does the research and the new rules, starting from that brief. No more clips until they exist.
+**Hand over a life and a feeling, and let the clip maker tell the story.** Leon's own open brief became a film of about 50 seconds in eight shots, and he judged it much better than our two scripts. Ours fixed the camera and every second of one moment, with no cuts. This page replaces the shot-by-shot method.
 
-## Open what you need
+## The steps
+
+| # | Do | You have |
+| --- | --- | --- |
+| 1 | **Find the person.** Five lines: who, whom or what they love, what the work costs them, the help, the last picture. [How](script.md) | `story` in `drama.json` |
+| 2 | **Write the brief,** in 60 to 260 plain words. [How](brief.md). Then `npm run week -- check`, and `prompt` prints it | `brief` |
+| 3 | **Leon says yes** to one film, with its share of the free allowance in the question | His yes |
+| 4 | **The clip maker sends the story in words.** Nothing is filmed yet, and this uses no video | `scenes`, copied in as they came |
+| 5 | **Test it before it costs anything.** `check`, then `silent` prints the scenes for a fresh reader, then `judge`. Ask for changes in plain words, twice at most | Every answer a yes |
+| 6 | **Say go.** One film | Its files in `clips/`, untouched |
+| 7 | **A stranger reviews it,** from [the five questions](brief.md#judge-the-film). It goes no further if it isn't as good as the best film we have | `seen.json` |
+| 8 | **Finish it:** words on screen that can be read, the end card, the AI label. Then Leon sees it | The Reel |
+| 9 | **Write down** the brief word for word, what came back and what he said, in `work/library/formats/drama-prompts.md` in the private half | The next brief starts from there |
+
+**No planner in the clip maker?** Give the brief to any writing AI for step 4. For step 6, it writes [one prompt for each scene](brief.md#a-clip-maker-that-cant-plan). Everything else stays the same.
+
+**Two tries,** then the week goes without a drama. A second try needs its own yes, unless the first question covered it.
+
+## Pages
 
 | Job | Page |
 | --- | --- |
-| Write the story and the lines | [script.md](script.md). **Thin on purpose:** it holds what we had, and the gaps are listed below |
-| Turn a script into a prompt for the clip maker, and check what comes back | [spec.md](spec.md), with [an example](drama-example.json) |
-| One person talking to the camera, made by the same clip maker | [spec.md](spec.md#one-person-talking-to-the-camera), [the template](talking-template.md) and [an example](talking-example-tk-ong.md) |
-| Whether the story holds up | The story questions in [the gates](../../craft/gates/README.md), and the silent test in [spec.md](spec.md#the-commands) |
-| What did well for others, with links | `work/library/formats/` in the private half |
+| Find the person, shape the story, write the lines | [script.md](script.md) |
+| Write the brief, know the clip maker, judge the film | [brief.md](brief.md), with [an example](drama-example.json) |
+| One person talking to the camera | [talking.md](talking.md) |
+| The research, with links, and the comparison this method came from | `work/library/formats/drama.md` in the private half |
 
-## Before another clip is asked for
+## Not known yet
 
-1. The script passes the silent test: somebody who hasn't read it says what happened, from the pictures alone.
-2. Leon has said yes to that round, with its share of the free allowance in the question.
-
-## What's missing
-
-Listed on 28 December 2026, for the vidgen-pipeline channel. None of it is written yet, so don't treat a guess as a rule.
-
-- **How open the prompt should be.** A shot list came out worse than a brief about somebody's life. We don't know yet how much of that was the story and how much was the method.
-- **Research on dramas.** The videos we've studied are about editing and prompts. None is a scripted drama. Start with [the steps](../../research/formats.md).
-- **Openings:** what a drama shows in its first two seconds to stop somebody scrolling.
-- **Story shapes** that work in 15 to 30 seconds, and how much one clip can carry.
-- **Showing who is on the other end of a phone,** or any link between two people, with no sound.
-- **Lines:** how people in Singapore firms really speak, in how few words, and without playing an accent for laughs.
-- **People who come back:** whether a series uses the same characters, and how the clip maker keeps them the same.
-- **Words on screen:** captions, a title, and where Instagram and TikTok cover the picture.
-- **Sound:** what we may use, and what a clip needs when most people hear nothing.
-- **How a script is judged** before it costs a clip, beyond the silent test.
-- **How we'll know it works:** what to measure, and when to stop.
+- **Whether the method works twice.** It rests on one good film and on what the makers of these tools say. The next film is the test.
+- **Which part made the difference:** the open brief, the length, the cuts, or the family in it. All four changed at once.
+- **Whether owners stop scrolling for it.** Nothing has been posted. Once something is, read how many are still watching at three seconds and at the end, how many send it on, and whether an owner or advisor mentions it. After eight weeks with no mention, dramas stop.
+- **A person who comes back** in a second film. One reference picture of them is the first thing to try.

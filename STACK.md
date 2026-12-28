@@ -4,7 +4,7 @@
 
 **No step belongs to one AI.** They improve so fast that next month's best one may be new to us. So every other page names the job, and only this page says who or what does it today.
 
-**To swap one,** change its row here and add a line to [DECISIONS.md](DECISIONS.md). A tool may also have one section on how to use it, such as [what today's clip maker can do](skills/produce/drama/spec.md#what-todays-clip-maker-can-do), and one line in the private `START-HERE.md` on how to reach it. If anything else has to change, that page or code is wrong: fix it in the same pull request.
+**To swap one,** change its row here and add a line to [DECISIONS.md](DECISIONS.md). A tool may also have one section on how to use it, such as [what today's clip maker can do](skills/produce/drama/brief.md#what-todays-clip-maker-can-do), and one line in the private `START-HERE.md` on how to reach it. If anything else has to change, that page or code is wrong: fix it in the same pull request.
 
 ## Who does what today
 
@@ -23,7 +23,7 @@
 | **Infographic Reels, the thinking:** research, talking points, hooks and the brief | Claude Duet, in the infographic-reels channel | Not confirmed | The rules folder that channel is making, and the brief in `work/<edition>/pieces/w<NN>/` | Infographic Reels, the build | Watch what does well on Instagram and TikTok, and open both repos |
 | **Infographic Reels, the build:** the video itself, from the brief | Claude Code. Not briefed yet | 28 Dec, as "i think" | `work/<edition>/pieces/w<NN>/` | Judge, then the Instagram lead | Run Node or Python, and hand back an upright mp4 |
 | **AI drama:** the script, the prompt, and the rules for both. Captions and the end card come after | Claude Duet, in the vidgen-pipeline channel | 28 Dec for the channel. He didn't name who works in it | [The drama folder](skills/produce/drama/SKILL.md) for the rules, and `work/<edition>/pieces/w<NN>/` for each piece | Clip maker, then the judge | Write a story people feel, brief a video AI, and open both repos |
-| **Clip maker:** films from our prompt. How it's written is [under review](skills/produce/drama/SKILL.md) | Muse, on Leon's free plan. Each new round needs his yes | 25 Dec | `<post>/clips/` in that week | AI drama, which adds captions and the end card | Turn a text prompt into an upright mp4 of 4 to 30 seconds with sound. Or the week goes without a drama |
+| **Clip maker:** plans and films from [our brief](skills/produce/drama/brief.md), and sends the story in words first | Muse, on Leon's free plan. Each new round needs his yes | 25 Dec | `<post>/clips/` in that week | AI drama, which adds captions and the end card | Turn a brief into an upright film of 30 to 60 seconds with sound. If it can't plan, [a writing AI does that part](skills/produce/drama/brief.md#a-clip-maker-that-cant-plan). Or the week goes without a drama |
 | **Judge:** answers the yes-or-no questions on work it didn't write | A second Claude, started fresh | Not confirmed | `judge.json` in the week | Runner | Read one printed checklist and give back JSON. An AI from another maker is better, or a person |
 | **Runner:** checks the week, shows Leon the batch, records his go and releases it | Claude Duet | Not confirmed | `report.json` and `batch.json`, then [posts/](posts/) after his go | GitHub Actions, which sends to Buffer | Open both repos, run Node, and hear from Leon directly |
 | **Instagram lead:** writes the brief, and loads finished Reels into Buffer as drafts, which may happen before Leon's go | Camille (Grokbot) | Not confirmed | Buffer, drafts only. Nothing is scheduled or published before his go | Leon, for his go | Reach Buffer, and stop at a draft |
@@ -74,8 +74,8 @@ One week, end to end. No step calls a paid service. The report it draws from is 
 | # | Step | Job | Interface | In | Out | Key | When it fails | State |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | Gather | Runner, listener | Web search, Leon's own accounts, `week -- past` | The report's chapter, the news, past posts | What this week says | Leon's sign-ins, held by the listener | It uses what it has. A missing story isn't replaced | live |
-| 2 | Write | Runner | The skills in this repo | Step 1 | Text files, `week.json`, the clip spec | none | | live |
-| 3 | Clips | Clip maker | One message with the prompt, one video back | The spec | `<post>/clips/*.mp4` | Whatever the clip maker needs. Today a Pachat token | It's made one clip at a time, hardest first. Two tries, then the week goes without the drama. It also waits for Leon's own yes | works. New story format not tried yet |
+| 2 | Write | Runner | The skills in this repo | Step 1 | Text files, `week.json`, the drama's brief | none | | live |
+| 3 | Film | Clip maker | One message with the brief, the story back in words, a go, then the film | The brief | `<post>/clips/*.mp4` | Whatever the clip maker needs. Today a Pachat token | The story is tested before anything is filmed. Two tries, then the week goes without the drama. It also waits for Leon's own yes | works. [The new method](skills/produce/drama/SKILL.md) hasn't made a film yet |
 | 4 | Check | [Eight gates](skills/craft/gates/README.md), our code, and the judge | `week -- check`, `week -- judge` | Text, sources, past posts, rules | `report.json` | none | Two rewrites, then the post is dropped | live |
 | 5 | Build | Remotion and ffmpeg, our code | `week -- build`, on any computer with Node, Chromium and ffmpeg | `week.json`, clips | `<post>/<post>.mp4`, `batch.json` with the fingerprint | none | It stops, and nothing is shown to Leon | live |
 | 6 | Go | Approver | A message to the runner | The whole batch | `approval.json` | none | No answer means nothing goes out | live |
