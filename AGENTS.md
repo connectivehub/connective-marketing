@@ -16,7 +16,7 @@ Connective Labs is a Singapore firm that builds AI for small and mid-sized firms
 | 6 | Post | The week scheduled in Buffer | GitHub Actions | [SPEC.md](SPEC.md#github-actions) |
 | 7 | Learn | Results and his rejections, turned into rules | Agents | [skills/learn](skills/learn/SKILL.md). Rejections work today. Results aren't built yet |
 
-**Today:** nine chapters are drafted, one trial week has been built, nothing has been posted and no account is connected. [ROADMAP.md](ROADMAP.md) has the detail.
+**Today:** nine chapters are drafted, one trial week was built and closed without posting, nothing has been posted, and only the Connective Labs Instagram is in Buffer. [ROADMAP.md](ROADMAP.md) has the detail.
 
 **Words that mean the same thing:** the report, the house note and The Connective Take. **The private folder** is the Marketing System folder below, wherever you have it. A chapter was once called a research note.
 

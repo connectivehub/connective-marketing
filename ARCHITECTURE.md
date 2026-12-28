@@ -100,7 +100,7 @@ If he doesn't answer, nothing is posted and nothing nags. The posts go out in th
 | --- | --- |
 | The chapter's argument, written for LinkedIn | Leon LinkedIn |
 | Two or three videos. One or two are infographics of about 15 seconds on the chapter's strongest numbers. One can be a drama of about 30 seconds | Infographics: Leon LinkedIn, and Leon X when it adds something. Drama: SG SME Stories on Instagram, once that account exists |
-| Short takes and clips, up to ten for now. One of the week's posts may be [hot](skills/craft/edge/SKILL.md), and it's marked | Leon X |
+| Short takes and clips, up to ten for now. One of the week's posts may be [hot](skills/craft/edge/SKILL.md), and it's marked. The [X writer](STACK.md#who-does-what-today) makes these | Leon X |
 | Every second week, a GroundLevel article. With week 1, the one-pager | Substack, and a file to forward. [Both by hand](SPEC.md#pieces-sent-by-hand) |
 
 A thin week is fine. A post that says nothing new is dropped, whatever the pace says.
@@ -141,7 +141,7 @@ One private file has a row for every post: what it said, the example it leaned o
 | Connective Labs | Instagram, Facebook, YouTube Shorts | Talking-head clips, talk footage | Owners | Leon’s voice clone (labelled) |
 | TK Ong (Kopi and Cashflow, working name) | Instagram, Threads, Facebook, X | Carousels, short Reels, text tips | Owners | Cartoon towkay, designed voice; Chinese posts signed 王叔 |
 
-Nothing is connected yet. Leon's LinkedIn and X go first, then SG SME Stories on Instagram. The others wait until those have shown what works.
+Only the Connective Labs Instagram is in Buffer so far. Leon's LinkedIn and X go first, then SG SME Stories on Instagram. The others wait until those have shown what works.
 
 ### Pillars
 

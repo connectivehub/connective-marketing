@@ -10,9 +10,10 @@
 
 | Job | What it does | Today | It has to be able to | If it's gone |
 | --- | --- | --- | --- | --- |
-| **Runner** | Researches and drafts the report. Makes each week, checks it, shows Leon the batch, records his go and releases it | Claude Duet | Open both repos, run Node, search the web, and hear from Leon directly | Any coding agent with both repos, started on [AGENTS.md](AGENTS.md). Leon answers it wherever they talk |
+| **Runner** | Researches and drafts the report. Makes each week except the X posts, checks it, shows Leon the batch, records his go and releases it | Claude Duet | Open both repos, run Node, search the web, and hear from Leon directly | Any coding agent with both repos, started on [AGENTS.md](AGENTS.md). Leon answers it wherever they talk |
 | **Listener** | Finds what Leon has said in calls, notes and mail | Claude Duet, through his own sign-ins | Read the apps he keeps them in, listed in `START-HERE.md` | `opinions/` in the private half already holds what matters, by date. For anything newer, Leon connects those apps to another AI, or exports the call |
 | **X reader** | [Reads people on X](skills/research/x.md) and sends back a file | Grokbot. Leon is handing it over himself, and nothing has come back yet | Open X, with dates and links | Another AI that can open X, or [the way without it](skills/research/x.md#nobody-can-open-x) |
+| **X writer** | Writes the posts for Leon's X, by [his rules for X](skills/produce/leon/platforms/x.md) | Grokbot, since 28 December | Read this repo, and write in his voice | The runner. The commands still take X posts |
 | **Judge** | Answers the yes-or-no questions on work it didn't write | A second Claude, started fresh | Read one printed checklist and give back JSON | Any other AI, and one from a different maker is better. Or a person |
 | **Clip maker** | Makes video from [our written spec](skills/produce/clips/SKILL.md) | Muse, on Leon's free plan | Take a text prompt, and return an upright mp4 of 4 to 30 seconds with sound | Any video AI that can. Or the week goes without its drama |
 | **Coder** | Changes the code in this repo | Infinitary (Claude Code). Capy (`particle-1`, free) takes small jobs on made-up data | Open a pull request and pass the tests | Any coding agent |
@@ -20,7 +21,7 @@
 | **Second opinions** | Policy reading, strategy, results, the look of templates | Nobody. Lex, Camille, Nova, Devon and Iris (Grokbot) are proposed, and Grokbot hasn't been told | Read one piece and answer | The week goes on without them. The runner reads policy posts with extra care |
 | **Approver** | Yes to the report, go to each batch | **Leon** | Be Leon | Nobody. It waits |
 
-Leon agreed to Muse, Capy and Kenji in their rows. The runner took the weekly queue from Nova on 25 December, because Leon's go reaches it first.
+Leon agreed to Muse, Capy and Kenji in their rows, and gave X to Grokbot himself. The runner took the weekly queue from Nova on 25 December, because Leon's go reaches it first.
 
 **What keeps a swap cheap**
 
