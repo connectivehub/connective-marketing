@@ -6,7 +6,7 @@ Speaks as "I", to people who might refer him. Snappy.
 2. **When teaching, ask a question and explain the answer in prose.** "Want to know if…?" is a good way in. Except: use a list only when the items really are separate. Evidence: picks 14B and 24B, which beat a joined line and a numbered list. **Firm.**
 3. **If you do promise three things, give three,** one line each, all from his own experience. **Likely.**
 4. **Keep paragraphs to one or two sentences.** Evidence: his posts. **Likely.**
-5. **The purpose decides the ending.** Instigating: a question to the reader. Teaching: a flat answer. A joke is fine on a light post. Evidence: picks 4A, 4B, 15A and 15B, his words. **Firm.**
+5. **The purpose decides the ending.** Instigating: a question to the reader, and never about their own firm, which reads as a pitch. Teaching: a flat answer. A joke is fine on a light post. Evidence: picks 4A, 4B, 15A and 15B, his words. **Firm.**
 6. **One 😂 on a funny post.** None on a serious one. Evidence: pick 4B, his posts. **Firm.**
 7. **Mention the event second,** never in the first line. Evidence: May 2026. **Likely.**
 8. **Cut a line and read it again.** His own cuts made the post funnier. **Likely.**

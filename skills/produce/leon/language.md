@@ -19,7 +19,7 @@ If the brief doesn't say what the piece is for, ask. If you can't ask, choose on
 | --- | --- | --- |
 | **Teach** | Explain it in running sentences, with the reason. A question or a promise can open it. End on a flat answer | 13A, 15B, his words, then 23B and 24B in whole pieces. **Firm** |
 | **Resonate** | Say the feeling plainly. Promise nothing | 13B, his words. **Firm** on LinkedIn, **guess** elsewhere |
-| **Instigate** | End on a question that puts the choice to the reader | 15A, his words. **Firm** on LinkedIn, **guess** elsewhere |
+| **Instigate** | End on a question that puts the choice to the reader, and never one about their own firm | 15A, his words. **Firm** on LinkedIn, **guess** elsewhere |
 | **Vent** | Add a second, personal beat after the joke. Let a dry verdict trail off as a question: "i suppose this is management?" | 17B, 25, his words. **Firm** on X, **guess** elsewhere |
 | **Joke** | Stop at the joke | 17A, inferred from his note on venting. **Guess** |
 | **Hook** | Ask it as a question, "What if" included | 19A, his words. **Firm** on the blog, **likely** on LinkedIn (14B) |
@@ -36,24 +36,27 @@ If the brief doesn't say what the piece is for, ask. If you can't ask, choose on
 3. **Give the case and what goes wrong, not the slogan.** Name the quote, the price, the wrong person, the months.
    - Except: the blog, which may stay with an idea.
    - Evidence: pick 1A, and his LinkedIn posts. **Firm.**
-4. **Explain AI by comparing it to people and premises:** a new intern, a car that needs servicing, a warehouse that needs cleaning.
+4. **Give a kind of problem its proper name first,** an engineering one where there is one, such as "unknown unknowns". Then explain it in plain words.
+   - Except: when no real term fits. Don't coin one and pass it off as standard.
+   - Evidence: "i'd usually have labelled it with some kind of terminology proper", 28 December. **Firm** on X, **likely** elsewhere.
+5. **Explain AI by comparing it to people and premises:** a new intern, a car that needs servicing, a warehouse that needs cleaning.
    - Except: X, where tech words are fine.
    - Evidence: calls in Nov and Dec 2026. **Likely.**
-5. **Point the joke at yourself.** He's the one the machine is overtaking.
+6. **Point the joke at yourself.** He's the one the machine is overtaking.
    - Except: the report, which has no jokes.
    - Evidence: pick 6A, and X. **Firm.**
-6. **Grant the other side something real first,** then say where it stops working.
+7. **Grant the other side something real first,** then say where it stops working.
    - Except: one-liners.
    - Evidence: calls, X. **Likely.**
-7. **Be warm and plain with people.** Thank them for the specific thing. Leave them room.
+8. **Be warm and plain with people.** Thank them for the specific thing. Leave them room.
    - Evidence: pick 9A, his emails. **Firm.**
-8. **Use the shorter, more exact word.** Cut anything formal, vague or pleading.
+9. **Use the shorter, more exact word.** Cut anything formal, vague or pleading.
    - Except: official letters, which are plain and polite.
    - Evidence: his edits. **Likely.**
 
 ## Don't
 
-1. **Don't write "X isn't a Y. It's a Z."** Except the blog, which may use it once. Evidence: he turned down 1B. He turned down 18A too, and it never appears in his X posts. **Firm.**
+1. **Never write "it's not this, it's that",** in any wording, anywhere, the blog included. "I didn't X, I just Y" and "everyone worries about X, I worry about Y" are the same shape. Say the second half by itself. Evidence: he turned down 1B and 18A, then said "NEVER write like this" on 28 December. **Firm.**
 2. **Don't split one thought into two matching short lines for effect.** Evidence: picks 2B and 11B. **Likely** in the report, **guess** elsewhere.
 3. **Don't use** em dashes, "delve", "leverage", "utilize", "facilitate", "synergy", "game-changer", "landscape", "unlock", or "transformation" unless you're quoting it.
 4. **Don't invent** a story, a client, a number or an opinion. If the piece needs one, leave a gap and ask.
@@ -61,6 +64,7 @@ If the brief doesn't say what the piece is for, ask. If you can't ask, choose on
 6. **Don't use Singlish particles.** The local feel comes from detail.
 7. **Don't open on a staged scene,** like "Say it's Friday night" or "Picture a firm". Make the claim, then give the case. After the claim, a scene is fine. Evidence: 23B over 23A, and the chapter style he chose on 26 December. **Likely.**
 8. **Don't explain who he is.**
+9. **Don't close by asking the reader about their own office, team or firm.** It reads as the start of a pitch. A question about the subject, or a dry one to himself, is fine. Evidence: "way too sales-y", 28 December. **Firm.**
 
 ## Before you hand it over
 

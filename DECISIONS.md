@@ -6,6 +6,9 @@ Newest first. Lines are never deleted. When a choice changes, add a new line and
 
 | Date | Choice | Why | Who | Replaced by |
 | --- | --- | --- | --- | --- |
+| 28 Dec 2026 | Grokbot writes X from now on. The runner works on the Reels, infographics and clips. The trial week is closed with nothing posted | See [the X writer's row](STACK.md#who-does-what-today) | Leon | |
+| 28 Dec 2026 | "It's not this, it's that" is never written, in any wording or place, the blog included | "NEVER write like this". See [the rule](skills/produce/leon/language.md#dont) | Leon | |
+| 28 Dec 2026 | No closing question about the reader's own firm, and a kind of problem gets its proper name before it's explained | A post should never read as a pitch | Leon, worded as rules by Claude | |
 | 27 Dec 2026 | The work itself has one folder, `work/` in the private half, apart from the instructions. It's filed by edition and stage, with topics and status in each file's header and an index built from them | A folder should use facts that never change, so nothing has to move and no link breaks. See [where the work goes](AGENTS.md#where-the-work-goes) | Leon for the aim, Claude for the shape | |
 | 27 Dec 2026 | Each post has a folder of its own inside its week | Its words, raw clips and finished video stay together | Leon for the aim, Claude for the shape | |
 | 27 Dec 2026 | Articles, the one-pager and talks are checked and approved by hand, in the same message as the batch. His go covers one only if he names it | The commands only know LinkedIn, X and Instagram. See [the steps](SPEC.md#pieces-sent-by-hand) | Claude | |

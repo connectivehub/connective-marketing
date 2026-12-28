@@ -8,7 +8,7 @@ Take the first open line whose **Needs** are met. Say so by pushing a branch nam
 
 | | Item | Needs | Finished when |
 | --- | --- | --- | --- |
-| [ ] | **rehearse**: release the trial week with `"rehearsal": true` | Leon's go on it, and his sitting below | Every post shows in Buffer as a draft with the right words and video. Correct `lib/week/buffer.ts` if a field differs from Buffer's pages |
+| [ ] | **rehearse**: release the first real week with `"rehearsal": true` | Leon's go on it, and his sitting below | Every post shows in Buffer as a draft with the right words and video. Correct `lib/week/buffer.ts` if a field differs from Buffer's pages |
 | [ ] | **refill**: let one go cover a week with more than ten posts on a channel. Release the whole week, and send the rest as slots free up | Nothing. Tests run on the stand-in | A week with 20 X posts goes out on one go, never more than ten waiting on a channel, and never a post twice |
 | [ ] | **formats**: finish the page on short video, which has 5 of the 15 videos it needs, then start one on X | A session that can see how posts did | Each page passes [its own check](skills/research/formats.md#the-page) |
 | [ ] | **instagram**: check a Reel draft carries the AI label | The Instagram account | Buffer shows the label on the draft |
@@ -24,14 +24,13 @@ Not decided, so don't build on any of them. The full list, with dates, is in `ST
 
 - The report. Nine of ten chapters are drafted, he's commenting on them, and none is approved to publish. Researching a topic for the next edition can go ahead, and drafting its chapters can't: [the steps](skills/research/SKILL.md).
 - A new round of drama clips, starting with the hardest one.
-- The trial posts going into Buffer as drafts.
 - TK Ong's look. He stays a drawn cartoon until Leon says otherwise.
 
 ## Only Leon
 
 **Once, about ten minutes, on the PC.** Both are needed before the first post can go out.
 
-1. In [Buffer](https://publish.buffer.com), connect your LinkedIn and your X.
+1. In [Buffer](https://publish.buffer.com), connect your LinkedIn. X goes with whoever [writes it](STACK.md#who-does-what-today).
 2. In [Buffer's API settings](https://publish.buffer.com/settings/api), create a key. Paste it in this repo's [Actions secrets](https://github.com/connectivehub/connective-marketing/settings/secrets/actions/new) under the name `BUFFER_API_KEY`. Never paste it in a chat.
 
 **When you like the first drama enough to show it:** open SG SME Stories on Instagram as a business or creator account, and connect it in Buffer. Its bio: "By Connective Labs". Nothing else waits for this.
