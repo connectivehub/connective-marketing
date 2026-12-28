@@ -6,6 +6,7 @@ Newest first. Lines are never deleted. When a choice changes, add a new line and
 
 | Date | Choice | Why | Who | Replaced by |
 | --- | --- | --- | --- | --- |
+| 28 Dec 2026 | The second drama script is turned down. The shot-by-shot spec is under review, and a channel of its own, vidgen-pipeline, works on AI video only | An open brief about somebody's life came out better than our shot list. See [the drama folder](skills/produce/drama/SKILL.md) | Leon | |
 | 28 Dec 2026 | An infographic Reel takes a talking point from the report and is then written to hook, from research into what works on Instagram. The first five, which put the report's charts in motion, are turned down. AI drama has scripts and rules of its own | They only repurposed the report | Leon | |
 | 28 Dec 2026 | Infographic Reels and AI dramas are two lines of work, each with its own rules folder | A drama needs scriptwriting rules of its own. See [the drama folder](skills/produce/drama/SKILL.md) | Leon | |
 | 28 Dec 2026 | Claude Code builds the infographic Reels. Claude Duet does the research, hooks and brief | See [the table](STACK.md#who-does-what-today) | Leon for the build, as "i think". The rest is Claude's | |
@@ -53,7 +54,7 @@ Newest first. Lines are never deleted. When a choice changes, add a new line and
 | 25 Dec 2026 | His go on a batch approves every post in it, and an agent schedules exactly those | It keeps his rule that he approves each public post, with one word | Claude, told to Leon | |
 | 25 Dec 2026 | A page with a character or a scripted story says "By Connective Labs", and never claims that it's real | Readers see who makes it | Leon | |
 | 25 Dec 2026 | The server half is removed: jobs, bot, database, approvals page, connectors | It never ran on a real account, and the new line doesn't need it. The [last version with it](https://github.com/connectivehub/connective-marketing/tree/7fee726f39b5e4cebaf6100aa218d927f4f8089f) stays in history | Leon | |
-| 25 Dec 2026 | Claude writes full specs and Muse makes the clips, asked on Pachat | Clear instructions make better clips. Muse says it can post the clip back itself | Leon | |
+| 25 Dec 2026 | Claude writes full specs and Muse makes the clips, asked on Pachat | Clear instructions make better clips. Muse says it can post the clip back itself | Leon | Under review, 28 Dec |
 | 25 Dec 2026 | Buffer channels: Leon's LinkedIn, Leon's X, then SG SME Stories on Instagram | His readers are on the first two. The third waits for a drama he likes | Proposed | |
 | 25 Dec 2026 | v2 and S3 wait until we edit real footage | Each clip is made once and is small, so git keeps the versions, and it's two fewer things to set up | Proposed | |
 | 25 Dec 2026 | Drafts stay in a private folder. Only posts Leon approved reach this repo | A draft in a public repo is published before he says yes | Leon for the limit, Claude for the shape | Still so. The folder's master copy is now the private repo, 27 Dec |

@@ -23,7 +23,7 @@ Take the first open line whose **Needs** are met. Say so by pushing a branch nam
 Not decided, so don't build on any of them. The full list, with dates, is in `START-HERE.md` in [the private half](AGENTS.md#two-repos).
 
 - The report. Nine of ten chapters are drafted, he's commenting on them, and none is approved to publish. Researching a topic for the next edition can go ahead, and drafting its chapters can't: [the steps](skills/research/SKILL.md).
-- Any more drama clips. The first came back on 28 December, and the scriptwriting rules come before the next.
+- Any more drama clips. The script was turned down on 28 December, and new rules come first.
 - TK Ong's look. He stays a drawn cartoon until Leon says otherwise.
 
 ## Only Leon
