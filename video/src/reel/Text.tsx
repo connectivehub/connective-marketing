@@ -15,7 +15,8 @@ export const HookLine = ({ text, frame }: { text: string; frame: number }) => (
       top: SAFE.top + 20,
       fontFamily: FONT,
       fontWeight: 800,
-      fontSize: 104,
+      // A two-sentence hook needs the smaller of the two sizes to leave room for the picture.
+      fontSize: text.length > 60 ? 96 : 104,
       lineHeight: 1.04,
       letterSpacing: -2.5,
       color: NAVY,
