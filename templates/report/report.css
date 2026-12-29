@@ -41,8 +41,10 @@ strong { color: var(--ink); font-weight: 600; }
 .photo.margin { position: absolute; left: 0; top: 60mm; width: 36mm; height: 112mm; }
 h3 + .photo.margin { top: auto; }
 .photo.side { float: right; width: 74mm; height: 92mm; margin: 1.5mm -22mm 5mm 8mm; }
-.behind { position: absolute; z-index: -1; inset: 0 auto auto 0; width: 210mm; height: 276mm; }
+.behind { position: absolute; z-index: -1; inset: 0 auto auto 0; width: 210mm; height: 276mm; overflow: hidden; }
 .pattern-behind { mask-image: radial-gradient(ellipse 175mm 150mm at 100% 0, #000 15%, #0005 55%, transparent); }
+/* Under a picture that runs across the page, the squares start where it ends. */
+.pattern-behind:has(+ .band) { top: 80mm; height: 196mm; }
 .photo-behind { background-size: cover; background-position: center; opacity: .42; mask-image: linear-gradient(#000 18%, #0004 42%, transparent 72%); }
 .chapter > header { position: relative; margin-bottom: 8mm; padding-top: 3mm; }
 .chapter > header .n { position: absolute; left: -22mm; top: 1.2mm; font: 500 27pt/1.3 "Instrument Sans"; color: var(--orange); }

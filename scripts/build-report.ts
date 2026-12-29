@@ -45,7 +45,7 @@ const grid = `<div class="grid">${Array.from({ length: 100 }, (_, i) => `<i${ON.
 // The same squares, faint, behind the first page of a chapter.
 const squares = `<svg viewBox="0 0 210 276" width="210mm" height="276mm">${Array.from({ length: 18 * 14 }, (_, i) => {
   const [x, y] = [i % 18, Math.floor(i / 18)];
-  return `<rect x="${x * 11.8 + 0.6}" y="${y * 11.8 + 0.6}" width="9.2" height="9.2" rx="1" fill="${[15, 34, 48].includes(i) ? "#ffb79c" : "#ebe4d9"}"/>`;
+  return `<rect x="${x * 11.8 + 0.6}" y="${y * 11.8 + 0.6}" width="9.2" height="9.2" rx="1" fill="${[15, 34, 107].includes(i) ? "#ffb79c" : "#ebe4d9"}"/>`;
 }).join("")}</svg>`;
 // The subtitle without its closing dates, which the cover already shows.
 const about = (e: Edition) => `${e.subtitle.split(".")[0]}.`;
