@@ -178,12 +178,12 @@ A phone shows it about 390 points wide, so divide by 2.8 to feel the size in you
 | Hook line | 96 to 140, heaviest weight | 2, or 3 if short |
 | A number that is the picture | 200 and up | 1 |
 | Labels on things | 48 to 64 | 1 |
-| Captions | 64 to 72, bold, two or three words at a time, on a plate or with an edge so they read on anything | 1 |
+| Captions | 64 to 72, bold, two or three words at a time, white with a shadow, no plate | 1 |
 | Source | 34 at the least | 1 or 2 |
 
 ### Where words can go
 
-Words and anything the story needs stay inside x 60 to 1020 (900 below y 840), y 270 to 1420, which keeps out of the top 14% and bottom 26%. [Where that comes from](platforms.md#safe-areas). Captions sit around y 1260. Art fills the whole 1080 by 1920.
+Words and anything the story needs stay inside x 60 to 1020 (900 below y 840), y 270 to 1420, which keeps out of the top 14% and bottom 26%. [Where that comes from](platforms.md#safe-areas). Captions are white text with a shadow, no plate, at y 1500, and the brand mark sits in the frame's bottom right corner, also plain. **Leon, 29 December.** Both are below the box on purpose, so an app's own text may cross them. Art fills the whole 1080 by 1920.
 
 ## What has worked, and what hasn't
 
@@ -194,7 +194,7 @@ Notes from two Reels and Leon's reactions to them. Viewers haven't tested any of
 - **One thing carries the story.** A pile, a card, a chat: keep coming back to it, and end on the first picture answered.
 - **Make things look like what they are.** Paper has square corners. Labels are sentence case.
 - **No "example" label** on screen and no made-up line in the caption.
-- **The brand mark is small, bottom right,** and clear of captions.
+- **The brand mark is small, in the very corner, bottom right,** drawn by the shared code, with no plate. Captions have no plate either.
 - **Hear every line back** with speech recognition before showing it. Trimming clipped soft first sounds once.
 
 ## One command for a draft
