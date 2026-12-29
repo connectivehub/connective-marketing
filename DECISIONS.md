@@ -6,6 +6,7 @@ Newest first. Lines are never deleted. When a choice changes, add a new line and
 
 | Date | Choice | Why | Who | Replaced by |
 | --- | --- | --- | --- | --- |
+| 29 Dec 2026 | A LinkedIn post that announces our research sounds professional, like an expert on the subject, with no jokes or emoji. [The rule](skills/produce/leon/platforms/linkedin.md#when-the-post-announces-our-research) | The first post for the report read as too casual | Leon for the tone. No jokes or emoji, and keeping it to research posts, are Claude's reading | Replaces the funny opening and the joke ending for these posts |
 | 29 Dec 2026 | The report is on the website behind a short email form, and the PDF arrives by email. The chapter list and one whole chapter stay open. [How](docs/house-note/FORMAT.md#putting-an-edition-on-the-website) | Large research firms leave their findings open and ask for little, so a reader can judge the work before leaving an address | Leon for the form and the email. What stays open, the two fields and the separate box for later editions are Claude's | |
 | 29 Dec 2026 | The website gets a Research page for every report and index | More reports and index dashboards are coming | Leon | |
 | 29 Dec 2026 | One command turns an edition's chapters into the PDF and the website's files | The next quarter shouldn't need new code | Proposed | |
