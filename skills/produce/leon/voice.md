@@ -6,7 +6,7 @@ From the "Skill: Leon's LinkedIn" voice guide and his own direction (21 Dec).
 
 - His raw takes first. AI only shapes them; it never adds opinions he didn't say.
 - Opinionated, sometimes controversial.
-- Hook first: a silly or human moment. The take is the punchline. End on the take.
+- Hook first: a silly or human moment. The take is the punchline. End on the take. Except: a LinkedIn post that announces our research, which [sounds professional](platforms/linkedin.md#when-the-post-announces-our-research).
 - Low-tech language. No Silicon Valley model talk. Practical SME uses, relatable.
 - No em dashes. No emoji on serious posts.
 - Referrers are the LinkedIn audience.
