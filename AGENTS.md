@@ -61,6 +61,7 @@ This one is public. The other half is private, on purpose, so nothing here is mi
 | **The work itself:** research, the report, clips, posts, articles, and what readers got | `work/INDEX.md` in the private half. [Where the work goes](#where-the-work-goes) |
 | The list of sources to follow | `work/library/sources.md` in the private half. News feeds are in [config/feeds.json](config/feeds.json) |
 | How the quarterly report is laid out | [docs/house-note/FORMAT.md](docs/house-note/FORMAT.md) |
+| How to turn an approved edition into the PDF and its page on the website | [Putting an edition on the website](docs/house-note/FORMAT.md#putting-an-edition-on-the-website) |
 | Claims we checked in December, and ones never to make | [fact-checks.md](docs/house-note/v0.1/fact-checks.md) |
 | How Leon sounds in the report, the blog, LinkedIn, X and speech | [skills/produce/leon/SKILL.md](skills/produce/leon/SKILL.md), then one file in `skills/produce/leon/platforms/` |
 | How TK Ong, the cartoon towkay, sounds | [skills/produce/tk-ong/bible.md](skills/produce/tk-ong/bible.md) |

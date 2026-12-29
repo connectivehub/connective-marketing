@@ -103,4 +103,19 @@ In this order, so that what Leon approves is what gets published.
 4. No chapter carries a disclaimer or a run of caveats. What the front and back pages say about how we work is true of this edition.
 5. A lawyer has read the notice, the registered company name is right, and we know whether any maker of a tool in it pays us.
 6. Leon has read the whole draft, and every position he hadn't voiced was marked to him. **He says yes to the whole report.** His words, the time and the commit he read go in `decisions.md` in the private half. A change of meaning after that goes back to him. **If his yes comes before steps 1 to 5 are done,** finish them, and show him only what changed.
-7. It's published. Where, in what form and on which day are still open, and nothing is built for it yet.
+7. It's published, with the steps below.
+
+## Putting an edition on the website
+
+The website has a Research page that lists every report and index. Each report has a page of its own: the chapter list and one whole chapter are open, and the PDF is emailed to people who leave a name and a work email. A box for later editions stays separate and unticked, and the page says the email went only when it did.
+
+1. In the private half, copy `work/<last edition>/report/edition.json` into the new edition's `report/` folder. Change the slug, the dates, the chapter files in reading order and the one chapter to open. Leave a held chapter off the list: the numbers close up, in the text too.
+2. In a new branch of the website's repo, run this from here. It writes the PDF, the page's two files, the cover and the sharing picture into place:
+
+   ```
+   npx tsx scripts/build-report.ts "<private folder>/work/<edition>/report" <website repo>
+   ```
+
+3. Read the PDF page by page. The look is in `templates/report/report.css`.
+4. In the website's repo, run `npm run stamp:pages`, open a pull request as a draft, and send Leon the preview and the PDF. Ask for the report by email from the preview once, to his own address.
+5. His yes to both puts it live. No page code changes for a new report. A new index is one line in the website's `src/data/research.ts`, pointing at its own page.
