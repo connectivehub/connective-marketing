@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 import { bundle } from "@remotion/bundler";
 import { renderMedia, renderStill, selectComposition } from "@remotion/renderer";
 import type { Storyboard } from "../lib/reels/check.ts";
-import { effects } from "../lib/reels/sound.ts";
+import { effectsWithFiles, type FileCue } from "../lib/reels/sound.ts";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const read = <T>(file: string, none: T): T => (existsSync(file) ? (JSON.parse(readFileSync(file, "utf8")) as T) : none);
@@ -21,8 +21,15 @@ async function open(folder: string, safeBox = false) {
   const dir = path.resolve(folder);
   const board = JSON.parse(readFileSync(path.join(dir, "storyboard.json"), "utf8")) as Storyboard;
   const audio: string[] = [];
-  if (existsSync(path.join(dir, "cues.json"))) {
-    writeFileSync(path.join(dir, "effects.wav"), effects(read(path.join(dir, "cues.json"), []), board.seconds));
+  const cuesPath = path.join(dir, "cues.json");
+  const sfxCuesPath = path.join(dir, "sfx-cues.json");
+  if (existsSync(cuesPath) || existsSync(sfxCuesPath)) {
+    const cues = read(cuesPath, [] as Parameters<typeof effectsWithFiles>[0]);
+    const fileCues = read(sfxCuesPath, [] as FileCue[]);
+    writeFileSync(
+      path.join(dir, "effects.wav"),
+      effectsWithFiles(cues, fileCues, board.seconds, (rel) => readFileSync(path.join(dir, rel))),
+    );
     audio.push("effects.wav");
   }
   if (existsSync(path.join(dir, "voice.wav"))) audio.push("voice.wav");

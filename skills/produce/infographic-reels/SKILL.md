@@ -121,7 +121,7 @@ It has no person, nothing goes wrong, every line could move, and the answer is i
 
 ## Rules that hold in every one
 
-1. **Real figures show their source in the frame,** in small type, while the figure is up. Made-up ones say "example".
+1. **Real figures show their source in the frame,** in small type, while the figure is up. Made-up ones carry no "example" label.
 2. **Nothing can be traced to a client.** Stories from calls lose the name, the trade detail and the figures.
 3. **The joke is on the situation.** Never on the owner, and never on the staff. Don't stoke fear about AI or about data.
 4. **Never "it's not this, it's that",** in the voice, on screen or in the caption. No question to the reader about their own firm. **Leon, firm.**

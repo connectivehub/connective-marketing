@@ -54,14 +54,14 @@ Nobody shows numbers for these. Use them as things to try.
 | Pace | Three a week to start, on both apps. Leon agreed to two or three videos a week on 27 December | He changes it |
 | Hashtags | Up to three, or none | |
 | Asking for something | Never in the video | |
-| Music | Our own synthesized bed, baked in | |
+| Music | None in the file; add IG/TikTok beds in Buffer when scheduling | [Workflow](../short-video.md#what-goes-in-the-file-vs-at-publish-time) |
 
 ## What changes on TikTok
 
 | | Instagram | TikTok | So we |
 | --- | --- | --- | --- |
 | **The file** | Shows fewer people a watermarked or low-resolution one | Doesn't recommend somebody else's visible watermark | Upload the clean file to each. Never download from one to post to the other |
-| **Music** | Its licensed library is for [personal use](https://help.instagram.com/402084904469945), as we read it second-hand | Businesses use the [Commercial Music Library](https://ads.tiktok.com/resources/help/article/how-to-use-the-commercial-music-library?lang=en), for use on TikTok only | Neither library travels. Our own voice and effects are baked into the file |
+| **Music** | Commercial instrumental via Buffer's Reel composer (IG Business through Facebook) | No Buffer API for TikTok audio — **Notify Me**, then add sound in the TikTok app | Master `.mp4` is voice + SFX only; never bake unlicensed tracks in. [Publish workflow](../short-video.md#what-goes-in-the-file-vs-at-publish-time) |
 | **Where the app covers the picture** | More at the bottom | More at the right, and higher up it | One box that's safe in both, below |
 | **What gets it found** | Sends, and search on the caption | Watching to the end, and search on caption, speech and screen text | Say the subject's plain name aloud once, and write it once |
 | **Caption** | First line shows | First line shows | The same words |

@@ -132,16 +132,16 @@ Do **not** spend or wire these into the pipeline unless Leon asks:
 What's reusable is public. What's in one Reel is private, because nothing Leon hasn't approved goes in this repo.
 
 1. **`video/src/Reel.tsx`**, a composition called `Reel`, 1080 x 1920, 30 frames a second. It takes the storyboard, plays the voice, draws the captions, and shows the scene for each beat.
-2. **`video/src/reel/`**, the parts any Reel can use, one file each: the hook line, captions, source line, the "example" tag, the safe-box overlay, and the moves below. Build a part the second time you need it.
+2. **`video/src/reel/`**, the parts any Reel can use, one file each: the hook line, captions, source line, the safe-box overlay, and the moves below. Build a part the second time you need it.
 3. **`scenes.tsx` in the piece's private folder** draws that Reel. `video/build.ts` already bundles with the week's folder as its public folder. Point an alias at the piece's folder there too, so the composition can load it.
 4. **`video.storyboard`** in `lib/week/types.ts`, the path to the storyboard, beside today's `script`. With it set, `week -- build` uses `Reel`, and `week -- check` runs `checkReel` and hands every word said or shown to the gates.
 5. **`npm run reel -- look <piece>`**, which renders the sheet (`--box` draws the safe box), and **`npm run reel -- render <piece>`**, the video and cover.
 
-**Built on 28 December.** Beside `storyboard.json`, a piece holds `scenes.tsx` (exports `Scene`, and `dark` and `captionTop` if needed), `cues.json` for [the effects](../../../lib/reels/sound.ts), and `voice.wav` with `voice.json` (seconds each beat's line runs, keyed by the beat's index, counting from 0) once there's a voice. `scenes.tsx` imports the shared moves from `reel-kit/moves.ts`. Set `REEL_BROWSER` to use a Chromium you already have.
+**Built on 28 December.** Beside `storyboard.json`, a piece holds `scenes.tsx` (exports `Scene`, and `dark` and `captionTop` if needed), `cues.json` for [the built-in effects](../../../lib/reels/sound.ts), optional `sfx-cues.json` for Earshot or other `.wav` files ([how](media/audio/sound-effects.md)), and `voice.wav` with `voice.json` (seconds each beat's line runs, keyed by the beat's index, counting from 0) once there's a voice. `scenes.tsx` imports the shared moves from `reel-kit/moves.ts`. Set `REEL_BROWSER` to use a Chromium you already have.
 
 **What `Scene` is given:** `index`, the beat, counting from 0. `frame`, which **starts again at 0 in every beat**, at 30 a second. `length`, the beat in frames.
 
-**What the shared code draws:** the hook line during the first beat, the captions, and the source or "example" tag. **It doesn't draw a beat's `words`. `scenes.tsx` does.** The first beat gets captions only if its `say` differs from the hook line. A beat shows the source of each figure whose number is in its `say` or `words`. A figure that matches no beat is sourced on every beat.
+**What the shared code draws:** the hook line during the first beat, the captions, and the source line. **It doesn't draw a beat's `words`. `scenes.tsx` does.** The first beat gets captions only if its `say` differs from the hook line. A beat shows the source of each figure whose number is in its `say` or `words`. A figure that matches no beat is sourced on every beat.
 
 Drive everything from the frame number. No CSS transitions, no timers, no unseeded random numbers, or two renders won't match.
 
@@ -205,7 +205,7 @@ Notes from two Reels and Leon's reactions to them. Viewers haven't tested any of
 | --- | --- | --- |
 | 1 | `video/reel-placeholder.py` | A stand-in voice from the local VITS model, one file a beat. Never post it |
 | 2 | `video/reel-time.py` | Trims the lines, sets every beat's times to the voice, places the sound cues |
-| 3 | `video/reel-music.py` | Our own music bed under the voice |
+| 3 | `video/reel-music.py`, only with `--music` | Our own music bed, for a file that won't get one in Buffer |
 | 4 | `scripts/reel.ts` | The storyboard rules |
 | 5 | `npm run reel -- render`, then `look --box` | The video, its cover and stills with the safe box drawn |
 
@@ -228,8 +228,11 @@ Then run the [pre-publish checklist](../short-video.md#pre-publish-checklist-sho
 ## Sound
 
 - **Voice first.** Everything else sits well under it.
-- **Effects for things you can see:** a clunk, a tick, a page. Make them with ffmpeg or a synth, or use CC0 files and keep each one's link in the folder.
-- **Music is a bed we make ourselves,** baked into the file, about 17 dB under the voice and whole bars long so it loops. Neither app's own library covers the other, so none of it is used. Leon asked for music on 28 December.
+- **Effects for things you can see:** ticks, pops, clunks, whooshes. Default set from [`lib/reels/sound.ts`](../../../lib/reels/sound.ts) via `cues.json`; richer one-shots from [Earshot](media/README.md#earshot-procedural-sfx) when a Reel needs more polish. CC0 files are allowed if each link stays in the folder.
+- **No music in the master `.mp4`.** Render **voice + SFX only** so the same file can crosspost without baking in one app's unlicensed bed. Never download random tracks into the file.
+- **Music in Buffer, not in Remotion:**
+  - **Instagram Reels:** In Buffer's Reel composer (web or mobile), choose **commercially cleared instrumental** audio from Instagram's library, adjust music vs. voice levels, then schedule or auto-publish. Requires the IG Business channel connected through Facebook.
+  - **TikTok:** Buffer has no API access to TikTok's native audio library. For TikTok library music, use Buffer **Notify Me** and attach the track in the TikTok mobile app when the alert arrives.
 - **The voice is [Gemini TTS](media/voice/gemini-tts.md).** It's a made voice, so say so when you hand the file over, because the post then needs the AI label on both apps. Leon's cloned voice is for his own pages only, and never without his word. `GEMINI_API_KEY=... npm run reel -- voice <folder>` makes the take, cuts it and places each line at its beat.
 - About -14 LUFS overall, with peaks under -1 dB. That's a common habit, and we found no page of either app that asks for it.
 

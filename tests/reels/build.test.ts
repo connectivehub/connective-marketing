@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Storyboard } from "../../lib/reels/check.ts";
-import { effects } from "../../lib/reels/sound.ts";
+import { effects, overlayFileCues, readWavPcm, synthEffects } from "../../lib/reels/sound.ts";
 import { tagFor } from "../../lib/reels/tag.ts";
 import { chunks } from "../../video/src/reel/moves.ts";
 
@@ -15,6 +15,17 @@ describe("effects", () => {
     const cues = [{ at: 0.5, kind: "slap" as const }];
     expect(effects(cues, 2).equals(effects(cues, 2))).toBe(true);
     expect(effects(cues, 2)).toHaveLength(44 + 2 * 48_000 * 2);
+  });
+
+  it("round-trips wav pcm and overlays at a timestamp", () => {
+    const cues = [{ at: 0, kind: "pop" as const }];
+    const bed = synthEffects([], 1);
+    const clip = synthEffects([{ at: 0, kind: "clunk" as const }], 0.05);
+    const mixed = overlayFileCues(bed, [{ at: 0, samples: clip }]);
+    const energy = mixed.slice(100, 500).reduce((sum, s) => sum + Math.abs(s), 0);
+    expect(energy).toBeGreaterThan(0);
+    const { samples } = readWavPcm(effects(cues, 1));
+    expect(samples.length).toBe(48_000);
   });
 });
 

@@ -1,6 +1,7 @@
 # One command from a storyboard and scenes.tsx to a checked draft with stills. Each step also runs alone.
-#   python video/reel-draft.py <piece folder> [--eleven | --keep-voice]
+#   python video/reel-draft.py <piece folder> [--eleven | --keep-voice] [--music]
 # --eleven voices it with ElevenLabs (see reel-voice-eleven.py). --keep-voice skips the placeholder take and retimes the v<beat>.wav already there.
+# The file carries voice and effects only, as build.md says; --music bakes our own bed in.
 # npm and ffmpeg must be on PATH, and reel-placeholder.py needs VOICE_DIR and VITS_CODE.
 import shutil, subprocess, sys
 from pathlib import Path
@@ -13,7 +14,7 @@ voice = "reel-voice-eleven.py" if "--eleven" in sys.argv else "reel-placeholder.
 steps = [] if "--keep-voice" in sys.argv else [python(voice)]
 steps += [
     python("reel-time.py"),
-    python("reel-music.py"),
+    python("reel-music.py") if "--music" in sys.argv else [sys.executable, "-c", "import shutil,sys; shutil.copy(sys.argv[1], sys.argv[2])", str(Path(folder) / "voice-dry.wav"), str(Path(folder) / "voice.wav")],
     [shutil.which("node") or "node", str(here.parent / "scripts/reel.ts"), str(Path(folder) / "storyboard.json")],
     [npm, "run", "reel", "--", "render", folder],
     [npm, "run", "reel", "--", "look", folder, "--box"],

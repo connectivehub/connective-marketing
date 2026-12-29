@@ -70,7 +70,19 @@ For a recorded talk, or Leon speaking to the camera. **Not built yet.** The firs
 
 Keep footage in named folders: one for people speaking, one for pictures that can be used again, one for things that only belong to this video.
 
-**Music:** only tracks we have a licence for. A free downloader doesn't make the song free.
+## What goes in the file vs at publish time
+
+**Ship voice and SFX in the `.mp4`, not music.** Infographic Reels and Muse drama clips should render with speech plus licensed or procedural effects only. That keeps one master file safe to crosspost (Instagram, TikTok, LinkedIn) without dragging one app's music licence onto another. Never download an unlicensed song into the video file; a free downloader doesn't make the song free.
+
+**Music at publish time, in Buffer** (after Leon's go, same rules as everything else):
+
+| Channel | How |
+| --- | --- |
+| **Instagram Reels** | In Buffer's Reel composer (web or mobile), pick **commercially cleared instrumental** audio from Instagram's library, balance music against voice, then schedule or auto-publish. Needs the Connective Labs Instagram **Business** channel connected through Facebook. |
+| **TikTok** | Buffer's API cannot reach TikTok's native audio library. For TikTok-only library tracks, schedule with Buffer **Notify Me** and add the sound in the TikTok app when the push notification arrives. |
+| **LinkedIn / X** | No native music bed in our workflow; the file stands as voice ± SFX. |
+
+Infographic builders: full sound rules in [infographic-reels/build.md](infographic-reels/build.md#sound). The Instagram lead may load Reels into Buffer as drafts before go; still use a music-free master and add IG audio only in Buffer.
 
 ## Before you take up a tool somebody recommends
 
