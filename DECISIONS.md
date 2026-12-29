@@ -6,6 +6,9 @@ Newest first. Lines are never deleted. When a choice changes, add a new line and
 
 | Date | Choice | Why | Who | Replaced by |
 | --- | --- | --- | --- | --- |
+| 29 Dec 2026 | The report is on the website behind a short email form, and the PDF arrives by email. The chapter list and one whole chapter stay open. [How](docs/house-note/FORMAT.md#putting-an-edition-on-the-website) | Large research firms leave their findings open and ask for little, so a reader can judge the work before leaving an address | Leon for the form and the email. What stays open, the two fields and the separate box for later editions are Claude's | |
+| 29 Dec 2026 | The website gets a Research page for every report and index | More reports and index dashboards are coming | Leon | |
+| 29 Dec 2026 | One command turns an edition's chapters into the PDF and the website's files | The next quarter shouldn't need new code | Proposed | |
 | 28 Dec 2026 | Three Instagram text checks from instagram-agent-skill (MIT) are ported into `scripts/ig-tools/`, and its filler phrases and invisible characters are checked by the grader. Its thirteen skills aren't installed | A script gives the same answer every run, and costs nothing | Leon for the port. The 150 words a minute, and allowing a caption no ask, are Claude's | |
 | 28 Dec 2026 | A hook says a situation an owner knows, then asks one plain question. No riddles. See [the pattern](skills/produce/infographic-reels/hooks.md#start-here-say-what-an-owner-would-say) | Earlier hooks didn't "make common sense" | Leon approved the five examples. The rule is Claude's wording | |
 | 28 Dec 2026 | A hook needn't be short. It has to make the viewer curious at once. The check now allows 18 words | Leon doesn't think it "necessarily needs to be short like 10 words" | Leon. The number 18 is Claude's | |

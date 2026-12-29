@@ -12,6 +12,7 @@
     "test": "vitest run",
     "week": "tsx scripts/week.ts",
     "reel": "tsx scripts/reel.ts",
+    "report": "tsx scripts/build-report.ts",
     "render:carousel": "tsx scripts/render-carousel.ts",
     "grade:cli": "tsx mcp/grade-content/cli.ts",
     "grade:mcp:stdio": "tsx mcp/grade-content/stdio.ts",
@@ -34,12 +35,14 @@
     "@modelcontextprotocol/sdk": "^1.32.3"
   },
   "devDependencies": {
+    "@fontsource-variable/instrument-sans": "^6.0.0",
     "@fontsource-variable/inter-tight": "^5.3.1",
     "@remotion/bundler": "4.0.551",
     "@remotion/renderer": "4.0.551",
     "@sparticuz/chromium": "^158.0.1",
     "@types/node": "^22.20.8",
     "@types/react": "^19.3.4",
+    "marked": "^18.4.5",
     "playwright": "^1.66.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

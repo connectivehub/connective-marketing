@@ -19,6 +19,7 @@
 | Buffer, for real | waits on [Leon's ten minutes](TODO.md#only-leon) | |
 | Research: steps, templates, checks, and the list of sources | done. An AI that knew nothing about us took one topic to a view with them, twice. Its session couldn't download pages, so turning a figure into Source hasn't been tried yet | [skills/research](skills/research/SKILL.md) |
 | Report exhibits | done | `scripts/render-exhibit.ts`, `tests/exhibits/` |
+| Report to PDF and website | done. The page waits for Leon's yes on a private preview | `scripts/build-report.ts`, `tests/report/` |
 | The report | nine of ten chapters drafted in the private half. Leon is still commenting, and none is approved | [How it's laid out](docs/house-note/FORMAT.md) |
 | The paths and their pace | agreed on 27 December. Research for each format has its steps and no pages yet. More than ten X posts a week waits on **refill** | [The paths](ARCHITECTURE.md#the-paths) |
 | Opinion library | done on made-up data, not in the line | `npm run eval:opinions` |
