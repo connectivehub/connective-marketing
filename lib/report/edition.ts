@@ -13,8 +13,15 @@ export interface EditionPlan {
   chapters: string[];
   /** The chapter anyone can read on the website, counted from 1 in reading order. */
   open: number;
+  /** Where each chapter's photograph goes, by the first two parts of its file name. A band when it isn't said. */
+  pictures?: Record<string, { place: Place; /** The heading it stands beside. At the start of the chapter when it isn't said. */ beside?: string }>;
+  /** Behind the first page of each chapter: its own photograph, faded, or the cover's squares. */
+  background?: "photo" | "pattern";
 }
-export interface Chapter { n: number; title: string; line: string; view: string; body: string; /** The photograph over the title. */ picture?: string }
+/** band: across the top, edge to edge. corner: top right, with the title beside it. margin: a tall crop at the left edge. side: right of the text, further in. */
+export type Place = "band" | "corner" | "margin" | "side";
+export interface Picture { file: string; place: Place; beside?: string }
+export interface Chapter { n: number; title: string; line: string; view: string; body: string; picture?: Picture }
 export interface Edition extends EditionPlan { subtitle: string; before: string; about: string; notice: string; parts: Chapter[] }
 
 const NOTES = /\n---\s*\n+## Notes, not for the report[\s\S]*$/;
@@ -26,12 +33,15 @@ export function readerText(raw: string): string {
 }
 
 /** One photograph per chapter, in pictures/ under the first two parts of the chapter file's name. All chapters have one, or none. */
-function pictures(dir: string, files: string[]): (string | undefined)[] {
-  const found = files.map((file) => join(dir, "pictures", `${basename(file).split(/[-.]/).slice(0, 2).join("-")}.jpg`));
+function pictures(dir: string, { chapters: files, pictures: places = {} }: EditionPlan): (Picture | undefined)[] {
+  const names = files.map((file) => basename(file).split(/[-.]/).slice(0, 2).join("-"));
+  const stray = Object.keys(places).filter((name) => !names.includes(name));
+  if (stray.length) throw new Error(`A picture is placed in a chapter that isn't in this edition: ${stray.join(", ")}`);
+  const found = names.map((name) => join(dir, "pictures", `${name}.jpg`));
   const missing = found.filter((file) => !existsSync(file));
   if (missing.length === files.length) return files.map(() => undefined);
   if (missing.length) throw new Error(`Some chapters have a picture and these don't: ${missing.map((file) => basename(file)).join(", ")}`);
-  return found;
+  return found.map((file, i) => ({ file, ...(places[names[i]] ?? { place: "band" }) }));
 }
 
 function chapter(raw: string, n: number): Chapter & { was: number } {
@@ -52,7 +62,7 @@ export function readEdition(dir: string): Edition {
       if (!n) throw new Error(`The text points to chapter ${was}, which isn't in this edition.`);
       return `${word} ${n}`;
     });
-  const photos = pictures(dir, plan.chapters);
+  const photos = pictures(dir, plan);
   const parts = drafts.map(({ n, title, line, view, body }, i) => ({ n, title, line, view: renumber(view), body: renumber(body), picture: photos[i] }));
 
   const front = readerText(read("front-pages.md"));

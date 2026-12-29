@@ -42,6 +42,11 @@ const inline = (s: string) => marked.parseInline(s, { async: false }) as string;
 // A hundred firms, and the four that run on AI. The finding of chapter 1, and the same picture on the website.
 const ON = new Set([27, 41, 58, 73]);
 const grid = `<div class="grid">${Array.from({ length: 100 }, (_, i) => `<i${ON.has(i) ? ' class="on"' : ""}></i>`).join("")}</div>`;
+// The same squares, faint, behind the first page of a chapter.
+const squares = `<svg viewBox="0 0 210 276" width="210mm" height="276mm">${Array.from({ length: 18 * 14 }, (_, i) => {
+  const [x, y] = [i % 18, Math.floor(i / 18)];
+  return `<rect x="${x * 11.8 + 0.6}" y="${y * 11.8 + 0.6}" width="9.2" height="9.2" rx="1" fill="${[15, 34, 48].includes(i) ? "#ffb79c" : "#ebe4d9"}"/>`;
+}).join("")}</svg>`;
 // The subtitle without its closing dates, which the cover already shows.
 const about = (e: Edition) => `${e.subtitle.split(".")[0]}.`;
 const cover = (e: Edition) =>
@@ -51,8 +56,18 @@ function html(e: Edition, pages: Map<number, number>): string {
   const contents = e.parts
     .map((c) => `<li><a href="#c${c.n}"><b>${c.n}</b><span>${inline(c.title)}</span><em style="font-style:normal">${pages.get(c.n) ?? ""}</em></a></li>`).join("");
   const chapters = e.parts.map((c) => {
-    const body = md(placeExhibits(c.body, dir, (svg) => `<figure>${svg}</figure>`));
-    return `<section class="chapter" id="c${c.n}">${c.picture ? `<img class="photo" src="${data(c.picture, "image/jpeg")}" alt="">` : ""}<header><span class="n">${c.n}</span><h2>${inline(c.title)}</h2><p class="line">${inline(c.line)}</p></header><div class="view">${md(c.view)}</div>${body}</section>`;
+    let body = md(placeExhibits(c.body, dir, (svg) => `<figure>${svg}</figure>`));
+    const p = c.picture;
+    let photo = p ? `<img class="photo ${p.place}" src="${data(p.file, "image/jpeg")}" alt="">` : "";
+    if (p?.beside) {
+      const heading = `<h3>${inline(p.beside)}</h3>`;
+      if (!body.includes(heading)) throw new Error(`Chapter ${c.n} has no heading "${p.beside}" for its picture.`);
+      body = body.replace(heading, () => heading + photo);
+      photo = "";
+    }
+    const behind = e.background === "photo" && p ? `<div class="behind photo-behind" style="background-image:url(${data(p.file, "image/jpeg")})"></div>`
+      : e.background === "pattern" ? `<div class="behind pattern-behind">${squares}</div>` : "";
+    return `<section class="chapter" id="c${c.n}">${behind}${photo}<header><span class="n">${c.n}</span><h2>${inline(c.title)}</h2><p class="line">${inline(c.line)}</p></header><div class="view">${md(c.view)}</div>${body}</section>`;
   }).join("");
   return `<!doctype html><html lang="en-SG"><head><meta charset="utf-8"><title>${e.title}, ${e.period}</title><meta name="author" content="Connective Labs"><style>${css}</style></head><body>${cover(e)}<section class="front"><h2>Before you read</h2>${md(e.before)}<ul class="contents">${contents}</ul></section>${chapters}<section class="back"><h2>About this report</h2>${portrait}${md(e.about)}<div class="notice"><h3>Important notice</h3>${md(e.notice)}</div></section></body></html>`;
 }

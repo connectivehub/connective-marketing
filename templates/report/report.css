@@ -1,8 +1,8 @@
 /* The Connective Take, as an A4 PDF. Colours are the website's own (src/tokens.css there). */
 :root { --ink: #091426; --ink-2: #34434f; --muted: #5d6878; --paper: #f6f3ee; --line: #dcd7cf; --orange: #ff6b35; --rust: #c2410c; }
-@page { size: A4; margin: 21mm 22mm 21mm 22mm;
-  @bottom-left { content: "The Connective Take"; font: 8pt "Inter Tight"; color: #5d6878; }
-  @bottom-right { content: counter(page); font: 8pt "Inter Tight"; color: #5d6878; } }
+@page { size: A4; margin: 0 0 21mm;
+  @bottom-left { content: "The Connective Take"; font: 8pt "Inter Tight"; color: #5d6878; padding-left: 22mm; }
+  @bottom-right { content: counter(page); font: 8pt "Inter Tight"; color: #5d6878; padding-right: 22mm; } }
 @page cover { margin: 0; @bottom-left { content: none } @bottom-right { content: none } }
 * { box-sizing: border-box; }
 html { font: 400 10.2pt/1.52 "Inter Tight", sans-serif; color: var(--ink-2); -webkit-print-color-adjust: exact; print-color-adjust: exact; font-variant-numeric: lining-nums; }
@@ -22,8 +22,9 @@ strong { color: var(--ink); font-weight: 600; }
 .cover h1 { position: absolute; left: 18mm; right: 18mm; top: 198mm; color: inherit; font-size: 49pt; line-height: 1.02; letter-spacing: -.03em; }
 .cover p { position: absolute; left: 18mm; width: 132mm; top: 222mm; font-size: 14pt; line-height: 1.42; color: #fbf8f3cc; }
 
-/* The wide left margin is padding, because print cuts off anything that hangs outside the page area. */
-.front, .chapter, .back { padding-left: 22mm; }
+/* The top and side margins are padding, repeated on every page, because print cuts off anything that hangs outside the
+   page area and photographs run to the edge. */
+.front, .chapter, .back { position: relative; padding: 21mm 22mm 0 44mm; box-decoration-break: clone; }
 .front { break-after: page; }
 .front h2, .chapter > header h2, .back h2 { font-size: 27pt; line-height: 1.1; margin: 0 0 7mm; }
 .front > p { font-size: 11.6pt; }
@@ -33,8 +34,16 @@ strong { color: var(--ink); font-weight: 600; }
 .contents span { font: 500 11.4pt "Instrument Sans"; }
 
 .chapter { break-before: page; }
-/* The photograph runs the full width of the page area, over the chapter's number and title. */
-.chapter > .photo { display: block; width: calc(100% + 22mm); height: 52mm; margin: 0 0 9mm -22mm; object-fit: cover; }
+/* Photographs reach the edge of the paper. Each file is cropped to its place's shape. */
+.photo { display: block; object-fit: cover; }
+.photo.band { width: 210mm; height: 80mm; margin: -21mm -22mm 10mm -44mm; }
+.photo.corner { float: right; width: 96mm; height: 88mm; margin: -21mm -22mm 8mm 9mm; }
+.photo.margin { position: absolute; left: 0; top: 60mm; width: 36mm; height: 112mm; }
+h3 + .photo.margin { top: auto; }
+.photo.side { float: right; width: 74mm; height: 92mm; margin: 1.5mm -22mm 5mm 8mm; }
+.behind { position: absolute; z-index: -1; inset: 0 auto auto 0; width: 210mm; height: 276mm; }
+.pattern-behind { mask-image: radial-gradient(ellipse 175mm 150mm at 100% 0, #000 15%, #0005 55%, transparent); }
+.photo-behind { background-size: cover; background-position: center; opacity: .42; mask-image: linear-gradient(#000 18%, #0004 42%, transparent 72%); }
 .chapter > header { position: relative; margin-bottom: 8mm; padding-top: 3mm; }
 .chapter > header .n { position: absolute; left: -22mm; top: 1.2mm; font: 500 27pt/1.3 "Instrument Sans"; color: var(--orange); }
 .chapter > header .line { font-size: 12.8pt; line-height: 1.45; color: var(--ink-2); margin: 0; }
