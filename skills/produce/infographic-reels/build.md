@@ -281,3 +281,7 @@ Fix, render, and look again. Two rounds is normal. After three, say what's stuck
 ## Start with this
 
 **One Reel at a time, built from a real talking point.** Write only the shared parts it needs. Show the sheet and the video, and wait. The storyboard writer answers [the reader's questions](check.md#what-only-a-reader-can-answer), and only then does the next one start.
+
+## Where the files live
+
+Renders, voice takes, photos and stills stay on the marketing drive, under `connective-pipeline/work/`, laid out like `work/`. Commit only text and code, here and in the private repo. **Leon, 29 December.**
