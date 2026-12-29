@@ -1,5 +1,5 @@
 // Intent: a reader never sees working notes, and a held chapter closes up without leaving a wrong pointer.
-import { mkdtempSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -26,6 +26,16 @@ describe("readEdition", () => {
 
   it("fails when the text points to a chapter that isn't in the edition", () => {
     expect(() => readEdition(folder({ 1: "See chapter 2.", 2: "Held." }, [1]))).toThrow(/chapter 2/);
+  });
+
+  it("gives each chapter its own picture by file name, and fails when only some have one", () => {
+    const dir = folder({ 1: "One.", 2: "Held.", 3: "Three." }, [1, 3]);
+    expect(readEdition(dir).parts.map((p) => p.picture)).toEqual([undefined, undefined]);
+    mkdirSync(join(dir, "pictures"));
+    writeFileSync(join(dir, "pictures", "chapter-03.jpg"), "");
+    expect(() => readEdition(dir)).toThrow(/chapter-01\.jpg/);
+    writeFileSync(join(dir, "pictures", "chapter-01.jpg"), "");
+    expect(readEdition(dir).parts.map((p) => p.picture)).toEqual([join(dir, "pictures", "chapter-01.jpg"), join(dir, "pictures", "chapter-03.jpg")]);
   });
 
   it("leaves out file headers and working notes", () => {
