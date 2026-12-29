@@ -63,7 +63,9 @@ How to pick, draw and check exhibits: [craft/charts](../../skills/craft/charts/S
 - **A chart only where it proves a sentence.** Bars first. No 3D, no pie with more than three slices, no chart with two scales.
 - **Values sit on the bars.** Every chart has its source and date under it.
 - **No figure, no bar.** A missing number is shown as a labelled placeholder in drafts and cut before release.
-- **One photograph over each chapter's title,** of the business its opening example is about: aircon units, a buffet, coaches. No recognisable people, brands or AI pictures, and nothing that shows an old date. It carries no words, so nothing depends on it.
+- **One photograph per chapter,** of the business its opening example is about: aircon units, a buffet, coaches. No recognisable people, brands or AI pictures, and nothing that shows an old date. It carries no words, so nothing depends on it.
+- **Vary its shape and place** from chapter to chapter: `band` runs across the top, `corner` sits beside the title, `margin` is a tall crop at the left edge, and `side` stands beside the text further in. Never the same place twice running.
+- **The cover's squares, faint,** sit behind each chapter opening and fade before the text gets long. Every other page stays white. A photograph behind the words was tried and turned down: busy ones make the page hard to read.
 - **Leon's photo sits beside "Who we are"** on the last page, where the report invites the reader to talk to us.
 - **Professional, not borrowed.** It should feel like a bank's or a consulting firm's research, in our own design.
 
@@ -112,7 +114,7 @@ In this order, so that what Leon approves is what gets published.
 The website has a Research page that lists every report and index. Each report has a page of its own: the chapter list and one whole chapter are open, and the PDF is emailed to people who leave a name and a work email. A box for later editions stays separate and unticked, and the page says the email went only when it did.
 
 1. In the private half, copy `work/<last edition>/report/edition.json` into the new edition's `report/` folder. Change the slug, the dates, the chapter files in reading order and the one chapter to open. Leave a held chapter off the list: the numbers close up, in the text too.
-   Put the photographs in `report/pictures/`: one JPEG per chapter, 166 by 60 mm in shape and at least 1,000 pixels wide, named like its chapter file (`chapter-03.jpg` for `chapter-03-cost-to-keep.md`), and `leon.jpg`. The build stops if only some chapters have one. Note each one's page, photographer and licence in that folder's README. Free ones come from [Pixabay](https://pixabay.com/service/license-summary/).
+   Put the photographs in `report/pictures/`: one JPEG per chapter, named like its chapter file (`chapter-03.jpg` for `chapter-03-cost-to-keep.md`), and `leon.jpg`. Say where each one goes under `pictures` in `edition.json`, and crop it to that place's shape (band 210 by 80 mm, corner 96 by 88, margin 36 by 112, side 74 by 92). `background` there sets the squares. The build stops if only some chapters have one. Note each one's page, photographer and licence in that folder's README. Free ones come from [Pixabay](https://pixabay.com/service/license-summary/).
 2. In a new branch of the website's repo, run this from here. It writes the PDF, the page's two files, the cover and the sharing picture into place:
 
    ```
