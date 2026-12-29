@@ -29,7 +29,7 @@ request = urllib.request.Request(
     headers={"x-goog-api-key": key, "Content-Type": "application/json"},
 )
 try:
-    reply = json.load(urllib.request.urlopen(request, timeout=120))
+    reply = json.load(urllib.request.urlopen(request, timeout=600))
 except urllib.error.HTTPError as error:
     sys.exit("HTTP %s %s" % (error.code, error.read().decode(errors="replace")[:800].replace(key, "***")))
 
