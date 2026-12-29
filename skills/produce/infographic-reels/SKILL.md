@@ -81,6 +81,15 @@ Do these on the script alone, before any storyboard.
 - **Say it aloud.** A line you stumble on, the voice will too.
 - **Time it.** `node scripts/ig-tools/beats.ts script.txt --target 30`, one line of the script a row. It flags a hook past 3 seconds, a line past 4, and an ending that doesn't echo the start. [More on the script](../short-video.md#check-the-words-before-you-build).
 
+### Keep a loop open
+
+An open loop is a question the viewer is waiting to see answered ([Jay Acunzo](https://jayacunzo.com/blog/open-loops-a-simple-technique-to-make-your-stories-more-gripping)). Leon asked for it on 29 December. Not yet tested on viewers.
+
+- **The big loop:** the hook asks it, and it closes only near the end.
+- **Small loops:** before one closes, open the next. "That saves this customer. The next one is still in danger."
+- **Turn on "but".** It reopens the question just when the viewer thinks they know.
+- **Pay every loop, at the size you promised.** A tease with a small answer is clickbait.
+
 ### 6. Storyboard it
 
 One file, `storyboard.json`, in the piece's folder. A row begins whenever something new is seen or said, so one beat of the spine may be two or three rows.
