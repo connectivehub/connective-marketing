@@ -2,7 +2,7 @@
 // the PDF and the website both use. The chapter files stay the master: nothing here changes a word except
 // chapter numbers, which close up when a chapter is held back.
 import { existsSync, readFileSync } from "node:fs";
-import { join } from "node:path";
+import { basename, join } from "node:path";
 
 export interface EditionPlan {
   slug: string;
@@ -14,7 +14,7 @@ export interface EditionPlan {
   /** The chapter anyone can read on the website, counted from 1 in reading order. */
   open: number;
 }
-export interface Chapter { n: number; title: string; line: string; view: string; body: string }
+export interface Chapter { n: number; title: string; line: string; view: string; body: string; /** The photograph over the title. */ picture?: string }
 export interface Edition extends EditionPlan { subtitle: string; before: string; about: string; notice: string; parts: Chapter[] }
 
 const NOTES = /\n---\s*\n+## Notes, not for the report[\s\S]*$/;
@@ -23,6 +23,15 @@ const EXHIBIT = /^\[Exhibit (\d+)\]$/gm;
 /** A page without its file header and the working notes at its foot. */
 export function readerText(raw: string): string {
   return raw.replace(/^---\n[\s\S]*?\n---\n/, "").replace(NOTES, "").trim();
+}
+
+/** One photograph per chapter, in pictures/ under the first two parts of the chapter file's name. All chapters have one, or none. */
+function pictures(dir: string, files: string[]): (string | undefined)[] {
+  const found = files.map((file) => join(dir, "pictures", `${basename(file).split(/[-.]/).slice(0, 2).join("-")}.jpg`));
+  const missing = found.filter((file) => !existsSync(file));
+  if (missing.length === files.length) return files.map(() => undefined);
+  if (missing.length) throw new Error(`Some chapters have a picture and these don't: ${missing.map((file) => basename(file)).join(", ")}`);
+  return found;
 }
 
 function chapter(raw: string, n: number): Chapter & { was: number } {
@@ -43,7 +52,8 @@ export function readEdition(dir: string): Edition {
       if (!n) throw new Error(`The text points to chapter ${was}, which isn't in this edition.`);
       return `${word} ${n}`;
     });
-  const parts = drafts.map(({ n, title, line, view, body }) => ({ n, title, line, view: renumber(view), body: renumber(body) }));
+  const photos = pictures(dir, plan.chapters);
+  const parts = drafts.map(({ n, title, line, view, body }, i) => ({ n, title, line, view: renumber(view), body: renumber(body), picture: photos[i] }));
 
   const front = readerText(read("front-pages.md"));
   const [, subtitle] = /\n\*([^*]+)\*\n/.exec(front) ?? [];

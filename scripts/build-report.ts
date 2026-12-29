@@ -6,7 +6,7 @@
 //   public/images/reports/<slug>.png  the cover, and public/images/og/<slug>.png, the sharing picture
 // Any other folder works too. Set CHROMIUM_PATH when Playwright has no browser of its own.
 import { execFileSync } from "node:child_process";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join } from "node:path";
 import { marked } from "marked";
@@ -29,6 +29,11 @@ const css = [
   readFileSync("templates/report/report.css", "utf8"),
 ].join("\n");
 const logo = data("templates/report/logo.png", "image/png");
+// Beside "Who we are", where the report invites the reader to talk to us.
+const face = join(dir, "pictures", "leon.jpg");
+const portrait = existsSync(face)
+  ? `<figure class="portrait"><img src="${data(face, "image/jpeg")}" alt="Leon Lee"><figcaption>Leon Lee, founder</figcaption></figure>`
+  : "";
 
 const md = (s: string) =>
   // A cell that only points to a chapter stays on one line.
@@ -47,9 +52,9 @@ function html(e: Edition, pages: Map<number, number>): string {
     .map((c) => `<li><a href="#c${c.n}"><b>${c.n}</b><span>${inline(c.title)}</span><em style="font-style:normal">${pages.get(c.n) ?? ""}</em></a></li>`).join("");
   const chapters = e.parts.map((c) => {
     const body = md(placeExhibits(c.body, dir, (svg) => `<figure>${svg}</figure>`));
-    return `<section class="chapter" id="c${c.n}"><header><span class="n">${c.n}</span><h2>${inline(c.title)}</h2><p class="line">${inline(c.line)}</p></header><div class="view">${md(c.view)}</div>${body}</section>`;
+    return `<section class="chapter" id="c${c.n}">${c.picture ? `<img class="photo" src="${data(c.picture, "image/jpeg")}" alt="">` : ""}<header><span class="n">${c.n}</span><h2>${inline(c.title)}</h2><p class="line">${inline(c.line)}</p></header><div class="view">${md(c.view)}</div>${body}</section>`;
   }).join("");
-  return `<!doctype html><html lang="en-SG"><head><meta charset="utf-8"><title>${e.title}, ${e.period}</title><meta name="author" content="Connective Labs"><style>${css}</style></head><body>${cover(e)}<section class="front"><h2>Before you read</h2>${md(e.before)}<ul class="contents">${contents}</ul></section>${chapters}<section class="back"><h2>About this report</h2>${md(e.about)}<div class="notice"><h3>Important notice</h3>${md(e.notice)}</div></section></body></html>`;
+  return `<!doctype html><html lang="en-SG"><head><meta charset="utf-8"><title>${e.title}, ${e.period}</title><meta name="author" content="Connective Labs"><style>${css}</style></head><body>${cover(e)}<section class="front"><h2>Before you read</h2>${md(e.before)}<ul class="contents">${contents}</ul></section>${chapters}<section class="back"><h2>About this report</h2>${portrait}${md(e.about)}<div class="notice"><h3>Important notice</h3>${md(e.notice)}</div></section></body></html>`;
 }
 
 async function print(page: Page, e: Edition, pages: Map<number, number>, file: string) {

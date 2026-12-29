@@ -33,6 +33,8 @@ strong { color: var(--ink); font-weight: 600; }
 .contents span { font: 500 11.4pt "Instrument Sans"; }
 
 .chapter { break-before: page; }
+/* The photograph runs the full width of the page area, over the chapter's number and title. */
+.chapter > .photo { display: block; width: calc(100% + 22mm); height: 52mm; margin: 0 0 9mm -22mm; object-fit: cover; }
 .chapter > header { position: relative; margin-bottom: 8mm; padding-top: 3mm; }
 .chapter > header .n { position: absolute; left: -22mm; top: 1.2mm; font: 500 27pt/1.3 "Instrument Sans"; color: var(--orange); }
 .chapter > header .line { font-size: 12.8pt; line-height: 1.45; color: var(--ink-2); margin: 0; }
@@ -51,5 +53,8 @@ td:last-child, th:last-child { padding-right: 0; }
 .short { white-space: nowrap; }
 
 .back { break-before: page; }
-.back .notice { margin-top: 12mm; padding-top: 5mm; border-top: .3mm solid var(--ink); font-size: 7.9pt; line-height: 1.5; color: var(--muted); }
+.back .portrait { float: right; width: 38mm; margin: 1mm 0 5mm 8mm; }
+.back .portrait img { display: block; width: 100%; }
+.back .portrait figcaption { margin-top: 2mm; font-size: 8.6pt; color: var(--muted); }
+.back .notice { clear: both; margin-top: 12mm; padding-top: 5mm; border-top: .3mm solid var(--ink); font-size: 7.9pt; line-height: 1.5; color: var(--muted); }
 .back .notice h3 { font-size: 11pt; margin: 0 0 3mm; } .back .notice p { margin-bottom: 1.8mm; } .back .notice em { font-style: normal; } .back .notice strong { color: var(--ink-2); }
