@@ -28,4 +28,4 @@ Copy [character-bible.md](character-bible.md) into a new folder and follow the p
 - Keep Leon's meaning. Shaping is fine; inventing a claim is not.
 - Any call to action built from his point is shown in the batch, never added after.
 - Mark `ai_label: true` on any draft with realistic AI voice or video.
-- A carousel is posted as swipeable images, on every platform. Never turn one into a timed video or Reel, not even to get automatic music. When a tool can't do what was asked on images (music, scheduling, upload), say so and let Leon choose before changing the format.
+- A carousel is posted as swipeable images, on every platform. Never turn one into a timed video or Reel, not even to get automatic music. When a tool can't do what was asked on images (music, scheduling, upload), say so and let Leon choose before changing the format. Carousels skip YouTube Shorts: post them where image carousels go (Instagram, TikTok and each identity's other accounts), and send Shorts nothing in their place.
