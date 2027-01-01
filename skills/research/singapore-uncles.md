@@ -69,3 +69,5 @@ Klint's own agent found [@johnnyheng88](malaysian-chinese-uncles.md#a-second-run
 - No video was played or heard. Looks come from stills and one page view, and words from transcripts.
 - Dates marked "not noted" weren't recorded.
 - About 60 Klint requests, roughly 200 to 300 free credits (an estimate; no tool shows the balance). Nothing bought.
+
+The raw results of this pass weren't kept, so this page is the record of it. Raw results that did survive, from the Malaysian pass, are in the private half under `work/library/klint/uncles/`.
