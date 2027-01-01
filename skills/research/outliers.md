@@ -1,6 +1,6 @@
 # Find posts that beat their account, and take them apart
 
-A big account's usual post tells us little. A small account's post that did 10 to 100 times its usual is a lead: something in it travelled without a following to push it. Leon asked for this on 1 January 2027. [The format research steps](formats.md) still apply, and this is how to find the posts and break one down.
+A big account's usual post tells us little. A small account's post that did 10 to 100 times its usual is a lead: something in it travelled without a following to push it. Leon asked for this on 1 January 2027. [The format research steps](formats.md) still apply, and this is how to find the posts and break one down. A later run looked for [real Singapore uncles](singapore-uncles.md).
 
 **You send back:** up to ten breakdowns, and no more than three things to [test](../produce/infographic-reels/testing.md). Both go in the private folder, on the format's page under `work/library/formats/`. Patterns with no names also come here, marked untested until they have [worked for us](formats.md#the-page): Leon asked on 1 January 2027 for the research in this repo. [The first set](hook-findings.md).
 

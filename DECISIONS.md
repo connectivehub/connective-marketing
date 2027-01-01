@@ -6,6 +6,7 @@ Newest first. Lines are never deleted. When a choice changes, add a new line and
 
 | Date | Choice | Why | Who | Replaced by |
 | --- | --- | --- | --- | --- |
+| 2 Jan 2027 | TK Ong's silent clip should read as candid, friendly and expert-ish, made whole by the clip maker with no separate picture. Real Singapore uncles are the reference, AI-made ones left out. [The research](skills/research/singapore-uncles.md) | "we want candid friendly but still expert ish?" | Leon | |
 | 1 Jan 2027 | The 50 breakout videos are listed here with creator links, first lines, views and length. Full transcripts stay in the private half. [The list](skills/research/hook-findings.md#the-50) | Leon asked for them in this repo. Whole transcripts of other people's videos aren't ours to republish | Leon for publishing the list. Leaving out full transcripts is Claude's | |
 | 1 Jan 2027 | The hook and pacing findings are published here with no names or other people's words. [The findings](skills/research/hook-findings.md) | "ensure its in the marketing repo" | Leon for the ask. Leaving out names is Claude's |The line above, which adds the list with names, 1 Jan |
 | 1 Jan 2027 | The first small-account search used Klint's free credits and gave 50 breakout videos. The results stay in the private half. [What it taught](skills/research/outliers.md#what-the-first-run-taught) | Leon asked for 50 with their links, hooks and transcripts. Other people's words and names don't belong in a public repo | Leon for the ask. Where it's filed is Claude's | |

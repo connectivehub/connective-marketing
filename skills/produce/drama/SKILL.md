@@ -29,7 +29,7 @@ Short films about one person's life, made by a video AI. Leon set them apart fro
 | Find the person, shape the story, write the lines | [script.md](script.md) |
 | Write the brief, know the clip maker, judge the film | [brief.md](brief.md), with [an example](drama-example.json) |
 | One person talking to the camera | [talking.md](talking.md) |
-| A silent one-take routine, to repost under many captions | [A first try](routine-example-tk-ong.md), which read as too kiddish |
+| A silent one-take routine, to repost under many captions | [TK Ong's routine](routine-example-tk-ong.md). The first try read as too kiddish, and version 2 isn't filmed yet |
 | The research, with links, and the comparison this method came from | `work/library/formats/drama.md` in the private half |
 
 ## Not known yet
