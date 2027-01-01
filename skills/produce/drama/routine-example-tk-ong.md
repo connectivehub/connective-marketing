@@ -59,3 +59,20 @@ The first try had him do a young creator's posing routine. Leon found it too kid
 > === MOST IMPORTANT, IN ORDER ===
 >
 > 1. He reads as a calm, friendly man who knows his numbers. 2. The same face throughout. 3. Tap, sum, head shake, cross out: clear with no sound. 4. A real Singapore coffee shop, not a studio.
+
+## Version 3, action left open, 2 January 2027
+
+Leon asked for his look and setting to stay specific, with what he does left to the clip maker. He isn't sure which is better, so run versions 2 and 3 once each and compare. Each run needs his yes. Neither is filmed yet.
+
+Version 3 is the prompt above with these three changes.
+
+**The ACTION section becomes:**
+
+> === ACTION ===
+>
+> You decide what he does. Make it feel like a real, candid 10 seconds of this man at this table: calm, friendly and sure of himself, mouth closed, and able to loop.
+
+**In PEOPLE AND PHYSICS,** "Paper slides and bends like real paper and the red line appears only where the pen passes" becomes "Paper slides and bends like real paper."
+
+**Item 3 of MOST IMPORTANT becomes:** "Whatever he does is clear with no sound."
+
