@@ -4,6 +4,8 @@ Short films about one person's life, made by a video AI. Leon set them apart fro
 
 **Hand over a life and a feeling, and let the clip maker tell the story.** Leon's own open brief became a film of about 50 seconds in eight shots, and he judged it much better than our two scripts. Ours fixed the camera and every second of one moment, with no cuts. This page replaces the shot-by-shot method.
 
+**No disclaimers in prompts or routine pages,** such as that a character is invented or a page isn't approved. *Leon, 2 January 2027*
+
 ## The steps
 
 | # | Do | You have |
@@ -29,7 +31,7 @@ Short films about one person's life, made by a video AI. Leon set them apart fro
 | Find the person, shape the story, write the lines | [script.md](script.md) |
 | Write the brief, know the clip maker, judge the film | [brief.md](brief.md), with [an example](drama-example.json) |
 | One person talking to the camera | [talking.md](talking.md) |
-| A silent one-take routine, to repost under many captions | [TK Ong's routine](routine-example-tk-ong.md). The first try read as too kiddish, and version 2 isn't filmed yet |
+| A silent one-take routine, to repost under many captions | [TK Ong's routine](routine-example-tk-ong.md). The first try read as too kiddish, and neither version 2 nor 3 is filmed yet |
 | The research, with links, and the comparison this method came from | `work/library/formats/drama.md` in the private half |
 
 ## Not known yet

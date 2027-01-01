@@ -1,9 +1,9 @@
 # Worked example: TK Ong, a 10-second silent routine
 
-**Not approved to post.** One silent clip to repost under many long captions. A calm older man checks a quotation and crosses one line out. The prompt's sections follow [this public prompt](https://x.com/chrisonss/status/2138684117394808979). Each new round needs Leon's yes. He is lifelike here, which is a try: his look in [look.md](../tk-ong/look.md) is a drawing.
+One silent clip to repost under many long captions. A calm older man checks a quotation and crosses one line out. The prompt's sections follow [this public prompt](https://x.com/chrisonss/status/2138684117394808979).
 
 - **Length:** 10 seconds, 9:16, 24 FPS, one take, no sound
-- **Before posting:** captions and licensed music added afterwards; the platform's AI label on; nothing presents him as a real person
+- **Before posting:** captions and licensed music added afterwards; the platform's AI label on
 - **Who makes him:** the clip maker makes the man and the video in one go, with no picture attached. Leon rated its character design above a separate image maker's
 
 ## Version 2, 2 January 2027
@@ -14,7 +14,7 @@ The first try had him do a young creator's posing routine. Leon found it too kid
 
 > === WHO HE IS ===
 >
-> An invented Singaporean Chinese uncle in his sixties, not resembling any real person. He looks like someone who has run a small business for decades: candid, friendly and sharp, the neighbour you'd ask to check a bill before you pay it. You design his face, hair and clothes. Make him ordinary and neat, with warm, alert eyes, real skin and a few lines. Give him reading glasses. He is not a clown, a model or a caricature.
+> A Singaporean Chinese uncle in his sixties. He looks like someone who has run a small business for decades: candid, friendly and sharp, the neighbour you'd ask to check a bill before you pay it. You design his face, hair and clothes. Make him ordinary and neat, with warm, alert eyes, real skin and a few lines. Give him reading glasses. He is not a clown, a model or a caricature.
 >
 > === THE PLACE ===
 >
@@ -59,3 +59,20 @@ The first try had him do a young creator's posing routine. Leon found it too kid
 > === MOST IMPORTANT, IN ORDER ===
 >
 > 1. He reads as a calm, friendly man who knows his numbers. 2. The same face throughout. 3. Tap, sum, head shake, cross out: clear with no sound. 4. A real Singapore coffee shop, not a studio.
+
+## Version 3, action left open, 2 January 2027
+
+Leon asked for his look and setting to stay specific, with what he does left to the clip maker. He isn't sure which is better, so run versions 2 and 3 once each and compare. Neither is filmed yet.
+
+Version 3 is the prompt above with these three changes.
+
+**The ACTION section becomes:**
+
+> === ACTION ===
+>
+> You decide what he does. Make it feel like a real, candid 10 seconds of this man at this table: calm, friendly and sure of himself, mouth closed, and able to loop.
+
+**In PEOPLE AND PHYSICS,** "Paper slides and bends like real paper and the red line appears only where the pen passes" becomes "Paper slides and bends like real paper."
+
+**Item 3 of MOST IMPORTANT becomes:** "Whatever he does is clear with no sound."
+
