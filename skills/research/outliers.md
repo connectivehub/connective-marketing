@@ -41,6 +41,16 @@ From the first search with a tool, on 1 January 2027.
 - **Under 12 posts to compare with, say how many** beside the multiple.
 - **Winners alone show what's common, not what works.** Read the weak sibling before calling a pattern, and test it either way.
 
+### What one TikTok profile read returns
+
+Checked with two reads on 1 January 2027 (`klint_get_account`, platform `tiktok` and a handle). The full replies are in the private repo under `work/library/klint/hooks/`.
+
+- **The profile:** name, handle, link, bio, join date, whether it's verified, private or a business, followers, following, total likes and number of posts.
+- **Its newest posts, 15 in the check:** link, date, caption, video or slideshow, length, sound, hashtags, mentions, language, comments, shares and saves. That is more than the 12 needed for the usual, from one call.
+- **Views came only rounded,** and likes on some posts too. The exact view count was empty on all 15.
+- **No transcript** in the reply, and no cost shown for the call.
+- **A handle it can't read** comes back as unavailable, `not_found_or_private`.
+
 ## The breakdown
 
 One page per outlier, filled from the video itself.
