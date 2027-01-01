@@ -1,21 +1,24 @@
 # Worked example: TK Ong, a 10-second silent routine
 
-**Untested, and not approved to post.** One silent clip to repost under many long captions. An older man performs a young creator's posing routine, completely serious. Format adapted from [this public prompt](https://x.com/chrisonss/status/2138684117394808979). Each new round needs Leon's yes. He is lifelike here, which is a try: his look in [look.md](../tk-ong/look.md) is a drawing.
+**Not approved to post.** One silent clip to repost under many long captions. An older man performs a young creator's posing routine, completely serious. Format adapted from [this public prompt](https://x.com/chrisonss/status/2138684117394808979). Each new round needs Leon's yes. He is lifelike here, which is a try: his look in [look.md](../tk-ong/look.md) is a drawing.
 
 - **Length:** 10 seconds, 9:16, 24 FPS, one take, no sound
 - **Before posting:** captions and licensed music added afterwards; the platform's AI label on; nothing presents him as a real person
+- **Who makes him:** the clip maker makes the man and the video in one go, with no picture attached. Leon rated its character design above a separate image maker's
 
-## Step 1: the reference picture (make once, reuse every time)
+## The first clip, 2 January 2027
 
-[The picture](routine-example-tk-ong.png) was made with ChatGPT from the prompt below. He is invented and is not a real person.
+Leon found it too kiddish. He wants him candid, friendly and expert-ish, or he's just a crazy old uncle. The prompt below is that first try, kept as it was apart from the picture. A new routine follows research on real Singapore uncles.
 
-> Vertical 9:16 ultra-realistic phone photo of an ordinary Singaporean Chinese man, 67, invented and not resembling any real person. Square jaw, heavy brows, deep lines beside the mouth, age spots, slightly uneven face. A very thin grey comb-over: long strands swept from a low parting above the left ear across a shiny bald crown. Narrow black oval sunglasses sitting low on his nose. Pale blue short-sleeved shirt tucked into high-waisted grey trousers, black leather belt, plain steel watch, a worn dark brown leather pouch bag hanging from his right shoulder on a thin strap. He stands at mid-torso framing in the back office of a small shop: metal shelf of box files, wall calendar with no readable words, a standing fan, a desk with a white kopi cup and a large old desk calculator. Soft daylight from the camera side. Visible pores, no beauty filter, no text, no logos.
+## The prompt
 
-## Step 2: the video (attach the picture from step 1)
-
+> === HIM AND THE PLACE ===
+>
+> An ordinary Singaporean Chinese man, 67, invented and not resembling any real person. Square jaw, heavy brows, deep lines beside the mouth, age spots, slightly uneven face. A very thin grey comb-over: long strands swept from a low parting above the left ear across a shiny bald crown. Narrow black oval sunglasses sitting low on his nose. Pale blue short-sleeved shirt tucked into high-waisted grey trousers, black leather belt, plain steel watch, a worn dark brown leather pouch bag hanging from his right shoulder on a thin strap. He starts at mid-torso framing in the back office of a small shop: metal shelf of box files, wall calendar with no readable words, a standing fan, a desk with a white kopi cup and a large old desk calculator. Soft daylight from the camera side. Visible pores, no beauty filter, no text, no logos.
+>
 > === VIDEO AND REFERENCE CONSISTENCY ===
 >
-> Vertical 9:16 ultra-realistic phone front-camera video, exactly 10 seconds, 24 FPS, one continuous take. Use the attached picture as the exact first frame and visual reference. Keep his face, head shape, skin, comb-over, body shape, clothes, sunglasses, watch and pouch bag the same from the first frame to the last. Do not make him younger, slimmer or better looking. It must look like a home video shot on an ordinary phone.
+> Vertical 9:16 ultra-realistic phone front-camera video, exactly 10 seconds, 24 FPS, one continuous take. Keep his face, head shape, skin, comb-over, body shape, clothes, sunglasses, watch and pouch bag the same from the first frame to the last. Do not make him younger, slimmer or better looking. It must look like a home video shot on an ordinary phone.
 >
 > === ACTION ===
 >
@@ -41,7 +44,7 @@
 >
 > === PLACE, LIGHT AND PICTURE ===
 >
-> Keep the room from the picture exactly: same shelf, calendar, fan, desk, cup and calculator in the same places. Soft daylight on his face from the camera side, background a little darker and warmer. Reflections in the sunglasses. Unedited phone colour, visible pores and age spots, slight grain. No beauty filter, skin smoothing, background blur or film grading.
+> Keep the room the same for the whole clip: shelf, calendar, fan, desk, cup and calculator stay in their places. Soft daylight on his face from the camera side, background a little darker and warmer. Reflections in the sunglasses. Unedited phone colour, visible pores and age spots, slight grain. No beauty filter, skin smoothing, background blur or film grading.
 >
 > === SOUND ===
 >
