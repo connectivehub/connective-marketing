@@ -29,6 +29,18 @@ Either way, go in this order, so nothing is spent on posts that won't be used:
 
 Never write a count that wasn't read. A missing number reads "not shown".
 
+## What the first run taught
+
+From the first search with a tool, on 1 January 2027.
+
+- **Read the post's words before counting it.** Many of a small account's big posts are off its usual subject.
+- **Silent and music-only videos have no transcript.** Speech-to-text may return nonsense or song words for them. Swap them out.
+- **Work out the usual only for accounts with a post that already looks big.** Reading an account's list is the largest call.
+- **A single-post read gives TikTok's on-screen sticker text.** Text burned into the video isn't reported.
+- **Klint gives no video file,** so cuts and first frames can't be read from it. Write "not seen", and use speaking speed as the only pace figure.
+- **Under 12 posts to compare with, say how many** beside the multiple.
+- **Winners alone show what's common, not what works.** Read the weak sibling before calling a pattern, and test it either way.
+
 ## The breakdown
 
 One page per outlier, filled from the video itself.
