@@ -6,6 +6,9 @@ Newest first. Lines are never deleted. When a choice changes, add a new line and
 
 | Date | Choice | Why | Who | Replaced by |
 | --- | --- | --- | --- | --- |
+| 2 Jan 2027 | Video, photo carousels and infographic Reels are three separate content tracks, each with its own rules. [The three](AGENTS.md#three-content-tracks) | Anyone reading the repo should be clear which is which and where its pages are | Leon | |
+| 2 Jan 2027 | TK Ong gets his own new account, warmed up and run by hand with the platforms' AI labels on, then three captions are tried on one clip. [TK Ong](skills/produce/tk-ong/README.md), [warm-up](skills/produce/tk-ong/warm-up.md) | A new account needs care in its first days | Leon's "ok cool" to a suggested account and test. The warm-up steps are Claude's | |
+| 2 Jan 2027 | TK Ong's video clips look like a real man, made by the clip maker. [The first he liked](skills/produce/tk-ong/README.md) | "oh this looks fantastic" | Leon for liking the clip. Applying it to all his video is Claude's reading | Replaces the drawn cartoon for video. Carousels aren't settled |
 | 2 Jan 2027 | Prompts and routine pages carry no disclaimers, such as that a character is invented or a page isn't approved. [The rule](skills/produce/drama/SKILL.md) | "remove all those disclaimers", "and make it a standing rule" | Leon | |
 | 2 Jan 2027 | TK Ong's silent routine is also tried with the action left to the clip maker, his look and setting still spelled out. Which is better is open. [Both versions](skills/produce/drama/routine-example-tk-ong.md) | "dont give him the action. keep it openended for muse?" | Leon | |
 | 2 Jan 2027 | TK Ong's silent clip should read as candid, friendly and expert-ish, made whole by the clip maker with no separate picture. Real Singapore uncles are the reference, AI-made ones left out. [The research](skills/research/singapore-uncles.md) | "we want candid friendly but still expert ish?" | Leon | |

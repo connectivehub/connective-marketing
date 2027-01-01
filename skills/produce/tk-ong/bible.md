@@ -2,6 +2,8 @@
 
 Name history: Uncle Raymond (working name) → CS Goh → TK Ong (21 Dec 2026, Leon). Handle placeholder: tkong.sg (TODO: availability unchecked).
 
+**Start with [README.md](README.md)** for where he stands now. This page dates from 21 December.
+
 **Page:** Kopi and Cashflow (working name; Instagram handle unchecked). **Accounts:** Instagram, Threads, cross-posted to Facebook and X. **Audience:** SME owners. **Format:** carousels, short Reels, text tips.
 
 ## Backstory (draft, pending Leon's confirmation)

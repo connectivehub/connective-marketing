@@ -20,6 +20,16 @@ Connective Labs is a Singapore firm that builds AI for small and mid-sized firms
 
 **Words that mean the same thing:** the report, the house note and The Connective Take. **The private folder** is the Marketing System folder below, wherever you have it. A chapter was once called a research note.
 
+## Three content tracks
+
+Keep them apart. Each has its own rules, and one track's rules don't apply to another.
+
+| Track | What it is | Rules and resources |
+| --- | --- | --- |
+| **Video** | AI-made clips: TK Ong, and the short dramas | TK Ong: [start here](skills/produce/tk-ong/README.md). Dramas and the clip routine: [skills/produce/drama](skills/produce/drama/SKILL.md) |
+| **Photo carousels** | Swipe-through slides, planned for TK Ong. None posted | [Look and slide rules](skills/produce/tk-ong/look.md), [captions by platform](skills/produce/tk-ong/platforms/README.md), the template in [templates/carousel](templates/carousel/) (`npm run render:carousel`). The slide rules date from 21 December |
+| **Infographic Reels** | Drawn, animated explainers from the report | [skills/produce/infographic-reels](skills/produce/infographic-reels/SKILL.md) |
+
 ## Two repos
 
 This one is public. The other half is private, on purpose, so nothing here is missing by accident.
@@ -42,6 +52,7 @@ This one is public. The other half is private, on purpose, so nothing here is mi
 | Write or fix a chapter of the report | [skills/produce/leon/platforms/report.md](skills/produce/leon/platforms/report.md), with its evidence page from the private half |
 | Find small accounts' breakout posts and take them apart | [skills/research/outliers.md](skills/research/outliers.md) |
 | Test one hook against another | [testing.md](skills/produce/infographic-reels/testing.md) |
+| Anything about TK Ong: his clips, his account, warming it up, testing captions | [skills/produce/tk-ong/README.md](skills/produce/tk-ong/README.md) |
 | Write or build an infographic Reel | [skills/produce/infographic-reels/SKILL.md](skills/produce/infographic-reels/SKILL.md). Building one only? [build.md](skills/produce/infographic-reels/build.md), which stands alone |
 | Make a week of posts | [ARCHITECTURE.md](ARCHITECTURE.md#4-a-week), with the files in [SPEC.md](SPEC.md#a-week) |
 | Make or tune the voice, music, sound effects, animation or video file of an infographic Reel | [skills/produce/infographic-reels/media](skills/produce/infographic-reels/media/README.md) |
