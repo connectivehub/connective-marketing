@@ -52,7 +52,7 @@ One page per outlier, filled from the video itself.
 | Length | Seconds |
 | Kind of hook | One from [hooks.md](../produce/infographic-reels/hooks.md#kinds-of-hook), or a new one, described |
 | First frame | What you see before any sound |
-| First line | Their words, for study only. They never go into a piece or this repo |
+| First line | Their words, for study only. They never go into a piece. In this repo, only first lines, in [the list Leon asked for](hook-findings.md#the-50); full transcripts stay private |
 | On screen by second 3 | Every thing that appears, with its second |
 | First change | The second the picture first changes |
 | Beats | A table: from, to, what's said, what's shown, what changed |
