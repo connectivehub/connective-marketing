@@ -17,12 +17,11 @@ TK Ong is our older Singapore towkay character for small business owners. He was
 | Make his video clip | [The silent 10-second routine](../drama/routine-example-tk-ong.md), with [the drama rules](../drama/SKILL.md) |
 | Open and warm up his account, and test captions | [warm-up.md](warm-up.md) |
 | Why he looks and acts like this | [Real Singapore uncles](../../research/singapore-uncles.md) |
+| Whether Malaysia is worth aiming at | [Malaysian Chinese uncles](../../research/malaysian-chinese-uncles.md) |
 | Who he is | [bible.md](bible.md) |
 | How he talks and sounds | [language.md](language.md), [voice.md](voice.md) |
 | His carousels | [look.md](look.md), [platforms/](platforms/README.md) |
 | Finished clips, and why we chose this | The private half, `work/library/topics/2027-01-02-tk-ong-account.md`. It links the clip files |
-
-A Malaysian Chinese uncle study is under way. It will sit beside [the Singapore one](../../research/singapore-uncles.md).
 
 ## Older pages
 
