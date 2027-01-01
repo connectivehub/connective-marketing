@@ -29,7 +29,7 @@
 | **Instagram lead:** writes the brief, and loads finished Reels into Buffer as drafts, which may happen before Leon's go | Nova — Head of UGC (Grokbot) | 28 Dec | Buffer, drafts only. Nothing is scheduled or published before his go | Leon, for his go | Reach Buffer, and stop at a draft |
 | **LinkedIn** | Open | | | | [Its rules](skills/produce/leon/platforms/linkedin.md) are written |
 | **GroundLevel** | Open | | | | [How it's sent](SPEC.md#pieces-sent-by-hand) is written |
-| **TikTok:** the same Reels, posted there too | Open. No TikTok account is in Buffer yet | 28 Dec for posting there | | | Leon's sign-in to an account, then a place among Buffer's three free channels |
+| **TikTok:** the same Reels, posted there too | Open. The account is in Buffer | 28 Dec for posting there | Buffer | Leon, for his go | Post through Buffer, which the week's commands now do |
 | **Facebook** | Open | | | | |
 | **One-pager and talks** | Open | | | | |
 | **Coder:** changes the code in this repo | Infinitary, which runs Claude Code | Not confirmed by name. Leon gave technical changes to Claude Code, 14 Dec | A pull request here | Whoever merges, once the tests pass | Open a pull request and pass the tests |
@@ -62,6 +62,7 @@
 | Show Leon a draft | A private page in his Claude account | live | He comments there | The chapters are markdown in the private half, so any page, doc or PDF made from them. His comments are written back there |
 | Gate every post | [Eight gates](skills/craft/gates/README.md), our own code, plus the judge | live | The same answer every time, with a report for each post | It passes something Leon turns down. Then a rule and a test are added |
 | Voice for infographic Reels | [Gemini 3.8 Flash TTS](skills/produce/infographic-reels/media/voice/gemini-tts.md), voice `Veda`, free tier | built | Leon approved a take. VITS is retired | If the free tier ends or the accent drifts |
+| Find small accounts' breakout posts ([steps](skills/research/outliers.md)) | [Klint](https://tryklint.ai), asked for on 1 January 2027 and not connected yet | none | Reads public social data. Use only its free credits | It isn't connected, or the credits run out: read the public pages by hand |
 | Reel SFX (ticks in Node; whooshes via Earshot) | [`lib/reels/sound.ts`](lib/reels/sound.ts) + optional [Earshot](https://github.com/Leonxlnx/earshot) → `cues.json` / `sfx-cues.json` in the piece folder | built | $0, no borrowed samples; MIT code, commercial render rights. Music stays out of the `.mp4`; IG/TikTok beds in Buffer ([build brief](skills/produce/infographic-reels/build.md#sound)) | |
 | Infographic video, captions, end cards | Remotion | built | Leon chose it. `video/reel/reel.py` is [retired for new Reels](skills/produce/infographic-reels/build.md#tools). [Free while the whole company is three people or fewer](https://www.remotion.dev/docs/license/faq) | Connective passes three people. Next choice: HyperFrames |
 | Keep approved videos | This repo, in `posts/` | built | Small files, and git remembers every version | The repo passes 500 MB. Then IONOS S3 |

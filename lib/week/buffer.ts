@@ -11,7 +11,15 @@ import type { Channel } from "./types.ts";
 const API = "https://api.buffer.com";
 const UPLOADS = "https://uploads.buffer.com/uploads";
 const MAX_UPLOAD_BYTES = 100 * 1024 * 1024;
-const SERVICES: Record<string, Channel> = { linkedin: "linkedin", twitter: "x", x: "x", instagram: "instagram" };
+const SERVICES: Record<string, Channel> = { linkedin: "linkedin", twitter: "x", x: "x", instagram: "instagram", tiktok: "tiktok" };
+
+/** Instagram wants to be told a video is a Reel. Both apps take the AI label. */
+function metadata({ channel, video, aiLabel }: NewPost): Record<string, unknown> | undefined {
+  const ai = aiLabel ? { isAiGenerated: true } : {};
+  if (channel === "instagram" && (video !== undefined || aiLabel)) return { instagram: { type: "reel", shouldShareToFeed: true, ...ai } };
+  if (channel === "tiktok" && aiLabel) return { tiktok: ai };
+  return undefined;
+}
 
 type Fetch = typeof fetch;
 const base64 = (text: string): string => Buffer.from(text, "utf8").toString("base64");
@@ -112,7 +120,7 @@ export function createBufferPublisher(apiKey: string, fetcher: Fetch = fetch): P
           ? { mode: "addToQueue", saveToDraft: true }
           : { mode: "customScheduled", dueAt: post.dueAt, saveToDraft: false }),
         ...(post.video === undefined ? {} : { assets: [{ video: { id: await upload(post.video) } }] }),
-        ...(post.aiLabel ? { metadata: { instagram: { type: "reel", shouldShareToFeed: true, isAiGenerated: true } } } : {}),
+        ...(metadata(post) === undefined ? {} : { metadata: metadata(post) }),
       };
       const { createPost } = await ask<{ createPost: { post?: { id: string }; message?: string } }>(
         `mutation($input: CreatePostInput!) {

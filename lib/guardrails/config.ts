@@ -11,6 +11,7 @@ export const PLATFORM_CHAR_LIMITS: Record<Platform, number | null> = {
   youtube_shorts: 5000,
   substack: null,
   substack_notes: null,
+  tiktok: 2200,
 };
 
 // Hype words, matched as whole words or phrases, case-insensitive. Spellings

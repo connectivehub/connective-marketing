@@ -30,6 +30,30 @@ export function inside(folder: string, relative: string): string {
   return full;
 }
 
+/** A hook test only reads cleanly when both sides go out in one week, alike in all but the opening. */
+function hookProblems(folder: string, week: Week): string[] {
+  const tests = new Map<string, Week["pieces"]>();
+  for (const piece of week.pieces) {
+    if (piece.hook === undefined) continue;
+    const { test, variant, kind, line } = piece.hook;
+    if (!test || !kind?.trim() || !line?.trim() || (variant !== "a" && variant !== "b")) {
+      return [`${piece.id}: a hook needs a test, a variant "a" or "b", a kind and its line`];
+    }
+    tests.set(test, [...(tests.get(test) ?? []), piece]);
+  }
+  return [...tests].flatMap(([test, sides]) => {
+    const problem = (why: string): string[] => [`hook test ${test}: ${why}`];
+    const [one, two] = sides;
+    if (sides.length !== 2 || one!.hook!.variant === two!.hook!.variant) return problem('it needs one "a" and one "b" in the same week');
+    if (one!.channel !== two!.channel) return problem("both sides go on the same channel");
+    if (one!.time !== two!.time) return problem("both sides go out at the same time of day");
+    if (one!.hook!.line.trim() === two!.hook!.line.trim()) return problem("the two first lines are the same");
+    // Sending skips a post whose words Buffer already holds.
+    if (readText(folder, one!.text) === readText(folder, two!.text)) return problem("the two captions are the same, so one would be taken for a copy");
+    return [];
+  });
+}
+
 export function readWeek(folder: string): Week {
   const week = readJson<Week>(path.join(folder, "week.json"));
   const problems: string[] = [];
@@ -50,6 +74,7 @@ export function readWeek(folder: string): Week {
     if (!piece.point?.trim()) problems.push(`${name}: no point, in one plain sentence`);
     if (!piece.text || !existsSync(inside(folder, piece.text))) problems.push(`${name}: no text file`);
   }
+  if (problems.length === 0) problems.push(...hookProblems(folder, week));
   if (problems.length > 0) throw new WeekError(problems);
   return week;
 }

@@ -11,6 +11,7 @@ Upright videos of 20 to 45 seconds, drawn and animated, for Instagram and TikTok
 | This one | Take a chapter to a finished storyboard |
 | [hooks.md](hooks.md) | Write and choose the first three seconds, with a worked example |
 | [check.md](check.md) | Find out whether it's still a slice of the report |
+| [testing.md](testing.md) | Post one video with two openings and see which holds |
 | [platforms.md](platforms.md) | See what Instagram and TikTok say, what studies show, and what changes between the two |
 | [build.md](build.md) | Build it, render, and run [pre-publish QA](../short-video.md#pre-publish-checklist-short-form--instagram) before v2 / Buffer drafts |
 | [storyboard-example.json](storyboard-example.json) | Copy the format |
@@ -42,7 +43,7 @@ Then the figure and its source, if it has one. A made-up sum is fine, and the sc
 
 **Show Leon a batch of hooks before writing anything else.** Take them from several talking points, each with its picture in a few words, and let him pick. Write no script, storyboard or voice until he has.
 
-The hook asks something and the ending answers it. Write at least five hooks of three kinds or more for a talking point, and once one is picked, write its last line straight away. [How to write a hook](hooks.md), starting with [the pattern Leon approved](hooks.md#start-here-say-what-an-owner-would-say). A hook the ending can't pay off is thrown out.
+The hook asks something and the ending answers it. Write at least five hooks of three kinds or more for a talking point, and once one is picked, write its last line straight away. In a week with [a hook test](testing.md), one video goes out with two of them. [How to write a hook](hooks.md), starting with [the pattern Leon approved](hooks.md#start-here-say-what-an-owner-would-say). A hook the ending can't pay off is thrown out.
 
 ### 3. Fill the spine
 
@@ -137,4 +138,4 @@ It has no person, nothing goes wrong, every line could move, and the answer is i
 
 ## When it's out
 
-Write down, at seven days: skip rate, sends for each person reached, average watch time, and where the curve drops. Next to it, the hook's kind. After ten Reels, drop the kind with the worst skip rate and write more of the best. What we'd be comparing against is in [platforms.md](platforms.md#what-studies-show).
+Write down, at seven days (and [run the hook results](testing.md#read-it) if it was a test): skip rate, sends for each person reached, average watch time, and where the curve drops. Next to it, the hook's kind. After ten Reels, drop the kind with the worst skip rate and write more of the best. What we'd be comparing against is in [platforms.md](platforms.md#what-studies-show).

@@ -3,7 +3,7 @@
 // Every account here is invented.
 
 import { describe, expect, it } from "vitest";
-import { rankReels, readReels, showSwipe, swipeMarkdown } from "../../lib/ig-tools/swipe.ts";
+import { outliers, rankReels, readReels, showSwipe, swipeMarkdown } from "../../lib/ig-tools/swipe.ts";
 
 const TSV = [
   "# collected on a Monday",
@@ -17,6 +17,14 @@ const TSV = [
 ].join("\n");
 
 describe("swipe file", () => {
+  it("keeps only the posts that beat their own account's median so many times", () => {
+    const { reels } = readReels(TSV);
+
+    expect(outliers(reels, 10).map(({ account }) => account)).toEqual(["@small"]);
+    // 5 times its followers, and no median: not known to be unusual for that account.
+    expect(outliers(reels, 2).map(({ account }) => account)).toEqual(["@small"]);
+  });
+
   it("reads figures as the apps show them, and names every row it can't use", () => {
     const { reels, skipped } = readReels(TSV);
 

@@ -87,6 +87,7 @@ export function releaseWeek(folder: string, target: string, options: CheckOption
 
 export interface NewPost {
   channelId: string;
+  channel: Channel;
   text: string;
   /** Full path of the video, when there is one. */
   video?: string;
@@ -130,7 +131,7 @@ function checkRelease(folder: string, release: Release, guardrails: GuardrailCon
     const report = runGuardrails(
       {
         draft: {
-          identity: post.channel === "instagram" ? "connective_labs" : "leon",
+          identity: post.channel === "instagram" || post.channel === "tiktok" ? "connective_labs" : "leon",
           platform: post.channel,
           body: text,
           ai_label_required: post.ai_label,
@@ -176,6 +177,7 @@ export async function sendRelease(
       }
       const send: NewPost = {
         channelId,
+        channel,
         text,
         aiLabel: post.ai_label,
         ...(post.video === undefined ? {} : { video: inside(folder, post.video) }),

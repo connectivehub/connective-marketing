@@ -62,6 +62,7 @@ export const DEFAULT_RUBRIC: Rubric = {
     substack: SUBSTACK,
     substack_notes: THREADS,
     youtube_shorts: INSTAGRAM,
+    tiktok: INSTAGRAM,
   },
   repeat: { mode: "hard_fail", nearThreshold: 0.4 },
   antiSlop: {

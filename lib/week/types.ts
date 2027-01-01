@@ -1,6 +1,6 @@
 // The files of one week, and the release that leaves the private folder. SPEC.md explains them.
 
-export const CHANNELS = ["linkedin", "x", "instagram"] as const;
+export const CHANNELS = ["linkedin", "x", "instagram", "tiktok"] as const;
 export type Channel = (typeof CHANNELS)[number];
 
 export const DAYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"] as const;
@@ -24,6 +24,18 @@ export interface VideoSpec {
   storyboard?: string;
   /** What the Remotion composition needs. Every string in it is treated as published text. */
   props: Record<string, unknown>;
+}
+
+/** One side of a hook test: two videos that differ only in their first three seconds. */
+export interface HookVariant {
+  /** The same for both sides, and never used again. */
+  test: string;
+  /** "a" is the hook we use today. "b" is the one on trial. */
+  variant: "a" | "b";
+  /** The kind of hook, from infographic-reels/hooks.md or the outlier research. */
+  kind: string;
+  /** The first line, as the viewer reads or hears it. */
+  line: string;
 }
 
 export interface Piece {
@@ -51,6 +63,7 @@ export interface Piece {
   hot?: { proof: string; reply: string };
   ai_label?: boolean;
   sensitive?: boolean;
+  hook?: HookVariant;
 }
 
 export interface Week {

@@ -22,6 +22,7 @@ export const PLATFORMS = [
   "youtube_shorts",
   "substack",
   "substack_notes",
+  "tiktok",
 ] as const;
 export type Platform = (typeof PLATFORMS)[number];
 

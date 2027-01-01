@@ -40,6 +40,8 @@ This one is public. The other half is private, on purpose, so nothing here is mi
 | Find out what works in a format: hooks, prompts, length | [skills/research/formats.md](skills/research/formats.md), which stands alone |
 | Read X, or grow the list of people on it | [skills/research/x.md](skills/research/x.md), which stands alone |
 | Write or fix a chapter of the report | [skills/produce/leon/platforms/report.md](skills/produce/leon/platforms/report.md), with its evidence page from the private half |
+| Find small accounts' breakout posts and take them apart | [skills/research/outliers.md](skills/research/outliers.md) |
+| Test one hook against another | [testing.md](skills/produce/infographic-reels/testing.md) |
 | Write or build an infographic Reel | [skills/produce/infographic-reels/SKILL.md](skills/produce/infographic-reels/SKILL.md). Building one only? [build.md](skills/produce/infographic-reels/build.md), which stands alone |
 | Make a week of posts | [ARCHITECTURE.md](ARCHITECTURE.md#4-a-week), with the files in [SPEC.md](SPEC.md#a-week) |
 | Make or tune the voice, music, sound effects, animation or video file of an infographic Reel | [skills/produce/infographic-reels/media](skills/produce/infographic-reels/media/README.md) |

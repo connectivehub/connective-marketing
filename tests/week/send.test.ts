@@ -177,8 +177,8 @@ describe("the Buffer client", () => {
   it("marks a post with no time as a draft, and one with a time as scheduled", async () => {
     const ok = { data: { createPost: { post: { id: "P" } } } };
     const { calls, publisher } = stub([ok, ok]);
-    await publisher.create({ channelId: "L", text: "hi", aiLabel: false });
-    await publisher.create({ channelId: "L", text: "hi", aiLabel: false, dueAt: "2027-01-12T00:30:00.000Z" });
+    await publisher.create({ channelId: "L", channel: "linkedin", text: "hi", aiLabel: false });
+    await publisher.create({ channelId: "L", channel: "linkedin", text: "hi", aiLabel: false, dueAt: "2027-01-12T00:30:00.000Z" });
     expect(calls[0]!.body.variables.input).toMatchObject({ saveToDraft: true });
     expect(calls[0]!.body.variables.input).not.toHaveProperty("dueAt");
     expect(calls[1]!.body.variables.input).toMatchObject({ mode: "customScheduled", saveToDraft: false });
@@ -186,13 +186,23 @@ describe("the Buffer client", () => {
 
   it("uploads the video first and attaches it by id", async () => {
     const { calls, publisher } = stub([org, { id: "V" }, { data: { createPost: { post: { id: "P" } } } }]);
-    await publisher.create({ channelId: "L", text: "hi", aiLabel: false, video: path.join(frozen().folder, "out/a.mp4") });
+    await publisher.create({ channelId: "L", channel: "linkedin", text: "hi", aiLabel: false, video: path.join(frozen().folder, "out/a.mp4") });
     expect(calls[1]!.url).toContain("uploads.buffer.com");
     expect(calls[2]!.body.variables.input.assets).toEqual([{ video: { id: "V" } }]);
   });
 
+  it("tells Instagram a video is a Reel, and both apps when it's AI", async () => {
+    const ok = { data: { createPost: { post: { id: "P" } } } };
+    const file = path.join(frozen().folder, "out/a.mp4");
+    const { calls, publisher } = stub([org, { id: "V" }, ok, ok]);
+    await publisher.create({ channelId: "I", channel: "instagram", text: "hi", aiLabel: false, video: file });
+    await publisher.create({ channelId: "T", channel: "tiktok", text: "hi", aiLabel: true });
+    expect(calls[2]!.body.variables.input.metadata).toEqual({ instagram: { type: "reel", shouldShareToFeed: true } });
+    expect(calls[3]!.body.variables.input.metadata).toEqual({ tiktok: { isAiGenerated: true } });
+  });
+
   it("treats a refusal inside a 200 answer as a failure", async () => {
-    const post = { channelId: "L", text: "hi", aiLabel: false };
+    const post = { channelId: "L", channel: "linkedin" as const, text: "hi", aiLabel: false };
     await expect(stub([{ data: { createPost: { message: "limit reached" } } }]).publisher.create(post)).rejects.toThrow("limit reached");
     await expect(stub([{ errors: [{ message: "unknown field" }] }]).publisher.create(post)).rejects.toThrow("unknown field");
   });

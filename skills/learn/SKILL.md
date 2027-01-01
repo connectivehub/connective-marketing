@@ -11,6 +11,7 @@ Feeds results back into the next batch.
 - Conversations that started from a post come first. Keep who they were with in the private folder.
 - Then what was saved or sent on by DM, against followers. Likes come last.
 - Put what worked or failed on [the format's page](../research/formats.md).
+- A video posted as a [hook test](../produce/infographic-reels/testing.md#read-it): add its reach and watch time, then run `npm run week -- hooks`.
 - A number we don't have reads as missing, never as 0.
 - **Learn his voice from what he does:** a post he drops or rewords is evidence for his [voice files](../produce/leon/language.md).
 
