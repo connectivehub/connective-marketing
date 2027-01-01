@@ -140,7 +140,7 @@ One private file has a row for every post: what it said, the example it leaned o
 | Leon | LinkedIn, X (Premium) | Written opinion posts, replies he sends himself | Referrers, peers | His own words |
 | SG SME Stories (by Connective Labs) | Instagram | One short scripted drama a week | Owners | No narrator. [How it's written](skills/produce/drama/SKILL.md) |
 | Connective Labs | Instagram, TikTok, Facebook, YouTube Shorts | Infographic Reels, talking-head clips, talk footage | Owners | Leon’s voice clone (labelled) |
-| TK Ong (Kopi and Cashflow, working name) | Instagram, Threads, Facebook, X | Carousels, short Reels, text tips | Owners | Cartoon towkay, designed voice; Chinese posts signed 王叔 |
+| TK Ong (Kopi and Cashflow, working name) | Instagram, Threads, Facebook, X | Carousels, short Reels, text tips | Owners | Realistic AI video, a drawn towkay on carousels so far, designed voice; Chinese posts signed 王叔 |
 
 The Connective Labs Instagram, TikTok and YouTube are in Buffer so far. Leon's LinkedIn and X go first, then SG SME Stories on Instagram. The others wait until those have shown what works.
 
@@ -184,7 +184,7 @@ Each identity has a character bible, so every take sounds like one consistent vo
 
 The template lives at `skills/produce/character-bible.md`. Each identity’s folder holds its filled copy. Every draft is checked against the right bible: a take that breaks a “never says” line or argues against a hard opinion is sent back.
 
-**Limits for TK Ong:** he is a cartoon character. His page says Connective Labs makes it, and never claims he’s a real person. His backstory surfaces only sideways, and never in the bio; he never claims real qualifications, clients or results. His opinions are Connective’s own positions.
+**Limits for TK Ong:** he is a character. His page says Connective Labs makes it, and never claims he’s a real person. His backstory surfaces only sideways, and never in the bio; he never claims real qualifications, clients or results. His opinions are Connective’s own positions.
 
 | Field | TK Ong (Kopi and Cashflow) | Leon (LinkedIn, X) | Connective Labs (Instagram, Facebook, clips) |
 | --- | --- | --- | --- |

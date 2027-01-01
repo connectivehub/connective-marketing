@@ -26,7 +26,8 @@ Not decided, so don't build on any of them. The full list, with dates, is in `ST
 
 - Chapter 8 of the report, on hold. The other nine are published. Researching a topic for the next edition can go ahead, and drafting its chapters can't: [the steps](skills/research/SKILL.md).
 - The next drama film. The new rules are written, and its brief waits for his yes.
-- TK Ong's look. He stays a drawn cartoon until Leon says otherwise.
+- TK Ong's look on carousels. His video clips look real from 2 January 2027. Whether carousels keep the drawing is open.
+- TK Ong's handle, and the three captions for his first test.
 
 ## Only Leon
 

@@ -1,5 +1,7 @@
 # Worked example: TK Ong, a 10-second silent routine
 
+Everything else about him: [TK Ong, start here](../tk-ong/README.md).
+
 One silent clip to repost under many long captions. A calm older man checks a quotation and crosses one line out. The prompt's sections follow [this public prompt](https://x.com/chrisonss/status/2138684117394808979).
 
 - **Length:** 10 seconds, 9:16, 24 FPS, one take, no sound

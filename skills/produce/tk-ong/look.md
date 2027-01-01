@@ -1,5 +1,7 @@
 # TK Ong: look and formats
 
+For video, [start here](README.md): from 2 January 2027 his clips look like a real man. The drawing below is the carousel plan of 21 December.
+
 ## Look
 
 - A cartoon towkay drawing in the corner of each slide. Clearly a character, not a real person. One consistent drawing style (the peer study found illustrated carousels need one style, which stock photos can't give).
