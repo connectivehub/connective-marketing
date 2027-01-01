@@ -1,4 +1,4 @@
-// npm run week -- <past|cases|check|judge|show|silent|prompt|frames|build|release|send> <folder>. SPEC.md explains each one.
+// npm run week -- <past|hooks|cases|check|judge|show|silent|prompt|frames|build|release|send> <folder>. SPEC.md explains each one.
 
 import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -8,6 +8,7 @@ import { createBufferPublisher } from "../lib/week/buffer.ts";
 import { caseProblems, checkWeek, judgeBrief, problemsIn, RULE_FUNCTIONS, showWeek, warningsIn, type CheckOptions } from "../lib/week/check.ts";
 import { filmProblems, prepareReview, readDrama, SHARE_PER_SECOND, silentReading, type DramaSpec } from "../lib/week/drama.ts";
 import { freeze, readApproval, readWeek, WeekError } from "../lib/week/files.ts";
+import { hookResults, showHooks } from "../lib/week/hooks.ts";
 import { appendPast, pastBrief, readPast, rowsFromGo } from "../lib/week/past.ts";
 import { loadCases, loadRules } from "../lib/week/rules.ts";
 import { releaseWeek, sendRelease, type SendResult } from "../lib/week/send.ts";
@@ -48,6 +49,7 @@ async function main([command, folder, target]: string[]): Promise<void> {
   const now = new Date();
   const past = pastFile ? readPast(pastFile) : undefined;
   if (command === "past") return console.log(pastBrief(past ?? [], today(now)));
+  if (command === "hooks") return console.log(showHooks(hookResults(past ?? [])));
   const ruleFolders = ["skills/craft/gates", ...(PRIVATE_DIR ? [path.join(PRIVATE_DIR, "gates")] : [])];
   const rules = loadRules(ruleFolders, RULE_FUNCTIONS);
   const options: CheckOptions = { today: today(now), guardrails: guardrails(), rules, ...(past ? { past } : {}) };
@@ -58,7 +60,7 @@ async function main([command, folder, target]: string[]): Promise<void> {
     if (!PRIVATE_DIR) console.warn("warning  PRIVATE_DIR isn't set, so the private rules and most of Leon's verdicts weren't tested");
     return console.log(`passed   ${cases.length} cases against ${rules.length} rules`);
   }
-  if (!command || !folder) throw new WeekError(["usage: npm run week -- <past|cases|check|judge|show|silent|prompt|frames|build|release|send> <folder>"]);
+  if (!command || !folder) throw new WeekError(["usage: npm run week -- <past|hooks|cases|check|judge|show|silent|prompt|frames|build|release|send> <folder>"]);
 
   switch (command) {
     case "show":

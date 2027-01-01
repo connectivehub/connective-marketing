@@ -167,7 +167,7 @@ describe("SPEC.md error handling: a bad row fails loudly and imports nothing", (
     expect(thrown).toBeInstanceOf(HistoryImportError);
     expect((thrown as HistoryImportError).row).toBe(3);
     expect((thrown as HistoryImportError).message).toBe(
-      'history import failed at row 3: platform "linkedin-beta" is not one of linkedin, x, instagram, threads, facebook, youtube_shorts, substack, substack_notes',
+      'history import failed at row 3: platform "linkedin-beta" is not one of linkedin, x, instagram, threads, facebook, youtube_shorts, substack, substack_notes, tiktok',
     );
     expect(store.all()).toEqual([]);
   });

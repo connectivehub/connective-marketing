@@ -12,6 +12,8 @@ export interface Reel {
   followers: number | null;
   /** The Reel's first line, in their words. */
   hook: string;
+  /** Where to watch it. */
+  link?: string;
 }
 
 export interface Ranked extends Reel {
@@ -66,7 +68,7 @@ export function readReels(tsv: string): { reels: Reel[]; skipped: string[] } {
     if (!views) skipped.push(`line ${number}: views is "${row.views ?? ""}"`);
     else if (!row.hook) skipped.push(`line ${number}: no hook`);
     else if (unread) skipped.push(`line ${number}: ${unread} is "${row[unread]}"`);
-    else reels.push({ account: row.account ?? "", views, median: count(row.median ?? ""), followers: count(row.followers ?? ""), hook: row.hook });
+    else reels.push({ account: row.account ?? "", views, median: count(row.median ?? ""), followers: count(row.followers ?? ""), hook: row.hook, ...(row.link ? { link: row.link } : {}) });
   }
   return { reels, skipped };
 }
@@ -79,6 +81,14 @@ function middle(values: number[]): number {
 
 // A multiple of followers and a multiple of the median don't compare, so they aren't mixed.
 const ORDER = { median: 0, followers: 1, none: 2 } as const;
+
+/**
+ * Only the posts that beat their own account's usual views by `times` or more. A multiple of
+ * followers doesn't count: it isn't what that account usually gets.
+ */
+export function outliers(reels: readonly Reel[], times: number): Reel[] {
+  return reels.filter((reel) => reel.median !== null && reel.median > 0 && reel.views / reel.median >= times);
+}
 
 export function rankReels(reels: readonly Reel[]): SwipeFile {
   const ranked = reels
@@ -130,6 +140,7 @@ export function swipeMarkdown(file: SwipeFile): string {
       "",
       `- views: ${views(reel.views)}, against ${reel.against ? `${views(reel[reel.against]!)} ${BASELINE[reel.against]}` : "nothing"}`,
       `- hook (${reel.words} words): "${reel.hook}"`,
+      ...(reel.link ? [`- link: ${reel.link}`] : []),
       "",
     ]),
   ].join("\n");

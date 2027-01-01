@@ -43,7 +43,7 @@ Leon agreed this flow and its pace on 27 December 2026.
 | **Talks** | When one is booked | Rooms of owners | One chapter becomes one talk. The recording gives real clips | Which lines the room reacted to |
 | **The way back** | Each week, and before each report | Us | Results, and what owners ask us | [skills/learn](skills/learn/SKILL.md) |
 
-Research comes in at each path, because knowing what we think doesn't tell us how to open a video. The report needs none of the format research.
+Research comes in at each path, because knowing what we think doesn't tell us how to open a video. The report needs none of the format research. For videos, that means [finding small accounts' breakout posts](skills/research/outliers.md) and [testing one hook against another](skills/produce/infographic-reels/testing.md).
 
 **What this still needs,** before it can run at full pace:
 
@@ -100,7 +100,7 @@ If he doesn't answer, nothing is posted and nothing nags. The posts go out in th
 | Piece | Goes to |
 | --- | --- |
 | The chapter's argument, written for LinkedIn | Leon LinkedIn |
-| Two or three videos. One or two are infographic Reels of 20 to 45 seconds, each from [one talking point](skills/produce/infographic-reels/SKILL.md) in the chapter. One can be a drama of 30 to 60 seconds | Infographics: Reels on the Connective Labs Instagram, and the same Reels on TikTok once that account is in Buffer. Drama: SG SME Stories on Instagram, once that account exists |
+| Two or three videos. One or two are infographic Reels of 20 to 45 seconds, each from [one talking point](skills/produce/infographic-reels/SKILL.md) in the chapter. One can be a drama of 30 to 60 seconds | Infographics: Reels on the Connective Labs Instagram, and the same Reels on TikTok. Two of them can be one video with [two openings, on TikTok](skills/produce/infographic-reels/testing.md). Drama: SG SME Stories on Instagram, once that account exists |
 | Short takes and clips, up to ten for now. One of the week's posts may be [hot](skills/craft/edge/SKILL.md), and it's marked. The [X writer](STACK.md#who-does-what-today) makes these | Leon X |
 | Every second week, a GroundLevel article. With week 1, the one-pager | Substack, and a file to forward. [Both by hand](SPEC.md#pieces-sent-by-hand) |
 
@@ -142,7 +142,7 @@ One private file has a row for every post: what it said, the example it leaned o
 | Connective Labs | Instagram, TikTok, Facebook, YouTube Shorts | Infographic Reels, talking-head clips, talk footage | Owners | Leon’s voice clone (labelled) |
 | TK Ong (Kopi and Cashflow, working name) | Instagram, Threads, Facebook, X | Carousels, short Reels, text tips | Owners | Cartoon towkay, designed voice; Chinese posts signed 王叔 |
 
-Only the Connective Labs Instagram is in Buffer so far. Leon's LinkedIn and X go first, then SG SME Stories on Instagram. The others wait until those have shown what works.
+The Connective Labs Instagram, TikTok and YouTube are in Buffer so far. Leon's LinkedIn and X go first, then SG SME Stories on Instagram. The others wait until those have shown what works.
 
 ### Pillars
 

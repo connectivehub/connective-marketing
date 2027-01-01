@@ -1,0 +1,71 @@
+# Find posts that beat their account, and take them apart
+
+A big account's usual post tells us little. A small account's post that did 10 to 100 times its usual is a lead: something in it travelled without a following to push it. Leon asked for this on 1 January 2027. [The format research steps](formats.md) still apply, and this is how to find the posts and break one down.
+
+**You send back:** up to ten breakdowns, and no more than three things to [test](../produce/infographic-reels/testing.md). Both go in the private folder, on the format's page under `work/library/formats/`. A pattern with no names may come here once it has [worked for us](formats.md#the-page).
+
+## What counts
+
+| | The bar | Why |
+| --- | --- | --- |
+| **Creator** | In our space: Singapore or Southeast Asian owners, running a small firm, or AI at work for people who aren't engineers. Under about 50,000 followers | Small accounts show what the post did by itself |
+| **Usual views** | The median of that account's 12 or more posts around the same time, without the one being studied | One hit mustn't raise its own bar |
+| **Outlier** | 10 times the usual or more, and at least 5,000 views | 10 times 40 views is noise |
+| **The weak sibling** | One post by the same account, same kind of subject, at or under its usual | The difference between the two teaches more than either |
+
+The figures 50,000, 12 and 5,000 are a first guess. Change them here when they let in the wrong posts.
+
+## Finding them
+
+1. **A search tool that reads public social data,** if one is connected. [STACK.md](../../STACK.md#tools) says which. Read its price for each call before the first one, and plan the searches on paper first.
+2. **By hand, or with no tool:** open each account's public list of videos, which shows view counts, and write them down.
+
+Either way, go in this order, so nothing is spent on posts that won't be used:
+
+1. Find 20 to 30 small accounts that match, by searching the words owners would use.
+2. List each one's recent posts with views. Work out the usual.
+3. Keep only the outliers. `node scripts/ig-tools/swipe.ts reels.tsv --min 10` does it from a tab-separated file with `account`, `followers`, `median`, `views`, `hook` and `link`.
+4. Only now fetch transcripts or video, for ten outliers and their weak siblings.
+
+Never write a count that wasn't read. A missing number reads "not shown".
+
+## The breakdown
+
+One page per outlier, filled from the video itself.
+
+| Field | What goes in |
+| --- | --- |
+| Link, date, account, followers | |
+| Views, usual views, times the usual | |
+| Length | Seconds |
+| Kind of hook | One from [hooks.md](../produce/infographic-reels/hooks.md#kinds-of-hook), or a new one, described |
+| First frame | What you see before any sound |
+| First line | Their words, for study only. They never go into a piece or this repo |
+| On screen by second 3 | Every thing that appears, with its second |
+| First change | The second the picture first changes |
+| Beats | A table: from, to, what's said, what's shown, what changed |
+| Pace | Cuts for each 10 seconds, and the longest single shot |
+| Ending | How the last picture answers the first |
+| Weak sibling | Link, times the usual, and the one biggest difference |
+| Not seen | Sound you didn't hear, parts you couldn't open |
+
+### Getting the pace from a file
+
+With `ffmpeg` installed and the video saved to a scratch folder:
+
+```
+# a frame every half second for the first three
+ffmpeg -i v.mp4 -vf "select='lt(t,3.1)*not(mod(n,15))',scale=270:-1,tile=7x1" -frames:v 1 -vsync vfr first3.png
+# a frame every two seconds after that
+ffmpeg -i v.mp4 -vf "fps=1/2,scale=270:-1,tile=6x5" -frames:v 1 all.png
+# the second of each cut
+ffmpeg -i v.mp4 -vf "select='gt(scene,0.25)',showinfo" -f null - 2>&1 | grep -o "pts_time:[0-9.]*"
+```
+
+The first line assumes 30 frames a second. A cut count misses changes inside one shot, so look at the frames too.
+
+For a shot-by-shot read of one hard video there is [rea-video](https://github.com/JuneYaooo/rea-video), an open-source tool that takes a local file and needs Python and ffmpeg. Its tools-only mode is free and offline. Don't give it a paid model.
+
+## Keep it fair
+
+A pattern is fair to borrow. Their words, drawings, faces and names for things are theirs. Nobody's video is saved to either repo. Open public pages only, and never comment, follow or message.

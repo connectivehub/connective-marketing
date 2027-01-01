@@ -8,7 +8,7 @@
 import { appendFileSync, existsSync, readFileSync } from "node:fs";
 import { textSimilarity } from "../history/normalise.ts";
 import { readText } from "./files.ts";
-import type { Approval, Channel, Piece, Week } from "./types.ts";
+import type { Approval, Channel, HookVariant, Piece, Week } from "./types.ts";
 
 export interface PastRow {
   id: string;
@@ -26,6 +26,7 @@ export interface PastRow {
   text?: string;
   link?: string;
   results?: Record<string, number>;
+  hook?: HookVariant;
   /** Why Leon turned it down, in his words. */
   reason?: string;
 }
@@ -104,6 +105,7 @@ export function rowsFromGo(folder: string, week: Week, approval: Approval, dates
       purpose: piece.purpose,
       heat: piece.hot === undefined ? "mild" : "hot",
       ...(piece.example === undefined ? {} : { example: piece.example }),
+      ...(piece.hook === undefined ? {} : { hook: piece.hook }),
       text: readText(folder, piece.text),
       ...(dropped && reason ? { reason } : {}),
     };

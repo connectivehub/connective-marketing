@@ -91,7 +91,7 @@ function guardrail({ piece, body, onScreen, options }: Context, name: CheckName)
   const report = runGuardrails(
     {
       draft: {
-        identity: piece.channel === "instagram" ? "connective_labs" : "leon",
+        identity: piece.channel === "instagram" || piece.channel === "tiktok" ? "connective_labs" : "leon",
         platform: piece.channel,
         body,
         ...(onScreen.length > 0 ? { script: onScreen.join("\n") } : {}),
@@ -139,7 +139,7 @@ const FUNCTIONS: Record<string, (context: Context) => string[]> = {
       {
         text: body,
         platform: piece.channel,
-        identity: piece.channel === "instagram" ? "connective_labs" : "leon",
+        identity: piece.channel === "instagram" || piece.channel === "tiktok" ? "connective_labs" : "leon",
         postDate: options.today,
         links: (piece.claims ?? []).map((claim) => claim.source),
       },
@@ -320,7 +320,7 @@ export function caseProblems(given: Case, rules: readonly Rule[], guardrails: Gu
   return rule.kind === "judge" || failing.includes(rule) ? [] : [`${given.id}: ${rule.id} misses a line it was made for`];
 }
 
-const CHANNEL_NAMES = { linkedin: "LinkedIn", x: "X", instagram: "Instagram" } as const;
+const CHANNEL_NAMES = { linkedin: "LinkedIn", x: "X", instagram: "Instagram", tiktok: "TikTok" } as const;
 const DAY_NAMES = { mon: "Mon", tue: "Tue", wed: "Wed", thu: "Thu", fri: "Fri", sat: "Sat", sun: "Sun" } as const;
 
 /** The batch as Leon sees it: every post, whole, with its number. */

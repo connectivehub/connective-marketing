@@ -15,7 +15,7 @@ describe("a draft that does not match the schema is refused", () => {
     ["empty text", { ...VALID, text: "  \n" }, "text is empty"],
     ["text that is not a string", { ...VALID, text: 7 }, "text must be a string"],
     ["text past the limit", { ...VALID, text: "a".repeat(100_001) }, "text is over 100000 characters"],
-    ["an unknown platform", { ...VALID, platform: "tiktok" }, "platform must be one of"],
+    ["an unknown platform", { ...VALID, platform: "myspace" }, "platform must be one of"],
     ["an unknown identity", { ...VALID, identity: "cfo" }, "identity must be one of"],
     ["a misspelled field", { ...VALID, post_date: "2026-12-22" }, "unknown field(s): post_date"],
     ["a date that does not exist", { ...VALID, postDate: "2026-02-30" }, "postDate must be a real date"],

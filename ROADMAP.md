@@ -22,6 +22,8 @@
 | Report to PDF and website | done, and live since 29 December 2026 | `scripts/build-report.ts`, `tests/report/` |
 | The report | first edition [live](https://www.connective-labs.com/research/the-connective-take-2027-q1) since 29 December 2026, with nine chapters. Chapter 8 is on hold | [How it's laid out](docs/house-note/FORMAT.md) |
 | The paths and their pace | agreed on 27 December. Research for each format has its steps and no pages yet. More than ten X posts a week waits on **refill** | [The paths](ARCHITECTURE.md#the-paths) |
+| Hook tests: two openings of one video, and which held | built, on made-up data. No test has run | `lib/week/hooks.ts`, `tests/week/hooks.test.ts` |
+| Finding small accounts' breakout posts | the steps and the filter are written. The search tool isn't connected | [skills/research/outliers.md](skills/research/outliers.md) |
 | Opinion library | done on made-up data, not in the line | `npm run eval:opinions` |
 | Carousel slides | done, not used by a week yet | `tests/carousel/` |
 | Instagram script, caption, swipe and clean-up scripts | done, not used on a real piece yet | `tests/ig-tools/` |

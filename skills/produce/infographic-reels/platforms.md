@@ -66,7 +66,7 @@ Nobody shows numbers for these. Use them as things to try.
 | **What gets it found** | Sends, and search on the caption | Watching to the end, and search on caption, speech and screen text | Say the subject's plain name aloud once, and write it once |
 | **Caption** | First line shows | First line shows | The same words |
 | **Cover** | The profile shows the middle 3:4 | A frame you pick | The same frame |
-| **A trial with strangers first** | Yes, Trial Reels | Not that we found | Try hooks on Instagram, and post the better one on TikTok |
+| **A trial with strangers first** | Yes, Trial Reels | Not that we found | [Test hooks](testing.md) on TikTok until our Instagram can post Trial Reels |
 
 **What crossposting costs:** a second upload, a second AI label, and one place among Buffer's three free channels. There's no sign in what we read that the same clean file on both apps hurts either one, and nobody we found has tested it.
 

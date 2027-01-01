@@ -17,6 +17,8 @@ Any AI or person can do it. Do it before the first piece in a format, and again 
 | LinkedIn | What advisors and association people share or comment on | [linkedin.md](../produce/leon/platforms/linkedin.md) |
 | One-pager to forward | What people pass on in WhatsApp: length, first line, how it looks on a phone | [The owner's page](../../docs/house-note/FORMAT.md#the-owners-page) |
 
+To find the posts worth studying, and to break one down, use [the outlier steps](outliers.md).
+
 ## How
 
 1. **Our own results first,** from `past.jsonl`. One of our posts that worked beats ten of somebody else's.

@@ -36,7 +36,7 @@
   "source": "chapter 4",
   "pieces": [{
     "id": "argument",
-    "channel": "linkedin",         // linkedin | x | instagram
+    "channel": "linkedin",         // linkedin | x | instagram | tiktok
     "purpose": "instigate",        // from Leon's voice file
     "point": "…",                  // what it says, in one plain sentence
     "topics": ["checking"],        // for the index of the work. Never published
@@ -49,6 +49,7 @@
     "story": false,                // a scripted story
     "ai_label": false,             // realistic AI video or voice
     "sensitive": false,            // policy
+    "hook": { "test": "h001", "variant": "a", "kind": "…", "line": "…" }, // only on the two sides of a hook test
     "hot": { "proof": "…", "reply": "…" } // only on a hot post
   }]
 }
@@ -73,6 +74,8 @@ Only the runner writes this file, and only from a message Leon sent it himself. 
 
 One row for each post, only ever added to. A later row with the same `id` updates the earlier one. `release` adds the week's rows. The shape is `PastRow` in [past.ts](lib/week/past.ts).
 
+A side of [a hook test](skills/produce/infographic-reels/testing.md) keeps its `hook` on its row, and its numbers go in `results`.
+
 It matches on words, not on meaning. The writer reads `week -- past` before writing, which catches the same idea in different words.
 
 ### The quarter's plan
@@ -95,6 +98,7 @@ A GroundLevel article, the one-pager and a talk don't fit `week.json`, and the c
 | Command | Does | Refuses when |
 | --- | --- | --- |
 | `npm run week -- past` | Prints what was said in the last 90 days, every example used, and what Leon turned down | |
+| `npm run week -- hooks` | Prints each [hook test](skills/produce/infographic-reels/testing.md), which side won, and how each kind of hook has done | |
 | `npm run week -- judge <week>` | Prints the questions for the judge: all of them for a post whose words changed, and only the new ones for a post judged before a rule was added. Add new answers to the ones already in `judge.json` | |
 | `npm run week -- check <week>` | Runs [the eight gates](skills/craft/gates/README.md), saves `report.json`, and prints the batch as Leon will see it | Any rule fails, or the judge hasn't answered |
 | `npm run week -- cases` | Tests the checklist on lines Leon approved and turned down | One comes out wrong |
