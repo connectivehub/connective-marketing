@@ -8,6 +8,7 @@ TK Ong is our older Singapore towkay character for small business owners. He was
 - **The first clip Leon liked** is 10 seconds at a kopitiam: TK Ong goes through a quotation with a calculator and a kopi. "This looks fantastic."
 - **He gets his own new account,** separate from Connective Labs'. Not opened yet, and the handle isn't chosen.
 - **Next test:** three captions on that one clip, a day or two apart, on Instagram and TikTok. Compare watch time and saves. The captions aren't written.
+- **Malaysia is in scope too.** Leon: "ok, we dont mind going into msia too."
 - **Nothing is posted.**
 
 ## The pages
@@ -17,7 +18,7 @@ TK Ong is our older Singapore towkay character for small business owners. He was
 | Make his video clip | [The silent 10-second routine](../drama/routine-example-tk-ong.md), with [the drama rules](../drama/SKILL.md) |
 | Open and warm up his account, and test captions | [warm-up.md](warm-up.md) |
 | Why he looks and acts like this | [Real Singapore uncles](../../research/singapore-uncles.md) |
-| Whether Malaysia is worth aiming at | [Malaysian Chinese uncles](../../research/malaysian-chinese-uncles.md) |
+| The Malaysian market and its uncles | [Malaysian Chinese uncles](../../research/malaysian-chinese-uncles.md) |
 | Who he is | [bible.md](bible.md) |
 | How he talks and sounds | [language.md](language.md), [voice.md](voice.md) |
 | His carousels | [look.md](look.md), [platforms/](platforms/README.md) |

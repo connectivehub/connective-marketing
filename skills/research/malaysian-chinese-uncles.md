@@ -2,7 +2,7 @@
 
 Read 2 January 2027 on Klint (a tool that reads public social data) and web search. Leon asked for famous Malaysian Chinese equivalents of the [Singapore uncles](singapore-uncles.md): "i think the msian market would be bigger". [How an outlier is counted](outliers.md#what-counts).
 
-**The short answer:** the best real one I found is Strong Uncle Lee, a retiree in Johor Bahru, at about 11 times his usual. The most famous Malaysian uncle, Uncle Roger, is a character played by a much younger comedian. I found no real older Malaysian Chinese uncle giving business advice with a big hit. This was one lean pass, so treat it as what turned up.
+**The short answer:** the best real one I found is Strong Uncle Lee, a retiree in Johor Bahru, at about 11 times his usual. The most famous Malaysian uncle, Uncle Roger, is a character played by a much younger comedian. I found no real older Malaysian Chinese uncle giving business advice with a big hit. This was one lean pass, so treat it as what turned up. [A second run by Klint's own agent](#a-second-run-by-klints-own-agent) has since turned up a business-lesson account at about 368 times its usual.
 
 "Usual" is the median views of the account's recent posts.
 
@@ -49,7 +49,7 @@ Read 2 January 2027 on Klint (a tool that reads public social data) and web sear
 
 ## Is Malaysia the bigger market?
 
-**As an audience, yes.** As a market for us, only where we can serve the owner: a view becomes a call only then.
+**As an audience, yes,** and Leon has since decided: "ok, we dont mind going into msia too." A view still only becomes a call where we can serve the owner.
 
 | | Malaysia | Singapore | About |
 | --- | --- | --- | --- |
@@ -68,6 +68,37 @@ The two countries count firms differently. The social figures count accounts, no
 - **English** stays first for Singapore.
 
 **A cheap test:** post the same silent clip once with a Mandarin caption and see who watches.
+
+## A second run, by Klint's own agent
+
+Leon ran it on 2 January 2027 and passed on the result. **The figures and descriptions here are the agent's. We haven't re-checked them.**
+
+| Account | What it is, as the agent describes it | Usual views | Top post | About |
+| --- | --- | --- | --- | --- |
+| [@davidkychuaofficial](https://www.tiktok.com/@davidkychuaofficial/video/7622179035270909204), 28,368 followers | Business lessons in Malaysian English from a founder who calls himself uncle. Age not confirmed | 1,455 | 534,851 (28 March 2026) | 368x |
+| [@uncle.huat](https://www.tiktok.com/@uncle.huat/video/7713539105979878676), 39,089 | Mandarin health recipes that sell a product. Not clear he appears on camera | 34,600 | 3.6 million (29 November 2026) | 104x |
+| [@uncle.rainbow](https://www.tiktok.com/@uncle.rainbow/video/7720225894194777364), 6,907 | Money grievance skits in Cantonese, Mandarin and Manglish. A comedian in character, going by a public write-up | 17,639 | 192,000 (17 December 2026) | 11x |
+| [@magecrypto420](https://www.youtube.com/shorts/hOeTvGKaj4A) (YouTube), 39,900 | Born in China, based in Kuala Lumpur. Follows a boss for a day and asks how he makes money | 2,400 | 559,000 for a street comedy bit; 67,191 for the boss one (8 December 2026) | 233x and 28x |
+| [@jonathanhoo283](https://www.tiktok.com/@jonathanhoo283/video/7689775994382716178), 241 | Mandarin, on sourcing and wholesale. Spoken hook not checked, and age not stated | 376 | 15,247 (26 September 2026) | 41x |
+| [@johnnyheng88](https://www.tiktok.com/@johnnyheng88/video/7719302780594195733), 2,077 (Singapore) | An ageing "Ah Beng" remembering his clubbing days, in Singlish. No advice. Real or a character not confirmed | 10,938 | 726,561 (14 December 2026) | 66x |
+
+**Best new find: @davidkychuaofficial.** The top post borrows Uncle Roger: it opens on his restaurant shutting and says a lack of customers wasn't the cause, then teaches one named idea, that attention doesn't make a business last. A second post, on a local company's handover across three generations, did about 37 times.
+
+**Where the agent's summary goes too far:**
+
+- It says every big uncle advice post is Malaysian. Our own pass found a [Singapore uncle character](singapore-uncles.md) at about 11 times.
+- It says Singapore's uncle accounts are all tiny. Its own @johnnyheng88 row has 726,561 views, and [KF Seetoh](singapore-uncles.md) is a large Singapore account.
+
+**For TK Ong,** from the agent's notes:
+
+- Open on a named problem or a common belief, and skip the greeting.
+- Turn one belief over in each post.
+- Hang the lesson on something people already talk about.
+- Use prices as proof.
+- Let the place show he knows the work.
+- Scold the situation and go easy on the viewer.
+
+**Not a model:** @uncle.huat. Health claims that sell a product are not something TK Ong should do.
 
 ## Not checked
 

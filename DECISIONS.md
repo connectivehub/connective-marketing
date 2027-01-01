@@ -6,6 +6,7 @@ Newest first. Lines are never deleted. When a choice changes, add a new line and
 
 | Date | Choice | Why | Who | Replaced by |
 | --- | --- | --- | --- | --- |
+| 2 Jan 2027 | The marketing can aim at Malaysia as well as Singapore. [The research](skills/research/malaysian-chinese-uncles.md) | "ok, we dont mind going into msia too." | Leon | |
 | 2 Jan 2027 | Video, photo carousels and infographic Reels are three separate content tracks, each with its own rules. [The three](AGENTS.md#three-content-tracks) | Anyone reading the repo should be clear which is which and where its pages are | Leon | |
 | 2 Jan 2027 | TK Ong gets his own new account, warmed up and run by hand with the platforms' AI labels on, then three captions are tried on one clip. [TK Ong](skills/produce/tk-ong/README.md), [warm-up](skills/produce/tk-ong/warm-up.md) | A new account needs care in its first days | Leon's "ok cool" to a suggested account and test. The warm-up steps are Claude's | |
 | 2 Jan 2027 | TK Ong's video clips look like a real man, made by the clip maker. [The first he liked](skills/produce/tk-ong/README.md) | "oh this looks fantastic" | Leon for liking the clip. Applying it to all his video is Claude's reading | Replaces the drawn cartoon for video. Carousels aren't settled |

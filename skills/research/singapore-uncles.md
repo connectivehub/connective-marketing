@@ -60,6 +60,10 @@ Read 2 January 2027, on Klint (a tool that reads public social data), web search
 
 The revised routine is on [TK Ong's routine page](../produce/drama/routine-example-tk-ong.md).
 
+## One more from a later run
+
+Klint's own agent found [@johnnyheng88](malaysian-chinese-uncles.md#a-second-run-by-klints-own-agent), a Singlish "Ah Beng" uncle on nostalgia, with a post at about 66 times its usual. It gives no advice. Its figures are the agent's, not re-checked.
+
 ## Not checked
 
 - No video was played or heard. Looks come from stills and one page view, and words from transcripts.
