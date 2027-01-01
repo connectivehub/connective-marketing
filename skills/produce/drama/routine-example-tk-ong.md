@@ -1,59 +1,61 @@
 # Worked example: TK Ong, a 10-second silent routine
 
-**Not approved to post.** One silent clip to repost under many long captions. An older man performs a young creator's posing routine, completely serious. Format adapted from [this public prompt](https://x.com/chrisonss/status/2138684117394808979). Each new round needs Leon's yes. He is lifelike here, which is a try: his look in [look.md](../tk-ong/look.md) is a drawing.
+**Not approved to post.** One silent clip to repost under many long captions. A calm older man checks a quotation and crosses one line out. The prompt's sections follow [this public prompt](https://x.com/chrisonss/status/2138684117394808979). Each new round needs Leon's yes. He is lifelike here, which is a try: his look in [look.md](../tk-ong/look.md) is a drawing.
 
 - **Length:** 10 seconds, 9:16, 24 FPS, one take, no sound
 - **Before posting:** captions and licensed music added afterwards; the platform's AI label on; nothing presents him as a real person
 - **Who makes him:** the clip maker makes the man and the video in one go, with no picture attached. Leon rated its character design above a separate image maker's
 
-## The first clip, 2 January 2027
+## Version 2, 2 January 2027
 
-Leon found it too kiddish. He wants him candid, friendly and expert-ish, or he's just a crazy old uncle. The prompt below is that first try, kept as it was apart from the picture. A new routine follows research on real Singapore uncles.
+The first try had him do a young creator's posing routine. Leon found it too kiddish: he wants him candid, friendly and expert-ish, or he's just a crazy old uncle. This version comes from [the research on real Singapore uncles](../../research/singapore-uncles.md). Not filmed yet. The first prompt is in this page's history.
 
 ## The prompt
 
-> === HIM AND THE PLACE ===
+> === WHO HE IS ===
 >
-> An ordinary Singaporean Chinese man, 67, invented and not resembling any real person. Square jaw, heavy brows, deep lines beside the mouth, age spots, slightly uneven face. A very thin grey comb-over: long strands swept from a low parting above the left ear across a shiny bald crown. Narrow black oval sunglasses sitting low on his nose. Pale blue short-sleeved shirt tucked into high-waisted grey trousers, black leather belt, plain steel watch, a worn dark brown leather pouch bag hanging from his right shoulder on a thin strap. He starts at mid-torso framing in the back office of a small shop: metal shelf of box files, wall calendar with no readable words, a standing fan, a desk with a white kopi cup and a large old desk calculator. Soft daylight from the camera side. Visible pores, no beauty filter, no text, no logos.
+> An invented Singaporean Chinese uncle in his sixties, not resembling any real person. He looks like someone who has run a small business for decades: candid, friendly and sharp, the neighbour you'd ask to check a bill before you pay it. You design his face, hair and clothes. Make him ordinary and neat, with warm, alert eyes, real skin and a few lines. Give him reading glasses. He is not a clown, a model or a caricature.
 >
-> === VIDEO AND REFERENCE CONSISTENCY ===
+> === THE PLACE ===
 >
-> Vertical 9:16 ultra-realistic phone front-camera video, exactly 10 seconds, 24 FPS, one continuous take. Keep his face, head shape, skin, comb-over, body shape, clothes, sunglasses, watch and pouch bag the same from the first frame to the last. Do not make him younger, slimmer or better looking. It must look like a home video shot on an ordinary phone.
+> A small table at a neighbourhood coffee shop in Singapore in the late morning, a real working spot for him. On the table: a printed quotation of two stapled pages, a large well-used desk calculator, a red pen, and kopi in a plain white cup and saucer. Behind him, soft and ordinary: tiled walls, a drinks stall, a ceiling fan, a few people far back. No brand names, no readable signs or paper text.
+>
+> === VIDEO AND CONSISTENCY ===
+>
+> Vertical 9:16 ultra-realistic phone video, exactly 10 seconds, 24 FPS, one continuous take. The viewer sits across the table from him. Keep his face, head shape, hair, skin, glasses, body and clothes the same from first frame to last. It must look like an ordinary phone recording.
 >
 > === ACTION ===
 >
-> He performs a confident social-media posing routine with total seriousness, like a man doing a stock count. He is a little stiff, a little late on each move, and never laughs at himself.
+> He is unhurried and sure of himself. Small movements, a relaxed face, mouth closed.
 >
-> - 0 to 1: close to the camera, looking into the lens through the sunglasses, lips pursed as if checking a price. Raises one hand beside his face, touches the corner of the sunglasses with his index finger, then sweeps that hand forward and down.
-> - 1 to 2: sweeps the hand away, tilts his head, turns his upper body sideways, brings one shoulder to the lens and looks back over it. The pouch bag swings.
-> - 2 to 3.5: holds the side pose, lowers his chin and looks over the top of the sunglasses, one eyebrow up. Two small shoulder movements.
-> - 3.5 to 4.5: turns back to face the camera, reaches one relaxed hand toward the lens, fingers loose and pointing down, and starts stepping back.
-> - 4.5 to 5.5: steps back far enough to show belt and trousers, puts both hands behind his head, elbows out.
-> - 5.5 to 6.5: slides his fingers under the long comb-over strands, lifts them with great care, then flicks his head.
-> - 6.5 to 7.5: the strands fly up and out, showing the bald crown, and settle in the wrong place. His face does not change. Arms drop.
-> - 7.5 to 8.5: walks toward the camera with small, steady steps, shoulders swaying, strands still out of place.
-> - 8.5 to 10: close to the camera, tilts his head, looks over the sunglasses and gives one very small, satisfied smile. The clip ends abruptly with no final pose and no fade.
+> - 0 to 1.5: already reading the quotation. He looks up over his glasses into the lens and gives a small warm half-smile, as if a friend just sat down.
+> - 1.5 to 3: turns the pages on the table so they face the viewer and taps one line twice with the capped end of the red pen. One eyebrow lifts slightly.
+> - 3 to 4.5: draws the calculator close and keys in a sum with two practised fingers, quickly, without looking unsure.
+> - 4.5 to 5.5: reads the result, pauses, and gives one slow, small shake of the head.
+> - 5.5 to 7: uncaps the pen and draws one firm straight line through that line on the page.
+> - 7 to 8.5: slides the pages toward the viewer, leans in a little and rests an open hand beside the crossed-out line, as if to say "see this one".
+> - 8.5 to 10: sits back, takes a sip of kopi and gives a small knowing nod and smile, then looks down to the pages again so the clip can loop.
 >
 > === CAMERA ===
 >
-> Phone resting still on a desk at chest height for the whole clip. Framing changes only because he moves toward and away from it. Wide-angle distortion, slightly imperfect framing, small autofocus adjustments, natural motion blur on fast hand movements. His hand goes soft when it is near the lens. No zoom, pan, tracking or stabilisation.
+> Phone resting still on the table at chest height, facing him. No zoom, pan, tracking or stabilisation. Natural wide-angle perspective, slightly imperfect framing, small autofocus changes when his hand or the paper comes close.
 >
 > === PEOPLE AND PHYSICS ===
 >
-> Irregular blinking, small eye movements, slight lip compression, an uneven smile. Weight shifts like a 67-year-old's, with relaxed shoulders. The comb-over is the priority: a few separate strands that obey gravity, lift only when his fingers lift them, fly on the flick with delayed follow-through and fall crookedly. The bald crown keeps its shape and shine. Sunglasses keep their shape and move slightly when touched. The pouch bag has weight and stays on the strap. Five fingers on each hand, natural knuckles and wrists.
+> Natural blinking and eye movement, an uneven, honest smile, the posture of a man in his sixties. Paper slides and bends like real paper and the red line appears only where the pen passes. The calculator and cup stay solid. Kopi level and saucer behave naturally. Five fingers on each hand, natural knuckles and wrists.
 >
-> === PLACE, LIGHT AND PICTURE ===
+> === LIGHT AND PICTURE ===
 >
-> Keep the room the same for the whole clip: shelf, calendar, fan, desk, cup and calculator stay in their places. Soft daylight on his face from the camera side, background a little darker and warmer. Reflections in the sunglasses. Unedited phone colour, visible pores and age spots, slight grain. No beauty filter, skin smoothing, background blur or film grading.
+> Soft daylight from the open side of the coffee shop, a warmer background. Unedited phone colour with slight grain. No beauty filter, skin smoothing, background blur effect or film grading.
 >
 > === SOUND ===
 >
-> Completely silent. No speech, singing, lip-syncing, laughter, footsteps, room sound or music.
+> Completely silent. No speech, lip movement as if talking, laughter, room sound or music.
 >
 > === AVOID ===
 >
-> Face drift, changing body or clothes, disappearing glasses, watch or bag, extra or bent fingers, extra limbs, hair appearing or thickening, floating strands, robotic movement, warping background, cuts, slow motion, captions, text, emojis, logos, watermarks. Nothing sexual, and nothing that mocks how he speaks.
+> Pouting, posing, side glances over the shoulder, pointing at the lens, winking, hands on head, hair tricks, exaggerated or comic faces. Face drift, changing clothes, extra or bent fingers, extra limbs, warping background, cuts, slow motion, captions, subtitles, text overlays, emojis, logos, watermarks.
 >
 > === MOST IMPORTANT, IN ORDER ===
 >
-> 1. The same face throughout. 2. The comb-over lift and flick. 3. The dead-serious expression. 4. The walk to the camera.
+> 1. He reads as a calm, friendly man who knows his numbers. 2. The same face throughout. 3. Tap, sum, head shake, cross out: clear with no sound. 4. A real Singapore coffee shop, not a studio.
