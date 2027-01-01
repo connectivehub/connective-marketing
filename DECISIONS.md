@@ -6,6 +6,7 @@ Newest first. Lines are never deleted. When a choice changes, add a new line and
 
 | Date | Choice | Why | Who | Replaced by |
 | --- | --- | --- | --- | --- |
+| 1 Jan 2027 | The hook and pacing findings are published here with no names or other people's words. [The findings](skills/research/hook-findings.md) | "ensure its in the marketing repo" | Leon for the ask. Leaving out names is Claude's | |
 | 1 Jan 2027 | The first small-account search used Klint's free credits and gave 50 breakout videos. The results stay in the private half. [What it taught](skills/research/outliers.md#what-the-first-run-taught) | Leon asked for 50 with their links, hooks and transcripts. Other people's words and names don't belong in a public repo | Leon for the ask. Where it's filed is Claude's | |
 | 1 Jan 2027 | Hooks are tested in pairs: one video, two openings, on TikTok, judged by how long people stay. A kind is taken up or dropped after three results. [How](skills/produce/infographic-reels/testing.md) | One lucky post shouldn't change how we write | Leon asked to test different hooks. The bars are Claude's | Replaces trying hooks on Instagram first, until our account can post Trial Reels |
 | 1 Jan 2027 | Research looks for posts from small accounts that did 10 times their usual or more, and breaks them down by hook and pace. [How](skills/research/outliers.md) | A small account's breakout shows what the post did by itself | Leon for the aim and Klint's free credits. The size and view limits are Claude's | |
