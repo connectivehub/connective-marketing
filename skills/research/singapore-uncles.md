@@ -54,7 +54,7 @@ Read 2 January 2027, on Klint (a tool that reads public social data), web search
 - **One small situation with one decision** that reads with no sound: a quote on the table, one line crossed out.
 - **Calm and sure.** A half-smile and a head shake, no posing or pulled faces.
 - **A real Singapore work spot** and the tools of the job.
-- **The expertise goes in the words on screen:** a specific claim and why it matters now. For example, "Before you sign, find the line you pay again every year." (A sample, not approved.)
+- **The expertise goes in the words on screen:** a specific claim and why it matters now. For example, "Before you sign, find the line you pay again every year."
 - **A habit people can expect:** each clip ends the same way, as Ah Lim's does. Use our own ending, never that line.
 - **Leave out:** either person's face, clothes or catchphrase, and a good-looking customer as the draw.
 

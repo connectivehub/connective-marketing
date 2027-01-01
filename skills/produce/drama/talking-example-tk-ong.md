@@ -1,6 +1,6 @@
 # Worked example: TK Ong, talking to the camera
 
-**Untested, and not approved to post.** It shows how to fill in [the template](talking-template.md). His look isn't settled for video, so it sits in one block. Today that block follows [look.md](../tk-ong/look.md): a drawing.
+**Untested.** It shows how to fill in [the template](talking-template.md). His look isn't settled for video, so it sits in one block. Today that block follows [look.md](../tk-ong/look.md): a drawing.
 
 - **The point, in one line:** Before you buy, ask who comes when it breaks.
 - **Who, and the reference picture:** TK Ong, with his approved drawing as picture 1
@@ -39,7 +39,7 @@
 
 ## If he becomes lifelike
 
-Swap only these two parts, and use a picture made for him, never a photo of a real person.
+Swap only these two parts, and use a picture made for him.
 
 > **LOOK.** Lifelike phone video of an ordinary man, not a model.
 >

@@ -4,6 +4,8 @@ Short films about one person's life, made by a video AI. Leon set them apart fro
 
 **Hand over a life and a feeling, and let the clip maker tell the story.** Leon's own open brief became a film of about 50 seconds in eight shots, and he judged it much better than our two scripts. Ours fixed the camera and every second of one moment, with no cuts. This page replaces the shot-by-shot method.
 
+**No disclaimers in prompts or routine pages,** such as that a character is invented or a page isn't approved. *Leon, 2 January 2027*
+
 ## The steps
 
 | # | Do | You have |

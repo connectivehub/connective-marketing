@@ -6,6 +6,7 @@ Newest first. Lines are never deleted. When a choice changes, add a new line and
 
 | Date | Choice | Why | Who | Replaced by |
 | --- | --- | --- | --- | --- |
+| 2 Jan 2027 | Prompts and routine pages carry no disclaimers, such as that a character is invented or a page isn't approved. [The rule](skills/produce/drama/SKILL.md) | "remove all those disclaimers", "and make it a standing rule" | Leon | |
 | 2 Jan 2027 | TK Ong's silent routine is also tried with the action left to the clip maker, his look and setting still spelled out. Which is better is open. [Both versions](skills/produce/drama/routine-example-tk-ong.md) | "dont give him the action. keep it openended for muse?" | Leon | |
 | 2 Jan 2027 | TK Ong's silent clip should read as candid, friendly and expert-ish, made whole by the clip maker with no separate picture. Real Singapore uncles are the reference, AI-made ones left out. [The research](skills/research/singapore-uncles.md) | "we want candid friendly but still expert ish?" | Leon | |
 | 1 Jan 2027 | The 50 breakout videos are listed here with creator links, first lines, views and length. Full transcripts stay in the private half. [The list](skills/research/hook-findings.md#the-50) | Leon asked for them in this repo. Whole transcripts of other people's videos aren't ours to republish | Leon for publishing the list. Leaving out full transcripts is Claude's | |
