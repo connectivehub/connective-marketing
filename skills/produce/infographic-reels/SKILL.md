@@ -11,6 +11,7 @@ Upright videos of 20 to 45 seconds, drawn and animated, for Instagram and TikTok
 | This one | Take a chapter to a finished storyboard |
 | [hooks.md](hooks.md) | Write and choose the first three seconds, with a worked example |
 | [check.md](check.md) | Find out whether it's still a slice of the report |
+| [story-reels.md](story-reels.md) | Cut-out people over real places: the code and what we learned |
 | [testing.md](testing.md) | Post one video with two openings and see which holds |
 | [platforms.md](platforms.md) | See what Instagram and TikTok say, what studies show, and what changes between the two |
 | [build.md](build.md) | Build it, render, and run [pre-publish QA](../short-video.md#pre-publish-checklist-short-form--instagram) before v2 / Buffer drafts |
