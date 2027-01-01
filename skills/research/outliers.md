@@ -51,6 +51,10 @@ Checked with two reads on 1 January 2027 (`klint_get_account`, platform `tiktok`
 - **No transcript** in the reply, and no cost shown for the call.
 - **A handle it can't read** comes back as unavailable, `not_found_or_private`.
 
+### Save every run in full
+
+Leon asked on 2 January 2027 for the detail, not summaries. Keep what each call returned in `work/library/klint/<run>/` in the private half, **as it arrives**: a result that is only on screen is lost when the session's memory is cut. Write the search words beside each result, because the reply doesn't carry them. Put the per-video detail that has no captions or transcripts on a page here, like [this one](outlier-50-detail.md).
+
 ## The breakdown
 
 One page per outlier, filled from the video itself.

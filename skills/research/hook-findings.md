@@ -46,6 +46,10 @@ It is in the private half, under `Connective Labs Overview/HQ - Marketing/Market
 - `2027-01-01-outlier-50.md`: the 50, each with link, first line, views against usual, length and full transcript
 - `outlier-hooks.md`: ten videos taken apart
 
+Every Klint result behind this, searches included, is in `work/library/klint/outliers-50/` beside them.
+
+**Video by video:** [numbers, sound, hashtags, the account's other posts, and how each one runs](outlier-50-detail.md).
+
 ## The 50
 
 Link, first line, views against the account's usual, and length, as read on 1 January 2027. "Usual" is the middle view count of the account's newest posts, up to 15, leaving out the video itself and anything dated 31 December or 1 January. 11 videos are compared with only 8 to 11 posts, and some are older posts measured against newer ones, so treat those multiples loosely.
