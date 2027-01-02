@@ -8,6 +8,7 @@ import { fileURLToPath } from "node:url";
 import { bundle } from "@remotion/bundler";
 import { renderMedia, renderStill, selectComposition } from "@remotion/renderer";
 import type { Storyboard } from "../lib/reels/check.ts";
+import { framesToCompare, leftovers } from "../lib/reels/leftovers.ts";
 import { effectsWithFiles, type FileCue } from "../lib/reels/sound.ts";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -83,4 +84,19 @@ export async function render(folder: string, out?: string): Promise<void> {
     "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", "-movflags", "+faststart", file);
   await renderStill({ serveUrl, composition, frame: 20, output: path.join(path.dirname(file), "cover.png"), inputProps, browserExecutable });
   console.log(`built    ${file}`);
+
+  // Is anything left on screen that should have gone?
+  const small = (input: string[], filter = "") => new Uint8Array(execFileSync("ffmpeg", ["-v", "error", ...input, "-vf", `${filter}scale=270:480:flags=area,format=gray`, "-frames:v", "1", "-f", "rawvideo", "-"]));
+  const still = path.join(os.tmpdir(), `${board.id}-compare.png`);
+  const frames = framesToCompare(board.beats, composition.fps).filter((frame) => frame < composition.durationInFrames);
+  let bad = 0;
+  for (const frame of frames) {
+    await renderStill({ serveUrl, composition, frame, output: still, inputProps, browserExecutable });
+    const [spot] = leftovers(small(["-i", file], `select=eq(n\\,${frame}),`), small(["-i", still]), 270);
+    if (!spot) continue;
+    bad++;
+    console.error(`FAIL     ${(frame / composition.fps).toFixed(1)} s: something is on screen that shouldn't be, near ${spot.x * 4} across and ${spot.y * 4} down`);
+  }
+  if (bad) process.exitCode = 1;
+  else console.log(`clean    ${frames.length} frames match their stills`);
 }

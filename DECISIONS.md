@@ -6,6 +6,7 @@ Newest first. Lines are never deleted. When a choice changes, add a new line and
 
 | Date | Choice | Why | Who | Replaced by |
 | --- | --- | --- | --- | --- |
+| 2 Jan 2027 | The motion and pace rules are part of the production direction: [short video](skills/produce/short-video.md#how-much-moves-and-how-fast), [the producers' desk](skills/research/producers-desk.md) and [Produce](skills/produce/SKILL.md) all carry or link them. Business owners get the `steady` pace | Whoever builds should meet them before building | Leon | |
 | 2 Jan 2027 | GSAP and Lottie join Three.js as tools for our videos, beside Remotion and the cut-out story Reels. [Which one, when](skills/produce/infographic-reels/media/animation/toolbox.md) | More options than the two we had | Leon for the tools. The guide and shared parts are Claude's | |
 | 2 Jan 2027 | Videos can follow a set of motion rules, at a slower pace for business owners. [The rules](skills/produce/infographic-reels/media/animation/motion-rules.md) | They look exciting, and an owner needs a little longer | Leon for the rules and for slowing down. `Proposed`: how much slower | |
 | 2 Jan 2027 | Anything Leon throws in is filed the same day and lands in this repo. Writers (story, hooks, quality, call to action) and producers (frames, assets, build) research separately. [How](skills/research/intake.md) | "everytime i throw it in,it should update connective-marketing repo on the reserach front" | Leon for the ask and the split. The pages are Claude's | |

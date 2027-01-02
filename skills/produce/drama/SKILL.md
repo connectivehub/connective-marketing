@@ -1,6 +1,6 @@
 # AI drama
 
-Short films about one person's life, made by a video AI. Leon set them apart from infographic Reels on 28 December 2026, because they need "scriptwriting resources and rules" of their own. Who does each job is in [STACK.md](../../../STACK.md#who-does-what-today). Nothing in this folder applies to infographic Reels, and their rules don't apply here.
+Short films about one person's life, made by a video AI. Leon set them apart from infographic Reels on 28 December 2026, because they need "scriptwriting resources and rules" of their own. Who does each job is in [STACK.md](../../../STACK.md#who-does-what-today). Nothing in this folder applies to infographic Reels, and their rules don't apply here, apart from the one named under [Pages](#pages).
 
 **Hand over a life and a feeling, and let the clip maker tell the story.** Leon's own open brief became a film of about 50 seconds in eight shots, and he judged it much better than our two scripts. Ours fixed the camera and every second of one moment, with no cuts. This page replaces the shot-by-shot method.
 
@@ -32,6 +32,7 @@ Short films about one person's life, made by a video AI. Leon set them apart fro
 | Write the brief, know the clip maker, judge the film | [brief.md](brief.md), with [an example](drama-example.json) |
 | One person talking to the camera | [talking.md](talking.md) |
 | A silent one-take routine, to repost under many captions | [TK Ong's routine](routine-example-tk-ong.md). The first try read as too kiddish, and neither version 2 nor 3 is filmed yet |
+| A drawn or animated part, such as a title or an end card | [The motion and pace rules](../infographic-reels/media/animation/motion-rules.md), at the `steady` pace. They never apply to the filmed scenes, which keep their quiet moments |
 | The research, with links, and the comparison this method came from | `work/library/formats/drama.md` in the private half |
 
 ## Not known yet
