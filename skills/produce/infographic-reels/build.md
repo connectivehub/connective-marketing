@@ -46,6 +46,7 @@ And three lines in your pull request or message: what you changed from the story
 | --- | --- | --- |
 | Drawing and rendering | **Remotion**, already in `package.json` at 4.0.551 | Leon chose it. It has a timeline, sound, real type and SVG, and it can be looked at in a browser while you work. [Free while the whole company is three people or fewer](https://www.remotion.dev/docs/license/faq) |
 | Shapes | SVG and CSS in React | Sharp at any size, and every part can move by itself |
+| Overlapping moves, solid objects, small drawn moments | GSAP, Three.js and Lottie, already in `package.json`. [Which one, when](media/animation/toolbox.md) | Each is told the time by frame, so renders match |
 | Type | Inter Tight, already installed | Our site's face |
 | Captions | `Caption` in `video/src/reel/Text.tsx` | Two or three words at a time, spread over the line's length by character count. No word timing |
 | Loudness, checks, stills | ffmpeg; L1 gate `npm run qa:video` | [Pre-publish checklist](../short-video.md#pre-publish-checklist-short-form--instagram) |
@@ -137,7 +138,7 @@ What's reusable is public. What's in one Reel is private, because nothing Leon h
 4. **`video.storyboard`** in `lib/week/types.ts`, the path to the storyboard, beside today's `script`. With it set, `week -- build` uses `Reel`, and `week -- check` runs `checkReel` and hands every word said or shown to the gates.
 5. **`npm run reel -- look <piece>`**, which renders the sheet (`--box` draws the safe box), and **`npm run reel -- render <piece>`**, the video and cover.
 
-**Built on 28 December.** Beside `storyboard.json`, a piece holds `scenes.tsx` (exports `Scene`, and `dark` and `captionTop` if needed), `cues.json` for [the built-in effects](../../../lib/reels/sound.ts), optional `sfx-cues.json` for Earshot or other `.wav` files ([how](media/audio/sound-effects.md)), and `voice.wav` with `voice.json` (seconds each beat's line runs, keyed by the beat's index, counting from 0) once there's a voice. `scenes.tsx` imports the shared moves from `reel-kit/moves.ts`. Set `REEL_BROWSER` to use a Chromium you already have.
+**Built on 28 December.** Beside `storyboard.json`, a piece holds `scenes.tsx` (exports `Scene`, and `dark` and `captionTop` if needed), `cues.json` for [the built-in effects](../../../lib/reels/sound.ts), optional `sfx-cues.json` for Earshot or other `.wav` files ([how](media/audio/sound-effects.md)), and `voice.wav` with `voice.json` (seconds each beat's line runs, keyed by the beat's index, counting from 0) once there's a voice. `scenes.tsx` imports the shared moves from `reel-kit/moves.ts`, and the GSAP, Lottie and Three.js parts from `reel-kit/gsap.ts`, `reel-kit/lottie.ts` and `reel-kit/Solid.tsx` ([a working example](../../../video/example/scenes.tsx)). Set `REEL_BROWSER` to use a Chromium you already have.
 
 **What `Scene` is given:** `index`, the beat, counting from 0. `frame`, which **starts again at 0 in every beat**, at 30 a second. `length`, the beat in frames.
 
@@ -191,7 +192,7 @@ A phone shows it about 390 points wide, so divide by 2.8 to feel the size in you
 - The hook line is fully readable by frame 15.
 - Things arrive in 6 to 12 frames, overshoot a touch, and settle. They leave faster than they came.
 - A cut lands on a word.
-- One thing moves at a time, plus the camera. Two at once only when the beat is about both.
+- One thing moves at a time, plus the camera. Two at once only when the beat is about both. **A Reel built to [the motion rules](media/animation/motion-rules.md) is the exception:** there many parts move at once, and each move answers the one before. Say in the pull request which of the two you chose.
 - Hold still for about half a second before the turn. It's the only rest in the video.
 - The last frame matches the first closely enough that the loop doesn't jump.
 

@@ -2,6 +2,7 @@
 //
 //   node scripts/reel.ts <storyboard.json> [more.json]    every rule, with what to fix
 //   node scripts/reel.ts questions                        the rules, as questions
+//   node scripts/reel.ts motion <motion.json>             the moves against the motion rules
 //   npm run reel -- look <folder> [--box]                 stills of a built Reel on one page
 //   npm run reel -- render <folder>                       the video and its cover
 //   npm run reel -- voice <folder>                        voice.wav from Gemini, needs GEMINI_API_KEY
@@ -11,6 +12,7 @@
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { checkMotion, type Score } from "../lib/reels/motion.ts";
 import { checkReel, passes, RULES, type Storyboard } from "../lib/reels/check.ts";
 
 const files = process.argv.slice(2);
@@ -25,6 +27,15 @@ if (files[0] === "voice") {
   }
   execFileSync(process.platform === "win32" ? "python" : "python3", [fileURLToPath(new URL("../video/reel-voice.py", import.meta.url)), files[1]], { stdio: "inherit" });
   process.exit(0);
+}
+if (files[0] === "motion") {
+  if (!files[1]) {
+    console.error("usage: node scripts/reel.ts motion <motion.json>");
+    process.exit(2);
+  }
+  const findings = checkMotion(JSON.parse(readFileSync(files[1], "utf8")) as Score);
+  for (const { scene, rule, ok, found, wants } of findings) console.log(`${ok ? "ok  " : "FAIL"}  ${scene.padEnd(24)} ${rule.padEnd(8)} ${found.padEnd(8)} wants ${wants}`);
+  process.exit(findings.every(({ ok }) => ok) ? 0 : 1);
 }
 // Loaded only here, so the check still runs with nothing installed.
 if (files[0] === "look" || files[0] === "render") {

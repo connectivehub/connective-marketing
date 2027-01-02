@@ -1,0 +1,25 @@
+{
+  "pace": "steady",
+  "scenes": [
+    {
+      "name": "It lands", "seconds": 2.6, "solid": true, "words": ["A", "parcel", "lands."],
+      "acts": [
+        { "word": 0, "kind": "light up", "parts": ["board", "key light"] }, { "word": 0, "kind": "push in", "parts": ["camera"] },
+        { "word": 1, "kind": "drop", "parts": ["parcel", "parcel shadow"] }, { "word": 1, "kind": "ripple", "parts": ["ring"] }, { "word": 1, "parts": ["first stop"] },
+        { "word": 2, "kind": "draw", "parts": ["line"] }, { "word": 2, "kind": "pop", "parts": ["house", "house shadow"] }, { "word": 2, "parts": ["coin", "coin face", "second ring"] }
+      ],
+      "keys": [["the parcel drops", "the board ripples", "it has landed"], ["the line runs out", "the house pops up", "there is somewhere to go"], ["the camera comes in", "the coin shows its question", "nobody has signed yet"]]
+    },
+    {
+      "name": "It gets home", "seconds": 3.4, "solid": true, "words": ["Now", "it", "knows", "the", "way."],
+      "acts": [
+        { "word": 0, "kind": "pull back", "parts": ["camera"] }, { "word": 0, "kind": "heat", "parts": ["line"] },
+        { "word": 1, "kind": "lift", "parts": ["parcel"] }, { "word": 1, "parts": ["parcel shadow"] },
+        { "word": 2, "kind": "ride", "parts": ["parcel", "line"] }, { "word": 2, "parts": ["first stop"] },
+        { "word": 3, "kind": "shrink", "parts": ["parcel"] }, { "word": 3, "kind": "nod", "parts": ["house", "house shadow"] }, { "word": 3, "parts": ["ring"] },
+        { "word": 4, "kind": "flip", "parts": ["coin", "coin face"] }, { "word": 4, "kind": "tick", "parts": ["drawn tick", "rays"] }, { "word": 4, "parts": ["second ring", "board"] }, { "word": 4, "parts": ["line"] }
+      ],
+      "keys": [["the line heats", "the parcel lifts", "it is on its way"], ["the parcel arrives", "the house nods", "it is home"], ["the coin flips", "the tick draws itself", "it is signed for"]]
+    }
+  ]
+}

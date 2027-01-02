@@ -1,0 +1,4 @@
+[
+  { "at": 0.55, "kind": "clunk" }, { "at": 0.9, "kind": "pen" }, { "at": 1.25, "kind": "pop" }, { "at": 1.4, "kind": "pop" },
+  { "at": 3.1, "kind": "pop" }, { "at": 3.5, "kind": "pen" }, { "at": 3.95, "kind": "clunk" }, { "at": 4.4, "kind": "clink" }, { "at": 4.7, "kind": "chime" }
+]
