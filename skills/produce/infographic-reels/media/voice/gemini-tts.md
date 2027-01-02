@@ -45,3 +45,7 @@ From [Google's guide](https://ai.google.dev/gemini-api/docs/speech-generation), 
 - The `<long pause>` mark isn't always obeyed, so listen for a word on the wrong side of a cut. Each take differs.
 
 A voice made this way is AI sound, so [the post needs the AI label](../../platforms.md#what-the-platforms-say).
+
+## One request for several Reels
+
+Requests are scarce, so approve the scripts first, then voice them together with `video/reel-voice-block.py`: `speak` makes one take of every line, `cut` splits it into each piece's `v<beat>.wav` and can be rerun for free. Keep the raw take. Tested on placeholder audio only; a long Gemini take is untried, so start with about three scripts and listen to the end for drift.

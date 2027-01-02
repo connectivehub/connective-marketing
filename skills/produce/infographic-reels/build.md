@@ -132,7 +132,7 @@ Do **not** spend or wire these into the pipeline unless Leon asks:
 What's reusable is public. What's in one Reel is private, because nothing Leon hasn't approved goes in this repo.
 
 1. **`video/src/Reel.tsx`**, a composition called `Reel`, 1080 x 1920, 30 frames a second. It takes the storyboard, plays the voice, draws the captions, and shows the scene for each beat.
-2. **`video/src/reel/`**, the parts any Reel can use, one file each: the hook line, captions, source line, the "example" tag, the safe-box overlay, and the moves below. Build a part the second time you need it.
+2. **`video/src/reel/`**, the parts any Reel can use, one file each: the hook line, captions, source line, the safe-box overlay, and the moves below. Build a part the second time you need it.
 3. **`scenes.tsx` in the piece's private folder** draws that Reel. `video/build.ts` already bundles with the week's folder as its public folder. Point an alias at the piece's folder there too, so the composition can load it.
 4. **`video.storyboard`** in `lib/week/types.ts`, the path to the storyboard, beside today's `script`. With it set, `week -- build` uses `Reel`, and `week -- check` runs `checkReel` and hands every word said or shown to the gates.
 5. **`npm run reel -- look <piece>`**, which renders the sheet (`--box` draws the safe box), and **`npm run reel -- render <piece>`**, the video and cover.
@@ -141,7 +141,7 @@ What's reusable is public. What's in one Reel is private, because nothing Leon h
 
 **What `Scene` is given:** `index`, the beat, counting from 0. `frame`, which **starts again at 0 in every beat**, at 30 a second. `length`, the beat in frames.
 
-**What the shared code draws:** the hook line during the first beat, the captions, and the source or "example" tag. **It doesn't draw a beat's `words`. `scenes.tsx` does.** The first beat gets captions only if its `say` differs from the hook line. A beat shows the source of each figure whose number is in its `say` or `words`. A figure that matches no beat is sourced on every beat.
+**What the shared code draws:** the hook line during the first beat, the captions, and the source line. **It doesn't draw a beat's `words`. `scenes.tsx` does.** The first beat gets captions only if its `say` differs from the hook line. A beat shows the source of each figure whose number is in its `say` or `words`. A figure that matches no beat is sourced on every beat.
 
 Drive everything from the frame number. No CSS transitions, no timers, no unseeded random numbers, or two renders won't match.
 
@@ -178,12 +178,38 @@ A phone shows it about 390 points wide, so divide by 2.8 to feel the size in you
 | Hook line | 96 to 140, heaviest weight | 2, or 3 if short |
 | A number that is the picture | 200 and up | 1 |
 | Labels on things | 48 to 64 | 1 |
-| Captions | 64 to 72, bold, two or three words at a time, on a plate or with an edge so they read on anything | 1 |
-| Source and "example" | 34 at the least | 1 or 2 |
+| Captions | 64 to 72, bold, two or three words at a time, white with a shadow, no plate | 1 |
+| Source | 34 at the least | 1 or 2 |
 
 ### Where words can go
 
-**Rule of thumb:** no captions, titles or key graphics in the **top 14%** or **bottom 26%** of a 1080×1920 frame; keep the **right edge** clear for buttons. **Pixel box** (stricter, both apps): inside x 120–900 (850 below y 840), y 270–1250. [Where that comes from](platforms.md#safe-areas). Captions sit around y 1080 to 1180. Pictures go everywhere.
+Words and anything the story needs stay inside x 60 to 1020 (900 below y 840), y 270 to 1420, which keeps out of the top 14% and bottom 26%. [Where that comes from](platforms.md#safe-areas). Captions are white text with a shadow, no plate, at y 1500, and the brand mark sits in the frame's bottom right corner, also plain. **Leon, 29 December.** Both are below the box on purpose, so an app's own text may cross them. Art fills the whole 1080 by 1920.
+
+## What has worked, and what hasn't
+
+Notes from two Reels and Leon's reactions to them. Viewers haven't tested any of it yet.
+
+- **Fill the frame.** A small box in the middle was turned down. Art runs edge to edge, and only words keep to the safe box.
+- **Every picture does something in the story.** Photo cut-outs parked along the bottom, touching nothing above them, were turned down.
+- **One thing carries the story.** A pile, a card, a chat: keep coming back to it, and end on the first picture answered.
+- **Make things look like what they are.** Paper has square corners. Labels are sentence case.
+- **No "example" label** on screen and no made-up line in the caption.
+- **The brand mark is small, in the very corner, bottom right,** drawn by the shared code, with no plate. Captions have no plate either.
+- **Hear every line back** with speech recognition before showing it. Trimming clipped soft first sounds once.
+
+## One command for a draft
+
+`python video/reel-draft.py <piece folder>` runs these in order, and each also runs alone. It stops at the first failure.
+
+| Step | Script | Does |
+| --- | --- | --- |
+| 1 | `video/reel-placeholder.py` | A stand-in voice from the local VITS model, one file a beat. Never post it |
+| 2 | `video/reel-time.py` | Trims the lines, sets every beat's times to the voice, places the sound cues |
+| 3 | `video/reel-music.py`, only with `--music` | Our own music bed, for a file that won't get one in Buffer |
+| 4 | `scripts/reel.ts` | The storyboard rules |
+| 5 | `npm run reel -- render`, then `look --box` | The video, its cover and stills with the safe box drawn |
+
+Then run the [pre-publish checklist](../short-video.md#pre-publish-checklist-short-form--instagram).
 
 ## Motion and pace
 
@@ -203,10 +229,8 @@ A phone shows it about 390 points wide, so divide by 2.8 to feel the size in you
 
 - **Voice first.** Everything else sits well under it.
 - **Effects for things you can see:** ticks, pops, clunks, whooshes. Default set from [`lib/reels/sound.ts`](../../../lib/reels/sound.ts) via `cues.json`; richer one-shots from [Earshot](media/README.md#earshot-procedural-sfx) when a Reel needs more polish. CC0 files are allowed if each link stays in the folder.
-- **No music in the master `.mp4`.** Render **voice + SFX only** so the same file can crosspost without baking in one app's unlicensed bed. Never download random tracks into the file.
-- **Music in Buffer, not in Remotion:**
-  - **Instagram Reels:** In Buffer's Reel composer (web or mobile), choose **commercially cleared instrumental** audio from Instagram's library, adjust music vs. voice levels, then schedule or auto-publish. Requires the IG Business channel connected through Facebook.
-  - **TikTok:** Buffer has no API access to TikTok's native audio library. For TikTok library music, use Buffer **Notify Me** and attach the track in the TikTok mobile app when the alert arrives.
+- **Music goes in the file,** so Buffer can publish to all three apps with no phone step. **Leon, 29 December.** Put instrumentals in a folder outside git, set `MUSIC_DIR`, and [`reel-mix.py`](../../../video/reel-mix.py) puts the least used one under the voice and names it in the piece's `track.txt`. Fetch each track by hand from a source whose licence allows commercial video, such as [Pixabay Music](https://pixabay.com/music/). No scrapers or proxy APIs: that site's terms bar them. A free track can still draw a copyright claim, so check the first upload of each one on YouTube.
+- **For a song from an app's own library,** render without `MUSIC_DIR` and use Buffer's **Notify Me**, then add it on the phone. It's the only way for TikTok and YouTube. Instagram can also take one through Buffer when the account is connected through Facebook.
 - **The voice is [Gemini TTS](media/voice/gemini-tts.md).** It's a made voice, so say so when you hand the file over, because the post then needs the AI label on both apps. Leon's cloned voice is for his own pages only, and never without his word. `GEMINI_API_KEY=... npm run reel -- voice <folder>` makes the take, cuts it and places each line at its beat.
 - About -14 LUFS overall, with peaks under -1 dB. That's a common habit, and we found no page of either app that asks for it.
 
@@ -245,7 +269,7 @@ Fix, render, and look again. Two rounds is normal. After three, say what's stuck
 - [ ] No three stills in a row share a shape
 - [ ] Every word is inside the box, spelled as in the storyboard, and readable at 270 wide
 - [ ] The story survives with the sound off, and with the words covered
-- [ ] Real figures show a source, and made-up ones say "example"
+- [ ] Real figures show a source. Made-up ones carry no "example" label
 - [ ] The file matches the table, and the loop doesn't jump
 - [ ] `npm run qa:video -- <id>.mp4 --vertical` is not **fail**
 - [ ] Two renders come out the same
@@ -255,3 +279,7 @@ Fix, render, and look again. Two rounds is normal. After three, say what's stuck
 ## Start with this
 
 **One Reel at a time, built from a real talking point.** Write only the shared parts it needs. Show the sheet and the video, and wait. The storyboard writer answers [the reader's questions](check.md#what-only-a-reader-can-answer), and only then does the next one start.
+
+## Where the files live
+
+Renders, voice takes, photos and stills stay on the marketing drive, under `connective-pipeline/work/`, laid out like `work/`. Commit only text and code, here and in the private repo. **Leon, 29 December.**

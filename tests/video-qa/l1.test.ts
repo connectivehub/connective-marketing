@@ -199,3 +199,13 @@ describe("evaluateL1Report", () => {
     expect(failPeak.verdict).toBe("fail");
   });
 });
+describe("ffmpeg's real ebur128 log", () => {
+  const log = [
+    "[Parsed_ebur128_0 @ 0] t: 0.1 TARGET:-23 LUFS M:-120.7 S:-120.7 I: -70.0 LUFS LRA: 0.0 LU FTPK: -inf -inf dBFS",
+    "[Parsed_ebur128_0 @ 0] Summary:", "", "  Integrated loudness:", "    I:         -14.4 LUFS", "",
+    "  Loudness range:", "    LRA:         2.3 LU", "", "  True peak:", "    Peak:       -3.8 dBFS",
+  ].join("\n");
+  it("reads the summary, not the first running line", () => {
+    expect(parseEbur128(log)).toEqual({ integratedLufs: -14.4, loudnessRangeLu: 2.3, truePeakDbtp: -3.8 });
+  });
+});

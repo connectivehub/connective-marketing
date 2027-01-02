@@ -76,9 +76,13 @@ The frame is 1080 x 1920. **Words and anything the story needs stay inside this 
 
 | | From | To |
 | --- | --- | --- |
-| Left to right | 120 | 900, and 850 below y 840 |
-| Top to bottom | 270 | 1250 |
+| Left to right | 60 | 1020, and 900 below y 840 |
+| Top to bottom | 270 | 1420 |
 
 Pictures can and should run past it to every edge.
 
-It's the strictest edge of two sets of numbers, both second-hand. For Instagram adverts, [as Strike Social gives them](https://strikesocial.com/blog/maximize-ad-visibility-and-cut-through-the-noise-with-safe-zone-guides): 14% off the top, 35% off the bottom, 6% off each side. For TikTok, from a design firm that measured the template in November 2026: 240 pixels off the top, 660 off the bottom, 120 off each side, and a column 180 wide and 1,080 tall at the lower right. An ordinary post is probably covered less than an advert, so the box is on the careful side. Check it against the first real post on a phone, and correct it here.
+YouTube Shorts fits inside it too, to within 2 pixels at the bottom: third-party guides give 288 off the top, 672 off the bottom and 192 off the right, and we found no Google page for it. Keep the top of any words at 290 or lower.
+
+This box is for ordinary posts, checked on 2026-12-28. No app publishes one for them, so it rests on second-hand measurements: about 297 off the top and 422 off the bottom for [Instagram Reels](https://kreatli.com/safe-zone-checker/instagram-safe-zone-checker), and about 380 and 390 for [YouTube Shorts](https://adchecklab.com/articles/youtube-shorts-safe-area-dimensions). Advert templates keep far more clear (660 to 672 off the bottom), and aren't what we post. The top is the loosest edge: a Shorts title bar may reach the first words. Check on a phone after the first post, and correct it here.
+
+- **YouTube's AI label** was set through Buffer on a Short, and Buffer's record later showed it off. Check it in YouTube Studio after posting.

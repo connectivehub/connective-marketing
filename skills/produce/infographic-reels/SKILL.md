@@ -38,7 +38,7 @@ Who does each job is in [STACK.md](../../../STACK.md#who-does-what-today). The v
 | `thing` | The object that carries the story | It'll be slides |
 | `send_to` | Who gets sent this, with what words | Nobody will share it |
 
-Then the figure and its source, if it has one. A made-up sum is fine, and the screen says "example". **Don't start writing lines until every row is filled.**
+Then the figure and its source, if it has one. A made-up sum is fine. Don't label it "example" or add a made-up disclaimer on screen or in the caption. **Don't start writing lines until every row is filled.**
 
 ### 2. Start with the hook, and stop there
 
@@ -83,6 +83,15 @@ Do these on the script alone, before any storyboard.
 - **Say it aloud.** A line you stumble on, the voice will too.
 - **Time it.** `node scripts/ig-tools/beats.ts script.txt --target 30`, one line of the script a row. It flags a hook past 3 seconds, a line past 4, and an ending that doesn't echo the start. [More on the script](../short-video.md#check-the-words-before-you-build).
 
+### Keep a loop open
+
+An open loop is a question the viewer is waiting to see answered ([Jay Acunzo](https://jayacunzo.com/blog/open-loops-a-simple-technique-to-make-your-stories-more-gripping)). Leon asked for it on 29 December. Not yet tested on viewers.
+
+- **The big loop:** the hook asks it, and it closes only near the end.
+- **Small loops:** before one closes, open the next. "That saves this customer. The next one is still in danger."
+- **Turn on "but".** It reopens the question just when the viewer thinks they know.
+- **Pay every loop, at the size you promised.** A tease with a small answer is clickbait.
+
 ### 6. Storyboard it
 
 One file, `storyboard.json`, in the piece's folder. A row begins whenever something new is seen or said, so one beat of the spine may be two or three rows.
@@ -123,7 +132,7 @@ It has no person, nothing goes wrong, every line could move, and the answer is i
 
 ## Rules that hold in every one
 
-1. **Real figures show their source in the frame,** in small type, while the figure is up. Made-up ones say "example".
+1. **Real figures show their source in the frame,** in small type, while the figure is up. Made-up ones carry no "example" label.
 2. **Nothing can be traced to a client.** Stories from calls lose the name, the trade detail and the figures.
 3. **The joke is on the situation.** Never on the owner, and never on the staff. Don't stoke fear about AI or about data.
 4. **Never "it's not this, it's that",** in the voice, on screen or in the caption. No question to the reader about their own firm. **Leon, firm.**

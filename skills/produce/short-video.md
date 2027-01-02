@@ -53,7 +53,7 @@ Run these in order from the repo root. Needs **Node 22.18+** and **ffmpeg/ffprob
 | After any render (infographic Remotion or Muse Video 2 clip), **before v2 or Buffer draft packaging** | L1 video QA | `npm run qa:video -- <file.mp4> --vertical` (add `--min-duration` / `--max-duration` if the storyboard sets length; `--json` for scripts). Fix **fail**; treat **warn** like a note to inspect. |
 | Only if L1 flags timestamps | L2 spot-check ($0) | Contact sheet or waveform at those times — not the whole file again |
 
-**9:16 Reels / TikTok / Shorts safe zone (1080×1920):** keep captions, titles and story-critical graphics **out of the top 14%** (above y 269), **out of the bottom 26%** (below y 1421), and leave **right-edge clearance** for in-app buttons (TikTok’s lower-right stack is the tightest; full pixel box in [platforms.md](infographic-reels/platforms.md#safe-areas)). Pictures may bleed to every edge; readable words may not.
+**9:16 Reels / TikTok / Shorts safe zone (1080×1920):** keep captions, titles and story-critical graphics **out of the top 14%** (above y 269), **out of the bottom 26%** (below y 1421), and leave **right-edge clearance** for in-app buttons (TikTok’s lower-right stack is the tightest; full pixel box in [platforms.md](infographic-reels/platforms.md#safe-areas), bottom edge y 1420). Pictures may bleed to every edge; readable words may not.
 
 Infographic builders: same checklist plus [build.md](infographic-reels/build.md#look-at-it) (sheet, loop, storyboard sign-off). **QA ladder:** L1 `ffmpeg`/`ffprobe` → targeted stills or audio inspection only where L1 warned or failed.
 

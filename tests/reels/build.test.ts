@@ -39,9 +39,9 @@ describe("the source line", () => {
     const two = board({ figures: [figure("S$20,800 a year", "A"), figure("76% of teams", "B")] });
     expect([0, 1, 2].map((i) => tagFor(two, i))).toEqual(["Source: A", "Source: B", ""]);
   });
-  it("still says example when real and made-up figures mix", () => {
+  it("puts no label on made-up figures", () => {
     const mixed = board({ made_up: true, figures: [figure("76%", "B")] });
-    expect([1, 2].map((i) => tagFor(mixed, i))).toEqual(["Source: B", "Example"]);
+    expect([1, 2].map((i) => tagFor(mixed, i))).toEqual(["Source: B", ""]);
   });
   it("keeps a source it can't place on every beat", () => {
     expect(tagFor(board({ figures: [figure("half", "C")] }), 2)).toBe("Source: C");

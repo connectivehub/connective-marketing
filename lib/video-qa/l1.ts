@@ -180,22 +180,16 @@ export function parseEbur128(stderr: string): Ebur128Summary {
   let loudnessRangeLu: number | null = null;
   let truePeakDbtp: number | null = null;
 
-  for (const line of stderr.split("\n")) {
-    const iMatch = /\bI:\s*(-?[\d.]+)\s*LUFS\b/.exec(line);
-    if (iMatch && integratedLufs === null) integratedLufs = num(iMatch[1]);
-
-    const summaryI = /Integrated loudness:\s*I:\s*(-?[\d.]+)\s*LUFS/i.exec(line);
-    if (summaryI) integratedLufs = num(summaryI[1]);
-
-    const lraMatch = /\bLRA:\s*([\d.]+)\s*LU\b/.exec(line);
-    if (lraMatch) loudnessRangeLu = num(lraMatch[1]);
-
-    const tpMatch = /\b(?:TP|TPK|FTPK):\s*(-?[\d.]+)\s*dB(?:TP|FS)?\b/i.exec(line);
-    if (tpMatch) {
-      const peak = num(tpMatch[1]);
-      if (peak !== null) truePeakDbtp = peak;
-    }
-  }
+  // ffmpeg logs a running figure every tenth of a second, starting at -70, then a summary.
+  // Only the summary is the whole file. Its labels and values sit on separate lines.
+  const at = stderr.lastIndexOf("Summary:");
+  const summary = at === -1 ? stderr : stderr.slice(at);
+  const integrated = /\bI:\s*(-?[\d.]+)\s*LUFS\b/.exec(summary);
+  if (integrated) integratedLufs = num(integrated[1]);
+  const range = /\bLRA:\s*([\d.]+)\s*LU\b/.exec(summary);
+  if (range) loudnessRangeLu = num(range[1]);
+  const peak = /\b(?:Peak|TP|TPK):\s*(-?[\d.]+)\s*dB(?:TP|FS)?/i.exec(summary);
+  if (peak) truePeakDbtp = num(peak[1]);
 
   return { integratedLufs, loudnessRangeLu, truePeakDbtp };
 }

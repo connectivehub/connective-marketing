@@ -69,8 +69,9 @@ with tempfile.TemporaryDirectory() as scratch:
     for n, i in enumerate(spoken):
         beat = board["beats"][i]
         line = samples[edges[2 * n] : edges[2 * n + 1]]
-        heard = [k for k, value in enumerate(line) if abs(value) > 500]
-        line = line[max(0, heard[0] - rate // 50) : heard[-1] + rate // 10]
+        # Soft first sounds, like "th" or "r", are quiet, so trim only what is near silent.
+        heard = [k for k, value in enumerate(line) if abs(value) > 150]
+        line = line[max(0, heard[0] - rate // 16) : heard[-1] + rate // 8]
         room = beat["to"] - beat["from"]
         tempo = min(FASTEST, max(1.0, len(line) / rate / room))
         length = len(line) / rate / tempo
