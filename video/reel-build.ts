@@ -85,7 +85,8 @@ export async function render(folder: string, out?: string): Promise<void> {
   await renderStill({ serveUrl, composition, frame: 20, output: path.join(path.dirname(file), "cover.png"), inputProps, browserExecutable });
   console.log(`built    ${file}`);
 
-  // Is anything left on screen that should have gone?
+  // Is anything left on screen that should have gone? The video above is drawn by one page, so a stuck piece stays put until
+  // something covers it, and a look every second finds it. With more pages at once it would flicker, and every frame would need checking.
   const small = (input: string[], filter = "") => new Uint8Array(execFileSync("ffmpeg", ["-v", "error", ...input, "-vf", `${filter}scale=270:480:flags=area,format=gray`, "-frames:v", "1", "-f", "rawvideo", "-"]));
   const still = path.join(os.tmpdir(), `${board.id}-compare.png`);
   const frames = framesToCompare(board.beats, composition.fps).filter((frame) => frame < composition.durationInFrames);
