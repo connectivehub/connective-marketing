@@ -59,6 +59,7 @@ return <div style={{ transform: `translateY(${s.y}px) rotate(${s.turn}deg)` }} /
 `Board` is the room: ground, light, shadow and camera. Inside it go `Tile`, `Coin`, `Line` and `Ring`, each taking plain numbers.
 
 - **Never `useFrame` or a clock.** Pass the numbers in as props.
+- **Draw words over a `Board` with [`Words`](../../../../../video/src/reel/Words.tsx).** It paints one canvas afresh each frame. Words made of page elements can leave part of an old line on screen over 3D, in the video and never in a still.
 - `onFrame` says where a point on the board falls on the picture, to lay a Lottie or a word over a solid thing.
 - **Three.js is slow without a graphics card.** A 21-second Reel took 6 minutes on a cloud computer with three frames at once. Look at stills first.
 - The console says `THREE.Clock` is deprecated. That's React Three Fiber's own code, and it does no harm.

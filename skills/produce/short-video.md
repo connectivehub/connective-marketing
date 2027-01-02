@@ -14,6 +14,29 @@ For any video under two minutes: an infographic, a talk cut into clips, or someb
 6. **Captions for speech come two or three words at a time,** big, clear of the bottom fifth. Words that nobody speaks stay up long enough to be read twice.
 7. **The last picture answers the first one.**
 
+## How much moves, and how fast
+
+For anything drawn or animated. Settle it with the storyboard, before you build. [The full rules](infographic-reels/media/animation/motion-rules.md) say what counts, and when to leave them alone.
+
+| In every scene | At least |
+| --- | --- |
+| Key moves: one thing acts, another answers, and you can read the result | 3 |
+| Kinds of move, none of them twice | 4 |
+| Things happening on each word | 2, and 2.5 on average |
+| Parts working together | 12 |
+| Real 3D, across the whole video | Half |
+
+| Pace | For | A key move every | A new word every | Each thing named stays up for |
+| --- | --- | --- | --- | --- |
+| `quick` | People who scroll fast | 0.75 s | 0.33 s | 0.4 to 0.8 s |
+| **`steady`** | **Business owners. Start here** | 1.3 s | 0.42 s | 1.1 s or more |
+
+**Moves keep their speed at both paces. Only the rests grow.** Stop everything for half a second before the turn, and hold still for a figure or a serious line.
+
+**Real footage keeps rule 4 above:** one change at a time, every two or three seconds.
+
+Count a scene with `node scripts/reel.ts motion <piece>/motion.json` before you build it.
+
 ## Storyboard before you build
 
 A table, one row for each beat. It costs a few minutes, and a render costs far more.

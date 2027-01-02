@@ -8,6 +8,8 @@ For whoever builds: frames, assets, motion, sound, render. Read it before buildi
 | --- | --- |
 | Building an animated explainer | [build.md](../produce/infographic-reels/build.md), [media](../produce/infographic-reels/media/README.md) |
 | What the picture has to do in the first three seconds | [hooks.md](../produce/infographic-reels/hooks.md), [hook-findings.md](hook-findings.md) |
+| **How much moves, and how fast.** Write down which pace the batch uses: `steady` for business owners, `quick` for people who scroll fast | [The short version](../produce/short-video.md#how-much-moves-and-how-fast), [the full rules](../produce/infographic-reels/media/animation/motion-rules.md) |
+| Which animation tool, when | [toolbox.md](../produce/infographic-reels/media/animation/toolbox.md) |
 | Shape and pre-publish checks for short video | [short-video.md](../produce/short-video.md) |
 | Carousel slides | [The template](../../templates/carousel/), [look and slide rules](../produce/tk-ong/look.md) |
 

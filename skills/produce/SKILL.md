@@ -25,6 +25,7 @@ Copy [character-bible.md](character-bible.md) into a new folder and follow the p
 
 ## Rules
 
+- **A drawn or animated video follows [the motion and pace rules](short-video.md#how-much-moves-and-how-fast),** at the `steady` pace for business owners. Settle them with the storyboard.
 - Keep Leon's meaning. Shaping is fine; inventing a claim is not.
 - Any call to action built from his point is shown in the batch, never added after.
 - Mark `ai_label: true` on any draft with realistic AI voice or video.

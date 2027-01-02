@@ -140,6 +140,8 @@ What's reusable is public. What's in one Reel is private, because nothing Leon h
 
 **Built on 28 December.** Beside `storyboard.json`, a piece holds `scenes.tsx` (exports `Scene`, and `dark` and `captionTop` if needed), `cues.json` for [the built-in effects](../../../lib/reels/sound.ts), optional `sfx-cues.json` for Earshot or other `.wav` files ([how](media/audio/sound-effects.md)), and `voice.wav` with `voice.json` (seconds each beat's line runs, keyed by the beat's index, counting from 0) once there's a voice. `scenes.tsx` imports the shared moves from `reel-kit/moves.ts`, and the GSAP, Lottie and Three.js parts from `reel-kit/gsap.ts`, `reel-kit/lottie.ts` and `reel-kit/Solid.tsx` ([a working example](../../../video/example/scenes.tsx)). Set `REEL_BROWSER` to use a Chromium you already have.
 
+**Render also checks for leftovers.** It compares the finished video with stills drawn one by one, and fails if a piece of an old frame is stuck on screen. Stills alone never show that fault.
+
 **What `Scene` is given:** `index`, the beat, counting from 0. `frame`, which **starts again at 0 in every beat**, at 30 a second. `length`, the beat in frames.
 
 **What the shared code draws:** the hook line during the first beat, the captions, and the source or "example" tag. **It doesn't draw a beat's `words`. `scenes.tsx` does.** The first beat gets captions only if its `say` differs from the hook line. A beat shows the source of each figure whose number is in its `say` or `words`. A figure that matches no beat is sourced on every beat.

@@ -1,6 +1,6 @@
 # Motion rules
 
-How much should be moving, and how often. They come from a table in a TikTok by Big Sina, which Leon sent on 2 January 2027 and liked once he saw them used. The numbers are theirs. The words, the slower pace and the check are ours.
+How much should be moving, and how often. Settle both before you build, along with the storyboard. This is the one full copy, and the production pages link here.
 
 **They make a video exciting to watch. They don't make it worth watching.** That's [the story's job](../../SKILL.md), and it comes first.
 
@@ -55,4 +55,6 @@ node scripts/reel.ts motion <piece>/motion.json
 
 It needs nothing installed. `wordStarts` in [`lib/reels/motion.ts`](../../../../../lib/reels/motion.ts) gives the word times for a pace when there's no voice yet.
 
-It counts what you wrote down, so it can't tell whether a move reads. Look at [the sheet](../../build.md#look-at-it) for that.
+When the video is made, `npm run reel -- render` also compares it with stills drawn one by one, and fails if a piece of an old frame is stuck on screen.
+
+The count goes by what you wrote down, so it can't tell whether a move reads. Look at [the sheet](../../build.md#look-at-it) for that.
