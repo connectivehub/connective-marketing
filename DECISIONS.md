@@ -6,6 +6,8 @@ Newest first. Lines are never deleted. When a choice changes, add a new line and
 
 | Date | Choice | Why | Who | Replaced by |
 | --- | --- | --- | --- | --- |
+| 2 Jan 2027 | Anything Leon throws in is filed the same day and lands in this repo. Writers (story, hooks, quality, call to action) and producers (frames, assets, build) research separately. [How](skills/research/intake.md) | "everytime i throw it in,it should update connective-marketing repo on the reserach front" | Leon for the ask and the split. The pages are Claude's | |
+| 2 Jan 2027 | The quarterly report is made outside this pipeline for now. Content cites the current edition, and is refreshed when a new one comes, every three months. [Writers' desk](skills/research/writers-desk.md) | It is Connective's position for the quarter | Leon | |
 | 2 Jan 2027 | Every Klint run is saved in full in the private half. This repo carries the detail video by video, without captions or transcripts. [The 50](skills/research/outlier-50-detail.md) | "make sure you put in the details, not just high level summaries" | Leon for the detail. Where each part is filed is Claude's | |
 | 2 Jan 2027 | The marketing can aim at Malaysia as well as Singapore. [The research](skills/research/malaysian-chinese-uncles.md) | "ok, we dont mind going into msia too." | Leon | |
 | 2 Jan 2027 | Video, photo carousels and infographic Reels are three separate content tracks, each with its own rules. [The three](AGENTS.md#three-content-tracks) | Anyone reading the repo should be clear which is which and where its pages are | Leon | |

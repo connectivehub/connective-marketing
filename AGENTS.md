@@ -47,6 +47,8 @@ This one is public. The other half is private, on purpose, so nothing here is mi
 | --- | --- |
 | "Read the to-dos", or build something | [TODO.md](TODO.md). It is short on purpose |
 | Research a topic or a chapter, or add a source to follow | [skills/research/SKILL.md](skills/research/SKILL.md) |
+| Leon threw in something new: a link, a video, a note | [skills/research/intake.md](skills/research/intake.md) |
+| Write a batch, or build one: what to read first | [Writers' desk](skills/research/writers-desk.md), [producers' desk](skills/research/producers-desk.md) |
 | Find out what works in a format: hooks, prompts, length | [skills/research/formats.md](skills/research/formats.md), which stands alone |
 | Read X, or grow the list of people on it | [skills/research/x.md](skills/research/x.md), which stands alone |
 | Write or fix a chapter of the report | [skills/produce/leon/platforms/report.md](skills/produce/leon/platforms/report.md), with its evidence page from the private half |

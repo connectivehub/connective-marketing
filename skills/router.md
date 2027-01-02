@@ -13,6 +13,8 @@ Every job enters the marketing system through this file. Read the job, pick one 
 | Research a chapter of the report or a news topic, add a source, or find where the source list is | [research/SKILL.md](research/SKILL.md) | Cheap to gather, best to conclude |
 | Find out what works in one format, such as video openings or prompts | [research/formats.md](research/formats.md) | Cheap to gather, best to conclude |
 | Read people on X, or grow the list of them | [research/x.md](research/x.md) | Any that can open X |
+| Leon threw in something new | [research/intake.md](research/intake.md) | Any |
+| Before writing or building a batch | [research/writers-desk.md](research/writers-desk.md) or [research/producers-desk.md](research/producers-desk.md) | Any |
 | Find the week's news, or a story of his own | [capture/SKILL.md](capture/SKILL.md) | None or cheap |
 | Cut Leon's exact quotes out of sources into the Take Bank | [mine/SKILL.md](mine/SKILL.md) | Cheap |
 | Heat check, profile and positioning check, bible check, repeat check against history | [judge/SKILL.md](judge/SKILL.md) | Best |
