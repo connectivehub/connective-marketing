@@ -11,6 +11,8 @@ Who does each job is in [STACK.md](../../../../STACK.md#who-does-what-today). Wh
 | Loudness, ducking, clipping | [audio/mixing.md](audio/mixing.md) |
 | Music made in code | [audio/music.md](audio/music.md) |
 | Sound effects (ticks, Earshot, `cues.json`) | [audio/sound-effects.md](audio/sound-effects.md) |
+| **Which animation tool, when**: GSAP, Lottie, Three.js, Remotion, cut-outs | [animation/toolbox.md](animation/toolbox.md) |
+| How much should move, and a slower pace for owners | [animation/motion-rules.md](animation/motion-rules.md) |
 | Animation in Remotion, which builds the Reels | [animation/remotion.md](animation/remotion.md) |
 | Animation on an HTML canvas | [animation/canvas.md](animation/canvas.md) |
 | MP4 files and an in-page download button | [export/video.md](export/video.md) |

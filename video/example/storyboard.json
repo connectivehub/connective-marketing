@@ -1,0 +1,12 @@
+{
+  "id": "example-parcel",
+  "ours": true,
+  "seconds": 6,
+  "hook": { "line": "", "question": "Where does the parcel go?" },
+  "answer_from": 3,
+  "sound": { "effects": "A thud, a run along the line, a chime" },
+  "beats": [
+    { "from": 0, "to": 2.6, "words": ["A parcel lands."], "see": "A parcel tile drops on a dark board, and a line runs out from it", "layout": "one tile close up", "moving": true },
+    { "from": 2.6, "to": 6, "words": ["Now it knows the way."], "see": "It rides the line to a house, and a coin there flips to a tick", "layout": "the whole board", "moving": true }
+  ]
+}

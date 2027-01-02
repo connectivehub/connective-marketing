@@ -12,3 +12,6 @@ dist/
 /renders/
 /tmp/
 /private/
+/video/example/*.mp4
+/video/example/*.png
+/video/example/effects.wav
